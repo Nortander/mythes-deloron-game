@@ -96,7 +96,8 @@ async function playDoorOnVisibleSlot(page, targetSelector) {
     const target = document.querySelector(selector);
     const doorDrop = doorZoneSelectionFromDropTarget(target);
     if (!doorDrop) return {success:false, code:"missing-door-drop-selection"};
-    return playCard("S000007", doorDrop.slot, {zoneSelection:doorDrop.zoneSelection});
+    window.__batch01DoorPlayPromise = playCard("S000007", doorDrop.slot, {zoneSelection:doorDrop.zoneSelection});
+    return {started:true};
   }, targetSelector);
   await page.waitForTimeout(300);
   return result;
@@ -569,10 +570,10 @@ test("S000007 locks one free opposing slot and linked S000008 releases exactly t
   const diagnostics = attachPageDiagnostics(page);
   await openScenario(page, "collection-batch-01-door-key");
   const before = await snapshot(page);
-  const playResult = await playDoorOnVisibleSlot(page, "#raithServants .slot:nth-of-type(2)");
+  await playDoorOnVisibleSlot(page, "#raithServants .slot:nth-of-type(2)");
   await waitForDoorPhase(page, "cast-message");
   const castMessageState = await doorSequenceState(page);
-  expect(castMessageState.notificationText).toContain("UNE PORTE COLOSSALE BLOQUE UN ACCÈS !");
+  expect(castMessageState.notificationText).toContain("UNE PORTE COLOSSALE BLOQUE UN ACCÈS !");
   expect(castMessageState.notificationText).toContain("LA CLEF DOIT BIEN SE TROUVER QUELQUE PART...");
   expect(castMessageState.addKeyVisible).toBe(false);
   await waitForDoorPhase(page, "door-marker-enter");
@@ -586,6 +587,7 @@ test("S000007 locks one free opposing slot and linked S000008 releases exactly t
     const state = await snapshot(page);
     return state.activeLocks.length;
   }).toBe(1);
+  const playResult = await page.evaluate(() => window.__batch01DoorPlayPromise);
   const result = await page.evaluate(() => getHuvuTestResourcePanelSnapshot().zone);
   const locked = await snapshot(page);
 
@@ -627,7 +629,7 @@ test("S000007 locks one free opposing slot and linked S000008 releases exactly t
   expect(locked.doorMarkers).toHaveLength(1);
   expect(locked.doorMarkers[0].hasStats).toBe(false);
   expect(locked.freeSlotsPlayer2).not.toContain(lockedSlotIndex);
-  expect(locked.player1.graveyard).toContain("S000007");
+  expect(locked.player1.graveyard).not.toContain("S000007");
   expect(locked.player2.deck).toContain("S000008");
 
   await page.evaluate(() => {
@@ -660,7 +662,7 @@ test("S000007 locks one free opposing slot and linked S000008 releases exactly t
   await expect.poll(() => page.getByTestId("stone-key-open-animation").locator("img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   await waitForDoorPhase(page, "key-to-graveyard");
   const openingMessageState = await doorSequenceState(page);
-  expect(openingMessageState.notificationText).toContain("VOILÀ ENFIN LA CLEF ! LA PORTE EST OUVERTE.");
+  expect(openingMessageState.notificationText).toContain("VOILÀ ENFIN LA CLEF ! LA PORTE EST OUVERTE.");
   expect(openingMessageState.openKeyVisible).toBe(false);
   await waitForDoorPhase(page, "door-opening");
   const openingPhaseState = await doorSequenceState(page);
@@ -684,7 +686,7 @@ test("S000007 locks one free opposing slot and linked S000008 releases exactly t
   expect(released.player2.graveyard).toEqual(["S000008"]);
   expect(cemeteryKeyImage.src).toContain("S000008.png");
   expect(cemeteryKeyImage.naturalWidth).toBeGreaterThan(0);
-  expect(released.notificationText).toContain("VOILÀ ENFIN LA CLEF ! LA PORTE EST OUVERTE.");
+  expect(released.notificationText).toContain("VOILÀ ENFIN LA CLEF ! LA PORTE EST OUVERTE.");
   expect(released.player1.graveyard).toContain("S000007");
   expect(counts([...released.player1.hand, ...released.player1.deck, ...released.player1.graveyard]).S000007).toBe(1);
   expect(diagnostics.pageErrors).toEqual([]);

@@ -1627,7 +1627,8 @@ body.dragging-card .hc.dragging {
 }
 .door-key-visual img {
   width:100%;
-  height:178px;
+  height:auto;
+  aspect-ratio:4 / 5;
   object-fit:cover;
   object-position:top;
   display:block;
@@ -1662,12 +1663,12 @@ body.dragging-card .hc.dragging {
 @keyframes doorKeyAddedToDeck {
   0% { opacity:0; transform:translate(-50%,-50%) scale(.86); }
   18%,62% { opacity:1; transform:translate(-50%,-50%) scale(1); }
-  100% { opacity:0; transform:translate(58vw,-46vh) scale(.38); }
+  100% { opacity:0; transform:translate(calc(-50% + var(--door-flight-end-x,0px)),calc(-50% + var(--door-flight-end-y,0px))) scale(.38); }
 }
 @keyframes doorKeyOpensDoor {
-  0% { opacity:0; transform:translate(-50%,-50%) scale(.86); }
+  0% { opacity:0; transform:translate(calc(-50% + var(--door-flight-start-x,0px)),calc(-50% + var(--door-flight-start-y,0px))) scale(.38); }
   16%,66% { opacity:1; transform:translate(-50%,-50%) scale(1); }
-  100% { opacity:0; transform:translate(-50%,-50%) scale(.72); }
+  100% { opacity:0; transform:translate(calc(-50% + var(--door-flight-end-x,0px)),calc(-50% + var(--door-flight-end-y,0px))) scale(.38); }
 }
 
 
@@ -3238,6 +3239,8 @@ SCENARIOS['collection-batch-15d-gabar-cycle'] = {
     player2: {resources:{classical:{aria:100, lenya:100, selene:100, fer:100, bois:100, pierre:100, nourriture:100}, souls:100}, hand:['H000001'], drawPile:['H000005','MV000001'], graveyard:['MV000002'], servants:[], avatarHp:25, initialSupplyCardId:'R000020', initialSupplyMultiplier:15}
   }
 };
+SCENARIOS['collection-batch-15h-board-objects']={"label":"TEST — COLLECTION BATCH 15H Porte et Clef","participants":["rohen","raith"],"fixedFirstParticipant":0,"hidden":true,"showTestResourcePanel":true,"testCardId":"S000007","testSetup":{"player1":{"resources":{"classical":{"aria":20,"lenya":20,"selene":20,"fer":20,"bois":20,"pierre":20,"nourriture":20},"souls":20},"avatarHp":30,"initialSupplyCardId":"R000020","initialSupplyMultiplier":20,"drawPile":["H000001","H000005","H000006"],"graveyard":[],"servants":[],"hand":["S000007","S000007","S000008","H000001"]},"player2":{"resources":{"classical":{"aria":20,"lenya":20,"selene":20,"fer":20,"bois":20,"pierre":20,"nourriture":20},"souls":20},"avatarHp":30,"initialSupplyCardId":"R000020","initialSupplyMultiplier":20,"drawPile":["H000001","H000005","H000006"],"graveyard":[],"servants":[{"id":"H000001","pdv":20,"pdvMax":20,"prepared":true}],"hand":["S000007","S000008","H000005","S000014"]}}};
+
 // Hidden Batch 15E fixtures; all actions remain controlled by the player.
 
 SCENARIOS['collection-batch-15g-ice-counters']={"label":"TEST — COLLECTION BATCH 15G ice-counters","participants":["rohen","raith"],"fixedFirstParticipant":0,"hidden":true,"showTestResourcePanel":true,"testCardId":"S000011","testSetup":{"player1":{"resources":{"classical":{"aria":100,"lenya":100,"selene":100,"fer":100,"bois":100,"pierre":100,"nourriture":100},"souls":50},"avatarHp":50,"initialSupplyCardId":"R000020","initialSupplyMultiplier":100,"drawPile":["H000005","H000006","N000013","H000001","H000005","EDG000001","H000006","H000001"],"graveyard":[],"hand":["S000011","S000036"],"servants":[{"id":"H000001","pdv":60,"pdvMax":60,"prepared":true}]},"player2":{"resources":{"classical":{"aria":100,"lenya":100,"selene":100,"fer":100,"bois":100,"pierre":100,"nourriture":100},"souls":50},"avatarHp":50,"initialSupplyCardId":"R000020","initialSupplyMultiplier":100,"drawPile":["H000005","H000006","N000013","H000001","H000005","EDG000001","H000006","H000001"],"graveyard":[],"hand":["H000036","EDG000001","H000005","H000006","EDB000013"],"servants":[{"id":"EDG000001","pdv":60,"pdvMax":60,"prepared":true},{"id":"H000001","prepared":true}]}}};
@@ -6121,7 +6124,7 @@ function batch15ECheckPlay(cardId, player) {
 }
 async function playCard(cardId, slot, options={}) {
   if (collectionBatch15EState.active) return {success:false,reason:'batch15e-resolution-in-progress'};
-  if (!BATCH_15E_CARD_IDS.has(cardId)&&!BATCH_15F_CARD_IDS.has(cardId)&&!BATCH_15G_CARD_IDS.has(cardId)) {
+  if (!BATCH_15E_CARD_IDS.has(cardId)&&!BATCH_15F_CARD_IDS.has(cardId)&&!BATCH_15G_CARD_IDS.has(cardId)&&cardId!=='S000007'&&cardId!=='S000008') {
     const result=await playCardRuntime(cardId,slot,options);await batch15fDrainDraws();return result;
   }
   const p = playerState(currentPlayer), check = BATCH_15E_CARD_IDS.has(cardId)?batch15ECheckPlay(cardId,p):{valid:true};
@@ -6136,6 +6139,14 @@ async function playCard(cardId, slot, options={}) {
   for (const type of ['click','dblclick','dragstart','drop','keydown']) window.addEventListener(type,blockInput,{capture:true,passive:false});
   recordCollectionBatch15EEvent('cast-start',{cardId,playerId:p.key});
   try {
+    if(cardId==='S000007'&&!options.zoneSelection){
+      const validation=validateCardActionStart({player:p,cardId,slot,handOccurrenceId:options.handOccurrenceId||null});
+      if(!validation.valid){showErr(cardActionError(validation.reason,validation));return {success:false,reason:validation.reason};}
+      const affordability=getCardAffordabilityResult(cardId,p,{handOccurrenceId:options.handOccurrenceId||null});
+      if(!affordability?.playable){showErr(describeAffordabilityFailure(affordability));return {success:false,reason:'not-affordable'};}
+      const chosen=await chooseDoorSlot(p,legalDoorTargetSlots(p));if(!chosen)return {success:false,reason:'cancelled'};
+      options={...options,zoneSelection:{slotIndex:chosen.slotIndex,playerId:chosen.playerKey}};
+    }
     if(cardId==='S000050'){
       const validation=validateCardActionStart({player:p,cardId,slot,handOccurrenceId:options.handOccurrenceId||null});
       if(!validation.valid){showErr(cardActionError(validation.reason,validation));return {success:false,reason:validation.reason};}
@@ -6517,7 +6528,7 @@ function drawCardFromRuntimeDeck(player, options={}) {
     emitDrawTrace({...trace, selectedEntry, deckSizeAfter:pile.length, handSizeAfter:hand.length, result:'failure', reason:result.reason});
     return result;
   }
-  if (capacity.full && !isPrstFavorCard(cardId) && !isBatch15DGabarEvolutionSpell(cardId)) {
+  if (capacity.full && !isPrstFavorCard(cardId) && !isBatch15DGabarEvolutionSpell(cardId) && !linkedStoneKeyLockForDraw(p,selectedEntry)) {
     pile.splice(index, 0, selectedEntry);
     if(batch15eOrigin) batch15EAssignZoneIdentity(p,'deck',index,batch15eOrigin);
     const result = {success:false, reason:'hand-full', deckSizeBefore, deckSizeAfter:pile.length, handSizeBefore, handSizeAfter:hand.length, capacity};
@@ -6715,7 +6726,7 @@ function addEntryToRuntimeZone(player, zone, entry, {position='top'}={}) {
 function normalizeSlotSelection(selection) {
   const source = selection || {};
   const raw = source.slotIndex ?? source.selectedSlotIndex ?? source.targetSlotIndex ?? source.blockedSlotIndex ?? null;
-  const slotIndex = Number.isInteger(Number(raw)) ? Number(raw) : null;
+  const slotIndex = raw !== null && raw !== '' && Number.isInteger(Number(raw)) ? Number(raw) : null;
   const playerId = source.playerId || source.playerKey || source.targetPlayerId || null;
   return {slotIndex, playerId};
 }
@@ -6778,9 +6789,9 @@ function evaluateDoorPlayRequirement(cardId, {player=currentPlayer, zoneSelectio
   return {cardId, allowed:true, code:'free-opponent-servant-slot', selectedSlot:selected.slotIndex === null ? null : selected, legalSlots:summarized};
 }
 
-const DOOR_CAST_MESSAGE = 'UNE PORTE COLOSSALE BLOQUE UN ACCÈS !\nLA CLEF DOIT BIEN SE TROUVER QUELQUE PART...';
-const DOOR_OPEN_MESSAGE = 'Voilà enfin la clef ! La porte est ouverte.';
-const DOOR_ZONE_PREVIEW_TEXT = 'Cette zone est barrée par une porte monumentale : aucun serviteur ne pourra passer par là tant que vous n’aurez pas trouvé la clef.';
+const DOOR_CAST_MESSAGE = 'UNE PORTE COLOSSALE BLOQUE UN ACCÈS !\nLA CLEF DOIT BIEN SE TROUVER QUELQUE PART...';
+const DOOR_OPEN_MESSAGE = 'Voilà enfin la clef ! La porte est ouverte.';
+const DOOR_ZONE_PREVIEW_TEXT = 'Cette zone est barrée par une porte monumentale : aucun serviteur ne pourra passer par là tant que vous n’aurez pas trouvé la clef.';
 let doorKeyVisualQueue = Promise.resolve();
 const pendingDoorKeyDrawVisuals = [];
 
@@ -6809,7 +6820,7 @@ function waitForDoorKeyVisual(node, fallbackMs=1500) {
       done = true;
       resolve(value);
     };
-    node.addEventListener('animationend', () => finish(true), {once:true});
+    node.addEventListener('animationend', event => {if(event.target===node)finish(true);});
     setTimeout(() => finish(false), fallbackMs);
   });
 }
@@ -6902,6 +6913,8 @@ function showDoorKeyVisual(cardId, {mode='adding', message='', ownerId='', linke
   node.dataset.ownerId = ownerId;
   node.dataset.linkedDoorEffectId = linkedDoorEffectId;
   node.dataset.doorKeyPhase = mode === 'opening' ? 'key-found' : 'key-to-deck';
+  const owner=playerState(ownerId),selectors=playerSelectors(owner),deck=qs(selectors.deckBack),destination=mode==='adding'?deck:qs(playerZoneSelector(owner,'cemetery'));
+  for(const[prefix,anchor]of [['start',deck],['end',destination]]){const r=anchor?.getBoundingClientRect();if(r){node.style.setProperty('--door-flight-'+prefix+'-x',(r.x+r.width/2-innerWidth/2)+'px');node.style.setProperty('--door-flight-'+prefix+'-y',(r.y+r.height/2-innerHeight/2)+'px');}}
   node.innerHTML = `<img src="${cardArtworkSrc(cardId, folder)}" alt="${escapeHtml(d.name || cardId)}" loading="eager" decoding="sync"><div class="door-key-visual-title">${escapeHtml(d.name || cardId)}</div><div class="door-key-visual-text">${escapeHtml(message)}</div>`;
   document.body.appendChild(node);
   const cleanup = () => node.remove();
@@ -6927,17 +6940,10 @@ function revealDoorLockMarker(lock) {
   return true;
 }
 
-function animateDoorLockOpening(lock) {
-  const marker = doorLockMarkerFor(lock);
-  if (!marker) {
-    replaceDoorMarkerWithSlot(lock);
-    return false;
-  }
-  marker.classList.add('door-lock-opening');
-  marker.dataset.opening = '1';
-  marker.dataset.doorKeyPhase = 'door-opening';
-  setTimeout(() => replaceDoorMarkerWithSlot(lock), 420);
-  return true;
+async function animateDoorLockOpening(lock) {
+  const marker=doorLockMarkerFor(lock);if(!marker)return false;
+  marker.classList.add('door-lock-opening');marker.dataset.opening='1';marker.dataset.doorKeyPhase='door-opening';
+  await waitForDoorKeyVisual(marker,1100);return true;
 }
 
 function replaceDoorMarkerWithSlot(lock) {
@@ -6946,42 +6952,30 @@ function replaceDoorMarkerWithSlot(lock) {
   if (marker) marker.outerHTML = `<div class="slot" data-player="${escapeHtml(lock.affectedPlayerId)}"></div>`;
 }
 
-async function runDoorKeyCastSequence(lock, opponentKey) {
-  return queueDoorKeyAnimation(async () => {
-    setDoorKeyPhase('cast-message', {effectInstanceId:lock?.effectInstanceId || null});
-    await showNotif(DOOR_CAST_MESSAGE, 2300);
-    setDoorKeyPhase('door-marker-enter', {effectInstanceId:lock?.effectInstanceId || null});
-    revealDoorLockMarker(lock);
-    await waitDoorVisual(280);
-    setDoorKeyPhase('key-to-deck', {effectInstanceId:lock?.effectInstanceId || null});
-    const visual = showDoorKeyVisual('S000008', {
-      mode:'adding',
-      message:'Une Clef de pierre est ajoutée au deck adverse.',
-      ownerId:opponentKey || '',
-      linkedDoorEffectId:lock?.effectInstanceId || ''
-    });
-    await waitForDoorKeyVisual(visual, 1500);
-    setDoorKeyPhase('resolved', {effectInstanceId:lock?.effectInstanceId || null, sequence:'cast'});
+async function runDoorKeyCastSequence(lock,opponentKey) {
+  return queueDoorKeyAnimation(async()=>{
+    const valid=()=>activeSlotLocks.includes(lock)&&lock.status==='ACTIVE';if(!valid())return;
+    closeCardPreview('door-cast');setDoorKeyPhase('cast-message',{effectInstanceId:lock.effectInstanceId});
+    await showNotif(DOOR_CAST_MESSAGE,2300);if(!valid())return;
+    setDoorKeyPhase('door-marker-enter',{effectInstanceId:lock.effectInstanceId});revealDoorLockMarker(lock);
+    await waitDoorVisual(280);if(!valid())return;
+    setDoorKeyPhase('key-to-deck',{effectInstanceId:lock.effectInstanceId});
+    const visual=showDoorKeyVisual('S000008',{mode:'adding',message:'Une Clef de pierre est ajoutée au deck adverse.',ownerId:opponentKey,linkedDoorEffectId:lock.effectInstanceId});
+    await waitForDoorKeyVisual(visual,1500);if(valid())setDoorKeyPhase('resolved',{effectInstanceId:lock.effectInstanceId,sequence:'cast'});
   });
 }
-
 async function runDoorKeyDrawSequence(event) {
-  return queueDoorKeyAnimation(async () => {
-    const effectInstanceId = event?.linkedDoorEffectId || event?.lock?.effectInstanceId || null;
-    setDoorKeyPhase('key-found', {effectInstanceId});
-    const visual = showDoorKeyVisual('S000008', {
-      mode:'opening',
-      message:'',
-      ownerId:event?.playerKey || '',
-      linkedDoorEffectId:effectInstanceId || ''
-    });
-    await waitForDoorKeyVisual(visual, 1500);
-    setDoorKeyPhase('key-to-graveyard', {effectInstanceId});
-    await showNotif(DOOR_OPEN_MESSAGE, 2300);
-    setDoorKeyPhase('door-opening', {effectInstanceId});
-    animateDoorLockOpening(event?.lock);
-    await waitDoorVisual(520);
-    setDoorKeyPhase('resolved', {effectInstanceId, sequence:'draw'});
+  return queueDoorKeyAnimation(async()=>{
+    const lock=event?.lock,valid=()=>activeSlotLocks.includes(lock)&&lock.status==='ACTIVE';if(!valid())return {success:false,reason:'inactive-door'};
+    const effectInstanceId=lock.effectInstanceId;closeCardPreview('key-found');setDoorKeyPhase('key-found',{effectInstanceId});
+    const visual=showDoorKeyVisual('S000008',{mode:'opening',message:'',ownerId:event.playerKey,linkedDoorEffectId:effectInstanceId});
+    await waitForDoorKeyVisual(visual,1500);if(!valid())return {success:false,reason:'scenario-reset'};
+    setDoorKeyPhase('key-to-graveyard',{effectInstanceId});
+    if(event.keyEntry)addEntryToRuntimeZone(playerState(event.playerKey),'graveyard',event.keyEntry,{position:'top'});
+    await showNotif(DOOR_OPEN_MESSAGE,2300);if(!valid())return {success:false,reason:'scenario-reset'};
+    setDoorKeyPhase('door-opening',{effectInstanceId});await animateDoorLockOpening(lock);if(!valid())return {success:false,reason:'scenario-reset'};
+    const release=releaseDoorSlotLock(lock,{reason:event.keyEntry?'linked-stone-key-drawn':'stone-key-played-from-hand',keyEntry:event.keyEntry});
+    setDoorKeyPhase('resolved',{effectInstanceId,sequence:'draw'});return release;
   });
 }
 
@@ -7016,13 +7010,14 @@ function createStoneKeyOccurrence(lock) {
   };
 }
 
-function createDoorSlotLock({caster, affectedPlayer, slotIndex}={}) {
+function createDoorSlotLock({caster, affectedPlayer, slotIndex, occurrenceId=null}={}) {
   const casterKey = playerKey(caster);
   const affectedKey = playerKey(affectedPlayer);
   const effectInstanceId = `door-lock-${++slotLockEffectSequence}`;
   const lock = {
     effectInstanceId,
     sourceCardId:'S000007',
+    doorOccurrenceId:occurrenceId || `door-card-${effectInstanceId}`,
     casterPlayerId:casterKey,
     affectedPlayerId:affectedKey,
     blockedSlotId:slotLockId(affectedPlayer, slotIndex),
@@ -7036,7 +7031,7 @@ function createDoorSlotLock({caster, affectedPlayer, slotIndex}={}) {
   };
   const children = playerSlotChildren(affectedPlayer);
   const slot = children[slotIndex];
-  if (!slot?.classList?.contains('slot')) return {success:false, code:'invalid-door-slot', lock};
+  if (!slot?.classList?.contains('slot') || activeDoorLockForSlot(affectedPlayer,slotIndex)) return {success:false, code:'invalid-door-slot', lock};
   slot.outerHTML = buildDoorLockMarker(lock);
   activeSlotLocks.push(lock);
   return {success:true, code:'door-slot-locked', lock};
@@ -7048,45 +7043,39 @@ function releaseDoorSlotLock(lock, {reason='stone-key-drawn', keyEntry=null}={})
   lock.resolvedAtTurn = turnSequence;
   lock.resolvedReason = reason;
   lock.keyEntry = keyEntry ? {cardId:getRuntimeCardId(keyEntry), occurrenceId:keyEntry.occurrenceId || keyEntry.linkedDoorEffectId || null} : null;
+  addEntryToRuntimeZone(playerState(lock.casterPlayerId),'graveyard',{cardId:'S000007',occurrenceId:lock.doorOccurrenceId,ownerId:lock.casterPlayerId,controllerId:lock.casterPlayerId},{position:'top'});
+  delete lock.pendingKeyEntry;
+  replaceDoorMarkerWithSlot(lock);
+  if(cardPreviewState.sourceContext?.sourceType==='door-lock'&&cardPreviewState.sourceElement?.dataset.slotLockId===lock.effectInstanceId)closeCardPreview('door-released');
   return {success:true, code:'door-slot-released', reason, lock:{...lock}};
 }
 
+function linkedStoneKeyLockForDraw(player,entry) {
+  const p=playerState(player);
+  if(!p||getRuntimeCardId(entry)!=='S000008'||!entry||typeof entry!=='object')return null;
+  return activeDoorLocksForPlayer(p).find(lock=>!lock.pendingKeyEntry&&lock.effectInstanceId===entry.linkedDoorEffectId&&lock.linkedKeyOccurrenceId===entry.occurrenceId)||null;
+}
 function maybeResolveLinkedStoneKeyDraw(player, entry, {sourceCardId=null}={}) {
-  const cardId = getRuntimeCardId(entry);
-  if (cardId !== 'S000008' || !entry || typeof entry !== 'object' || !entry.linkedDoorEffectId) return {handled:false};
-  const p = playerState(player);
-  const lock = activeDoorLocks().find(candidate => candidate.effectInstanceId === entry.linkedDoorEffectId && candidate.linkedKeyOccurrenceId === entry.occurrenceId);
-  if (!lock) return {handled:false, code:'linked-stone-key-without-active-door'};
-  addEntryToRuntimeZone(p, 'graveyard', entry, {position:'top'});
-  const release = releaseDoorSlotLock(lock, {reason:'linked-stone-key-drawn', keyEntry:entry});
-  const diagnostic = {success:true, code:'linked-stone-key-drawn', sourceCardId, cardId:'S000008', playerKey:p?.key || '', linkedDoorEffectId:entry.linkedDoorEffectId, linkedKeyOccurrenceId:entry.occurrenceId, release, activeLocks:activeDoorLocks().map(item => ({effectInstanceId:item.effectInstanceId, blockedSlotId:item.blockedSlotId}))};
-  recordZoneEffectDiagnostic('S000008', diagnostic);
-  const visualEvent = {playerKey:p?.key || '', linkedDoorEffectId:entry.linkedDoorEffectId, linkedKeyOccurrenceId:entry.occurrenceId, lock, release, sourceCardId};
-  if (sourceCardId === 'normal-start-draw') queuePendingDoorKeyDrawVisual(p, visualEvent);
-  else runDoorKeyDrawSequence(visualEvent);
-  return {handled:true, ...diagnostic};
+  const p=playerState(player),lock=linkedStoneKeyLockForDraw(p,entry);if(!lock)return {handled:false};
+  lock.pendingKeyEntry=entry;
+  const diagnostic={success:true,code:'linked-stone-key-drawn',sourceCardId,cardId:'S000008',playerKey:p.key,linkedDoorEffectId:lock.effectInstanceId,linkedKeyOccurrenceId:entry.occurrenceId};
+  recordZoneEffectDiagnostic('S000008',diagnostic);
+  const event={playerKey:p.key,linkedDoorEffectId:lock.effectInstanceId,linkedKeyOccurrenceId:entry.occurrenceId,lock,keyEntry:entry,sourceCardId};
+  if(sourceCardId==='normal-start-draw')queuePendingDoorKeyDrawVisual(p,event);else runDoorKeyDrawSequence(event);
+  return {handled:true,...diagnostic};
 }
 
-function chooseDoorSlot(player, legalSlots) {
-  const slots = Array.from(legalSlots || []);
-  if (!slots.length) return Promise.resolve(null);
-  if (typeof document === 'undefined' || !document.body) return Promise.resolve(null);
-  return new Promise(resolve => {
-    const bodyHtml = `<div style="font-family:'Crimson Pro',serif;font-size:13px;color:#c8b898;margin-bottom:12px;text-align:center">Choisissez un emplacement libre de serviteur adverse à bloquer.</div><div class="sort-choice-cards">${slots.map(slot => `<button type="button" class="sort-choice-item" data-slot-index="${slot.slotIndex}" data-testid="door-slot-choice">Emplacement ${slot.slotIndex + 1}</button>`).join('')}</div>`;
-    const modal = createMinimizableDecisionModal({decisionId:'porte-infranchissable-slot', title:'PORTE INFRANCHISSABLE', bodyHtml, compactLabel:'PORTE INFRANCHISSABLE EN ATTENTE', ownerPlayerId:playerKey(player)});
-    const bind = () => {
-      const overlay = modal.overlay;
-      if (!overlay) return;
-      overlay.querySelectorAll('[data-testid="door-slot-choice"]').forEach(button => {
-        button.addEventListener('click', () => {
-          const slotIndex = Number(button.dataset.slotIndex);
-          modal.close({selected:slotIndex});
-          resolve(slots.find(slot => slot.slotIndex === slotIndex) || null);
-        }, {once:true});
-      });
-    };
-    modal.onRender = bind;
-    bind();
+function chooseDoorSlot(player,legalSlots) {
+  const slots=Array.from(legalSlots||[]);if(!slots.length)return Promise.resolve(null);
+  return new Promise(resolve=>{
+    let selected=null;
+    const modal=createMinimizableDecisionModal({decisionId:'porte-infranchissable-slot',title:'PORTE INFRANCHISSABLE',ownerPlayerId:playerKey(player),canCancel:true,onCancel:()=>resolve(null),polishedSelection:true,
+      bodyHtml:'<p style="text-align:center">Choisissez un emplacement libre de serviteur adverse à bloquer.</p><div class="sort-choice-cards">'+slots.map(slot=>'<button type="button" class="sort-choice-item" data-slot-index="'+slot.slotIndex+'" data-testid="door-slot-choice">Emplacement '+(slot.slotIndex+1)+'</button>').join('')+'</div><button type="button" class="sort-choice-confirm" data-testid="door-slot-confirm" disabled>CONFIRMER</button>'});
+    modal.onRender=()=>{const overlay=modal.overlay;if(!overlay)return;
+      const confirm=overlay.querySelector('.sort-choice-confirm');
+      overlay.querySelectorAll('[data-testid="door-slot-choice"]').forEach(button=>{button.classList.toggle('is-selected',Number(button.dataset.slotIndex)===selected);button.addEventListener('click',()=>{selected=Number(button.dataset.slotIndex);overlay.querySelectorAll('[data-testid="door-slot-choice"]').forEach(node=>node.classList.toggle('is-selected',node===button));confirm.disabled=false;});});
+      confirm.disabled=selected===null;confirm.addEventListener('click',()=>{const choice=slots.find(slot=>slot.slotIndex===selected);if(choice){modal.close({selected});resolve(choice);}});
+    };modal.onRender();
   });
 }
 
@@ -11997,7 +11986,7 @@ function describeAffordabilityDiagnostic(result) {
 let lastPlayLegalityDiagnostic = null;
 let lastCombatEffectDiagnostic = null;
 let lastZoneEffectDiagnostic = null;
-let testResourcePanelCollapsed = /^collection-batch-15[efg]-/.test(selectedScenarioId());
+let testResourcePanelCollapsed = /^collection-batch-15[efgh]-/.test(selectedScenarioId());
 let testResourcePanelScrollTop = 0;
 function cloneCostDiagnostic(value) { try { return JSON.parse(JSON.stringify(value ?? null)); } catch(e) { return null; } }
 function summarizeCostDefinition(cardId) { const definition = getCanonicalCostDefinition(cardId); if (!definition) return null; return {total: definition.total, allowedForTotal: [...(definition.allowedForTotal || [])], requirements: cloneCostDiagnostic(definition.requirements || []), conditions: cloneCostDiagnostic(definition.conditions || [])}; }
@@ -13036,7 +13025,9 @@ function validateCardActionStart({player, cardId, slot, selectedTargetIds=null, 
   const requestedHandIndex = batch03HandIndexForOccurrence(p, cardId, requestedHandOccurrenceId);
   if (requestedHandIndex < 0) return {valid:false, reason:'card-not-in-hand'};
   if (playerKey(p) !== currentPlayer) return {valid:false, reason:'wrong-player'};
-  if (cardsPlayedThisTurn >= MAX_PLAY) return {valid:false, reason:'turn-limit'};
+  const keyOccurrence=requestedHandOccurrenceId || batch03HandOccurrenceAt(p,requestedHandIndex);
+  if(cardId==='S000008'&&String(keyOccurrence||'').startsWith('stone-key-door-lock-')&&!activeDoorLocksForPlayer(p).some(lock=>lock.linkedKeyOccurrenceId===keyOccurrence))return {valid:false,reason:'zone-play-requirement'};
+  if (cardsPlayedThisTurn >= MAX_PLAY && cardId !== 'S000008') return {valid:false, reason:'turn-limit'};
   const isBatch09TrollNainAttachment = cardId === 'TRL000015' && Array.isArray(selectedTargetIds) && selectedTargetIds.length > 0;
   if (card.type !== 'Sort' && !isBatch09TrollNainAttachment) {
     const botanicalStackTarget = card.type === 'Approvisionnement' &&
@@ -14429,7 +14420,7 @@ if (typeof window !== 'undefined') {
 
 function shouldMoveResolvedSpellToGraveyard(cardId) {
   const card = CARDS_DATA[cardId];
-  return card?.type === 'Sort' && !isPrstFavorCard(cardId);
+  return card?.type === 'Sort' && cardId !== 'S000007' && !isPrstFavorCard(cardId);
 }
 
 function moveResolvedSpellToGraveyard(cardId, player) {
@@ -14487,7 +14478,7 @@ async function commitCardPlay(transaction, {resolveSpell=null}={}) {
   traceCardPlay(traceId, 'afterHandRemoval', p, cardId);
   const committedAffordability = freshAffordability || affordability;
   const modifiersConsumed = committedAffordability ? consumeAppliedCostModifiers(p, committedAffordability) : false;
-  cardsPlayedThisTurn++;
+  if (cardId !== 'S000008') cardsPlayedThisTurn++;
   releasePaymentLock(p, cardId);
 
   if (cardId === 'TRL000015' && Array.isArray(selectedTargetIds) && selectedTargetIds.length) {
@@ -14512,7 +14503,7 @@ async function commitCardPlay(transaction, {resolveSpell=null}={}) {
       recordCommittedSpell(cardId, p);
       spellResolution = await (resolveSpell() || {success:true});
     } else {
-      spellResolution = await triggerSort(cardId, p, {selectedTargetIds, zoneSelection,batch15fAvatar:transaction.batch15fAvatar});
+      spellResolution = await triggerSort(cardId, p, {selectedTargetIds, zoneSelection,handOccurrenceId:removeOccurrenceId,batch15fAvatar:transaction.batch15fAvatar});
     }
     const spellRemovedFromGame = isPrstFavorCard(cardId) && spellResolution?.success !== false
       ? moveResolvedSpellToRemovedFromGame(cardId, p)
@@ -16316,7 +16307,7 @@ async function resolvePorteInfranchissable(player, context={}) {
     showErr('Aucune cible valide n’est disponible.');
     return diagnostic;
   }
-  const lockResult = createDoorSlotLock({caster:p, affectedPlayer:opponent, slotIndex:target.slotIndex});
+  const lockResult = createDoorSlotLock({caster:p, affectedPlayer:opponent, slotIndex:target.slotIndex,occurrenceId:context.handOccurrenceId});
   if (!lockResult.success) {
     const diagnostic = {success:false, code:lockResult.code, reason:'invalid-target', cardId:'S000007', selectedSlot:{playerKey:target.playerKey, slotIndex:target.slotIndex}, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent), activeLocks:activeDoorLocks().map(lock => ({...lock}))}};
     recordZoneEffectDiagnostic('S000007', diagnostic);
@@ -16327,29 +16318,18 @@ async function resolvePorteInfranchissable(player, context={}) {
   addEntryToRuntimeZone(opponent, 'deck', keyEntry, {position:'top'});
   const diagnostic = {success:true, code:'porte-infranchissable-resolved', reason:null, cardId:'S000007', selectedSlot:{playerKey:target.playerKey, slotIndex:target.slotIndex, slotId:target.slotId}, lock:{...lockResult.lock}, linkedKey:{cardId:'S000008', occurrenceId:keyEntry.occurrenceId, deckOwner:opponent.key}, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent), activeLocks:activeDoorLocks().map(lock => ({...lock}))}};
   recordZoneEffectDiagnostic('S000007', diagnostic);
-  runDoorKeyCastSequence(lockResult.lock, opponent.key);
+  await runDoorKeyCastSequence(lockResult.lock, opponent.key);
   return diagnostic;
 }
 
-function resolveClefDePierre(player, context={}) {
-  const p = playerState(player);
-  const locks = activeDoorLocksForPlayer(p);
-  if (!locks.length) {
-    const diagnostic = {success:false, code:'stone-key-without-door', reason:'play-condition', cardId:'S000008'};
-    recordZoneEffectDiagnostic('S000008', diagnostic);
-    showErr('Vous ne remplissez pas les conditions pour jouer cette carte.');
-    return diagnostic;
-  }
-  const selected = context.zoneSelection?.linkedDoorEffectId || context.zoneSelection?.effectInstanceId || null;
-  const lock = selected ? locks.find(item => item.effectInstanceId === selected) : locks[0];
-  const release = releaseDoorSlotLock(lock, {reason:'stone-key-played-from-hand'});
-  const diagnostic = {success:release.success, code:release.success ? 'stone-key-resolved' : release.code, reason:release.success ? null : release.reason, cardId:'S000008', release, activeLocks:activeDoorLocks().map(item => ({effectInstanceId:item.effectInstanceId, blockedSlotId:item.blockedSlotId}))};
-  recordZoneEffectDiagnostic('S000008', diagnostic);
-  if (release.success) {
-    animateDoorLockOpening(lock);
-    showNotif(DOOR_OPEN_MESSAGE, 1800);
-  }
-  return diagnostic;
+async function resolveClefDePierre(player,context={}) {
+  const p=playerState(player),locks=activeDoorLocksForPlayer(p).filter(lock=>!lock.pendingKeyEntry);
+  const selected=context.zoneSelection?.linkedDoorEffectId||context.zoneSelection?.effectInstanceId||null;
+  const linked=locks.find(lock=>lock.linkedKeyOccurrenceId===context.handOccurrenceId);
+  const lock=linked||(selected?locks.find(item=>item.effectInstanceId===selected):locks[0]);
+  if(!lock){const diagnostic={success:false,code:'stone-key-without-door',reason:'play-condition',cardId:'S000008'};recordZoneEffectDiagnostic('S000008',diagnostic);showErr('Vous ne remplissez pas les conditions pour jouer cette carte.');return diagnostic;}
+  const release=await runDoorKeyDrawSequence({playerKey:p.key,lock});
+  const diagnostic={success:release?.success===true,code:release?.success?'stone-key-resolved':'door-lock-not-active',cardId:'S000008',release};recordZoneEffectDiagnostic('S000008',diagnostic);return diagnostic;
 }
 
 async function resolveApresLaCatastrophe(player, context={}) {
@@ -22456,7 +22436,7 @@ async function runStartTurnPipeline(player) {
         const drawResult = await drawBatch15DGabarEvolutionFromDeck(p, {source:'normal-start-draw', phase:'start-turn-draw'});
         drawn = drawResult.success ? drawResult.cardId : null;
         trace.drawResult = drawResult;
-      } else if (!capacity.full || isPrstFavorCard(topDeckCardId)) {
+      } else if (!capacity.full || isPrstFavorCard(topDeckCardId) || linkedStoneKeyLockForDraw(p,playerDrawPile(p).at(-1))) {
         const drawResult = drawCardFromDeck(p, () => true, {refresh:false, sourceCardId:'normal-start-draw'});
         drawn = drawResult.success ? drawResult.cardId : null;
         trace.drawResult = drawResult;
@@ -30519,6 +30499,9 @@ function setupInitialHands() {
   ongoingEffects.meteores = [];
   ongoingEffects.chaudFroid = [];
   activeSlotLocks.length = 0;
+  pendingDoorKeyDrawVisuals.length = 0;
+  doorKeyVisualQueue = Promise.resolve();
+  document.querySelectorAll('.door-key-visual').forEach(node=>node.remove());
   collectionBatch03State.events.length = 0;
   collectionBatch03State.delayedDamage.length = 0;
   collectionBatch03State.runeSummons.length = 0;
@@ -31438,6 +31421,8 @@ const BATCH_15G_CANONICAL=[
   ]
 ];
 for(const[id,patch]of BATCH_15G_CANONICAL)Object.assign(CARDS_DATA[id],patch,{invocationConditionText:patch.cond});
+// Batch15H canonical text; Door remains a linked board object until its Key opens it.
+for(const[id,patch]of [["S000007",{"cap":"Place cette carte sur un emplacement de serviteur adverse libre et le bloque : le joueur ne peut plus jouer de serviteur à cet emplacement jusqu'à ce qu'il joue le sort « Clef de pierre ». Ajoute le sort au deck de votre adversaire.","detail":"Place cette carte sur un emplacement de serviteur adverse libre et le bloque : le joueur ne peut plus jouer de serviteur à cet emplacement jusqu'à ce qu'il joue le sort « Clef de pierre ». Ajoute le sort au deck de votre adversaire. Chaque clef n'ouvre qu'une unique « Porte infranchissable ».","related":["S000008"]}],["S000008",{"cap":"Envoie *1* carte « Porte infranchissable » depuis votre terrain jusqu'au cimetière du joueur adverse. Cette carte est jouée dès qu'elle est piochée et ne coûte pas d'action.","detail":"Envoie *1* carte « Porte infranchissable » depuis votre terrain jusqu'au cimetière du joueur adverse. Cette carte est jouée dès qu'elle est piochée et ne coûte pas d'action.","related":["S000007"]}]])Object.assign(CARDS_DATA[id],patch);
 window.addEventListener('load', playIntro);
 document.getElementById('btnEndTurn').addEventListener('click', endTurn);
 </script>
