@@ -2028,6 +2028,30 @@ body.dragging-card .hc.dragging {
 .fc.batch15g-rendered-pulse.batch03-ability-pulse.anim-damage{animation:batch03AbilityPulse 1.05s cubic-bezier(.2,.85,.25,1),damageFlash .5s ease-out;animation-composition:replace,add}
 .fc.batch15g-rendered-pulse.batch03-ability-pulse.fc-burn-flash{animation:batch03AbilityPulse 1.05s cubic-bezier(.2,.85,.25,1),burnFlash .7s ease-out;animation-composition:replace,add}
 .fc.batch15g-rendered-pulse.batch03-ability-pulse.anim-damage.fc-burn-flash{animation:batch03AbilityPulse 1.05s cubic-bezier(.2,.85,.25,1),damageFlash .5s ease-out,burnFlash .7s ease-out;animation-composition:replace,add,add}
+
+/* Door slot map only: six actual positions, three columns on narrow viewports. */
+.sort-choice-panel.door-slot-choice-panel .door-slot-prompt{margin:0;color:#e5d9bd;font-family:'Crimson Pro',serif;font-size:16px;line-height:1.45;text-align:center;overflow-wrap:break-word}
+.sort-choice-panel.door-slot-choice-panel .door-slot-choice-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;width:100%;max-width:100%;margin:0 auto;align-items:stretch;padding:0!important;max-height:none!important;overflow:visible!important;scrollbar-gutter:auto}
+.sort-choice-panel.door-slot-choice-panel .door-slot-option{appearance:none;box-sizing:border-box;display:grid;grid-template-rows:minmax(0,1fr) 18px 16px;align-items:center;gap:6px;width:100%;min-width:0;min-height:0;aspect-ratio:3 / 4;padding:8px;border:1px solid rgba(200,168,75,.7);border-radius:10px;background:linear-gradient(160deg,#251b10,#120c07);color:var(--gold-lt);font-family:'Cinzel',serif;font-size:11px;font-weight:700;cursor:pointer;outline:0;transform:none;transition:border-color .15s,box-shadow .15s,background-color .15s}
+.sort-choice-panel.door-slot-choice-panel .door-slot-option-art{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:0;overflow:hidden;border:1px solid rgba(200,168,75,.3);border-radius:6px;background:rgba(5,3,2,.55)}
+.sort-choice-panel.door-slot-choice-panel .door-slot-option-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(.65) brightness(.78)}
+.sort-choice-panel.door-slot-choice-panel .door-slot-empty-mark{color:rgba(229,205,143,.5);font-size:30px;font-weight:400}
+.sort-choice-panel.door-slot-choice-panel .door-slot-option-label,.sort-choice-panel.door-slot-choice-panel .door-slot-option-state{display:block;width:100%;white-space:nowrap;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.sort-choice-panel.door-slot-choice-panel .door-slot-option-state{font-family:'Crimson Pro',serif;font-size:12px;font-weight:400;color:#d9c89e}
+.sort-choice-panel.door-slot-choice-panel .door-slot-option:hover:not(:disabled),.sort-choice-panel.door-slot-choice-panel .door-slot-option:focus-visible:not(:disabled){border-color:#ffe4a3;box-shadow:inset 0 0 0 1px rgba(255,228,163,.6),0 0 12px rgba(200,168,75,.25);transform:none}
+.sort-choice-panel.door-slot-choice-panel .door-slot-option.is-selected{border-color:#fff0bb;background:linear-gradient(160deg,#49351a,#25190c);color:#fff0bb;box-shadow:inset 0 0 0 1px rgba(255,228,163,.75);outline:0;transform:none}
+.sort-choice-panel.door-slot-choice-panel .door-slot-option:disabled{background:linear-gradient(160deg,#181510,#0d0a07);border-color:#665c43;color:#c0b28b;cursor:not-allowed;box-shadow:none;transform:none}
+.sort-choice-panel.door-slot-choice-panel .door-slot-option:disabled .door-slot-option-state{color:#b9ac8d}
+@media(max-width:760px){
+ .sort-choice-panel.door-slot-choice-panel{padding:14px!important}
+ .sort-choice-panel.door-slot-choice-panel .door-slot-prompt{font-size:15px}
+ .sort-choice-panel.door-slot-choice-panel .door-slot-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:330px;gap:8px}
+ .sort-choice-panel.door-slot-choice-panel .door-slot-option{padding:6px;gap:4px;grid-template-rows:minmax(0,1fr) 16px 14px;font-size:clamp(8px,2.4vw,11px)}
+ .sort-choice-panel.door-slot-choice-panel .door-slot-option-state{font-size:11px}
+ .sort-choice-panel.door-slot-choice-panel .batch15e2-choice-actions{gap:12px}
+ .sort-choice-panel.door-slot-choice-panel .batch15e2-choice-actions button{min-width:0;flex:1;padding:10px 12px!important}
+}
+
 </style>
 </head>
 <body>
@@ -7067,14 +7091,30 @@ function maybeResolveLinkedStoneKeyDraw(player, entry, {sourceCardId=null}={}) {
 
 function chooseDoorSlot(player,legalSlots) {
   const slots=Array.from(legalSlots||[]);if(!slots.length)return Promise.resolve(null);
+  const affected=opponentOf(player);
+  // Project the actual opposing row. Occupant images are views, never new game occurrences.
+  const choices=playerSlotChildren(affected).map((element,slotIndex)=>{
+    const eligible=slots.some(slot=>slot.slotIndex===slotIndex),lock=activeDoorLockForSlot(affected,slotIndex);
+    const occupant=element.matches('.fc[data-id]')?element:null;
+    const image=(occupant||lock&&element)?.querySelector('img.fi,img')?.getAttribute('src')||'';
+    const state=lock?'blocked':occupant?'occupied':eligible?'free':'unavailable';
+    return {slotIndex,eligible,image,state,name:occupant?CARDS_DATA[occupant.dataset.id]?.name||'Serviteur':'Porte infranchissable'};
+  });
   return new Promise(resolve=>{
     let selected=null;
-    const modal=createMinimizableDecisionModal({decisionId:'porte-infranchissable-slot',title:'PORTE INFRANCHISSABLE',ownerPlayerId:playerKey(player),canCancel:true,onCancel:()=>resolve(null),polishedSelection:true,
-      bodyHtml:'<p style="text-align:center">Choisissez un emplacement libre de serviteur adverse à bloquer.</p><div class="sort-choice-cards">'+slots.map(slot=>'<button type="button" class="sort-choice-item" data-slot-index="'+slot.slotIndex+'" data-testid="door-slot-choice">Emplacement '+(slot.slotIndex+1)+'</button>').join('')+'</div><button type="button" class="sort-choice-confirm" data-testid="door-slot-confirm" disabled>CONFIRMER</button>'});
+    const eligibleNow=index=>slots.some(slot=>slot.slotIndex===index)&&legalDoorTargetSlots(player).some(slot=>slot.slotIndex===index);
+    const modal=createMinimizableDecisionModal({decisionId:'porte-infranchissable-slot',title:'PORTE INFRANCHISSABLE',ownerPlayerId:playerKey(player),canCancel:true,onCancel:()=>resolve(null),polishedSelection:true,panelClass:'door-slot-choice-panel',
+      bodyHtml:'<p class="door-slot-prompt">L\'ennemi peut arriver de différentes directions. Quel emplacement souhaitez-vous fortifier ?</p><div class="sort-choice-cards door-slot-choice-grid">'+choices.map(choice=>{
+        const label='Emplacement '+(choice.slotIndex+1),state={free:'Libre',occupied:'Occupé',blocked:'Bloqué',unavailable:'Indisponible'}[choice.state];
+        const art=choice.image?'<img src="'+escapeHtml(choice.image)+'" alt="'+escapeHtml(choice.name)+'" decoding="sync">':'<span class="door-slot-empty-mark" aria-hidden="true">◇</span>';
+        return '<button type="button" class="sort-choice-item door-slot-option" data-slot-index="'+choice.slotIndex+'" data-slot-state="'+choice.state+'" data-testid="door-slot-choice" aria-pressed="false"'+(choice.eligible?'':' disabled')+'><span class="door-slot-option-art">'+art+'</span><span class="door-slot-option-label">'+label+'</span><span class="door-slot-option-state">'+state+'</span></button>';
+      }).join('')+'</div><button type="button" class="sort-choice-confirm" data-testid="door-slot-confirm" disabled>CONFIRMER</button>'});
     modal.onRender=()=>{const overlay=modal.overlay;if(!overlay)return;
       const confirm=overlay.querySelector('.sort-choice-confirm');
-      overlay.querySelectorAll('[data-testid="door-slot-choice"]').forEach(button=>{button.classList.toggle('is-selected',Number(button.dataset.slotIndex)===selected);button.addEventListener('click',()=>{selected=Number(button.dataset.slotIndex);overlay.querySelectorAll('[data-testid="door-slot-choice"]').forEach(node=>node.classList.toggle('is-selected',node===button));confirm.disabled=false;});});
-      confirm.disabled=selected===null;confirm.addEventListener('click',()=>{const choice=slots.find(slot=>slot.slotIndex===selected);if(choice){modal.close({selected});resolve(choice);}});
+      const update=()=>{overlay.querySelectorAll('[data-testid="door-slot-choice"]').forEach(button=>{const index=Number(button.dataset.slotIndex);button.disabled=!eligibleNow(index);button.classList.toggle('is-selected',index===selected);button.setAttribute('aria-pressed',String(index===selected));});confirm.disabled=selected===null||!eligibleNow(selected);};
+      overlay.querySelectorAll('[data-testid="door-slot-choice"]').forEach(button=>button.addEventListener('click',()=>{const index=Number(button.dataset.slotIndex);if(button.disabled||!eligibleNow(index))return;selected=index;update();}));
+      confirm.addEventListener('click',()=>{if(selected===null||!eligibleNow(selected)){selected=null;update();return;}const choice=legalDoorTargetSlots(player).find(slot=>slot.slotIndex===selected);if(choice){modal.close({selected});resolve(choice);}});
+      update();
     };modal.onRender();
   });
 }
