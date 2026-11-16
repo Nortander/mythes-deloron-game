@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Mythes d’Eloron — Partie test 1</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<script src="./music-volume.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
@@ -30823,7 +30824,7 @@ function playNextTrack() {
 
   if (!musicAudio) {
     musicAudio = new Audio();
-    musicAudio.volume = 0.35;
+    window.EloronMusicVolume.apply(musicAudio, window.EloronMusicVolume.preferred);
     // Réenchaînement automatique à la fin de chaque piste (lecture aléatoire continue)
     musicAudio.addEventListener('ended', () => { if (!musicUserMuted) playNextTrack(); });
     // En cas d'erreur de chargement d'une piste, passer à la suivante (ne pas rester bloqué)
@@ -30866,9 +30867,11 @@ function createMusicToggle() {
   // Slider volume
   const vol = document.createElement('input');
   vol.type = 'range';
+  vol.id = 'musicVolume';
+  vol.setAttribute('aria-label', 'Volume de musique');
   vol.min = '0';
   vol.max = '100';
-  vol.value = '35';
+  vol.value = String(window.EloronMusicVolume.preferred);
   vol.title = 'Volume';
   vol.style.cssText = `width:70px;height:24px;cursor:pointer;accent-color:#c8a84b;
     background:rgba(6,3,1,0.5);border-radius:4px;margin:0;`;
@@ -30877,7 +30880,7 @@ function createMusicToggle() {
   const lbl = document.createElement('div');
   lbl.style.cssText = `font-family:'Cinzel',serif;font-size:7px;
     color:rgba(200,168,75,0.6);text-align:center;`;
-  lbl.textContent = '35%';
+  lbl.textContent = vol.value + '%';
 
   wrap.appendChild(vol);
   wrap.appendChild(lbl);
@@ -30903,13 +30906,13 @@ function createMusicToggle() {
   };
 
   vol.oninput = () => {
-    const v = parseInt(vol.value) / 100;
-    if (musicAudio) musicAudio.volume = v;
+    window.EloronMusicVolume.remember(Number(vol.value));
+    window.EloronMusicVolume.apply(musicAudio, Number(vol.value));
     lbl.textContent = vol.value + '%';
   };
 
   // Appliquer volume initial + icône cohérente dès l'affichage
-  if (musicAudio) musicAudio.volume = 0.35;
+  if (musicAudio) window.EloronMusicVolume.apply(musicAudio, window.EloronMusicVolume.preferred);
   setIcon();
   // Garder l'icône synchronisée si la lecture reprend/se met en pause par ailleurs
   if (musicAudio) {
@@ -31466,5 +31469,6 @@ for(const[id,patch]of [["S000007",{"cap":"Place cette carte sur un emplacement d
 window.addEventListener('load', playIntro);
 document.getElementById('btnEndTurn').addEventListener('click', endTurn);
 </script>
+<script type="module" src="./profile-game-preferences.js"></script>
 </body>
 </html>

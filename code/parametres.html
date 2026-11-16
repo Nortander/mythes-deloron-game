@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mythes d’Eloron — Paramètres</title>
+  <link rel="stylesheet" href="./profiles.css">
+  <script src="./music-volume.js" defer></script>
+  <script type="module" src="./profiles-page.js"></script>
+</head>
+<body aria-busy="true">
+  <header class="page-heading">
+    <p class="eyebrow">Mythes d’Eloron</p>
+    <h1>Paramètres</h1>
+    <p class="introduction">Vos profils, vos cartes, vos préférences.</p>
+  </header>
+  <main>
+    <div id="notice" role="status" aria-live="polite">Chargement de vos profils…</div>
+    <div id="error" role="alert" hidden></div>
+    <div id="stale-warning" class="warning" hidden>
+      <p>Les profils ont changé dans une autre fenêtre. Vos modifications en cours sont conservées ici.</p>
+      <button id="reload-profiles" type="button">Actualiser les profils</button>
+    </div>
+    <div class="settings-layout">
+      <section class="sound-panel" aria-labelledby="sound-title">
+        <h2 id="sound-title">Sons</h2>
+        <p class="section-note">Préférence du profil actif</p>
+        <label for="music-volume">Volume de musique <output id="music-value" for="music-volume">35 %</output></label>
+        <input id="music-volume" type="range" min="0" max="100" step="1" value="35" disabled>
+        <p class="help">Écoutez le résultat avant d’enregistrer.</p>
+        <audio id="music-preview" src="../assets/musics/MUS000001.mp3" preload="none" loop></audio>
+        <button id="listen-music" type="button" disabled>Écouter la musique</button>
+        <div class="save-actions">
+          <p id="draft-label">Sélectionnez un profil pour accéder à ses préférences.</p>
+          <button id="save-settings" type="button" disabled>Enregistrer les modifications</button>
+          <button id="cancel-settings" class="quiet" type="button" disabled>Annuler les modifications</button>
+        </div>
+      </section>
+      <section class="identity-panel" aria-labelledby="active-pseudo">
+        <div class="portrait-halo">
+          <img id="profile-portrait" src="../assets/avatars-collection/AV000001.png" alt="Rohen Tahir, avatar de départ" width="420" height="580">
+          <div class="identity-caption">
+            <p class="eyebrow" id="active-caption">Bienvenue</p>
+            <h2 id="active-pseudo">Aucun profil actif</h2>
+          </div>
+        </div>
+        <div id="collection-summary" hidden>
+          <h3>Votre collection</h3>
+          <dl class="collection-counts">
+            <div><dt>Cartes</dt><dd id="card-count">0</dd></div>
+            <div><dt>Avatars</dt><dd id="avatar-count">0</dd></div>
+            <div><dt>Dos</dt><dd id="back-count">0</dd></div>
+          </dl>
+          <p>Rohen Tahir et Le Sombre</p>
+          <p>Dos de départ : Mythes d’Eloron</p>
+          <p class="help">Votre collection est conservée. Aucun deck n’est encore créé.</p>
+        </div>
+        <p id="welcome-copy" class="welcome-copy">Créez votre profil, puis sélectionnez-le pour commencer.</p>
+      </section>
+      <aside class="profiles-panel" aria-labelledby="profiles-title">
+        <h2 id="profiles-title">Profil</h2>
+        <p id="profile-guidance" class="section-note">Préparation de votre espace…</p>
+        <details id="create-profile">
+          <summary>Créer un nouveau profil</summary>
+          <form id="profile-form" novalidate>
+            <label for="pseudo">Votre pseudo</label>
+            <input id="pseudo" type="text" autocomplete="off" spellcheck="false" aria-describedby="pseudo-help pseudo-count" disabled>
+            <p id="pseudo-count" aria-live="polite">0 / 50 caractères</p>
+            <p id="pseudo-help" class="help">Accents, signes et emojis acceptés. Entrée crée le profil sans le sélectionner.</p>
+            <button id="create-button" type="submit" disabled>Créer le profil</button>
+          </form>
+        </details>
+        <details id="choose-profile">
+          <summary>Changer de profil</summary>
+          <div id="profile-list"></div>
+        </details>
+        <div class="initial-grant-note">
+          <h3>Votre point de départ</h3>
+          <p>100 cartes, deux avatars et un dos de cartes, pour chaque nouveau profil.</p>
+          <p class="help">Les autres dos restent à déverrouiller.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <p>Vos profils sont liés à ce profil Firefox et à l’adresse <span class="keep-together">127.0.0.1:4173.</span> Effacer les données de ce site supprime leur conservation dans ce navigateur.</p>
+  </footer>
+  <dialog id="decision-dialog" aria-labelledby="decision-title" aria-describedby="decision-copy">
+    <h2 id="decision-title"></h2>
+    <p id="decision-copy"></p>
+    <div id="decision-actions"></div>
+  </dialog>
+</body>
+</html>
