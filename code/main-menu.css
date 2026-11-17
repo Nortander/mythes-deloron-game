@@ -14,19 +14,28 @@ main { position:absolute; inset:0; }
 .menu-zone:disabled { opacity:1; cursor:default; }
 .menu-gem { pointer-events:none; mix-blend-mode:screen; }
 .menu-gem > .menu-zone { inset:0; width:100%; height:100%; transform:none; pointer-events:auto; cursor:pointer; }
-/* A thin polygonal ring casts the light; its empty centre preserves the painted gem.
-   Clipping belongs to the ring, while its parent filter is free to radiate outside. */
-.gem-aura { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .16s; filter:drop-shadow(0 0 6px var(--glow)) drop-shadow(0 0 16px var(--glow)); }
-.gem-aura::before, a.menu-zone:focus-visible::after { content:""; position:absolute; inset:0; background:var(--glow); clip-path:polygon(evenodd,16% 0,84% 0,100% 18%,100% 82%,84% 100%,16% 100%,0 82%,0 18%,16% 0,17% 2%,2% 19%,2% 81%,17% 98%,83% 98%,98% 81%,98% 19%,83% 2%,17% 2%,16% 0); }
+/* Surface illumination rather than a drawn outline. Counter-rotation keeps the
+   wall wash and flattened floor projection in the scene's shared coordinate plane. */
+.gem-aura { position:absolute; inset:0; transform:rotate(calc(-1 * var(--angle))); pointer-events:none; opacity:0; transition:opacity .16s; }
+.gem-aura::before, .gem-aura::after { content:""; position:absolute; pointer-events:none; }
+.gem-aura::before {
+  inset:-90% -100%;
+  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgb(var(--light) / 58%) 0%,rgb(var(--light) / 40%) 25%,rgb(var(--light) / 22%) 43%,rgb(var(--light) / 7%) 63%,transparent 83%),radial-gradient(ellipse 50% 50% at 50% 50%,rgb(var(--light) / 16%) 0%,rgb(var(--light) / 10%) 40%,transparent 75%);
+  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,transparent 27%,#000 47%);
+}
+.gem-aura::after {
+  left:-100%; top:115%; width:300%; height:160%;
+  background:radial-gradient(ellipse 50% 50% at 50% 45%,rgb(var(--light) / 56%) 0%,rgb(var(--light) / 38%) 27%,rgb(var(--light) / 18%) 50%,rgb(var(--light) / 6%) 70%,transparent 94%);
+}
 .menu-gem:has(a:hover) .gem-aura, .menu-gem:has(a:focus-visible) .gem-aura { opacity:1; }
 a.menu-zone:focus-visible { outline:none; }
-a.menu-zone:focus-visible::after { inset:3px; background:#fff4d6; }
+a.menu-zone:focus-visible::after { content:""; position:absolute; inset:3px; background:#fff4d6; clip-path:polygon(evenodd,16% 0,84% 0,100% 18%,100% 82%,84% 100%,16% 100%,0 82%,0 18%,16% 0,17% 2%,2% 19%,2% 81%,17% 98%,83% 98%,98% 81%,98% 19%,83% 2%,17% 2%,16% 0); }
 #menu-multi { --x:18.0502%; --y:61.2752%; --w:8.9414%; --h:12.6886%; --angle:-7.5deg; }
 #menu-solo { --x:30.4246%; --y:58.2891%; --w:8.8696%; --h:12.9118%; --angle:-4deg; }
 #menu-campaign { --x:42.8648%; --y:57.0351%; --w:8%; --h:12.7%; }
-#collection-gem { --x:54.9222%; --y:56.8650%; --w:8.2297%; --h:12.6993%; --angle:1.35deg; --glow:#27f36a; }
+#collection-gem { --x:54.9222%; --y:56.8650%; --w:8.2297%; --h:12.6993%; --angle:1.35deg; --light:39 243 106; }
 #menu-stats { --x:67.1531%; --y:58.2572%; --w:8.4389%; --h:12.4867%; --angle:5.49deg; }
-#settings-gem { --x:79.3660%; --y:61.2540%; --w:8.7201%; --h:12.8480%; --angle:7.35deg; --glow:#ff920e; }
+#settings-gem { --x:79.3660%; --y:61.2540%; --w:8.7201%; --h:12.8480%; --angle:7.35deg; --light:255 146 14; }
 footer { position:absolute; z-index:2; left:50%; bottom:12px; transform:translateX(-50%); width:max-content; max-width:calc(100% - 24px); padding:5px 14px; text-align:center; font-size:13px; line-height:20px; text-shadow:0 1px 2px #000; background:radial-gradient(ellipse, rgb(0 0 0 / 65%), transparent 75%); }
 footer p { margin:0; }
 #product-version { color:#e2d4b6; font-size:12px; }
