@@ -246,13 +246,13 @@ test('accueil séparé : textes, clic, ordre PC et sortie persistante', async ()
   const text=await page.locator('body').textContent();
   for(const old of ['Aucun profil actif','Votre point de départ','Changer de profil','Entrée crée le profil sans le sélectionner','Votre espace est prêt à accueillir'])assert(!text.includes(old));
   assert.equal(await page.locator('#adventure-title').textContent(),"L'aventure commence...");
-  const paragraph="Votre inventaire de départ comporte deux Avatars - les puissants Rohen Tahir et Le Sombre - ainsi que 100 cartes pour constituer vos premiers decks ! Avancez dans le jeu pour débloquer de nouveaux avatars et dos de cartes, ainsi que des centaines de cartes supplémentaires.";
+  const paragraph="Votre inventaire de départ comprend deux Avatars - les puissants Rohen Tahir et Le Sombre - ainsi que 100 cartes pour constituer vos premiers decks ! Avancez dans le jeu pour débloquer de nouveaux avatars et dos de cartes, ainsi que des centaines de cartes supplémentaires.";
   assert.equal((await page.locator('#adventure-copy').textContent()).replaceAll('\u00a0',' '),paragraph);
   for(const width of [1920,1100]) {
     await page.setViewportSize({width,height:1000});await shot(page,'bienvenue-'+width);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert(await page.evaluate(()=>{
-      const ids=['welcome-title','profile-portrait','welcome-label','pseudo','pseudo-help','pseudo-count','create-button','adventure-title','adventure-copy','conservation'];
+      const ids=['welcome-title','avatar-pair','pseudo','pseudo-help','pseudo-count','create-button','adventure-title','adventure-copy','conservation'];
       const boxes=ids.map(id=>document.getElementById(id).getBoundingClientRect());
       return boxes.every((r,i)=>i===0||r.top>=boxes[i-1].bottom-1);
     }),'Ordre et absence de chevauchements');
