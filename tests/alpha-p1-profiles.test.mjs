@@ -33,11 +33,11 @@ async function launch(name) {
   return context;
 }
 async function close(context) { await context.close(); contexts.delete(context); }
-async function open(context) {
+async function open(context, entry='parametres.html') {
   const page = await context.newPage();
   page.on('pageerror', error=>results.pageErrors.push(String(error)));
   page.on('dialog', dialog=>dialog.accept()); // Explicitly abandon temporary edits during isolated restart/error tests.
-  const response = await page.goto(origin+'/code/parametres.html');
+  const response = await page.goto(origin+'/code/'+entry);
   assert.equal(response.status(), 200, 'Entrée Paramètres produit disponible');
   await page.waitForFunction(() => document.body.dataset.ready === 'true' || document.body.dataset.ready === 'error');
   return page;
@@ -46,11 +46,11 @@ async function section(page, id) {
   if (!await page.locator(id).evaluate(n=>n.open)) await page.locator(id+' > summary').click();
 }
 async function create(page, pseudo) {
-  await section(page, '#create-profile');
+  if (!page.url().endsWith('/bienvenue.html')) await section(page, '#create-profile');
   await page.locator('#pseudo').fill(pseudo);
   await page.locator('#pseudo').press('Enter');
 }
-async function settled(page) { await page.waitForFunction(()=>document.body.getAttribute('aria-busy') === 'false'); }
+async function settled(page) { await page.waitForFunction(()=>document.body?.getAttribute('aria-busy') === 'false'); }
 async function saved(page, key='current') {
   return page.evaluate(async key => {
     const db = await new Promise((resolve,reject)=>{const r=indexedDB.open('mythes-eloron-profiles',1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
@@ -82,11 +82,10 @@ async function changeVolume(page,value) {
 test('A/B via UI, dotation exacte et fermeture/réouverture persistante', async () => {
   let context = await launch('ab-restart');
   let page = await open(context);
-  assert.equal(await page.locator('#create-profile').evaluate(n=>n.open),true);
+  assert(page.url().endsWith('/bienvenue.html'),'Paramètres vide doit conduire à l’accueil distinct');
   await shot(page,'01-premier-accueil');
   await create(page,'A — Élora 🌿'); await waitProfiles(page,1);
-  assert.equal((await saved(page)).activeProfileId,null);
-  await select(page,'A — Élora 🌿');
+  assert.equal((await saved(page)).activeProfileId,(await saved(page)).profiles[0].profileId,'Exception : premier profil activé atomiquement');
   const firstId = (await saved(page)).activeProfileId;
   await changeVolume(page,22); await page.getByRole('button',{name:'Enregistrer les modifications',exact:true}).click(); await settled(page);
   await create(page,'B — Mattéo ✨'); await waitProfiles(page,2);
@@ -140,7 +139,7 @@ test('pseudos : gardes, graphèmes et texte sans interprétation HTML', async ()
   await create(page,'é');await waitProfiles(page,3);
   await create(page,'e\u0301');await waitProfiles(page,4);
   await create(page,'É');await waitProfiles(page,5);
-  assert.equal((await saved(page)).activeProfileId,null);
+  assert.equal((await saved(page)).activeProfileId,(await saved(page)).profiles[0].profileId,'Les profils supplémentaires ne remplacent pas le premier actif');
   results.cases.push('Gardes pseudo, 50/51 graphèmes, accents/signes/emoji, doublon exact, aucune normalisation/HTML');
   await close(context);
 });
@@ -202,7 +201,8 @@ test('échec écriture, schéma futur et base illisible préservés', async () =
 
 test('concurrence, double Entrée, autres onglets et marqueur non réparateur', async () => {
   const context=await launch('concurrency'),page=await open(context),other=await open(context);
-  await Promise.all([create(page,'A'),create(other,'A')]);await settled(page);await settled(other);
+  await page.locator('#pseudo').fill('A');await other.locator('#pseudo').fill('A');
+  await Promise.all([page.locator('#profile-form').evaluate(n=>n.requestSubmit()),other.locator('#profile-form').evaluate(n=>n.requestSubmit())]);await settled(page);await settled(other);
   assert.equal((await saved(page)).profiles.length,1);
   await page.reload();await page.waitForFunction(()=>document.body.dataset.ready==='true');
   await section(page,'#create-profile');await page.locator('#pseudo').fill('B');
@@ -224,9 +224,91 @@ test('concurrence, double Entrée, autres onglets et marqueur non réparateur', 
   await close(context);
 });
 
+test('accueil séparé : textes, clic, ordre PC et sortie persistante', async () => {
+  let context=await launch('welcome');
+  let releaseManifest;
+  const manifestGate=new Promise(resolve=>{releaseManifest=resolve;});
+  await context.route('**/initial-collection.v1.json',async route=>{await manifestGate;await route.continue();});
+  let page=await context.newPage();page.on('pageerror',error=>results.pageErrors.push(String(error)));
+  await page.goto(origin+'/code/bienvenue.html',{waitUntil:'commit'});
+  await page.locator('#welcome-content').waitFor({state:'attached'});
+  assert.equal(await page.locator('#welcome-content').isVisible(),false,'Pas de formulaire avant validation du stockage');
+  releaseManifest();await page.waitForFunction(()=>document.body.dataset.ready==='true');
+  await context.unroute('**/initial-collection.v1.json');
+  assert.equal(await page.title(),"Bienvenue dans les Mythes d'Eloron");
+  assert.equal(await page.locator('h1').textContent(),"Bienvenue dans les Mythes d'Eloron");
+  assert.equal(await page.locator('#welcome-subtitle').textContent(),'Créez votre premier profil pour commencer à jouer.');
+  assert.equal(await page.locator('#pseudo').getAttribute('placeholder'),'Votre pseudo');
+  assert.equal(await page.locator('#pseudo-help').textContent(),'Accents, signes et espaces acceptés.');
+  assert.equal(await page.locator('#pseudo-count').textContent(),'0/50 caractères');
+  assert.equal(await page.getByRole('button',{name:'Créer le profil',exact:true}).count(),1);
+  assert.equal(await page.locator('audio,input[type=range],details,#profile-list,#save-settings').count(),0);
+  const text=await page.locator('body').textContent();
+  for(const old of ['Aucun profil actif','Votre point de départ','Changer de profil','Entrée crée le profil sans le sélectionner','Votre espace est prêt à accueillir'])assert(!text.includes(old));
+  assert.equal(await page.locator('#adventure-title').textContent(),"L'aventure commence...");
+  const paragraph="Votre inventaire de départ comporte deux Avatars - les puissants Rohen Tahir et Le Sombre - ainsi que 100 cartes pour constituer vos premiers decks ! Avancez dans le jeu pour débloquer de nouveaux avatars et dos de cartes, ainsi que des centaines de cartes supplémentaires.";
+  assert.equal((await page.locator('#adventure-copy').textContent()).replaceAll('\u00a0',' '),paragraph);
+  for(const width of [1920,1100]) {
+    await page.setViewportSize({width,height:1000});await shot(page,'bienvenue-'+width);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert(await page.evaluate(()=>{
+      const ids=['welcome-title','profile-portrait','welcome-label','pseudo','pseudo-help','pseudo-count','create-button','adventure-title','adventure-copy','conservation'];
+      const boxes=ids.map(id=>document.getElementById(id).getBoundingClientRect());
+      return boxes.every((r,i)=>i===0||r.top>=boxes[i-1].bottom-1);
+    }),'Ordre et absence de chevauchements');
+  }
+  await page.locator('#pseudo').fill('Premier — Élora 🌿');
+  await page.getByRole('button',{name:'Créer le profil',exact:true}).click();await waitProfiles(page,1);
+  const initial=await saved(page);assert.equal(initial.activeProfileId,initial.profiles[0].profileId);assert.equal(initial.revision,1,'Création/dotation/sélection dans une seule révision');
+  assert.deepEqual(initial.profiles[0].cards,expected.cards);assert.deepEqual(initial.profiles[0].backs,['DDC000001']);
+  await page.goto(origin+'/code/bienvenue.html');await page.waitForURL('**/code/parametres.html');await page.waitForFunction(()=>document.body.dataset.ready==='true');
+  assert.deepEqual(await saved(page),initial,'Entrée accueil déjà initialisé : aucune mutation');
+  await close(context);context=await launch('welcome');page=await open(context,'bienvenue.html');
+  assert(page.url().endsWith('/parametres.html'));assert.deepEqual(await saved(page),initial);
+  results.cases.push('Accueil séparé, quinze corrections visuelles/textuelles, clic et reprise persistante avec repli réel Paramètres');await close(context);
+});
+
+test('premier accueil : échec atomique et deuxième onglet obsolète', async () => {
+  const context=await launch('first-race'),page=await open(context,'bienvenue.html'),other=await open(context,'bienvenue.html');
+  await page.locator('#pseudo').fill('Premier');await other.locator('#pseudo').fill('Autre saisie');
+  await page.evaluate(()=>{const put=IDBObjectStore.prototype.put;window.__originalPut=put;IDBObjectStore.prototype.put=function(...args){if(args[1]==='current')throw new DOMException('Recette','QuotaExceededError');return put.apply(this,args);};});
+  await page.locator('#pseudo').press('Enter');await settled(page);
+  assert.equal((await saved(page)).profiles.length,0);assert.equal((await saved(page)).activeProfileId,null);assert.equal((await saved(page)).revision,0);
+  assert.equal(await page.locator('#pseudo').inputValue(),'Premier');assert(page.url().endsWith('/bienvenue.html'));assert(await page.locator('#error').isVisible());
+  await page.evaluate(()=>{IDBObjectStore.prototype.put=window.__originalPut;});
+  await page.locator('#pseudo').evaluate(n=>{n.form.requestSubmit();n.form.requestSubmit();});await waitProfiles(page,1);
+  const committed=await saved(page);assert.equal(committed.revision,1);assert.equal(committed.profiles.length,1);
+  await other.waitForFunction(()=>!document.querySelector('#continue-profile').hidden);
+  assert.equal(await other.locator('#pseudo').inputValue(),'Autre saisie','Saisie de l’onglet perdant conservée');
+  assert.equal(await other.getByRole('button',{name:'Créer le profil',exact:true}).isDisabled(),true);
+  await other.locator('#continue-profile').click();await other.waitForURL('**/code/parametres.html');await other.waitForFunction(()=>document.body.dataset.ready==='true');
+  assert.deepEqual(await saved(other),committed,'Aucune deuxième création ou activation');
+  results.cases.push('Premier accueil : transaction refusée sans faux succès, double soumission, onglet concurrent conserve sa saisie');await close(context);
+});
+
+test('profils existants et stockage futur : aucun nouvel accueil ni migration', async () => {
+  const context=await launch('legacy');const page=await context.newPage();
+  await page.goto(origin+'/code/initial-collection.v1.json');
+  const initial=await page.evaluate(async()=>{
+    const {openProfileStorage}=await import('/code/profiles-indexeddb.js');const {createProfilesService}=await import('/code/profiles-core.js');
+    const store=await openProfileStorage(),service=createProfilesService(store,await(await fetch('/code/initial-collection.v1.json')).json());
+    let state=await service.createProfile('Profil antérieur',0);state=await service.createProfile('Autre profil',state.revision);
+    state=await service.selectProfile(state.profiles[0].profileId,state.revision);state=await service.saveSettings(state.activeProfileId,{musicVolume:47},state.revision);service.close();return state;
+  });
+  await page.goto(origin+'/code/bienvenue.html');await page.waitForURL('**/code/parametres.html');await page.waitForFunction(()=>document.body.dataset.ready==='true');
+  assert.deepEqual(await saved(page),initial);assert.equal(await page.locator('#music-volume').inputValue(),'47');
+  await page.evaluate(async()=>{const db=await new Promise(resolve=>{const r=indexedDB.open('mythes-eloron-profiles',1);r.onsuccess=()=>resolve(r.result);});await new Promise(resolve=>{const t=db.transaction('snapshots','readwrite'),s=t.objectStore('snapshots'),r=s.get('current');r.onsuccess=()=>{const v=r.result;v.activeProfileId='absent';s.put(v,'current');};t.oncomplete=resolve;});db.close();});
+  await page.goto(origin+'/code/bienvenue.html');await page.waitForURL('**/code/parametres.html');await page.waitForFunction(()=>document.body.dataset.ready==='true');
+  assert.equal(await page.locator('#choose-profile').evaluate(n=>n.open),true);assert.equal((await saved(page)).activeProfileId,'absent');
+  await page.evaluate(async()=>{const db=await new Promise(resolve=>{const r=indexedDB.open('mythes-eloron-profiles',1);r.onsuccess=()=>resolve(r.result);});await new Promise(resolve=>{const t=db.transaction('snapshots','readwrite'),s=t.objectStore('snapshots'),r=s.get('current');r.onsuccess=()=>{const v=r.result;v.schemaVersion=99;s.put(v,'current');};t.oncomplete=resolve;});db.close();});
+  await page.goto(origin+'/code/bienvenue.html');await page.waitForFunction(()=>document.body.dataset.ready==='error');
+  assert.equal(await page.locator('#welcome-content').isVisible(),false);assert.equal((await saved(page)).schemaVersion,99);assert.deepEqual((await saved(page)).profiles,initial.profiles);
+  results.cases.push('Profils préexistants exacts, actif invalide vers sélection et schéma futur sans accueil ou réinitialisation');await close(context);
+});
+
 after(async()=>{
   for(const context of contexts)await context.close().catch(()=>{});
-  results.passed=results.cases.length===5 && results.pageErrors.length===0;
+  results.passed=results.cases.length===8 && results.pageErrors.length===0;
   fs.writeFileSync(path.join(proof,'resultats-firefox.json'),JSON.stringify(results,null,2)+'\n');
   assert.deepEqual(results.pageErrors,[]);
 });

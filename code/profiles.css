@@ -7,6 +7,8 @@ button,input{font:inherit}button,summary{touch-action:manipulation}
 h1,h2,h3,summary,button,.eyebrow{font-family:'Cinzel','Palatino Linotype',serif}
 h1{margin:0;color:var(--gold-light);font-size:30px;letter-spacing:.1em;font-weight:600}h2{font-size:17px;color:var(--gold-light);font-weight:600;letter-spacing:.09em}h3{font-size:14px;color:var(--gold);font-weight:600}
 p{margin:10px 0}.eyebrow{text-transform:uppercase;letter-spacing:.2em;color:var(--gold);font-size:11px;margin:0}.introduction{color:var(--muted);margin:3px 0 0;font-style:italic}
+#loading,#startup-error{max-width:900px;margin:30px auto;padding:18px 28px;text-align:center}
+#startup-error{border:1px solid #974843;border-radius:5px;background:#331717;color:var(--danger)}
 main{padding-top:17px}#notice{min-height:30px;color:var(--gold-light)}#notice:empty{visibility:hidden}
 #error,.warning{padding:14px 20px;margin:8px 0 20px;border:1px solid #974843;border-radius:5px;background:#331717;color:var(--danger);overflow-wrap:anywhere}.warning{border-color:var(--gold);background:#272011;color:var(--gold-light)}
 .settings-layout{display:grid;grid-template-columns:minmax(255px,1fr) minmax(300px,1.35fr) minmax(270px,1fr);gap:40px;align-items:start;padding:18px 0 34px}

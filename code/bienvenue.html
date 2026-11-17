@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bienvenue dans les Mythes d'Eloron</title>
+  <link rel="stylesheet" href="./profiles.css">
+  <link rel="stylesheet" href="./welcome.css">
+  <script type="module" src="./welcome-page.js"></script>
+</head>
+<body class="welcome" aria-busy="true">
+  <p id="loading" class="startup-message" role="status">Chargement de vos profils…</p>
+  <p id="error" class="startup-message" role="alert" hidden></p>
+  <button id="continue-profile" type="button" hidden>Continuer</button>
+  <div id="welcome-content" hidden>
+    <header class="welcome-heading">
+      <h1 id="welcome-title">Bienvenue dans les Mythes d'Eloron</h1>
+      <p id="welcome-subtitle">Créez votre premier profil pour commencer à jouer.</p>
+    </header>
+    <main class="welcome-main">
+      <img id="profile-portrait" class="welcome-art" src="../assets/avatars-collection/AV000001.png" alt="Rohen Tahir" width="420" height="580">
+      <p id="welcome-label" class="eyebrow">BIENVENUE</p>
+      <form id="profile-form" novalidate>
+        <label for="pseudo" class="sr-only">Votre pseudo</label>
+        <input id="pseudo" type="text" placeholder="Votre pseudo" autocomplete="off" spellcheck="false" aria-describedby="pseudo-help pseudo-count" disabled>
+        <p id="pseudo-help" class="help">Accents, signes et espaces acceptés.</p>
+        <p id="pseudo-count" aria-live="polite">0/50 caractères</p>
+        <button id="create-button" type="submit" disabled>Créer le profil</button>
+      </form>
+      <section class="adventure" aria-labelledby="adventure-title">
+        <h2 id="adventure-title">L'aventure commence...</h2>
+        <p id="adventure-copy">Votre inventaire de départ comporte deux Avatars - les puissants Rohen Tahir et Le Sombre - ainsi que 100 cartes pour constituer vos premiers decks ! Avancez dans le jeu pour débloquer de nouveaux avatars et dos de cartes, ainsi que des centaines de cartes supplémentaires.</p>
+      </section>
+    </main>
+    <footer id="conservation">
+      <p>Vos profils sont liés à ce profil Firefox et à l’adresse <span class="keep-together">127.0.0.1:4173.</span> Effacer les données de ce site supprime leur conservation dans ce navigateur.</p>
+    </footer>
+  </div>
+</body>
+</html>

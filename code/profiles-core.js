@@ -47,20 +47,34 @@ export function validateInitialCollection(initial) {
   return initial;
 }
 
+function appendProfile(state, pseudo, initial) {
+  validatePseudo(pseudo, state.profiles);
+  const profile = {
+    profileId:crypto.randomUUID(), pseudo, settings:{musicVolume:DEFAULT_MUSIC_VOLUME},
+    cards:structuredClone(initial.cards), avatars:[...initial.avatars], backs:[...initial.backs],
+    initialGrant:{version:initial.version, sourceSha256:initial.source.sha256}
+  };
+  state.profiles.push(profile);
+  return profile;
+}
+
 export function createProfilesService(storage, initial) {
   validateInitialCollection(initial);
   return {
     load: () => storage.load(),
     subscribe: listener => storage.subscribe(listener),
     close: () => storage.close(),
+    createFirstProfile(pseudo) {
+      return storage.update(state => {
+        // Recheck in the transaction, even if two welcome pages loaded an empty registry.
+        if (state.profiles.length !== 0) fail('FIRST_PROFILE_EXISTS');
+        state.activeProfileId = appendProfile(state,pseudo,initial).profileId;
+        return state;
+      });
+    },
     createProfile(pseudo, revision) {
       return storage.update(state => {
-        validatePseudo(pseudo, state.profiles);
-        state.profiles.push({
-          profileId:crypto.randomUUID(), pseudo, settings:{musicVolume:DEFAULT_MUSIC_VOLUME},
-          cards:structuredClone(initial.cards), avatars:[...initial.avatars], backs:[...initial.backs],
-          initialGrant:{version:initial.version, sourceSha256:initial.source.sha256}
-        });
+        appendProfile(state,pseudo,initial);
         return state;
       }, revision);
     },

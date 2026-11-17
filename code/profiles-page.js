@@ -1,5 +1,6 @@
 import {activeProfile, createProfilesService, DEFAULT_MUSIC_VOLUME, graphemeCount, ProfileError} from './profiles-core.js';
 import {openProfileStorage} from './profiles-indexeddb.js';
+import {openWelcome} from './profile-navigation.js';
 
 const el = id => document.getElementById(id);
 const audio = el('music-preview');
@@ -48,8 +49,7 @@ function render(preserveDraft = false) {
   el('active-caption').textContent = profile ? 'Profil actif' : 'Bienvenue';
   el('collection-summary').hidden = !profile;
   el('welcome-copy').hidden = !!profile;
-  el('welcome-copy').textContent = state.profiles.length ? 'Sélectionnez votre profil pour retrouver vos cartes et vos préférences.' : 'Créez votre profil, puis sélectionnez-le pour commencer.';
-  el('profile-guidance').textContent = profile ? 'Chaque profil garde ses propres données.' : state.profiles.length ? 'Choisissez un profil pour continuer.' : 'Bienvenue. Créez votre premier profil.';
+  el('profile-guidance').textContent = profile ? 'Chaque profil garde ses propres données.' : 'Choisissez un profil pour continuer.';
   if (profile) {
     el('card-count').textContent = Object.values(profile.cards).reduce((a,b)=>a+b,0);
     el('avatar-count').textContent = profile.avatars.length;
@@ -67,7 +67,6 @@ function render(preserveDraft = false) {
   });
   el('profile-list').replaceChildren(...buttons);
   if (!profile) {
-    el('create-profile').open = !state.profiles.length;
     el('choose-profile').open = !!state.profiles.length;
   }
   preview(); controls();
@@ -110,6 +109,7 @@ async function refresh() {
     const next = await service.load();
     if (next.revision === state.revision) return;
     if (dirty()) { stale=true;el('stale-warning').hidden=false;controls();return; }
+    if (!next.profiles.length) { openWelcome(); return; }
     state=next;render();el('notice').textContent='Les profils ont été actualisés depuis une autre fenêtre.';
   } catch(error) { stale=true;showError(error);controls(); }
 }
@@ -150,7 +150,8 @@ el('reload-profiles').addEventListener('click',async()=>{
 addEventListener('focus',()=>refresh());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 addEventListener('beforeunload',event=>{if(dirty()){event.preventDefault();event.returnValue='';}});
-addEventListener('pagehide',()=>service?.close(),{once:true});
+addEventListener('pagehide',()=>{el('settings-content').hidden=true;service?.close();},{once:true});
+addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
 
 try {
   const response=await fetch('./initial-collection.v1.json');
@@ -158,7 +159,14 @@ try {
   const initial=await response.json();
   const storage=await openProfileStorage();service=createProfilesService(storage,initial);
   state=await service.load();
-  service.subscribe(()=>refresh());busy=false;render();
-  el('notice').textContent=state.profiles.length?'':'Votre espace est prêt à accueillir votre premier profil.';
-  document.body.dataset.ready='true';
-} catch(error) {busy=false;showError(error);controls();document.body.dataset.ready='error';}
+  if (!state.profiles.length) { openWelcome(); }
+  else {
+    service.subscribe(()=>refresh());busy=false;render();
+    el('notice').textContent='';el('loading').hidden=true;el('settings-content').hidden=false;
+    document.body.dataset.ready='true';
+  }
+} catch(error) {
+  busy=false;showError(error);controls();el('loading').hidden=true;
+  el('startup-error').textContent=el('error').textContent;el('startup-error').hidden=false;
+  document.body.dataset.ready='error';
+}

@@ -9,6 +9,9 @@
   <script type="module" src="./profiles-page.js"></script>
 </head>
 <body aria-busy="true">
+  <p id="loading" role="status">Chargement de vos profils…</p>
+  <p id="startup-error" role="alert" hidden></p>
+  <div id="settings-content" hidden>
   <header class="page-heading">
     <p class="eyebrow">Mythes d’Eloron</p>
     <h1>Paramètres</h1>
@@ -55,7 +58,7 @@
           <p>Dos de départ : Mythes d’Eloron</p>
           <p class="help">Votre collection est conservée. Aucun deck n’est encore créé.</p>
         </div>
-        <p id="welcome-copy" class="welcome-copy">Créez votre profil, puis sélectionnez-le pour commencer.</p>
+        <p id="welcome-copy" class="welcome-copy">Sélectionnez votre profil pour retrouver vos cartes et vos préférences.</p>
       </section>
       <aside class="profiles-panel" aria-labelledby="profiles-title">
         <h2 id="profiles-title">Profil</h2>
@@ -90,5 +93,6 @@
     <p id="decision-copy"></p>
     <div id="decision-actions"></div>
   </dialog>
+  </div>
 </body>
 </html>
