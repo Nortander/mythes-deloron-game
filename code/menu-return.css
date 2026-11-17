@@ -1,0 +1,9 @@
+.page-heading { position:relative; }
+.menu-return { display:inline-flex; align-items:center; justify-content:center; min-height:28px; padding:4px 12px; border:1px solid #8e732e; border-radius:3px; background:#17130d; color:#f0d18a; font:inherit; font-size:13px; text-decoration:none; cursor:pointer; white-space:nowrap; }
+.menu-return:hover { background:#2d2515; }
+.menu-return:focus-visible { outline:2px solid #ffe6a0; outline-offset:3px; }
+.menu-return:disabled { opacity:.45; cursor:default; }
+.page-heading .menu-return { position:absolute; right:48px; top:26px; }
+#collection-menu-context { margin:0 0 14px; padding:10px 14px; border:1px solid #66502a; border-radius:4px; color:#ddcfb0; background:#191611; font-size:13px; line-height:1.5; }
+#collection-menu-context[hidden] { display:none; }
+@media(max-width:650px) { .page-heading .menu-return { position:static; margin-top:12px; } }

@@ -45,7 +45,15 @@ async function open(context, entry='parametres.html') {
 async function section(page, id) {
   if (!await page.locator(id).evaluate(n=>n.open)) await page.locator(id+' > summary').click();
 }
+async function settingsFromMenu(page) {
+  if (page.url().endsWith('/menu-principal.html')) {
+    await page.getByRole('link',{name:'Paramètres',exact:true}).click();
+    await page.waitForURL('**/code/parametres.html');
+    await page.waitForFunction(()=>document.body.dataset.ready==='true');
+  }
+}
 async function create(page, pseudo) {
+  await settingsFromMenu(page);
   if (!page.url().endsWith('/bienvenue.html')) await section(page, '#create-profile');
   await page.locator('#pseudo').fill(pseudo);
   await page.locator('#pseudo').press('Enter');
@@ -59,6 +67,9 @@ async function saved(page, key='current') {
   }, key);
 }
 async function waitProfiles(page, count) {
+  await page.waitForURL(/\/(menu-principal|parametres)\.html$/);
+  await page.waitForFunction(()=>document.body.dataset.ready==='true');
+  await settingsFromMenu(page);
   await page.waitForFunction(count => document.querySelectorAll('#profile-list [data-profile-id]').length === count, count);
   await settled(page);
 }
@@ -205,6 +216,7 @@ test('concurrence, double Entrée, autres onglets et marqueur non réparateur', 
   await Promise.all([page.locator('#profile-form').evaluate(n=>n.requestSubmit()),other.locator('#profile-form').evaluate(n=>n.requestSubmit())]);await settled(page);await settled(other);
   assert.equal((await saved(page)).profiles.length,1);
   await page.reload();await page.waitForFunction(()=>document.body.dataset.ready==='true');
+  await settingsFromMenu(page);
   await section(page,'#create-profile');await page.locator('#pseudo').fill('B');
   await page.locator('#pseudo').evaluate(n=>{n.form.requestSubmit();n.form.requestSubmit();});await waitProfiles(page,2);
   await select(page,'A');await changeVolume(page,28);
@@ -261,11 +273,11 @@ test('accueil séparé : textes, clic, ordre PC et sortie persistante', async ()
   await page.getByRole('button',{name:'Créer le profil',exact:true}).click();await waitProfiles(page,1);
   const initial=await saved(page);assert.equal(initial.activeProfileId,initial.profiles[0].profileId);assert.equal(initial.revision,1,'Création/dotation/sélection dans une seule révision');
   assert.deepEqual(initial.profiles[0].cards,expected.cards);assert.deepEqual(initial.profiles[0].backs,['DDC000001']);
-  await page.goto(origin+'/code/bienvenue.html');await page.waitForURL('**/code/parametres.html');await page.waitForFunction(()=>document.body.dataset.ready==='true');
+  await page.goto(origin+'/code/bienvenue.html');await page.waitForURL('**/code/menu-principal.html');await page.waitForFunction(()=>document.body.dataset.ready==='true');
   assert.deepEqual(await saved(page),initial,'Entrée accueil déjà initialisé : aucune mutation');
   await close(context);context=await launch('welcome');page=await open(context,'bienvenue.html');
-  assert(page.url().endsWith('/parametres.html'));assert.deepEqual(await saved(page),initial);
-  results.cases.push('Accueil séparé, quinze corrections visuelles/textuelles, clic et reprise persistante avec repli réel Paramètres');await close(context);
+  assert(page.url().endsWith('/menu-principal.html'));assert.deepEqual(await saved(page),initial);
+  results.cases.push('Accueil séparé, quinze corrections visuelles/textuelles, clic et reprise persistante vers menu');await close(context);
 });
 
 test('premier accueil : échec atomique et deuxième onglet obsolète', async () => {
@@ -281,7 +293,7 @@ test('premier accueil : échec atomique et deuxième onglet obsolète', async ()
   await other.waitForFunction(()=>!document.querySelector('#continue-profile').hidden);
   assert.equal(await other.locator('#pseudo').inputValue(),'Autre saisie','Saisie de l’onglet perdant conservée');
   assert.equal(await other.getByRole('button',{name:'Créer le profil',exact:true}).isDisabled(),true);
-  await other.locator('#continue-profile').click();await other.waitForURL('**/code/parametres.html');await other.waitForFunction(()=>document.body.dataset.ready==='true');
+  await other.locator('#continue-profile').click();await other.waitForURL('**/code/menu-principal.html');await other.waitForFunction(()=>document.body.dataset.ready==='true');
   assert.deepEqual(await saved(other),committed,'Aucune deuxième création ou activation');
   results.cases.push('Premier accueil : transaction refusée sans faux succès, double soumission, onglet concurrent conserve sa saisie');await close(context);
 });
@@ -295,7 +307,7 @@ test('profils existants et stockage futur : aucun nouvel accueil ni migration', 
     let state=await service.createProfile('Profil antérieur',0);state=await service.createProfile('Autre profil',state.revision);
     state=await service.selectProfile(state.profiles[0].profileId,state.revision);state=await service.saveSettings(state.activeProfileId,{musicVolume:47},state.revision);service.close();return state;
   });
-  await page.goto(origin+'/code/bienvenue.html');await page.waitForURL('**/code/parametres.html');await page.waitForFunction(()=>document.body.dataset.ready==='true');
+  await page.goto(origin+'/code/bienvenue.html');await page.waitForURL('**/code/menu-principal.html');await page.waitForFunction(()=>document.body.dataset.ready==='true');await settingsFromMenu(page);
   assert.deepEqual(await saved(page),initial);assert.equal(await page.locator('#music-volume').inputValue(),'47');
   await page.evaluate(async()=>{const db=await new Promise(resolve=>{const r=indexedDB.open('mythes-eloron-profiles',1);r.onsuccess=()=>resolve(r.result);});await new Promise(resolve=>{const t=db.transaction('snapshots','readwrite'),s=t.objectStore('snapshots'),r=s.get('current');r.onsuccess=()=>{const v=r.result;v.activeProfileId='absent';s.put(v,'current');};t.oncomplete=resolve;});db.close();});
   await page.goto(origin+'/code/bienvenue.html');await page.waitForURL('**/code/parametres.html');await page.waitForFunction(()=>document.body.dataset.ready==='true');

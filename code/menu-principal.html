@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mythes d’Eloron — Menu principal</title>
+  <link rel="stylesheet" href="./main-menu.css">
+  <script type="module" src="./main-menu.js"></script>
+</head>
+<body aria-busy="true">
+  <p id="menu-loading" role="status">Chargement de vos profils…</p>
+  <p id="menu-error" role="alert" hidden></p>
+  <div id="menu-content" hidden>
+    <h1 class="sr-only">Mythes d’Eloron — Menu principal</h1>
+    <p class="sr-only">Profil actif : <span id="active-pseudo"></span></p>
+    <main>
+      <nav id="menu-stage" aria-label="Menu principal">
+        <img id="menu-image" src="../assets/menu/menu-alpha-incomplete.png" alt="" width="1672" height="941">
+        <button id="menu-multi" class="menu-zone" type="button" aria-label="Multijoueur — prochainement disponible" disabled></button>
+        <button id="menu-solo" class="menu-zone" type="button" aria-label="Partie contre l’ordinateur — prochainement disponible" aria-describedby="solo-availability" disabled></button>
+        <button id="menu-campaign" class="menu-zone" type="button" aria-label="Campagne — prochainement disponible" disabled></button>
+        <a id="menu-collection" class="menu-zone" aria-label="Collection" href="./collection.html?from=menu"></a>
+        <button id="menu-stats" class="menu-zone" type="button" aria-label="Statistiques — prochainement disponible" disabled></button>
+        <a id="menu-settings" class="menu-zone" aria-label="Paramètres" href="./parametres.html"></a>
+      </nav>
+    </main>
+    <footer>
+      <p id="solo-availability">Partie contre l’ordinateur : prochainement disponible.</p>
+      <p id="product-version"></p>
+    </footer>
+  </div>
+</body>
+</html>

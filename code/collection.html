@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mythes d’Eloron – Collection</title>
+<link rel="stylesheet" href="./menu-return.css">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -498,7 +499,10 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
     <div class="header-subtitle">Mythes d’Eloron</div>
   </div>
   <div class="header-count" id="collectionCount"></div>
+  <a class="menu-return" href="./menu-principal.html">Menu principal</a>
 </div>
+
+<aside id="collection-menu-context" role="note" hidden>Consultation actuelle : les quantités affichées ne sont pas encore reliées à votre profil. La création de decks sera intégrée plus tard.</aside>
 
 <div class="layout">
   <div class="sidebar">
@@ -3696,5 +3700,6 @@ hydrateCollectionCatalogClassification();
 hydrateCollectionDerivedData();
 init();
 </script>
+<script type="module" src="./collection-menu-navigation.js"></script>
 </body>
 </html>

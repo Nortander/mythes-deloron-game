@@ -1,6 +1,6 @@
 import {activeProfile, createProfilesService, DEFAULT_MUSIC_VOLUME, graphemeCount, ProfileError} from './profiles-core.js';
 import {openProfileStorage} from './profiles-indexeddb.js';
-import {openWelcome} from './profile-navigation.js';
+import {openWelcome, openMenu} from './profile-navigation.js';
 
 const el = id => document.getElementById(id);
 const audio = el('music-preview');
@@ -34,6 +34,7 @@ function controls() {
   el('listen-music').disabled = locked || !current();
   for (const id of ['save-settings','cancel-settings']) el(id).disabled = locked || !dirty();
   el('reload-profiles').disabled = busy;
+  el('return-menu').disabled = locked || !current();
   el('draft-label').textContent = !current() ? 'Sélectionnez un profil pour accéder à ses préférences.' : dirty() ? 'Modifications non enregistrées.' : 'Vos préférences sont enregistrées.';
 }
 function preview() {
@@ -72,10 +73,10 @@ function render(preserveDraft = false) {
   preview(); controls();
 }
 async function run(operation, preserveDraft = false) {
-  if (busy || stale || !service) return;
+  if (busy || stale || !service) return false;
   busy = true; el('error').hidden = true; el('notice').textContent = ''; controls();
-  try { state = await operation(); render(preserveDraft); }
-  catch(error) { showError(error); }
+  try { state = await operation(); render(preserveDraft); return true; }
+  catch(error) { showError(error); return false; }
   finally { busy = false; controls(); if (pendingRefresh) { pendingRefresh = false; refresh(); } }
 }
 function decision(title,copy,actions) {
@@ -133,6 +134,17 @@ el('save-settings').addEventListener('click',()=>run(async()=>{
   el('notice').textContent='Vos préférences sont enregistrées.';return next;
 }));
 el('cancel-settings').addEventListener('click',()=>{draft=current().settings.musicVolume;preview();controls();});
+el('return-menu').addEventListener('click',async()=>{
+  if (busy || stale || !current()) return;
+  if (dirty()) {
+    const action = await decision('Des modifications n’ont pas été enregistrées','Enregistrez vos préférences, abandonnez-les ou restez dans les Paramètres.',[['save','Enregistrer'],['discard','Abandonner'],['cancel','Annuler']]);
+    if (action === 'cancel') return;
+    if (action === 'save') {
+      if (!await run(()=>service.saveSettings(current().profileId,{musicVolume:draft},state.revision))) return;
+    } else { draft=current().settings.musicVolume;preview();controls(); }
+  }
+  openMenu();
+});
 el('listen-music').addEventListener('click',async()=>{
   if(audio.paused) { try { await audio.play(); } catch { el('error').textContent='La musique ne peut pas être lue pour le moment. Vous pouvez réessayer.';el('error').hidden=false; } }
   else audio.pause();

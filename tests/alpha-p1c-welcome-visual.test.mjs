@@ -80,9 +80,14 @@ test('P1C : portraits, Firefox maximise FHD, viewport prudent et une creation',a
     assert(narrow.scrollWidth<=narrow.innerWidth);assert(narrow.frames[0].bottom<=narrow.captions[0].y);assert(narrow.captions[0].bottom<=narrow.form.y);
     await page.screenshot({path:path.join(proof,'firefox-etroit-page-complete.png'),fullPage:true});
     await page.getByRole('textbox',{name:'Votre pseudo',exact:true}).fill('Revue P1C');
-    await page.getByRole('button',{name:'Créer le profil',exact:true}).click();await page.waitForURL('**/code/parametres.html');await page.waitForFunction(()=>document.body.dataset.ready==='true');
-    assert.equal(await page.locator('#active-pseudo').textContent(),'Revue P1C');assert.equal(await page.locator('#card-count').textContent(),'100');
-    report.creation={url:page.url(),active:await page.locator('#active-pseudo').textContent(),cards:await page.locator('#card-count').textContent()};
+    await page.getByRole('button',{name:'Créer le profil',exact:true}).click();await page.waitForURL('**/code/menu-principal.html');await page.waitForFunction(()=>document.body.dataset.ready==='true');
+    assert.equal(await page.locator('#active-pseudo').textContent(),'Revue P1C');
+    const cards=await page.evaluate(async()=>{
+      const {openProfileStorage}=await import('/code/profiles-indexeddb.js');const storage=await openProfileStorage();
+      try {const state=await storage.load();return Object.values(state.profiles.find(p=>p.profileId===state.activeProfileId).cards).reduce((a,b)=>a+b,0);}finally{storage.close();}
+    });
+    assert.equal(cards,100);
+    report.creation={url:page.url(),active:await page.locator('#active-pseudo').textContent(),cards};
     assert.deepEqual(report.pageErrors,[]);report.passed=true;
   } finally {
     fs.writeFileSync(path.join(proof,'resultats-p1c.json'),JSON.stringify(report,null,2)+'\n');

@@ -58,6 +58,9 @@ const toleratedTrackedLegacyAssets = [
   "assets/sorts/S000060.png"
 ];
 
+// One exact product menu path; legacy asset immutability remains enforced.
+const publishableMenuAssets = ["assets/menu/menu-alpha-incomplete.png"];
+
 const results = {
   errors: [],
   warnings: []
@@ -256,7 +259,7 @@ function verifyGit() {
       .filter(Boolean);
     const trackedAssets = trackedLocalFiles.filter((line) => line.startsWith("assets/")).sort();
     const trackedDataFiles = trackedLocalFiles.filter((line) => line.startsWith("data/"));
-    const expectedAssets = [...toleratedTrackedLegacyAssets].sort();
+    const expectedAssets = [...toleratedTrackedLegacyAssets, ...publishableMenuAssets].sort();
 
     const trackedAssetsMatchAllowlist =
       trackedAssets.length === expectedAssets.length &&
@@ -264,16 +267,16 @@ function verifyGit() {
 
     if (trackedAssets.length > 0) {
       if (!trackedAssetsMatchAllowlist) {
-        addError(`Tracked assets differ from the legacy Batch02 allowlist: ${trackedAssets.join("\n")}`);
+        addError(`Tracked assets differ from the explicit legacy/menu allowlist: ${trackedAssets.join("\n")}`);
       } else {
-        const assetStatus = runGit(gitExe, ["status", "--porcelain", "--", "assets"])
+        const assetStatus = runGit(gitExe, ["status", "--porcelain", "--", ...toleratedTrackedLegacyAssets])
           .split(/\r?\n/)
           .map((line) => line.trim())
           .filter(Boolean);
         if (assetStatus.length > 0) {
           addError(`Legacy Batch02 assets are tracked but modified: ${assetStatus.join("\n")}`);
         } else {
-          report("OK", "`assets/` est ignoré, mais 10 assets historiques Batch02 sont déjà suivis par Git.");
+          report("OK", "Assets historiques immuables et média menu explicitement autorisé", `${toleratedTrackedLegacyAssets.length} historiques, ${publishableMenuAssets.length} menu`);
           console.log("Ce signal est toléré uniquement si la liste correspond exactement à l’allowlist et si aucun de ces assets n’est modifié.");
         }
       }
