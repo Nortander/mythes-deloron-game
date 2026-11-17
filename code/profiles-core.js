@@ -1,6 +1,7 @@
+import {DEFAULT_SETTINGS, validStoredSettings} from './settings-model.js';
 // Product rules, independent of the browser storage implementation.
 export const PROFILE_SCHEMA_VERSION = 1;
-export const DEFAULT_MUSIC_VOLUME = 35;
+export const DEFAULT_MUSIC_VOLUME = DEFAULT_SETTINGS.musicVolume;
 
 export class ProfileError extends Error {
   constructor(code) { super(code); this.name = 'ProfileError'; this.code = code; }
@@ -18,7 +19,7 @@ export function validatePseudo(pseudo, profiles = []) {
   if (profiles.some(p=>p.pseudo === pseudo)) fail('DUPLICATE_PSEUDO');
 }
 export function validateSettings(settings) {
-  if (!record(settings) || !Number.isInteger(settings.musicVolume) || settings.musicVolume < 0 || settings.musicVolume > 100) fail('INVALID_DATA');
+  if (!validStoredSettings(settings)) fail('INVALID_DATA');
 }
 export function validateState(state) {
   if (!record(state)) fail('INVALID_DATA');
@@ -88,6 +89,14 @@ export function createProfilesService(storage, initial) {
           old.settings = {...old.settings, ...settings};
         }
         state.activeProfileId = profileId;
+        return state;
+      }, revision);
+    },
+    deleteProfile(profileId, revision) {
+      return storage.update(state => {
+        if (!activeProfile(state) || profileId === state.activeProfileId || state.profiles.length <= 1) fail('PROTECTED_PROFILE');
+        if (!state.profiles.some(p=>p.profileId===profileId)) fail('MISSING_PROFILE');
+        state.profiles=state.profiles.filter(p=>p.profileId!==profileId);
         return state;
       }, revision);
     },
