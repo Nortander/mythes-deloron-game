@@ -3,9 +3,10 @@ import {openProfileStorage} from './profiles-indexeddb.js';
 import {openWelcome,openMenu} from './profile-navigation.js';
 import {DEFAULT_SETTINGS,settingsView,effectiveMusicVolume} from './settings-model.js';
 import {previewSettings} from './settings-preview.js';
+import {renderProfileAvatar} from './profile-avatar.js';
 
 const el=id=>document.getElementById(id),audio=el('music-preview');
-const noviceDescription=el('difficulty-description').textContent;
+import {DIFFICULTY_COPY} from './settings-copy.js';
 let service,state,draft={...DEFAULT_SETTINGS},busy=true,stale=false,pendingRefresh=false;
 const current=()=>state&&activeProfile(state);
 const dirty=()=>!!current()&&JSON.stringify(draft)!==JSON.stringify(settingsView(current().settings));
@@ -21,7 +22,7 @@ function controls(){
   for(const node of el('profile-list').querySelectorAll('button'))node.disabled=locked;
   for(const node of el('delete-list').querySelectorAll('button'))node.disabled=withoutProfile;
   for(const id of ['return-menu','default-settings','listen-music'])el(id).disabled=withoutProfile;
-  for(const id of ['save-settings','cancel-settings'])el(id).disabled=withoutProfile||!dirty();
+  el('save-settings').disabled=withoutProfile||!dirty();
   el('reload-profiles').disabled=busy;
   el('draft-label').textContent=!current()?'Choisissez un profil pour accéder à ses réglages.':dirty()?'Modifications non enregistrées.':'Vos paramètres sont enregistrés.';
 }
@@ -35,13 +36,13 @@ function preview(){
     const key=node.dataset.output,input=document.querySelector('input[data-pref="'+key+'"]');node.textContent=draft[key]+(input?.dataset.unit==='%'?' %':input?.dataset.unit||'');
   }
   previewSettings(draft,audio);
-  el('difficulty-description').textContent=draft.difficulty==='novice'?noviceDescription:'Ce niveau de difficulté est une préférence préparée pour le futur mode Solo. Son comportement sera disponible avec l’IA.';
+  el('difficulty-description').textContent=DIFFICULTY_COPY[draft.difficulty];
   el('music-effective').textContent=draft.musicEnabled?'Volume d’écoute actuel : '+Number(effectiveMusicVolume(draft).toFixed(1))+' %.':'La musique est désactivée.';
 }
 function render(preserveDraft=false){
   const profile=current();if(!preserveDraft)draft=settingsView(profile?.settings||{musicVolume:DEFAULT_SETTINGS.musicVolume});
   document.body.dataset.activeProfileId=profile?.profileId||'';el('active-pseudo').textContent=profile?.pseudo||'Aucun profil actif';
-  el('profile-active-name').textContent=profile?.pseudo||'Aucun profil actif';
+  el('profile-active-name').textContent=profile?.pseudo||'Aucun profil actif';renderProfileAvatar(profile);
   el('collection-summary').hidden=!profile;el('welcome-copy').hidden=!!profile;
   if(profile){el('card-count').textContent=Object.values(profile.cards).reduce((a,b)=>a+b,0);el('avatar-count').textContent=profile.avatars.length;el('back-count').textContent=profile.backs.length;}
   el('profile-list').replaceChildren(...state.profiles.map(p=>{
@@ -63,18 +64,19 @@ async function run(operation,preserveDraft=false){
   try{state=await operation();render(preserveDraft);return true;}catch(error){showError(error);return false;}
   finally{busy=false;controls();if(pendingRefresh){pendingRefresh=false;refresh();}}
 }
-function decision(title,copy,actions){
+function decision(title,copy,actions,alpha=''){
   const dialog=el('decision-dialog'),previousFocus=document.activeElement;
   el('decision-title').textContent=title;el('decision-copy').textContent=copy;
+  el('decision-alpha').textContent=alpha;el('decision-alpha').hidden=!alpha;
   return new Promise(resolve=>{
-    el('decision-actions').replaceChildren(...actions.map(([value,label])=>{const button=document.createElement('button');button.type='button';button.textContent=label;button.addEventListener('click',()=>dialog.close(value));return button;}));
+    el('decision-actions').replaceChildren(...actions.map(([value,label])=>{const button=document.createElement('button');button.type='button';button.dataset.decision=value;button.textContent=label;button.addEventListener('click',()=>dialog.close(value));return button;}));
     dialog.returnValue='cancel';dialog.addEventListener('close',()=>{if(previousFocus?.isConnected)previousFocus.focus();resolve(dialog.returnValue);},{once:true});dialog.showModal();
   });
 }
 el('close-decision').addEventListener('click',()=>el('decision-dialog').close('cancel'));
 async function confirmDifficulty(){
   if(draft.difficulty!=='circle'||settingsView(current().settings).difficulty==='circle')return true;
-  return await decision('Vous avez choisi la difficulté « Mage du Cercle »…','Il est encore temps de reconsidérer ;) Ce choix sera conservé pour le futur mode Solo ; cette IA n’est pas encore disponible.',[['cancel','Revenir au choix de la difficulté'],['save','Enregistrer et souffrir']])==='save';
+  return await decision('Vous avez choisi la difficulté « Mage du Cercle »…','Il est encore temps de reconsidérer ;)',[['cancel','Revenir au choix de la difficulté'],['save-circle','Enregistrer et souffrir']],'Ce choix est conservé pour le futur Solo. Cette IA n’est pas encore disponible.')==='save-circle';
 }
 async function save(){
   if(busy||stale||!dirty()||!await confirmDifficulty())return false;
@@ -82,13 +84,13 @@ async function save(){
 }
 async function switchProfile(id){
   if(busy||stale||id===current()?.profileId)return;
-  let action='discard';if(dirty())action=await decision('Des modifications n’ont pas été enregistrées','Enregistrez les paramètres de ce profil, abandonnez-les ou annulez le changement.',[['save','Enregistrer'],['discard','Abandonner'],['cancel','Annuler']]);
+  let action='discard';if(dirty())action=await decision('Attention','Vous êtes sur le point de changer de profil sans avoir enregistré les nouveaux paramètres ?',[['save','Enregistrer'],['discard','Abandonner']]);
   if(action==='cancel'||action==='save'&&!await confirmDifficulty())return;
   await run(async()=>{const next=await service.selectProfile(id,state.revision,action==='save'?draft:undefined);el('notice').textContent='Le profil sélectionné est maintenant actif.';return next;});
 }
 async function removeProfile(id){
   const target=state?.profiles.find(p=>p.profileId===id);if(busy||stale||!current()||!target||id===state.activeProfileId)return;
-  const action=await decision('Voulez-vous vraiment supprimer ce profil ?','Vous perdrez toute la progression associée au profil « '+target.pseudo+' ». Les autres profils seront conservés.',[['cancel','Annuler'],['delete','Poursuivre la suppression']]);
+  const action=await decision('Voulez-vous vraiment supprimer ce profil ?','Vous perdrez toute la progression associée au profil « '+target.pseudo+' ».',[['cancel','Annuler'],['delete','Poursuivre la suppression']]);
   if(action!=='delete')return;
   if(await run(async()=>{const next=await service.deleteProfile(id,state.revision);el('notice').textContent='Le profil « '+target.pseudo+' » a été supprimé.';return next;},true))el('delete-profile').querySelector('summary').focus();
 }
@@ -103,15 +105,14 @@ el('preferences-form').addEventListener('input',event=>{
   const key=input.dataset.pref,type=typeof DEFAULT_SETTINGS[key];draft[key]=type==='boolean'?input.value==='true':type==='number'?Number(input.value):input.value;preview();controls();
 });
 el('save-settings').addEventListener('click',()=>save());
-el('cancel-settings').addEventListener('click',()=>{draft=settingsView(current().settings);preview();controls();el('notice').textContent='Les dernières valeurs enregistrées sont restaurées.';});
 el('default-settings').addEventListener('click',async()=>{
-  const action=await decision('Attention','Voulez-vous vraiment réinitialiser les paramètres par défaut sur ce profil ? Vos cartes et votre progression seront conservées.',[['cancel','Annuler'],['defaults','Revenir aux paramètres par défaut']]);
+  const action=await decision('Attention','Voulez-vous vraiment réinitialiser les paramètres par défaut sur ce profil ?',[['cancel','Annuler'],['defaults','Revenir aux paramètres par défaut']]);
   if(action!=='defaults'||busy||stale||!current())return;draft={...draft,...DEFAULT_SETTINGS};preview();controls();el('notice').textContent='Valeurs par défaut affichées. Enregistrez pour les conserver.';
 });
 el('return-menu').addEventListener('click',async()=>{
   if(busy||stale||!current())return;
   if(dirty()){
-    const action=await decision('Attention','Vous êtes sur le point de quitter sans avoir enregistré les nouveaux paramètres.',[['discard','Abandonner les modifications'],['save','Enregistrer les modifications'],['cancel','Annuler']]);
+    const action=await decision('Attention','Vous êtes sur le point de quitter sans avoir enregistré les nouveaux paramètres ?',[['discard','ABANDONNER LES MODIFICATIONS'],['save','ENREGISTRER LES MODIFICATIONS']]);
     if(action==='cancel')return;if(action==='save'){if(!await save())return;}else{draft=settingsView(current().settings);preview();controls();}
   }
   openMenu();

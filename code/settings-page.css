@@ -22,3 +22,33 @@
 @media(max-width:1250px){.settings-workspace{display:flex;flex-direction:column}.preferences{width:100%}.settings-columns{grid-template-columns:repeat(3,minmax(0,1fr));height:auto;min-height:0}.settings-column{max-height:670px;border-bottom:1px solid var(--border)}.profiles-panel{width:100%;height:auto;min-height:0;overflow:visible;display:block}.profiles-panel details{max-width:600px}.settings-actions{padding:20px 0}.settings-page main{padding:0 16px}}
 @media(max-width:760px){.settings-columns{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-heading{padding:16px}.settings-heading h1{font-size:23px}.settings-page dialog{padding:28px 20px}.status-line{display:block}}
 @media(max-width:480px){.settings-columns{grid-template-columns:1fr}.settings-column{max-height:none}.settings-actions{flex-direction:column}}
+/* Scoped native cursor, including descendants and browser form-control surfaces. */
+.settings-page,.settings-page *,.settings-page *::before,.settings-page *::after{cursor:var(--preview-cursor,auto)!important}
+.settings-page input::-moz-range-thumb,.settings-page input::-moz-range-track{cursor:var(--preview-cursor,auto)!important}
+.settings-page input::-webkit-slider-thumb,.settings-page input::-webkit-slider-runnable-track{cursor:var(--preview-cursor,auto)!important}
+.settings-page .alpha-note{display:block;background:#14202c;border:1px solid #44637a;border-left:3px solid #80a5bd;border-radius:4px;padding:8px 9px;margin:10px 0;color:#c4d9e6;font:12px/1.4 Georgia,serif;text-transform:none;letter-spacing:0}
+.settings-page .alpha-note::before{content:'Note alpha';display:block;color:#d9edf8;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.04em;margin-bottom:4px}
+.settings-page .alpha-note p{font:inherit;color:inherit;text-align:left;margin:4px 0}
+.settings-page #return-menu{padding:0;border:0;background:none;box-shadow:none;width:100px;flex:0 0 100px;line-height:0;border-radius:4px}
+.settings-page #return-menu img{display:block;width:100%;height:auto;object-fit:contain}
+.settings-page #return-menu:hover:not(:disabled){filter:drop-shadow(0 0 8px #3ab9ec77)}
+.settings-page #return-menu:disabled{opacity:.5}
+.settings-heading{padding-top:12px;padding-bottom:12px}
+.settings-page #default-settings{background:transparent}
+.settings-page dialog{background:#580000;color:#fff;border:0;border-radius:10px;box-shadow:0 0 50px 14px #ee25255c}
+.settings-page dialog h2,.settings-page dialog p{color:#fff}
+.settings-page #decision-actions button{background:#fff;color:#000;border:1px solid #ddd;border-radius:4px;text-transform:uppercase;padding:11px 16px;box-shadow:none}
+.settings-page #decision-actions button[data-decision=discard],.settings-page #decision-actions button[data-decision=delete],.settings-page #decision-actions button[data-decision=defaults],.settings-page #decision-actions button[data-decision=save-circle]{color:#9b0000}
+.settings-page #decision-actions button:hover{background:#fff1f1;border-color:#fff;box-shadow:0 0 12px #fff5}
+.settings-page dialog :is(button,input):focus-visible{outline:2px solid white;outline-offset:4px}
+.settings-page .dialog-close{color:#fff;background:transparent;border:0}
+.settings-page #decision-alpha{margin-top:18px}
+.settings-page #error,.settings-page #startup-error,.settings-page .warning{background:#580000;color:#fff;border:0;border-radius:8px;box-shadow:0 0 22px #ef2c2c44}
+.settings-page .warning button{background:#fff;color:#000;border-color:#ddd}
+.settings-page .settings-columns,.settings-page .profiles-panel{height:calc(100svh - 285px)}
+.settings-page .identity-panel{height:calc(100svh - 285px);padding-top:20px;display:flex;flex-direction:column}
+.settings-page .portrait-halo{flex:1;min-height:0}.settings-page .portrait-halo img{height:100%;min-height:0;max-height:none}
+.settings-page .identity-panel .alpha-note{flex:0 0 auto}
+@media(max-width:1550px){.settings-page .identity-panel{display:none}}
+@media(max-width:1250px){.settings-page .settings-columns,.settings-page .profiles-panel{height:auto}}
+@media(max-width:760px){.settings-page #return-menu{width:85px;flex-basis:85px}}

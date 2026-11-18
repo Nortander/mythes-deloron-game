@@ -163,7 +163,7 @@ test('préférences : Enregistrer / Abandonner / Annuler et branchement audio pu
   await page.getByRole('button',{name:'Mettre la musique en pause',exact:true}).click();
   await changeVolume(page,17);await section(page,'#choose-profile');await page.getByRole('button',{name:'Utiliser le profil B',exact:true}).click();
   await shot(page,'05-modale-modifications');
-  await page.getByRole('button',{name:'Annuler',exact:true}).click();
+  await page.keyboard.press('Escape');
   assert.equal(await page.locator('#active-pseudo').textContent(),'A');assert.equal(await page.locator('#music-volume').inputValue(),'17');
   await page.getByRole('button',{name:'Utiliser le profil B',exact:true}).click();await page.getByRole('button',{name:'Abandonner',exact:true}).click();await settled(page);
   assert.equal(await page.locator('#active-pseudo').textContent(),'B');assert.equal((await saved(page)).profiles.find(p=>p.pseudo==='A').settings.musicVolume,35);

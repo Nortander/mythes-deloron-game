@@ -30,6 +30,7 @@ export function validateState(state) {
   for (const profile of state.profiles) {
     if (!record(profile) || typeof profile.profileId !== 'string' || !profile.profileId || ids.has(profile.profileId) || names.has(profile.pseudo)) fail('INVALID_DATA');
     validatePseudo(profile.pseudo); validateSettings(profile.settings);
+    if (Object.hasOwn(profile,'lastNonCampaignAvatarId') && typeof profile.lastNonCampaignAvatarId !== 'string') fail('INVALID_DATA');
     if (!record(profile.cards) || !Object.entries(profile.cards).every(([id,n])=>/^[A-Z]{1,5}\d{6}$/.test(id) && Number.isSafeInteger(n) && n >= 0)) fail('INVALID_DATA');
     if (!uniqueStrings(profile.avatars,/^AV\d{6}$/) || !uniqueStrings(profile.backs,/^DDC\d{6}$/)) fail('INVALID_DATA');
     if (!record(profile.initialGrant) || profile.initialGrant.version !== 1 || !/^[a-f0-9]{64}$/.test(profile.initialGrant.sourceSha256 || '')) fail('INVALID_DATA');
@@ -106,6 +107,19 @@ export function createProfilesService(storage, initial) {
         const current = activeProfile(state);
         if (!current || current.profileId !== profileId) fail('STALE_STATE');
         current.settings = {...current.settings, ...settings};
+        return state;
+      }, revision);
+    },
+    // Future product launch calls this only AFTER a successful start with its validated deck.
+    // Selection/editing/cancelled launches, campaigns and technical scenarios never record it.
+    recordStartedNonCampaignMatch({profileId,deckId,avatarId,mode,started}, revision) {
+      if (started !== true || !['solo','multiplayer'].includes(mode)) return storage.load();
+      if (typeof deckId !== 'string' || !deckId.trim() || typeof avatarId !== 'string' || !/^AV\d{6}$/.test(avatarId)) fail('INVALID_MATCH_REFERENCE');
+      return storage.update(state => {
+        const profile=activeProfile(state);
+        if (!profile || profile.profileId !== profileId) fail('STALE_STATE');
+        if (!profile.avatars.includes(avatarId)) fail('INVALID_MATCH_REFERENCE');
+        profile.lastNonCampaignAvatarId=avatarId;
         return state;
       }, revision);
     }

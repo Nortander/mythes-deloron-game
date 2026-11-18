@@ -62,7 +62,22 @@ const toleratedTrackedLegacyAssets = [
 const publishableInterfaceAssets = [
   "assets/menu/menu-alpha-incomplete.png",
   "assets/profiles/AV000001-PROFIL.png",
-  "assets/musics/MUS000001.mp3"
+  "assets/musics/MUS000001.mp3",
+  "assets/avatars-profil/AV000001-PROFIL.png",
+  "assets/avatars-profil/AV000002-PROFIL.png",
+  "assets/avatars-profil/AV000003-PROFIL.png",
+  "assets/avatars-profil/AV000004-PROFIL.png",
+  "assets/avatars-profil/AV000005-PROFIL.png",
+  "assets/avatars-profil/AV000006-PROFIL.png",
+  "assets/avatars-profil/AV000007-PROFIL.png",
+  "assets/avatars-profil/AV000008-PROFIL.png",
+  "assets/avatars-profil/AV000009-PROFIL.png",
+  "assets/avatars-profil/AV000010-PROFIL.png",
+  "assets/avatars-profil/AV000011-PROFIL.png",
+  "assets/avatars-profil/AV000012-PROFIL.png",
+  "assets/avatars-profil/AV000013-PROFIL.png",
+  "assets/avatars-profil/AV000014-PROFIL.png",
+  "assets/icones/IC00000MENU.png"
 ];
 
 const results = {
