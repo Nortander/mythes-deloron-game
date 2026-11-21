@@ -1,0 +1,9 @@
+/* Loaded by Collection only. Native bars remain the fallback until JS initializes each rail. */
+.collection-page{--settings-scrollbar-enhancement:1}
+.collection-page .settings-scroll-content{scrollbar-width:none}
+html.settings-scroll-root{scrollbar-width:none;padding-right:var(--settings-native-gutter,0px)}
+.collection-page .settings-scrollbar{position:fixed;z-index:8;width:12px;touch-action:none;user-select:none;cursor:var(--ui-cursor,auto);border:0;outline-offset:1px}
+.collection-page .settings-scrollbar::before{content:'';position:absolute;top:0;bottom:0;left:5px;width:2px;background:#514323}
+.collection-page .settings-scrollbar-thumb{position:absolute;top:0;left:3px;width:6px;min-height:28px;border-radius:2px;background:#c8a84b;box-shadow:0 0 0 1px #231b0d;pointer-events:auto}
+.collection-page .settings-scrollbar:hover .settings-scrollbar-thumb,.collection-page .settings-scrollbar[data-dragging] .settings-scrollbar-thumb{background:#f0dfa0}
+.collection-page .settings-scrollbar:focus-visible{outline:2px solid #ffe9ad}

@@ -1,4 +1,5 @@
 import {DEFAULT_SETTINGS, validStoredSettings} from './settings-model.js';
+import {validateDeckStorageShape} from './decks-model.js';
 // Product rules, independent of the browser storage implementation.
 export const PROFILE_SCHEMA_VERSION = 1;
 export const DEFAULT_MUSIC_VOLUME = DEFAULT_SETTINGS.musicVolume;
@@ -30,6 +31,7 @@ export function validateState(state) {
   for (const profile of state.profiles) {
     if (!record(profile) || typeof profile.profileId !== 'string' || !profile.profileId || ids.has(profile.profileId) || names.has(profile.pseudo)) fail('INVALID_DATA');
     validatePseudo(profile.pseudo); validateSettings(profile.settings);
+    validateDeckStorageShape(profile);
     if (Object.hasOwn(profile,'lastNonCampaignAvatarId') && typeof profile.lastNonCampaignAvatarId !== 'string') fail('INVALID_DATA');
     if (!record(profile.cards) || !Object.entries(profile.cards).every(([id,n])=>/^[A-Z]{1,5}\d{6}$/.test(id) && Number.isSafeInteger(n) && n >= 0)) fail('INVALID_DATA');
     if (!uniqueStrings(profile.avatars,/^AV\d{6}$/) || !uniqueStrings(profile.backs,/^DDC\d{6}$/)) fail('INVALID_DATA');
