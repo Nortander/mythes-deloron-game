@@ -1,9 +1,10 @@
 /* P4B: Collection presentation only; quantities, validation and shared scrolling stay unchanged. */
 body.collection-page{
   --collection-filter-width:205px;
-  --collection-deck-width:calc(100vw / 3);
+  --collection-deck-width:calc(100vw / 4);
   --collection-open-deck-width:var(--collection-deck-width);
 }
+
 body.collection-page:has(#collection-content.decks-hidden){--collection-open-deck-width:0px}
 .collection-page #collection-content{grid-template-columns:var(--collection-filter-width) minmax(0,1fr) var(--collection-deck-width)}
 .collection-page #collection-content.decks-hidden{grid-template-columns:var(--collection-filter-width) minmax(0,1fr)}
@@ -78,16 +79,14 @@ body.collection-page:has(#collection-content.decks-hidden){--collection-open-dec
 .collection-page .settings-scrollbar:is([aria-controls="card-layer"],[aria-controls="detail-infos"],[aria-controls="detail-related"],[aria-controls="detail-description"]){z-index:13}
 .collection-page .settings-scrollbar[aria-controls="avatar-tooltips"]{z-index:41}
 
-/* One fixed outer box, including the five-pixel acquired border, in both avatar views. */
+/* One fixed outer box, including the two-pixel acquired border, in both avatar views. */
 .collection-page #cards-grid.avatar-results,.collection-page #gallery-grid.avatar-gallery{grid-template-columns:repeat(var(--avatar-columns,7),minmax(0,1fr));gap:28px 16px;align-items:start}
 .collection-page .avatar-tile,.collection-page .gallery-choice.avatar-choice{width:100%;min-width:0;padding:0!important;gap:12px;align-items:center;justify-content:flex-start;filter:none}
-.collection-page .avatar-artbox{display:block;box-sizing:border-box;width:128px;height:calc(128px * 16 / 9);flex:0 0 auto;border:5px solid transparent;border-radius:10px;overflow:hidden}
-.collection-page .avatar-artbox.owned-art{border-color:#ffda4a}
+.collection-page .avatar-artbox{display:block;box-sizing:border-box;width:128px;height:calc(128px * 16 / 9);flex:0 0 auto;border:2px solid transparent;border-radius:10px;overflow:hidden}
+.collection-page .avatar-artbox.owned-art{border-color:#B09442}
 .collection-page .avatar-artbox img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;filter:none;border:0;border-radius:0}
 .collection-page .avatar-artbox.locked-art img{object-fit:contain;filter:none}
 .collection-page .avatar-name{display:block;min-height:34px;width:100%;font-size:11px;line-height:1.4;text-align:center;text-transform:uppercase;overflow-wrap:anywhere}
-.collection-page .gallery-choice.avatar-choice:hover .avatar-artbox,.collection-page .avatar-tile:hover .avatar-artbox,.collection-page .gallery-choice.avatar-choice.selected .avatar-artbox{filter:drop-shadow(0 0 12px #d2ad4e90)}
-.collection-page .gallery-choice.avatar-choice.locked:hover .avatar-artbox,.collection-page .gallery-choice.avatar-choice.red-focus .avatar-artbox{filter:drop-shadow(0 0 12px #e7353590)}
 .collection-page .gallery-choice.avatar-choice img,.collection-page .gallery-choice.avatar-choice:hover img,.collection-page .gallery-choice.avatar-choice:focus-visible img,.collection-page .avatar-tile.locked img{filter:none}
 .collection-page #avatar-tooltips{width:360px;max-width:calc(100vw - 32px);font-size:14px}
 .collection-page .avatar-tip{font-size:14px;line-height:1.45;padding:12px 14px;margin-bottom:8px}
@@ -100,7 +99,7 @@ body.collection-page:has(#collection-content.decks-hidden){--collection-open-dec
 .collection-page #collection-count,.collection-page .pills button,.collection-page #avatar-mode,.collection-page #reset,.collection-page #deselect,.collection-page #show-all,.collection-page #page-count,.collection-page .collection-header h1,.collection-page .gallery-head h2,.collection-page #save-deck,.collection-page #deck-avatar span,.collection-page .deck-slot.free .slot-label{text-transform:uppercase}
 
 @media(max-width:1250px){
-  body.collection-page{--collection-filter-width:155px;--collection-deck-width:max(320px,calc(100vw / 3))}
+  body.collection-page{--collection-filter-width:155px;--collection-deck-width:max(320px,calc(100vw / 4))}
   .collection-page .collection-filters{padding:12px 8px}
   .collection-page .cost-filter{flex-wrap:wrap}
   .collection-page #main-area{padding:18px 14px 30px}
@@ -117,3 +116,42 @@ body.collection-page:has(#collection-content.decks-hidden){--collection-open-dec
   .collection-page #card-layer{padding:20px 8px}
   .collection-page .detail-infos{max-height:500px}
 }
+
+/* P4C replaces P4B's five-pixel yellow border and one-third sidebar. */
+.collection-page{--avatar-muted-grayscale:20%}
+.collection-page .avatar-artbox{position:relative;overflow:visible;isolation:isolate}
+.collection-page .avatar-artbox.owned-art>img{position:relative;z-index:1;border-radius:8px;filter:grayscale(var(--avatar-muted-grayscale))}
+.collection-page :is(.avatar-choice,.avatar-tile).selected .owned-art>img{filter:none}
+.collection-page .owned-art::before{content:'';position:absolute;inset:-60px -70px;z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,#c8a84bd9 0%,#c8a84b9e 40%,#c8a84b40 62%,#c8a84b00 76%);filter:blur(24px);opacity:0}
+.collection-page :is(.avatar-choice,.avatar-tile).selected .owned-art::before{opacity:1}
+.collection-page .avatar-artbox.locked-art{border-color:transparent;background:transparent;box-shadow:none}
+.collection-page .avatar-artbox.locked-art>img{position:absolute;max-width:none!important;width:var(--silhouette-width);height:var(--silhouette-height);left:var(--silhouette-left);top:var(--silhouette-top);border-radius:0;filter:none!important;pointer-events:none}
+.collection-page :is(.avatar-tile,.avatar-choice){overflow:visible;outline:none!important;background:transparent!important;border:0!important;box-shadow:none!important;isolation:isolate}
+.collection-page :is(.avatar-tile,.avatar-choice)::before,.collection-page :is(.avatar-tile,.avatar-choice)::after{content:none}
+.collection-page :is(.avatar-tile,.avatar-choice):focus-visible .avatar-name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.collection-page :is(.avatar-tile,.avatar-choice).locked.info-pinned .avatar-name{color:#A13A3C}
+.collection-page .avatar-name{position:relative;z-index:2}
+.collection-page #gallery-grid,.collection-page #cards-grid.avatar-results{overflow:visible}
+.collection-page #gallery{position:fixed;left:var(--collection-filter-width);right:var(--collection-open-deck-width);top:65px;bottom:0;width:auto;overflow-x:hidden}
+.collection-page #main-area{overflow-x:hidden}
+.collection-page .gallery-choice.back-choice>img{border-radius:16px}
+.collection-page .gallery-choice.back-choice{box-shadow:none!important;outline:none!important;background:transparent!important}
+.collection-page .gallery-choice.back-choice>img{border:1px solid transparent}
+.collection-page .gallery-choice.back-choice.locked>img{border-color:#d3383860}
+.collection-page .gallery-choice.back-choice.locked::after{content:none}
+.collection-page .gallery-choice.back-choice:focus-visible>img{outline:2px solid #ffe5a0;outline-offset:3px}
+.collection-page #deck-controls{overflow:visible}
+.collection-page #deck-controls>button{overflow:visible;min-width:0}
+.collection-page #deck-controls>button:is(:hover,:focus-visible){background:transparent;box-shadow:none;outline:none}
+.collection-page #deck-controls>button:focus-visible img{outline:2px solid #ffe5a0;outline-offset:3px}
+.collection-page #deck-back [data-deck-caption]{overflow-wrap:anywhere;max-width:100%;text-transform:none}
+.collection-page #deck-avatar .deck-avatar-art{display:block;box-sizing:border-box;width:89px;height:89px;border:2px solid #B09442;border-radius:50%;flex:0 0 auto;line-height:0}
+.collection-page #deck-avatar .deck-avatar-art>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:50%;filter:none}
+.collection-page #deck-avatar:is(:hover,:focus-visible) .deck-avatar-art{box-shadow:10px 10px 200px 10px #C8A84B}
+.collection-page #deck-avatar .avatar-label{font-size:11px}
+.collection-page .deck-slot img.avatar{box-sizing:border-box;border:2px solid #B09442;object-fit:contain;object-position:center}
+.collection-page :is(#close-gallery,#close-edit,.detail-close).image-close{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;outline:none}
+.collection-page .image-close>img{display:block;width:28px;height:28px;object-fit:contain;filter:none}
+.collection-page .image-close:focus-visible>img{outline:2px solid #ffe5a0;outline-offset:3px;border-radius:50%}
+.collection-page .detail-close.image-close{top:-20px;right:-20px}
+@media(max-width:1250px){.collection-page #deck-avatar .deck-avatar-art{width:76px;height:76px}}

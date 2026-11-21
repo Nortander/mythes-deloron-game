@@ -1,7 +1,10 @@
 import {esc,highlightCardNumbers} from './collection-renderer.js';
+import {avatarMedia} from './collection-media.js';
 
 export function avatarTileImage(card,have){
-  return `<span class="avatar-artbox ${have?'owned-art':'locked-art'}"><img src="${esc(have?card.img:`../assets/avatars-silhouettes/${card.id}-SILHOUETTE.png`)}" alt="${esc(card.name)}" draggable="false"></span><span class="avatar-name">${esc(card.name)}</span>`;
+  let style='';
+  if(!have){const m=avatarMedia[card.id],[x,y,w,h]=m.silhouetteView,[sw,sh]=m.sourceSize,innerW=124,innerH=128*16/9-4,scale=Math.min(innerW/w,innerH/h);style=` style="--silhouette-width:${sw*scale}px;--silhouette-height:${sh*scale}px;--silhouette-left:${(innerW-w*scale)/2-x*scale}px;--silhouette-top:${(innerH-h*scale)/2-y*scale}px"`;}
+  return `<span${style} class="avatar-artbox ${have?'owned-art':'locked-art'}"><img src="${esc(have?card.img:`../assets/avatars-silhouettes/${card.id}-SILHOUETTE.png`)}" alt="${esc(card.name)}" draggable="false"></span><span class="avatar-name">${esc(card.name)}</span>`;
 }
 
 export function avatarTooltipHtml(card,entry,have){

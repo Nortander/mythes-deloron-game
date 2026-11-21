@@ -60,6 +60,21 @@ const toleratedTrackedLegacyAssets = [
 
 // Exact product interface paths; legacy asset immutability remains enforced.
 const publishableInterfaceAssets = [
+  "assets/avatars-portraits/AVP000001.png",
+  "assets/avatars-portraits/AVP000002.png",
+  "assets/avatars-portraits/AVP000003.png",
+  "assets/avatars-portraits/AVP000004.png",
+  "assets/avatars-portraits/AVP000005.png",
+  "assets/avatars-portraits/AVP000006.png",
+  "assets/avatars-portraits/AVP000007.png",
+  "assets/avatars-portraits/AVP000008.png",
+  "assets/avatars-portraits/AVP000009.png",
+  "assets/avatars-portraits/AVP000010.png",
+  "assets/avatars-portraits/AVP000011.png",
+  "assets/avatars-portraits/AVP000012.png",
+  "assets/avatars-portraits/AVP000013.png",
+  "assets/avatars-portraits/AVP000014.png",
+  "assets/icones/Bouton de fermeture (vecteur).svg",
   "assets/avatars-collection/AV000001.png",
   "assets/avatars-collection/AV000002.png",
   "assets/avatars-collection/AV000003.png",
