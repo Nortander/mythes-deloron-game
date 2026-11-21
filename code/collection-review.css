@@ -1,0 +1,119 @@
+/* P4B: Collection presentation only; quantities, validation and shared scrolling stay unchanged. */
+body.collection-page{
+  --collection-filter-width:205px;
+  --collection-deck-width:calc(100vw / 3);
+  --collection-open-deck-width:var(--collection-deck-width);
+}
+body.collection-page:has(#collection-content.decks-hidden){--collection-open-deck-width:0px}
+.collection-page #collection-content{grid-template-columns:var(--collection-filter-width) minmax(0,1fr) var(--collection-deck-width)}
+.collection-page #collection-content.decks-hidden{grid-template-columns:var(--collection-filter-width) minmax(0,1fr)}
+.collection-page #deck-panel{min-width:0;width:100%}
+.collection-page #main-area:has(#gallery:not([hidden])){overflow:clip}
+.collection-page #card-layer,.collection-page #message-dialog{left:var(--collection-filter-width);right:var(--collection-open-deck-width)}
+.collection-page #message-dialog{width:min(650px,calc(100vw - var(--collection-filter-width) - var(--collection-open-deck-width) - 32px))}
+
+.collection-page #cards-grid:not(.avatar-results){grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:28px 14px}
+.collection-page .ccard-frame{width:148px;height:262px}
+.collection-page .ccard-inner{grid-template-rows:minmax(0,52%) 24px minmax(0,1fr) max-content}
+.collection-page .ccard-res{width:18px;height:18px;flex:0 0 18px}
+.collection-page .ccard-res img{width:100%;height:100%;inset:0;object-fit:contain}
+.collection-page .ccard-res span{position:absolute;inset:0;display:grid;place-items:center;font-size:9px;line-height:1;font-family:Georgia,serif}
+.collection-page .ccard-res-sep{font-family:Georgia,serif;font-size:8px;opacity:1;line-height:1.2}
+.collection-page .ccard-resource-footer{height:auto;min-height:30px;overflow:visible;max-height:none;padding:5px 4px}
+.collection-page .ccard-resource-row{height:auto;min-height:18px;max-height:none;overflow:visible;gap:5px 4px}
+
+.collection-page #card-layer{padding:24px 18px;align-items:flex-start;overflow:auto}
+.collection-page #card-detail{width:max-content;max-width:100%;max-height:none;display:flex;align-items:flex-start;justify-content:center;flex-wrap:wrap;gap:20px;padding:16px 12px 24px;margin:auto}
+.collection-page .detail-card{position:relative;flex:0 0 320px;max-width:100%}
+.collection-page .detail-close{top:-14px;right:-12px;width:30px;height:30px;padding:0!important;display:grid;place-items:center;z-index:30;background:#c8a84b;color:#140e04;border:1px solid #f6dea0}
+.collection-page .detail-infos{width:300px;max-width:100%;flex:0 1 300px;max-height:min(700px,calc(100dvh - 150px));font-size:14px;line-height:1.45}
+.collection-page .detail-infos>div{padding:12px 13px}
+.collection-page .detail-infos h3,.collection-page .detail-infos .modal-kw-name,.collection-page .detail-infos .modal-cond-title{font-size:12px;line-height:1.3}
+.collection-page .large-card .ccard-frame{width:320px;height:min(700px,calc(100dvh - 180px));min-height:560px}
+.collection-page .large-card .ccard-inner{grid-template-rows:minmax(0,45%) 40px minmax(0,1fr) max-content}
+.collection-page .large-card .ccard-desc-z{padding:12px}
+.collection-page .large-card .ccard-desc-inner{font-size:14px;line-height:1.35;padding:9px;min-height:0;overflow:auto}
+.collection-page .large-card .ccard-desc-inner p{font-family:Georgia,serif;font-size:14px;line-height:1.35;font-weight:normal}
+.collection-page .large-card .ccard-art{image-rendering:auto;object-fit:cover;object-position:top;filter:none;opacity:1}
+.collection-page .large-card .ccard-name{font-family:Georgia,serif;font-size:15px}
+.collection-page .large-card .ccard-faction-ico{width:36px;height:36px;object-fit:contain}
+.collection-page .large-card .ccard-res{width:26px;height:26px;flex-basis:26px}
+.collection-page .large-card .ccard-res img{width:100%;height:100%}
+.collection-page .large-card .ccard-res span{font-size:13px}
+.collection-page .large-card .ccard-res-sep{font-size:12px}
+.collection-page .large-card .ccard-resource-footer{min-height:44px;padding:8px;overflow:visible}
+.collection-page .large-card .ccard-resource-row{min-height:26px;gap:7px}
+.collection-page .large-card .ccard-stat-b{width:38px;height:38px}
+.collection-page .large-card .ccard-stat-b img{width:100%;height:100%;object-fit:contain}
+.collection-page .large-card>.ccard-type{font-size:12px;margin-top:8px}
+
+/* Linked cards use their real DOM layout at native miniature size: no scaled clipping box. */
+.collection-page .detail-related{width:164px;flex:0 0 164px;align-items:center;max-height:min(720px,calc(100dvh - 140px));gap:14px;padding:4px 8px 10px;overflow:auto}
+.collection-page .detail-related>small{font-size:11px;flex-shrink:0}
+.collection-page .detail-related button{width:148px;height:auto;min-height:280px;flex-shrink:0;overflow:visible;padding:0}
+.collection-page .detail-related button .ccard{width:148px;height:auto;transform:none;transform-origin:center;pointer-events:none}
+.collection-page .detail-related .ccard-frame{width:148px;height:262px}
+.collection-page .detail-related .ccard img{width:100%;height:100%;object-fit:contain;margin:0;border-radius:0}
+.collection-page .detail-related .ccard .ccard-art{object-fit:cover;object-position:top}
+.collection-page .detail-related .ccard .ccard-faction-ico{width:26px;height:26px}
+.collection-page .detail-related .ccard .ccard-res img{width:100%;height:100%}
+.collection-page .detail-related .ccard-type{font-size:10px}
+
+.collection-page .deck-heading h2{font-size:14px}
+.collection-page #deck-name{font-size:17px;min-height:40px}
+.collection-page #deck-controls{gap:24px}
+.collection-page #deck-controls>button{font-size:13px}
+.collection-page #deck-stats .stat-cell{font-size:12px;padding:8px 3px}
+.collection-page #deck-stats b{font-size:22px}
+.collection-page .deck-help{font-size:11px;line-height:1.4}
+.collection-page .deck-row{grid-template-columns:minmax(0,1fr) 160px 52px;gap:8px;padding:5px 8px;min-height:34px;font-size:13px;line-height:1.3}
+.collection-page .deck-row .row-name{min-width:0;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.collection-page .deck-row .row-type{min-width:0;white-space:nowrap;font-size:11px;line-height:1.25}
+.collection-page .deck-row input{width:46px;min-height:25px;font-size:14px;padding:3px}
+.collection-page #save-deck{font-size:14px;min-height:40px}
+.collection-page #editor>:not(#deck-list){flex-shrink:0}
+/* Reserve space for the controls and a 100px list; the panel can scroll at short heights. */
+.collection-page #editor{min-height:620px}
+.collection-page #deck-status{flex:0 0 auto;max-height:min(120px,18dvh);overflow:auto;scrollbar-width:thin;scrollbar-color:#c8a84b #17111d}
+.collection-page .settings-scrollbar:is([aria-controls="card-layer"],[aria-controls="detail-infos"],[aria-controls="detail-related"],[aria-controls="detail-description"]){z-index:13}
+.collection-page .settings-scrollbar[aria-controls="avatar-tooltips"]{z-index:41}
+
+/* One fixed outer box, including the five-pixel acquired border, in both avatar views. */
+.collection-page #cards-grid.avatar-results,.collection-page #gallery-grid.avatar-gallery{grid-template-columns:repeat(var(--avatar-columns,7),minmax(0,1fr));gap:28px 16px;align-items:start}
+.collection-page .avatar-tile,.collection-page .gallery-choice.avatar-choice{width:100%;min-width:0;padding:0!important;gap:12px;align-items:center;justify-content:flex-start;filter:none}
+.collection-page .avatar-artbox{display:block;box-sizing:border-box;width:128px;height:calc(128px * 16 / 9);flex:0 0 auto;border:5px solid transparent;border-radius:10px;overflow:hidden}
+.collection-page .avatar-artbox.owned-art{border-color:#ffda4a}
+.collection-page .avatar-artbox img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;filter:none;border:0;border-radius:0}
+.collection-page .avatar-artbox.locked-art img{object-fit:contain;filter:none}
+.collection-page .avatar-name{display:block;min-height:34px;width:100%;font-size:11px;line-height:1.4;text-align:center;text-transform:uppercase;overflow-wrap:anywhere}
+.collection-page .gallery-choice.avatar-choice:hover .avatar-artbox,.collection-page .avatar-tile:hover .avatar-artbox,.collection-page .gallery-choice.avatar-choice.selected .avatar-artbox{filter:drop-shadow(0 0 12px #d2ad4e90)}
+.collection-page .gallery-choice.avatar-choice.locked:hover .avatar-artbox,.collection-page .gallery-choice.avatar-choice.red-focus .avatar-artbox{filter:drop-shadow(0 0 12px #e7353590)}
+.collection-page .gallery-choice.avatar-choice img,.collection-page .gallery-choice.avatar-choice:hover img,.collection-page .gallery-choice.avatar-choice:focus-visible img,.collection-page .avatar-tile.locked img{filter:none}
+.collection-page #avatar-tooltips{width:360px;max-width:calc(100vw - 32px);font-size:14px}
+.collection-page .avatar-tip{font-size:14px;line-height:1.45;padding:12px 14px;margin-bottom:8px}
+.collection-page .avatar-tip h3{font-size:12px;margin-bottom:8px}
+.collection-page .avatar-tip p+p{margin-top:10px}
+.collection-page .avatar-story .avatar-official,.collection-page .locked-tips .avatar-story p{font-style:italic}
+.collection-page .editorial-note{font-size:12px;color:#b7aa88;border-top:1px dashed #806c42;padding-top:8px;margin-top:10px}
+.collection-page .locked-tips .editorial-note{color:#fff}
+
+.collection-page #collection-count,.collection-page .pills button,.collection-page #avatar-mode,.collection-page #reset,.collection-page #deselect,.collection-page #show-all,.collection-page #page-count,.collection-page .collection-header h1,.collection-page .gallery-head h2,.collection-page #save-deck,.collection-page #deck-avatar span,.collection-page .deck-slot.free .slot-label{text-transform:uppercase}
+
+@media(max-width:1250px){
+  body.collection-page{--collection-filter-width:155px;--collection-deck-width:max(320px,calc(100vw / 3))}
+  .collection-page .collection-filters{padding:12px 8px}
+  .collection-page .cost-filter{flex-wrap:wrap}
+  .collection-page #main-area{padding:18px 14px 30px}
+  .collection-page .deck-row{grid-template-columns:minmax(0,1fr) 52px;gap:4px 8px}
+  .collection-page .deck-row .row-name{grid-column:1/-1}
+  .collection-page .deck-row .row-type{grid-column:1;text-align:left}
+  .collection-page #deck-controls{min-height:120px;gap:12px}
+  .collection-page #editor{min-height:600px}
+  .collection-page #deck-back img{height:98px;width:64px}
+  .collection-page #deck-avatar img{width:72px;height:72px}
+  .collection-page #deck-controls>button{font-size:11px}
+  .collection-page #deck-stats .stat-cell{font-size:10px}
+  .collection-page #deck-stats b{font-size:18px}
+  .collection-page #card-layer{padding:20px 8px}
+  .collection-page .detail-infos{max-height:500px}
+}

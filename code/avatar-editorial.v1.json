@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "source": {
+    "file": "Sélection d'avatar et infos - Maquettes de Daddy.pdf",
+    "date": "2026-11-21",
+    "sha256": "2cb5e7e8b76fbdfb6932c9559bea7cb4d984e22424bfc191d557bd22de1e6267"
+  },
+  "avatars": {
+    "AV000001": {
+      "sourcePage": 1,
+      "name": "Rohen Tahir",
+      "ability": [
+        "Pendant toute la partie, vos serviteurs humains coûtent 1 unité de ressource en moins."
+      ],
+      "strategy": [
+        "Composez un deck porté par des serviteurs et des sorts favorisant les humains."
+      ],
+      "story": [
+        "Autrefois connu comme « Le Sombre », Rohen Tahir est l’un des rares Mages du Cercle à avoir survécu à la Guerre de la Convocation.",
+        "Avec l’aide du dieu en exil Éréon, Rohen s’efforce depuis de réparer ses torts - en commençant par relier les fragments du monde brisé par de nombreux portails, puis en fondant l’« Ordre de l’Aube »."
+      ]
+    },
+    "AV000002": {
+      "sourcePage": 2,
+      "name": "Le Sombre",
+      "ability": [
+        "Pendant toute la partie, si vous avez à la fois des serviteurs humains et des orcs dans votre deck, confère +2 de score d’attaque à vos humains et +2 points de vie aux orcs. Cet effet s’interrompt s’il ne vous reste plus que l’une des deux factions dans votre deck."
+      ],
+      "strategy": [
+        "Composez un deck à bas coût, mélangeant des serviteurs et des sorts orcs et humains."
+      ],
+      "story": [
+        "« Le Sombre » est un grand manipulateur, capable de retourner des frères les uns contre les autres. Aveuglé par sa soif de pouvoir, tout espoir n’est néanmoins pas perdu pour lui."
+      ]
+    },
+    "AV000003": {
+      "sourcePage": 3,
+      "name": "Undergast",
+      "ability": [
+        "Pendant toute la partie, vos sorts coûtent 1 unité de ressource en moins."
+      ],
+      "strategy": [
+        "Tirez parti de sorts destructeurs et d’invocation de troupes à bas coût grâce à la magie d’Undergast !"
+      ],
+      "story": [
+        "Undergast est avant tout un académicien. Avant de rejoindre le Cercle, il dirigeait lui-même un ordre de magiciens-chercheurs reconnu.",
+        "Son esprit et sa façon de raisonner surprennent souvent... tout comme sa faculté à manier les magies noire et blanche en parfait équilibre."
+      ]
+    },
+    "AV000004": {
+      "sourcePage": 4,
+      "name": "Shâr des Îles",
+      "ability": [
+        "Pendant toute la partie, vos sorts infligeant des dommages causent 2 points de dégâts supplémentaires."
+      ],
+      "strategy": [
+        "Créez un deck agressif, rempli de serviteurs à bas coût, capables de générer des sorts destructeurs à la chaîne."
+      ],
+      "story": [
+        "Mage extraordinaire mais mal aimé chez lui, entre conflits familiaux et crainte de sa puissance anormale, Shâr fut ostracisé par son peuple insulaire, quoique pas avant d’avoir lâché sur lui des centaines de gorgones en furie et déchaîné les éléments. Ceux qui le font fâcher ont curieusement tendance à se changer en pierre."
+      ]
+    },
+    "AV000005": {
+      "sourcePage": 5,
+      "name": "Yria de la lumière",
+      "ability": [
+        "Pendant toute la partie, vos serviteurs elfes des bois coûtent 1 unité de ressource en moins."
+      ],
+      "strategy": [
+        "Composez un deck d’elfes des bois et d’elfes de glace, axé sur le contrôle, les soins de masse et une production abondante."
+      ],
+      "story": [
+        "Peu avant les Guerres de la Pureté, Yria fit quelques rencontres malheureuses et faillit être exécutée pour son usage de la magie, à une époque où la religion dominante jugeait les envoûteurs en tous genres « impurs ».",
+        "Il en résulta une chose étonnante : pour la première fois de l’Histoire, Yria employa la lumière afin d’ôter la vie, plutôt que de la rendre."
+      ]
+    },
+    "AV000006": {
+      "sourcePage": 6,
+      "name": "Gor le Changeforme",
+      "ability": [
+        "Pendant toute la partie, vos serviteurs orcs et bêtes coûtent 1 unité de ressource en moins."
+      ],
+      "strategy": [
+        "Construisez votre stratégie autour de serviteurs à bas coût et un minimum de sorts : alternez entre gobelins, orcs et bêtes pour attaquer rapidement, sans laisser de répit à votre adversaire."
+      ],
+      "story": [
+        "Rusé comme un renard et fort comme un ours, Gor est le plus grand chaman que les orcs aient jamais connu. Et aussi, l’un des plus inhabituels.",
+        "Très pragmatique, Gor n’a pas hésité à nouer de nombreuses amitiés et alliances contraires à la tradition, jusque chez les peuples de la lumière."
+      ]
+    },
+    "AV000007": {
+      "sourcePage": 7,
+      "name": "Uram le Rouge",
+      "ability": [
+        "Pendant toute la partie, vos serviteurs acquièrent la capacité spéciale Vengeance : quand ce serviteur est envoyé au cimetière, inflige 2 points de dégâts à un serviteur adverse aléatoire."
+      ],
+      "strategy": [
+        "Harcelez votre adversaire avec des serviteurs à bas coût, notamment gobelins : le passif d’Uram permet de nettoyer rapidement le terrain.",
+        "Achevez votre adversaire en déployant de puissants démons."
+      ],
+      "story": [
+        "Uram le Rouge est réputé pour son tempérament de feu et pour son penchant pour les magies interdites. Les seigneurs-démons qu’il a asservis et leurs légions ont fait vivre un véritable cauchemar aux armées de ses rivaux. Certains disent que les terres calcinées, situées au pied de la Muraille divine, brûleront encore 1 000 ans."
+      ]
+    },
+    "AV000008": {
+      "sourcePage": 8,
+      "name": "Hokhan Ashir",
+      "ability": [
+        "Vous commencez la partie avec 5 Échos en réserve. Pendant toute la partie, vos serviteurs morts-vivants qui devraient être envoyés au cimetière retournent dans votre deck. Après quoi, le deck est remélangé."
+      ],
+      "strategy": [
+        "Utilisez les cimetières de chaque joueur pour renforcer rapidement vos armées de morts-vivants et attirez des créatures toujours plus puissantes depuis l’au-delà.",
+        "Portez le coup final en invoquant les redoutables Lames."
+      ],
+      "story": [
+        "Jadis membre éminent de l’Ordre des mages Zerbites, Hokhan trahit et assassina les siens pour mettre la main sur leurs plus puissants artefacts.",
+        "Ayant fusionné avec le masque doré de Bélial, demi-dieu de la mort, Hokhan Ashir est par la suite devenu pratiquement immortel et le plus grand nécromancien que le monde ait jamais vu."
+      ]
+    },
+    "AV000009": {
+      "sourcePage": 9,
+      "name": "Raith le Noir",
+      "ability": [
+        "Pendant toute la partie, vos serviteurs elfes noirs coûtent 1 unité de ressource en moins."
+      ],
+      "strategy": [
+        "Déchaînez la toute puissance des guerriers-magiciens elfes noirs. Gagnez du temps en début de partie en remplissant le plateau de nécromanciens et de serviteurs invoqués, afin de rassembler les ressources dont vous aurez besoin pour vos serviteurs plus puissants."
+      ],
+      "story": [
+        "Haut-prêtre de Nor, dieu renégat de la nuit et des mystères, Raith maîtrise la magie noire comme personne.",
+        "Implacable, discipliné et froid, à l’image de son dieu, Raith fait partie de la caste dirigeante des elfes noirs et entend bien préserver les traditions des norcaines, quel qu’en soit le prix."
+      ]
+    },
+    "AV000010": {
+      "sourcePage": 10,
+      "name": "Ianna la Chanteuse",
+      "ability": [
+        "Pendant toute la partie, chaque tour, vous pouvez envoyer une carte de votre main au cimetière pour renvoyer un serviteur adverse dans le deck de son propriétaire."
+      ],
+      "strategy": [
+        "Contrecarrez les plans de votre adversaire grâce au passif d’Ianna : retardez l’arrivée des ennemis les plus puissants au prix de petits sacrifices et profitez-en pour grignoter du terrain."
+      ],
+      "story": [
+        "Ianna la chanteuse est une « Rêveuse », nom donné à des individus très particuliers, dotés d’une perception hors du commun.",
+        "Bien plus que des télépathes ou des illusionnistes, ces mages peuvent lire l’avenir, matérialiser des pensées et bien plus encore. Pour cette raison, Ianna et ses semblables deviennent souvent des assassins aux services très prisés."
+      ]
+    },
+    "AV000011": {
+      "sourcePage": 11,
+      "name": "Main d’argent, maître des miroirs",
+      "ability": [
+        "Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d’envoyer une carte de votre main au cimetière pour annuler l’attaque."
+      ],
+      "strategy": [
+        "Avatar très polyvalent, Main d’argent déploie son plein potentiel dans les stratégies défensives.",
+        "Utilisez son passif pour gagner du temps et invoquer les coûteux serviteurs de fin de partie sans trop de risques."
+      ],
+      "story": [
+        "Mentaliste et maître-illusionniste, le « Maître des miroirs » est un individu aussi mystérieux qu’insaisissable.",
+        "Si lui sait tout de vous avant même de vous rencontrer, vous n’arracherez jamais plus qu’un sourire enjôleur."
+      ]
+    },
+    "AV000012": {
+      "sourcePage": 12,
+      "name": "Zahaar le serpent",
+      "ability": [
+        "Pendant toute la partie, les états négatifs que vous infligez aux serviteurs adverses durent 1 tour de plus que la normale."
+      ],
+      "strategy": [
+        "Affaiblissez les serviteurs adverses en déployant maladies, poisons et malédictions pour triompher sans mal.",
+        "Mélangez dans votre deck elfes noirs, bêtes et magiciens offensifs à bas coût."
+      ],
+      "story": [
+        "Vil, cruel, Zahaar le serpent est un membre de l’élite norcaine ; un ensorceleur aussi craint que respecté par les siens pour sa grande maîtrise de la magie noire.",
+        "Spécialisé dans la torture physique et psychique, Zahaar a engendré bon nombre de pestes et fléaux en tous genres."
+      ],
+      "mechanicStatus": "À implémenter — pas réalisé dans P4B"
+    },
+    "AV000013": {
+      "sourcePage": 14,
+      "name": "Isgrimm le Forgeron",
+      "ability": [
+        "Pendant toute la partie, vos serviteurs nains coûtent 1 unité de ressource en moins."
+      ],
+      "strategy": [
+        "Fortifiez votre deck avec les robustes serviteurs nains, guerriers naturels qui peuvent être améliorés en cours de jeu.",
+        "En fin de partie, achevez l’adversaire en déchaînant gratuitement les terribles Guerriers de la Rune. À l’infini."
+      ],
+      "story": [
+        "Fasciné par les Hyberniens et les prouesses magiques d’antan, Isgrimm a redécouvert et peaufiné le secret de la rune permettant de lier l’âme de combattants exceptionnels à des pierres de puissance.",
+        "Immortels, ces êtres sont liés à la volonté de quiconque possède leur pierre runique, invoquent et commandent les armées du Cercle."
+      ]
+    },
+    "AV000014": {
+      "sourcePage": 13,
+      "name": "Le Joueur de flûte",
+      "ability": [
+        "Pendant toute la partie, les serviteurs adverses coûtent 1 unité de ressource en plus."
+      ],
+      "strategy": [
+        "Perturbez les plans de votre adversaire en retardant le déploiement de ses serviteurs. Profitez-en pour préparer le terrain à votre avantage !"
+      ],
+      "story": [
+        "Homme mystérieux, le Joueur de flûte possède un esprit aussi affûté que puissant.",
+        "Capable de briser la psychée d’autrui d’une seule pensée, il est cependant généralement paisible, arpentant le monde déguisé en musicien itinérant."
+      ]
+    }
+  }
+}
