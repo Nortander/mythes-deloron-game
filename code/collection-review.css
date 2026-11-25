@@ -155,3 +155,24 @@ body.collection-page:has(#collection-content.decks-hidden){--collection-open-dec
 .collection-page .image-close:focus-visible>img{outline:2px solid #ffe5a0;outline-offset:3px;border-radius:50%}
 .collection-page .detail-close.image-close{top:-20px;right:-20px}
 @media(max-width:1250px){.collection-page #deck-avatar .deck-avatar-art{width:76px;height:76px}}
+
+/* P4D: ordinary cards keep the 148:262 reference format, independently of viewport height. */
+.collection-page .large-card .ccard-frame{height:auto;min-height:0;aspect-ratio:74/131;align-self:start;border-radius:18px}
+.collection-page .large-card .ccard-inner{border-radius:18px;grid-template-rows:minmax(0,52%) 40px minmax(0,1fr) max-content}
+.collection-page .large-card .ccard-border{border-radius:18px}
+.collection-page .large-card .ccard-liseré{inset:5px;border-radius:13px}
+.collection-page .ccard-type-badge span{font-size:8px;line-height:1.2;letter-spacing:.04em;text-transform:uppercase;color:#f0dfa0;background:#0e0618ed;padding:2px 5px;white-space:nowrap}
+.collection-page .large-card .ccard-type-badge{top:8px}
+.collection-page .large-card .ccard-type-badge span{font-size:13px;letter-spacing:.045em;padding:3px 9px}
+.collection-page :is(.avatar-tile,.avatar-choice).locked.info-pinned .locked-art>img{filter:url("#collection-locked-red")!important}
+/* A visual adjustment of the round portrait only; P4C's broad selection lights stay unchanged. */
+.collection-page #deck-avatar:is(:hover,:focus-visible) .deck-avatar-art{box-shadow:0 0 60px 8px #c8a84be6}
+.collection-page #deck-controls{grid-template-columns:1fr 1fr;grid-template-rows:minmax(126px,max-content) auto auto;column-gap:24px;row-gap:7px;align-items:stretch}
+.collection-page #deck-controls>button{display:grid;grid-template-rows:subgrid;grid-row:1/span 3;justify-items:center;align-items:center;row-gap:7px;min-height:0}
+.collection-page #deck-back{grid-column:1}
+.collection-page #deck-avatar{grid-column:2}
+.collection-page #deck-back>img,.collection-page #deck-avatar>.deck-avatar-art{grid-row:1}
+.collection-page #deck-avatar>.avatar-label{grid-row:2;font-size:inherit}
+.collection-page #deck-back>[data-deck-caption],.collection-page #deck-avatar>span:last-child{grid-row:3;align-self:end;max-width:100%;overflow-wrap:anywhere}
+.collection-page #deck-back>[data-deck-caption],.collection-page #deck-name,.collection-page .deck-slot .slot-label{text-transform:uppercase}
+@media(max-width:1250px){.collection-page #deck-controls{grid-template-rows:minmax(98px,max-content) auto auto;column-gap:12px}}

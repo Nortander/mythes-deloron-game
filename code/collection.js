@@ -4,7 +4,7 @@ import {startupDestination} from './profile-navigation.js';
 import {settingsView} from './settings-model.js';
 import {newDeck,deckSnapshot,deckDirty,normalizeDeckName,cardLimit,validateDeck,createDecksService} from './decks-model.js';
 import {cardHtml,detailInfos,esc} from './collection-renderer.js';
-import {avatarTileImage,avatarTooltipHtml,updateAvatarColumns,placeAvatarTooltip} from './collection-presentation.js';
+import {avatarTileImage,avatarTooltipHtml,updateAvatarColumns,placeAvatarTooltip,installLockedHaloFilter,enableAvatarClicksThroughTips} from './collection-presentation.js';
 import {avatarMedia,closeControlMarkup} from './collection-media.js';
 import {cursorValue} from './interface-cursor.js';
 import {enhanceScrollbars} from './scrollbars.js';
@@ -106,7 +106,7 @@ function openCard(id,preview=false){
   }
   $('card-layer').classList.toggle('preview',preview);$('card-layer').hidden=false;if(!preview)root.querySelector('.detail-close').focus();
 }
-function syncAvatarStates(){document.querySelectorAll('.avatar-tile,.avatar-choice').forEach(node=>{const id=node.dataset.id||node.dataset.avatarId,have=profile.avatars.includes(id);node.classList.toggle('info-pinned',pinned===id);node.classList.toggle('red-focus',pinned===id&&!have);if(node.classList.contains('avatar-tile'))node.classList.toggle('selected',pinned===id&&have);});}
+function syncAvatarStates(){document.querySelectorAll('.avatar-tile,.avatar-choice').forEach(node=>{const id=node.dataset.id||node.dataset.avatarId,have=profile.avatars.includes(id),active=gallery==='avatars'?node.classList.contains('avatar-choice'):!gallery&&node.classList.contains('avatar-tile'),selected=active&&pinned===id;node.classList.toggle('info-pinned',selected);node.classList.toggle('red-focus',selected&&!have);if(node.classList.contains('avatar-tile'))node.classList.toggle('selected',selected&&have);});}
 function hideTips(){pinned=null;syncAvatarStates();$('avatar-tooltips').hidden=true;$('avatar-tooltips').replaceChildren();document.querySelectorAll('.red-focus').forEach(x=>x.classList.remove('red-focus'));}
 function tooltip(c,target,{pin=false}={}){
   if(pinned&&pinned!==c.id&&!pin)return;
@@ -131,6 +131,11 @@ function renderGallery(){const items=gallery==='backs'?catalogue.backs:catalogue
   }}
 
 function wire(){
+  installLockedHaloFilter();
+  enableAvatarClicksThroughTips($('avatar-tooltips'),stack=>{
+    const root=gallery==='avatars'?$('gallery-grid'):!gallery&&filter.avatars?$('cards-grid'):null;if(!root)return null;
+    for(const node of stack){const tile=node.closest('.avatar-choice,.avatar-tile');if(!tile||!root.contains(tile))continue;const id=tile.dataset.id||tile.dataset.avatarId;if(byId.get(id)?.type==='Avatar')return tile;}return null;
+  });
   for(const id of ['close-gallery','close-edit']){$(id).classList.add('image-close');$(id).innerHTML=closeControlMarkup;}
   $('card-layer').addEventListener('click',event=>{
     if(event.button!==0||$('card-layer').hidden||$('card-layer').classList.contains('preview'))return;

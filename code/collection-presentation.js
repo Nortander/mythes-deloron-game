@@ -31,7 +31,11 @@ export function placeAvatarTooltip(portal,target,main){
   portal.style.width=width+'px';portal.style.maxHeight=(bottomBound-topBound)+'px';
   const height=Math.min(portal.scrollHeight,bottomBound-topBound);
   let x,y;
-  if(right-r.right>=width+gap){x=r.right+gap;y=Math.max(topBound,Math.min(bottomBound-height,r.top));}
+  const tiles=[...target.closest('#gallery-grid,#cards-grid').querySelectorAll('.avatar-artbox')].map(n=>n.getBoundingClientRect());
+  const lastRight=Math.max(...tiles.map(b=>b.right)),firstLeft=Math.min(...tiles.map(b=>b.left));
+  if(right-lastRight>=width+gap){x=lastRight+gap;y=Math.max(topBound,Math.min(bottomBound-height,r.top));}
+  else if(firstLeft-left>=width+gap){x=firstLeft-width-gap;y=Math.max(topBound,Math.min(bottomBound-height,r.top));}
+  else if(right-r.right>=width+gap){x=r.right+gap;y=Math.max(topBound,Math.min(bottomBound-height,r.top));}
   else if(r.left-left>=width+gap){x=r.left-gap-width;y=Math.max(topBound,Math.min(bottomBound-height,r.top));}
   else{
     x=Math.max(left,Math.min(right-width,r.left+(r.width-width)/2));
@@ -41,4 +45,30 @@ export function placeAvatarTooltip(portal,target,main){
   }
   y=Math.max(topBound,Math.min(bottomBound-portal.offsetHeight,y));
   portal.style.left=Math.round(x)+'px';portal.style.top=Math.round(y)+'px';
+}
+
+// Recolour only bright halo pixels. The dark character and the original alpha are preserved.
+export function installLockedHaloFilter(){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('width','0');svg.setAttribute('height','0');svg.setAttribute('aria-hidden','true');svg.style.position='fixed';svg.style.pointerEvents='none';
+  svg.innerHTML=`<defs><filter id="collection-locked-red" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" result="opaque" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1"/>
+    <feColorMatrix in="SourceGraphic" result="haloMask" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 5 0 0 -4"/>
+    <feFlood flood-color="#A13A3C" result="red"/>
+    <feComposite in="red" in2="haloMask" operator="in" result="redHalo"/>
+    <feComposite in="opaque" in2="haloMask" operator="out" result="character"/>
+    <feComposite in="character" in2="redHalo" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="recoloured"/>
+    <feComposite in="recoloured" in2="SourceAlpha" operator="in"/>
+  </filter></defs>`;document.body.append(svg);
+}
+
+// A real pointer click may choose an avatar underneath an aid, but never another kind of control.
+export function enableAvatarClicksThroughTips(portal,resolveTile){
+  let start=null;portal.tabIndex=0;portal.setAttribute('role','region');portal.setAttribute('aria-label',"Informations de l’avatar");
+  portal.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY};});
+  portal.addEventListener('click',e=>{
+    if(e.button!==0||e.detail===0||!start||Math.hypot(e.clientX-start.x,e.clientY-start.y)>4||!getSelection().isCollapsed)return;
+    const tile=resolveTile(document.elementsFromPoint(e.clientX,e.clientY));
+    if(!tile?.isConnected)return;e.preventDefault();e.stopPropagation();tile.click();
+  });
 }
