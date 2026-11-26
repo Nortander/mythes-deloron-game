@@ -7,6 +7,7 @@ import {avatarMedia} from './collection-media.js';
 import {cursorValue} from './interface-cursor.js';
 import {enhanceScrollbars} from './scrollbars.js';
 import {productVersion} from './product-version.js';
+import {renderProfileCaption} from './solo-typography.js';
 
 const el=id=>document.getElementById(id),difficulty={novice:'Novice',adept:'Adepte',master:'Maître',circle:'Mage du Cercle'};
 let storage,catalogue,profile,model,revision=-1,pending=false,closed=false,dispose,refreshPromise,choiceSequence=0;
@@ -25,7 +26,7 @@ function render(){
   }el('solo-decks').scrollTop=scroll;
   el('opponents').replaceChildren();for(const avatar of model.opponents){const b=document.createElement('button');b.type='button';b.className='opponent';b.dataset.avatarId=avatar.id;b.setAttribute('aria-label',avatar.name);b.setAttribute('aria-pressed',String(model.opponentId===avatar.id));b.append(image(avatarMedia[avatar.id].portrait));b.addEventListener('click',()=>choose({opponentId:avatar.id}).catch(fail));el('opponents').append(b);}
   el('random-opponent').setAttribute('aria-pressed',String(model.opponentId==='random'));el('opponent-name').textContent=model.opponents.find(a=>a.id===model.opponentId)?.name||'Adversaire aléatoire';
-  el('rules-profile').textContent='(Profil de « '+profile.pseudo+' »)';el('rule-difficulty').textContent=difficulty[model.rules.difficulty];el('rule-turn').textContent=model.rules.turnSeconds?model.rules.turnSeconds+' secondes':'Illimité';el('rule-favors').textContent=model.rules.favors?'Oui':'Non';
+  renderProfileCaption(el('rules-profile'),profile.pseudo);el('rule-difficulty').textContent=difficulty[model.rules.difficulty];el('rule-turn').textContent=model.rules.turnSeconds?model.rules.turnSeconds+'\u00a0secondes':'Illimité';el('rule-favors').textContent=model.rules.favors?'Oui':'Non';
   el('selection-note').textContent=model.deckId?'':model.decks.length?'Sélectionnez un deck valide.':'Aucun deck valide sélectionné.';el('play-solo').dataset.selectionValid=String(!!model.deckId);
   document.body.setAttribute('aria-busy','false');el('loading').hidden=true;el('solo-content').hidden=false;document.body.dataset.ready='true';
   renderSelection();

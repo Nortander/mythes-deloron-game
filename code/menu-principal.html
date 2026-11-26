@@ -17,17 +17,23 @@
     <main>
       <nav id="menu-stage" aria-label="Menu principal">
         <img id="menu-image" src="../assets/menu/menu-alpha-incomplete.png" alt="" width="1672" height="941">
+        <!-- Paths use the source image plane; each gem retains its own perspective. -->
+        <svg class="menu-gold-contours" viewBox="0 0 1672 941" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="menu-gold" x1="0" y1="0" x2=".65" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff0af"/><stop offset=".28" stop-color="#d9af35"/><stop offset=".53" stop-color="#ffe69a"/><stop offset=".78" stop-color="#ae7e16"/><stop offset="1" stop-color="#e5bd50"/></linearGradient></defs>
+          <g fill="none" stroke-linejoin="round">
+            <path class="menu-gold-solo" d="M437 520 L462 494 L550 486 L579 509 L583 574 L558 604 L467 611 L440 588 Z"/>
+            <path class="menu-gold-collection" d="M852 501 L878 477 L962 478 L987 504 L986 571 L960 597 L875 595 L850 570 Z"/>
+            <path class="menu-gold-settings" d="M1261 535 L1287 513 L1378 526 L1403 555 L1395 618 L1366 643 L1276 629 L1253 600 Z"/>
+          </g>
+        </svg>
         <button id="menu-multi" class="menu-zone" type="button" aria-label="Multijoueur — prochainement disponible" disabled></button>
-        <span class="menu-gem gem-scene-support scene-solo" aria-hidden="true"></span>
         <span id="solo-gem" class="menu-gem"><span class="gem-aura" aria-hidden="true"></span><a id="menu-solo" class="menu-zone" aria-label="Partie contre l’ordinateur" href="./preparation-solo.html"></a></span>
         <button id="menu-campaign" class="menu-zone" type="button" aria-label="Campagne — prochainement disponible" disabled></button>
-        <span class="menu-gem gem-scene-support scene-collection" aria-hidden="true"></span>
         <span id="collection-gem" class="menu-gem">
           <span class="gem-aura" aria-hidden="true"></span>
           <a id="menu-collection" class="menu-zone" aria-label="Collection" href="./collection.html?from=menu"></a>
         </span>
         <button id="menu-stats" class="menu-zone" type="button" aria-label="Statistiques — prochainement disponible" disabled></button>
-        <span class="menu-gem gem-scene-support scene-settings" aria-hidden="true"></span>
         <span id="settings-gem" class="menu-gem">
           <span class="gem-aura" aria-hidden="true"></span>
           <a id="menu-settings" class="menu-zone" aria-label="Paramètres" href="./parametres.html"></a>
@@ -35,7 +41,7 @@
       </nav>
     </main>
     <footer>
-      <p id="solo-availability">Alpha : lancement de partie à raccorder.</p>
+      <p id="solo-availability" class="interface-alpha-note">Alpha : lancement de partie à raccorder.</p>
       <p id="product-version"></p>
     </footer>
   </div>

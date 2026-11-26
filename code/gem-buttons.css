@@ -9,23 +9,34 @@
 .gem-button.gem-wide{aspect-ratio:1073/745}
 .gem-button.gem-play{--gem-shape:polygon(20% 0,80% 0,100% 20%,100% 80%,80% 100%,20% 100%,0 80%,0 20%);aspect-ratio:1070/1235}
 .gem-play>img{position:absolute;width:117.2%;height:101.54%;max-width:none;left:-9.16%;top:-.89%;object-fit:fill;clip-path:polygon(25% .9%,75% .9%,93.2% 20%,93.2% 80%,75% 99.3%,25% 99.3%,7.8% 80%,7.8% 20%)}
-.gem-play{clip-path:polygon(-3% -2%,103% -2%,103% 104%,-3% 104%)}
-.gem-button:hover:not(:disabled):not([aria-disabled=true]),.gem-button:focus-visible{filter:drop-shadow(0 0 9px #c8a84b60)}
 .gem-button:focus-visible{outline:2px solid #fff0b3!important;outline-offset:7px}
 .gem-button[aria-disabled=true]{cursor:inherit}
-.gem-button.gem-play[aria-disabled=true]{filter:saturate(.9) brightness(.95)}
+.gem-button.gem-play[aria-disabled=true]>img{filter:saturate(.9) brightness(.95)}
 /* Preserve existing dimensions and confirmations on the validated pages. */
 .settings-page #return-menu.gem-button{border-radius:0;overflow:visible}
 .collection-page #return-menu.gem-button{display:block}
 .collection-page #return-menu.gem-button img{filter:none}
 /* Contour hit areas match the opaque gem instead of a large transparent rectangle. */
-.gem-button{clip-path:polygon(-3% -3%,103% -3%,103% 105%,-3% 105%)}
+.gem-button{--gem-light:35 220 111;clip-path:none}
+/* Blur the clipped child in a separate, unclipped layer. It never owns a hit area. */
+.gem-glow{position:absolute;inset:-1px;z-index:-3;pointer-events:none;filter:blur(9px);opacity:0;transition:opacity .16s}
+.gem-glow::before{content:'';position:absolute;inset:0;clip-path:var(--gem-shape);background:rgb(var(--gem-light) / 65%)}
+.gem-button.gem-menu{--gem-light:50 178 255}
+.gem-button.gem-amber{--gem-light:255 181 33}
+.gem-button.gem-play{--gem-light:255 111 24}
+.gem-button:is(:hover,:focus-visible):not(:disabled):not([aria-disabled=true])>.gem-glow{opacity:1}
+.settings-page #return-menu.gem-button:hover:not(:disabled){filter:none}
+/* Keep the existing two-pixel top edge; reduce only the Menu's lower lip. */
+.gem-button.gem-menu::before{inset:-2px}
+.gem-button.gem-menu::after{inset:0 -1px -2px;box-shadow:none}
+.interface-alpha-note{display:block;background:#14202c;border:1px solid #44637a;border-left:3px solid #80a5bd;border-radius:4px;padding:8px 9px;color:#c4d9e6;font:12px/1.4 Georgia,serif;text-transform:none;letter-spacing:0;text-shadow:none}
+.interface-alpha-note::before{content:'Note alpha';display:block;color:#d9edf8;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.04em;margin-bottom:4px}
 .solo-return-link{display:inline-block;color:#e7d8a8;font:13px Georgia,serif;padding:7px 12px;border:1px solid #8e732e;border-radius:4px;background:#15101c;text-decoration:none;line-height:1.3;cursor:inherit}
 .solo-return-link:focus-visible{outline:2px solid #ffe6a0;outline-offset:3px}
 .settings-heading .solo-return-link{margin-left:auto;margin-right:24px}
 .collection-header .solo-return-link{margin-left:auto;margin-right:18px}
 @media(max-width:760px){.solo-return-link{font-size:11px}.settings-heading .solo-return-link{margin-right:14px}.collection-header .solo-return-link{margin-right:6px;max-width:110px}}
-/* Composed menu: a ring and solid lower lip only, independently of the P2C light layer. */
-.menu-gem.gem-scene-support{mix-blend-mode:normal;pointer-events:none}
-.gem-scene-support::before,.gem-scene-support::after{content:'';position:absolute;inset:-1.5px;pointer-events:none;background:linear-gradient(135deg,#edcf72,#c49b19 55%,#f0d477);clip-path:polygon(evenodd,16% 0,84% 0,100% 18%,100% 82%,84% 100%,16% 100%,0 82%,0 18%,16% 0,17% 1.5%,1.5% 19%,1.5% 81%,17% 98.5%,83% 98.5%,98.5% 81%,98.5% 19%,83% 1.5%,17% 1.5%,16% 0)}
-.gem-scene-support::after{inset:0 -1px -3px;background:#a57e22;z-index:-1}
+/* Source-plane contours scale with #menu-image, independently of P2C wall/floor light. */
+.menu-gold-contours{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.menu-gold-contours path{stroke:url(#menu-gold);stroke-width:3.2;filter:drop-shadow(0 1.5px 0 #8c641c)}
+@media(prefers-reduced-motion:reduce){.gem-glow{transition:none}}
