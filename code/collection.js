@@ -8,6 +8,7 @@ import {avatarTileImage,avatarTooltipHtml,updateAvatarColumns,placeAvatarTooltip
 import {avatarMedia,closeControlMarkup} from './collection-media.js';
 import {cursorValue} from './interface-cursor.js';
 import {enhanceScrollbars} from './scrollbars.js';
+import {installSoloReturn} from './solo-navigation.js';
 
 const $=id=>document.getElementById(id),normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let catalogue,editorial,storage,service,state,profile,byId,draft=null,original=null,isNew=false,editRevision,selectedId=null,gallery=null,pinned=null,drag=null,detailOrigin=null,busy=false,profileConflict=false,galleryScroll=0;
@@ -150,7 +151,10 @@ function wire(){
   $('toggle-decks').onclick=()=>{const hidden=!$('deck-panel').hidden;$('deck-panel').hidden=hidden;$('collection-content').classList.toggle('decks-hidden',hidden);$('toggle-decks').setAttribute('aria-expanded',String(!hidden));$('toggle-decks').textContent=hidden?'◂ Voir mes decks':'Réduire ▸';closeCard();closeGallery();};
   $('deck-name').oninput=()=>{if(draft){draft.name=$('deck-name').value;renderDeckLabels();}};$('deck-name').onblur=syncName;$('deck-name').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();syncName();e.currentTarget.blur();}};
   $('deck-back').onclick=()=>openGallery('backs');$('deck-avatar').onclick=()=>openGallery('avatars');$('close-gallery').onclick=closeGallery;$('close-edit').onclick=async()=>{if(await abandon()){await finishEdit();status('Édition abandonnée.');}};$('save-deck').onclick=save;
-  $('return-menu').onclick=async e=>{e.preventDefault();if(await abandon()){draft=null;location.assign(e.currentTarget?.href||new URL('./menu-principal.html',import.meta.url));}};
+  const leave=async href=>{if(await abandon()){draft=null;location.assign(href);}};
+  $('return-menu').classList.add('gem-button','gem-menu');
+  $('return-menu').onclick=async e=>{e.preventDefault();await leave(e.currentTarget.href);};
+  installSoloReturn({container:document.querySelector('.collection-header'),navigate:leave});
   $('delete-deck').onclick=async()=>{
     if(busy||isNew||!draft)return;
     const target={profileId:profile.profileId,deckId:draft.deckId,revision:editRevision};

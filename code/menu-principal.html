@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mythes d’Eloron — Menu principal</title>
   <link rel="stylesheet" href="./main-menu.css">
+  <link rel="stylesheet" href="./gem-buttons.css">
   <script type="module" src="./main-menu.js"></script>
 </head>
 <body aria-busy="true">
@@ -17,13 +18,16 @@
       <nav id="menu-stage" aria-label="Menu principal">
         <img id="menu-image" src="../assets/menu/menu-alpha-incomplete.png" alt="" width="1672" height="941">
         <button id="menu-multi" class="menu-zone" type="button" aria-label="Multijoueur — prochainement disponible" disabled></button>
-        <button id="menu-solo" class="menu-zone" type="button" aria-label="Partie contre l’ordinateur — prochainement disponible" aria-describedby="solo-availability" disabled></button>
+        <span class="menu-gem gem-scene-support scene-solo" aria-hidden="true"></span>
+        <span id="solo-gem" class="menu-gem"><span class="gem-aura" aria-hidden="true"></span><a id="menu-solo" class="menu-zone" aria-label="Partie contre l’ordinateur" href="./preparation-solo.html"></a></span>
         <button id="menu-campaign" class="menu-zone" type="button" aria-label="Campagne — prochainement disponible" disabled></button>
+        <span class="menu-gem gem-scene-support scene-collection" aria-hidden="true"></span>
         <span id="collection-gem" class="menu-gem">
           <span class="gem-aura" aria-hidden="true"></span>
           <a id="menu-collection" class="menu-zone" aria-label="Collection" href="./collection.html?from=menu"></a>
         </span>
         <button id="menu-stats" class="menu-zone" type="button" aria-label="Statistiques — prochainement disponible" disabled></button>
+        <span class="menu-gem gem-scene-support scene-settings" aria-hidden="true"></span>
         <span id="settings-gem" class="menu-gem">
           <span class="gem-aura" aria-hidden="true"></span>
           <a id="menu-settings" class="menu-zone" aria-label="Paramètres" href="./parametres.html"></a>
@@ -31,7 +35,7 @@
       </nav>
     </main>
     <footer>
-      <p id="solo-availability">Partie contre l’ordinateur : prochainement disponible.</p>
+      <p id="solo-availability">Alpha : lancement de partie à raccorder.</p>
       <p id="product-version"></p>
     </footer>
   </div>

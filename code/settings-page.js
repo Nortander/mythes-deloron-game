@@ -1,9 +1,10 @@
 import {activeProfile,createProfilesService,graphemeCount,ProfileError} from './profiles-core.js';
 import {openProfileStorage} from './profiles-indexeddb.js';
-import {openWelcome,openMenu} from './profile-navigation.js';
+import {openWelcome} from './profile-navigation.js';
 import {DEFAULT_SETTINGS,settingsView,effectiveMusicVolume} from './settings-model.js';
 import {previewSettings} from './settings-preview.js';
 import {renderProfileAvatar} from './profile-avatar.js';
+import {installSoloReturn} from './solo-navigation.js';
 
 const el=id=>document.getElementById(id),audio=el('music-preview');
 import {DIFFICULTY_COPY} from './settings-copy.js';
@@ -109,14 +110,17 @@ el('default-settings').addEventListener('click',async()=>{
   const action=await decision('Attention','Voulez-vous vraiment réinitialiser les paramètres par défaut sur ce profil ?',[['cancel','Annuler'],['defaults','Revenir aux paramètres par défaut']]);
   if(action!=='defaults'||busy||stale||!current())return;draft={...draft,...DEFAULT_SETTINGS};preview();controls();el('notice').textContent='Valeurs par défaut affichées. Enregistrez pour les conserver.';
 });
-el('return-menu').addEventListener('click',async()=>{
+async function leaveSettings(destination){
   if(busy||stale||!current())return;
   if(dirty()){
     const action=await decision('Attention','Vous êtes sur le point de quitter sans avoir enregistré les nouveaux paramètres ?',[['discard','ABANDONNER LES MODIFICATIONS'],['save','ENREGISTRER LES MODIFICATIONS']]);
     if(action==='cancel')return;if(action==='save'){if(!await save())return;}else{draft=settingsView(current().settings);preview();controls();}
   }
-  openMenu();
-});
+  location.assign(destination);
+}
+el('return-menu').classList.add('gem-button','gem-menu');
+el('return-menu').addEventListener('click',()=>leaveSettings(new URL('./menu-principal.html',import.meta.url).href));
+installSoloReturn({container:document.querySelector('.settings-heading'),navigate:leaveSettings});
 el('profile-form').addEventListener('submit',event=>{
   event.preventDefault();const pseudo=el('pseudo').value;
   run(async()=>{const next=await service.createProfile(pseudo,state.revision);el('pseudo').value='';el('pseudo-count').textContent='0 / 50 caractères';el('pseudo-count').classList.remove('too-long');el('notice').textContent='Profil créé. Sélectionnez-le pour l’utiliser.';return next;},true);

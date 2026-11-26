@@ -60,6 +60,9 @@ const toleratedTrackedLegacyAssets = [
 
 // Exact product interface paths; legacy asset immutability remains enforced.
 const publishableInterfaceAssets = [
+  "assets/icones/IC00000COLLECTION.png",
+  "assets/icones/IC00000PARAM.png",
+  "assets/icones/IC00000JOUER.png",
   "assets/avatars-portraits/AVP000001.png",
   "assets/avatars-portraits/AVP000002.png",
   "assets/avatars-portraits/AVP000003.png",
