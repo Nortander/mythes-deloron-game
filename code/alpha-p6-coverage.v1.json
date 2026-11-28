@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "cards": {
+    "DIV000018": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "DIV000019": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "DIV000020": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "DIV000021": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "EDB000015": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "EDB000016": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "EN000013": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "EN000014": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "EN000015": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "H000037": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "H000038": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "resource-cost-arbitration"
+    },
+    "MV000031": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "R000028": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "R000029": {
+      "data": true,
+      "render": true,
+      "engine": true,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile",
+        "tests/alpha-p6-first-scenario.mjs (executed in native Firefox)"
+      ],
+      "humanValidation": false,
+      "pending": null
+    },
+    "R000030": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "R000031": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "S000064": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "S000065": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "S000066": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "S000067": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "S000068": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "S000069": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "S000070": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    },
+    "S000071": {
+      "data": true,
+      "render": true,
+      "engine": false,
+      "automatedTests": [
+        "tests/alpha-p6-catalogue.test.mjs",
+        "Native Firefox: 24 previews, two viewports, unchanged profile"
+      ],
+      "humanValidation": false,
+      "pending": "engine-batch-pending"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "revision": "batch15-published-p4-1",
-  "source": "Catalogue Collection validé au commit 5ffacf425876144848e298d58e2c071e040e9eaf, corrections finales aplaties sans changement de règles.",
+  "revision": "alpha-p6-cards-1",
+  "source": "Catalogue validé P5B conservé ; ajout de 24 cartes, export Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx SHA-256 02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece.",
   "cards": [
     {
       "id": "AV000001",
@@ -43269,6 +43269,2933 @@
         },
         "condition": "",
         "infos": "<div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Sang ardent</div><div class=\"modal-kw-def\">Protège uniquement contre les effets d'<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>&nbsp;: dégâts initiaux, état persistant, dégâts périodiques, zones et ciblages aléatoires.</div></div><div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Embrasement</div><div class=\"modal-kw-def\">Un serviteur affecté subit immédiatement <strong class=\"kv\">3</strong> points de dégâts, puis <strong class=\"kv\">1</strong> point de dégât supplémentaire à chacun de ses débuts de tour pendant <strong class=\"kv\">3</strong> tours. Embrasement met fin à Gel et Coup de glace&nbsp;; si Coup de glace est dissipé, ses dégâts restants sont infligés d'un coup.</div></div>"
+      }
+    },
+    {
+      "id": "DIV000018",
+      "name": "Shal'Ulm le paria",
+      "type": "Serviteur",
+      "faction": "Non-affiliés",
+      "atk": 3,
+      "pdv": 8,
+      "cost": 7,
+      "kw": [
+        "Rempart"
+      ],
+      "img": "../assets/autres/DIV000018.png",
+      "fico": "../assets/icones/FCT00000RDM.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> Tant que cette carte est dans sur le terrain, tous les serviteurs adverses de la faction des morts-vivants subissent <strong class=\"kv\">1</strong> point de dégât, à chaque fin de tour du joueur propriétaire de Shal&#39;Ulm le paria. Shal&#39;Ulm se soigne ensuite d&#39;un montant de points de vie équivalent à la somme des dégâts infligés par sa capacité spéciale.",
+      "maxOwned": 1,
+      "res": [
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 4
+        }
+      ],
+      "rs": "ou",
+      "res2": [
+        {
+          "i": "../assets/icones/IC00000ARI.png",
+          "n": 4
+        }
+      ],
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "DIV000018",
+        "publicName": "Shal'Ulm le paria",
+        "faction": "Non-affiliés",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/autres/DIV000018.png",
+        "description": "[Rempart] Tant que cette carte est dans sur le terrain, tous les serviteurs adverses de la faction des morts-vivants subissent 1 point de dégât, à chaque fin de tour du joueur propriétaire de Shal'Ulm le paria. Shal'Ulm se soigne ensuite d'un montant de points de vie équivalent à la somme des dégâts infligés par sa capacité spéciale.",
+        "detailedEffect": "[Rempart] Tant que cette carte est dans sur le terrain, tous les serviteurs adverses de la faction des morts-vivants subissent 1 point de dégât, à chaque fin de tour du joueur propriétaire de Shal'Ulm le paria. Shal'Ulm se soigne ensuite d'un montant de points de vie équivalent à la somme des dégâts infligés par sa capacité spéciale.",
+        "invocationConditionText": "Ne peut être joué que si aucun serviteur de la faction « Elfe noir » ne figure dans votre deck de départ.",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Rempart"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": 3,
+        "baseHealth": 8,
+        "baseCost": {
+          "total": 7,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "selene",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "+",
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 7,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "div-card",
+          "modalClass": "m-div",
+          "factionColor": "#e06080",
+          "borderColor": "#e06080"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 52,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> Tant que cette carte est dans sur le terrain, tous les serviteurs adverses de la faction des morts-vivants subissent <strong class=\"kv\">1</strong> point de dégât, à chaque fin de tour du joueur propriétaire de Shal&#39;Ulm le paria. Shal&#39;Ulm se soigne ensuite d&#39;un montant de points de vie équivalent à la somme des dégâts infligés par sa capacité spéciale.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> Tant que cette carte est dans sur le terrain, tous les serviteurs adverses de la faction des morts-vivants subissent <strong class=\"kv\">1</strong> point de dégât, à chaque fin de tour du joueur propriétaire de Shal&#39;Ulm le paria. Shal&#39;Ulm se soigne ensuite d&#39;un montant de points de vie équivalent à la somme des dégâts infligés par sa capacité spéciale.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;7</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"></div><span class=\"modal-res-sep\">+</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;7</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "Ne peut être joué que si aucun serviteur de la faction « Elfe noir » ne figure dans votre deck de départ.",
+        "infos": "<div class=\"detail-info\"><h3>CONDITION D’INVOCATION</h3><p>Ne peut être joué que si aucun serviteur de la faction « Elfe noir » ne figure dans votre deck de départ.</p></div><div class=\"detail-info\"><h3>Rempart</h3><p>Tant qu'un serviteur avec Rempart est présent, les serviteurs ennemis ne peuvent pas attaquer une autre cible attaquable.</p></div>"
+      },
+      "searchAliases": [
+        "Shal'Ulm le paria"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "DIV000019",
+      "name": "L'Étranger",
+      "type": "Serviteur",
+      "faction": "Non-affiliés",
+      "atk": 1,
+      "pdv": 1,
+      "cost": 5,
+      "kw": [
+        "Coup de glace",
+        "Hypnose",
+        "Embrasement",
+        "Pestilence"
+      ],
+      "img": "../assets/autres/DIV000019.png",
+      "fico": "../assets/icones/FCT00000RDM.png",
+      "desc": "Les PDV et l&#39;ATK de l&#39;Étranger sont égaux au nombre de cartes dans votre main. À chacun de vos débuts de tour, l&#39;Étranger inflige aléatoirement <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> (pendant <strong class=\"kv\">2</strong> tours), <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> ou <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à un serviteur adverse choisi au hasard. Cette capacité ne peut pas affecter un même serviteur deux tours de suite. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, prolonge l&#39;effet de <strong class=\"kv\">1</strong> tour. Si elle subit déjà <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, inflige à la place instantanément <strong class=\"kv\">3</strong> points de dégât. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>, ajoute <strong class=\"kv\">1</strong> point aux dégâts périodiques de l&#39;effet.",
+      "maxOwned": 1,
+      "res": [
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 4
+        }
+      ],
+      "rs": "ou",
+      "res2": [
+        {
+          "i": "../assets/icones/IC00000ARI.png",
+          "n": 4
+        }
+      ],
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "DIV000019",
+        "publicName": "L'Étranger",
+        "faction": "Non-affiliés",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/autres/DIV000019.png",
+        "description": "Les PDV et l'ATK de l'Étranger sont égaux au nombre de cartes dans votre main. À chacun de vos débuts de tour, l'Étranger inflige aléatoirement [Coup de glace] (pendant 2 tours), [Embrasement], [Hypnose] ou [Pestilence] à un serviteur adverse choisi au hasard. Cette capacité ne peut pas affecter un même serviteur deux tours de suite. Si la cible subit déjà [Coup de glace], prolonge l'effet de 1 tour. Si elle subit déjà [Embrasement], inflige à la place instantanément 3 points de dégât. Si la cible subit déjà [Pestilence], ajoute 1 point aux dégâts périodiques de l'effet.",
+        "detailedEffect": "Les PDV et l'ATK de l'Étranger sont égaux au nombre de cartes dans votre main. À chacun de vos débuts de tour, l'Étranger inflige aléatoirement [Coup de glace] (pendant 2 tours), [Embrasement], [Hypnose] ou [Pestilence] à un serviteur adverse choisi au hasard. Cette capacité ne peut pas affecter un même serviteur deux tours de suite. Si la cible subit déjà [Coup de glace], prolonge l'effet de 1 tour. Si elle subit déjà [Embrasement], inflige à la place instantanément 3 points de dégât. Si la cible subit déjà [Pestilence], ajoute 1 point aux dégâts périodiques de l'effet.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Coup de glace",
+          "Hypnose",
+          "Embrasement",
+          "Pestilence"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": 1,
+        "baseHealth": 1,
+        "baseCost": {
+          "total": 5,
+          "groups": []
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 5,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "div-card",
+          "modalClass": "m-div",
+          "factionColor": "#e06080",
+          "borderColor": "#e06080"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 53,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "Les PDV et l&#39;ATK de l&#39;Étranger sont égaux au nombre de cartes dans votre main. À chacun de vos débuts de tour, l&#39;Étranger inflige aléatoirement <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> (pendant <strong class=\"kv\">2</strong> tours), <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> ou <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à un serviteur adverse choisi au hasard. Cette capacité ne peut pas affecter un même serviteur deux tours de suite. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, prolonge l&#39;effet de <strong class=\"kv\">1</strong> tour. Si elle subit déjà <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, inflige à la place instantanément <strong class=\"kv\">3</strong> points de dégât. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>, ajoute <strong class=\"kv\">1</strong> point aux dégâts périodiques de l&#39;effet.",
+        "detailed": "Les PDV et l&#39;ATK de l&#39;Étranger sont égaux au nombre de cartes dans votre main. À chacun de vos débuts de tour, l&#39;Étranger inflige aléatoirement <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> (pendant <strong class=\"kv\">2</strong> tours), <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> ou <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à un serviteur adverse choisi au hasard. Cette capacité ne peut pas affecter un même serviteur deux tours de suite. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, prolonge l&#39;effet de <strong class=\"kv\">1</strong> tour. Si elle subit déjà <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, inflige à la place instantanément <strong class=\"kv\">3</strong> points de dégât. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>, ajoute <strong class=\"kv\">1</strong> point aux dégâts périodiques de l&#39;effet.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>5</span></div>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 0,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>5</span></div>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 0,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Coup de glace</h3><p>État froid qui bloque les actions et inflige des dégâts périodiques selon sa durée.</p></div><div class=\"detail-info\"><h3>Hypnose</h3><p>Le serviteur affecté ne peut pas attaquer, riposter ni utiliser de capacité spéciale jusqu'à la fin de l'effet.</p></div><div class=\"detail-info\"><h3>Embrasement</h3><p>Inflige des dégâts initiaux puis des dégâts périodiques selon sa durée.</p></div><div class=\"detail-info\"><h3>Pestilence</h3><p>Un serviteur affecté par Pestilence subit des dégâts récurrents et peut voir cette maladie renforcée par certains effets.</p></div>"
+      },
+      "searchAliases": [
+        "L'Étranger"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "DIV000020",
+      "name": "Mage corrompu",
+      "type": "Serviteur",
+      "faction": "Non-affiliés",
+      "atk": 5,
+      "pdv": 5,
+      "cost": 5,
+      "kw": [
+        "Embrasement",
+        "Pestilence",
+        "Initiative",
+        "Vengeance"
+      ],
+      "img": "../assets/autres/DIV000020.png",
+      "fico": "../assets/icones/FCT00000RDM.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Inflige <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong> et <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à <strong class=\"kv\">1</strong> serviteur adverse ciblé. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Recommence sur <strong class=\"kv\">1</strong> autre serviteur adverse aléatoire.",
+      "maxOwned": 2,
+      "res": [
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 4
+        }
+      ],
+      "rs": "ou",
+      "res2": [
+        {
+          "i": "../assets/icones/IC00000ARI.png",
+          "n": 4
+        }
+      ],
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "DIV000020",
+        "publicName": "Mage corrompu",
+        "faction": "Non-affiliés",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/autres/DIV000020.png",
+        "description": "[Initiative] Inflige [Embrasement] et [Pestilence] à 1 serviteur adverse ciblé. [Vengeance] Recommence sur 1 autre serviteur adverse aléatoire.",
+        "detailedEffect": "[Initiative] Inflige [Embrasement] et [Pestilence] à 1 serviteur adverse ciblé. [Vengeance] Recommence sur 1 autre serviteur adverse aléatoire.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Embrasement",
+          "Pestilence",
+          "Initiative",
+          "Vengeance"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": 5,
+        "baseHealth": 5,
+        "baseCost": {
+          "total": 5,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "soul",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 5,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "div-card",
+          "modalClass": "m-div",
+          "factionColor": "#e06080",
+          "borderColor": "#e06080"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 54,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Inflige <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong> et <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à <strong class=\"kv\">1</strong> serviteur adverse ciblé. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Recommence sur <strong class=\"kv\">1</strong> autre serviteur adverse aléatoire.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Inflige <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong> et <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à <strong class=\"kv\">1</strong> serviteur adverse ciblé. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Recommence sur <strong class=\"kv\">1</strong> autre serviteur adverse aléatoire.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000AME.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;5</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000AME.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;5</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Embrasement</h3><p>Inflige des dégâts initiaux puis des dégâts périodiques selon sa durée.</p></div><div class=\"detail-info\"><h3>Pestilence</h3><p>Un serviteur affecté par Pestilence subit des dégâts récurrents et peut voir cette maladie renforcée par certains effets.</p></div><div class=\"detail-info\"><h3>Initiative</h3><p>Lorsqu'elle est jouée depuis la main, cette carte produit directement un effet unique.</p></div><div class=\"detail-info\"><h3>Vengeance</h3><p>Ce serviteur déclenche un effet lorsqu'il est envoyé au cimetière depuis le terrain.</p></div>"
+      },
+      "searchAliases": [
+        "Mage corrompu"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "DIV000021",
+      "name": "Ombre incarnée",
+      "type": "Serviteur",
+      "faction": "Non-affiliés",
+      "atk": 5,
+      "pdv": 5,
+      "cost": null,
+      "kw": [
+        "Camouflage",
+        "Vengeance"
+      ],
+      "img": "../assets/autres/DIV000021.png",
+      "fico": "../assets/icones/FCT00000RDM.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Camouflage\">Camouflage</strong> Ce serviteur ne peut être ni retiré de la partie ni ramené du cimetière par aucun effet de carte. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Ajoute le sort « Anneau des ombres » à la main du joueur adverse.",
+      "maxOwned": 0,
+      "res": [
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 4
+        }
+      ],
+      "rs": "ou",
+      "res2": [
+        {
+          "i": "../assets/icones/IC00000ARI.png",
+          "n": 4
+        }
+      ],
+      "catalogKind": "CARD",
+      "obtainability": "NON_OBTAINABLE",
+      "obtainabilityReason": "Carte générée ou renforcée non obtenable.",
+      "model": {
+        "id": "DIV000021",
+        "publicName": "Ombre incarnée",
+        "faction": "Non-affiliés",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/autres/DIV000021.png",
+        "description": "[Camouflage] Ce serviteur ne peut être ni retiré de la partie ni ramené du cimetière par aucun effet de carte. [Vengeance] Ajoute le sort « Anneau des ombres » à la main du joueur adverse.",
+        "detailedEffect": "[Camouflage] Ce serviteur ne peut être ni retiré de la partie ni ramené du cimetière par aucun effet de carte. [Vengeance] Ajoute le sort « Anneau des ombres » [ID = S000069] à la main du joueur adverse.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Camouflage",
+          "Vengeance"
+        ],
+        "relatedCardIds": [
+          "S000069"
+        ],
+        "baseAttack": 5,
+        "baseHealth": 5,
+        "baseCost": {
+          "total": null,
+          "groups": []
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": null,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "div-card",
+          "modalClass": "m-div",
+          "factionColor": "#e06080",
+          "borderColor": "#e06080"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 55,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Camouflage\">Camouflage</strong> Ce serviteur ne peut être ni retiré de la partie ni ramené du cimetière par aucun effet de carte. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Ajoute le sort « Anneau des ombres » à la main du joueur adverse.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Camouflage\">Camouflage</strong> Ce serviteur ne peut être ni retiré de la partie ni ramené du cimetière par aucun effet de carte. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Ajoute le sort « Anneau des ombres » à la main du joueur adverse.",
+        "resources": {
+          "html": "<span>INVOCATION</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 0,
+          "connectorCount": 0,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<span>INVOCATION</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 0,
+          "connectorCount": 0,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Camouflage</h3><p>Ce serviteur ne peut pas être ciblé par une attaque tant qu'une règle ne révèle pas sa position.</p></div><div class=\"detail-info\"><h3>Vengeance</h3><p>Ce serviteur déclenche un effet lorsqu'il est envoyé au cimetière depuis le terrain.</p></div>"
+      },
+      "searchAliases": [
+        "Ombre incarnée"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "EDB000015",
+      "name": "Dryade vengeresse",
+      "type": "Serviteur",
+      "faction": "Elfe des bois",
+      "atk": 10,
+      "pdv": 10,
+      "cost": 10,
+      "kw": [
+        "Insensible"
+      ],
+      "img": "../assets/elfes-des-bois/EDB000015.png",
+      "fico": "../assets/icones/FCT00000EDB.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> À la fin de chacun de vos tours, libère une vague d&#39;énergie mortelle qui détruit instantanément tous les serviteurs adverses dont le montant actuel de PDV est inférieur ou égal à <strong class=\"kv\">5</strong>. Inflige <strong class=\"kv\">1</strong> point de dégât aux autres.",
+      "detail": "<em>Insensible</em> <em>Initiative</em> Soigne entièrement vos autres serviteurs sur le terrain et retire la plupart des effets négatifs (soit, <em>Embrasement</em>, <em>Gel</em>, <em>Coup de glace</em> et <em>Hypnose</em>). Si vous n'avez pas d'autre serviteur de votre côté du terrain, invoque pour vous jusqu'à <strong class=\"kv\">4 </strong>« Pixies » [ID = EDB000012] et <strong class=\"kv\">1 </strong>« Père des arbres » [ID = EDB000009]. Tant que la « Dryade de l'Arbre de vie » reste sur le terrain, vos autres serviteurs de la faction « Elfe des bois » voient leurs points de vie maximaux et actuels augmentés de <strong class=\"kv\">+2</strong>. De plus, ces mêmes serviteurs sont soignés de <strong class=\"kv\">1 </strong>point de vie à chaque fin de tour.",
+      "useDetail": true,
+      "cond": "Votre deck de départ doit comporter au moins <strong class=\"kv\">15 </strong>serviteurs de la faction « Elfe des bois ».",
+      "res": [
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 1
+        }
+      ],
+      "rs": "+",
+      "res2": [
+        {
+          "i": "../assets/icones/IC00000BOI.png",
+          "n": 1
+        }
+      ],
+      "maxOwned": 1,
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "EDB000015",
+        "publicName": "Dryade vengeresse",
+        "faction": "Elfe des bois",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/elfes-des-bois/EDB000015.png",
+        "description": "[Insensible] À la fin de chacun de vos tours, libère une vague d'énergie mortelle qui détruit instantanément tous les serviteurs adverses dont le montant actuel de PDV est inférieur ou égal à 5. Inflige 1 point de dégât aux autres.",
+        "detailedEffect": "[Insensible] À la fin de chacun de vos tours, libère une vague d'énergie mortelle qui détruit instantanément tous les serviteurs adverses dont le montant actuel de PDV est inférieur ou égal à 5. Inflige 1 point de dégât aux autres.",
+        "invocationConditionText": "Votre deck de départ doit comporter au moins 15 serviteurs de la faction « Elfe des bois ».",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Insensible"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": 10,
+        "baseHealth": 10,
+        "baseCost": {
+          "total": 10,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "lenya",
+                  "amount": 6,
+                  "explicit": true
+                }
+              ]
+            },
+            {
+              "op": "+",
+              "resources": [
+                {
+                  "key": "bois",
+                  "amount": 4,
+                  "explicit": true
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 10,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "edb-card",
+          "modalClass": "m-edb",
+          "factionColor": "#5a8a3a",
+          "borderColor": "#5a8a3a"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 70,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> À la fin de chacun de vos tours, libère une vague d&#39;énergie mortelle qui détruit instantanément tous les serviteurs adverses dont le montant actuel de PDV est inférieur ou égal à <strong class=\"kv\">5</strong>. Inflige <strong class=\"kv\">1</strong> point de dégât aux autres.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> À la fin de chacun de vos tours, libère une vague d&#39;énergie mortelle qui détruit instantanément tous les serviteurs adverses dont le montant actuel de PDV est inférieur ou égal à <strong class=\"kv\">5</strong>. Inflige <strong class=\"kv\">1</strong> point de dégât aux autres.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"><span>6</span></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"><span>4</span></div><span class=\"ccard-res-sep\">&ge;&nbsp;10</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"><span>6</span></div><span class=\"modal-res-sep\">+</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"><span>4</span></div><span class=\"modal-res-sep\">&ge;&nbsp;10</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "Votre deck de départ doit comporter au moins <strong class=\"kv\">15</strong> serviteurs de la faction « Elfe des bois ».",
+        "infos": "<div class=\"detail-info\"><h3>CONDITION D’INVOCATION</h3><p>Votre deck de départ doit comporter au moins <strong class=\"kv\">15</strong> serviteurs de la faction « Elfe des bois ».</p></div><div class=\"detail-info\"><h3>Insensible</h3><p>Ce serviteur ne peut pas être ciblé par les sorts ni les capacités spéciales adverses, sauf exception explicite.</p></div>"
+      },
+      "searchAliases": [
+        "Dryade vengeresse"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "EDB000016",
+      "name": "Prêtresse des vents",
+      "type": "Serviteur",
+      "faction": "Elfe des bois",
+      "atk": 8,
+      "pdv": 4,
+      "cost": 7,
+      "kw": [
+        "Initiative",
+        "Vengeance",
+        "Insensible"
+      ],
+      "img": "../assets/elfes-des-bois/EDB000016.png",
+      "fico": "../assets/icones/FCT00000EDB.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Renvoie l&#39;intégralité de la main adverse dans son deck, qui est remélangé. L&#39;adversaire pioche ensuite <strong class=\"kv\">3</strong> cartes. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Expédie <strong class=\"kv\">1</strong> carte Approvisionnement de votre adversaire de son terrain jusqu&#39;au cimetière.",
+      "detail": "<em>Insensible</em> <em>Initiative</em> Soigne entièrement vos autres serviteurs sur le terrain et retire la plupart des effets négatifs (soit, <em>Embrasement</em>, <em>Gel</em>, <em>Coup de glace</em> et <em>Hypnose</em>). Si vous n'avez pas d'autre serviteur de votre côté du terrain, invoque pour vous jusqu'à <strong class=\"kv\">4 </strong>« Pixies » [ID = EDB000012] et <strong class=\"kv\">1 </strong>« Père des arbres » [ID = EDB000009]. Tant que la « Dryade de l'Arbre de vie » reste sur le terrain, vos autres serviteurs de la faction « Elfe des bois » voient leurs points de vie maximaux et actuels augmentés de <strong class=\"kv\">+2</strong>. De plus, ces mêmes serviteurs sont soignés de <strong class=\"kv\">1 </strong>point de vie à chaque fin de tour.",
+      "useDetail": true,
+      "cond": "Votre deck de départ doit comporter au moins <strong class=\"kv\">15 </strong>serviteurs de la faction « Elfe des bois ».",
+      "res": [
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 1
+        }
+      ],
+      "rs": "+",
+      "res2": [
+        {
+          "i": "../assets/icones/IC00000BOI.png",
+          "n": 1
+        }
+      ],
+      "maxOwned": 2,
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "EDB000016",
+        "publicName": "Prêtresse des vents",
+        "faction": "Elfe des bois",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/elfes-des-bois/EDB000016.png",
+        "description": "[Insensible] [Initiative] Renvoie l'intégralité de la main adverse dans son deck, qui est remélangé. L'adversaire pioche ensuite 3 cartes. [Vengeance] Expédie 1 carte Approvisionnement de votre adversaire de son terrain jusqu'au cimetière.",
+        "detailedEffect": "[Insensible] [Initiative] Renvoie l'intégralité de la main adverse dans son deck, qui est remélangé. L'adversaire pioche ensuite 3 cartes. [Vengeance] Expédie 1 carte Approvisionnement de votre adversaire de son terrain jusqu'au cimetière.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Initiative",
+          "Vengeance",
+          "Insensible"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": 8,
+        "baseHealth": 4,
+        "baseCost": {
+          "total": 7,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "lenya",
+                  "amount": 5,
+                  "explicit": true
+                }
+              ]
+            },
+            {
+              "op": "+",
+              "resources": [
+                {
+                  "key": "bois",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "+",
+              "resources": [
+                {
+                  "key": "nourriture",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 7,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "edb-card",
+          "modalClass": "m-edb",
+          "factionColor": "#5a8a3a",
+          "borderColor": "#5a8a3a"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 71,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Renvoie l&#39;intégralité de la main adverse dans son deck, qui est remélangé. L&#39;adversaire pioche ensuite <strong class=\"kv\">3</strong> cartes. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Expédie <strong class=\"kv\">1</strong> carte Approvisionnement de votre adversaire de son terrain jusqu&#39;au cimetière.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Renvoie l&#39;intégralité de la main adverse dans son deck, qui est remélangé. L&#39;adversaire pioche ensuite <strong class=\"kv\">3</strong> cartes. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Expédie <strong class=\"kv\">1</strong> carte Approvisionnement de votre adversaire de son terrain jusqu&#39;au cimetière.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"><span>5</span></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;7</span>",
+          "kind": "cost",
+          "lineCount": 2,
+          "resourceCount": 3,
+          "connectorCount": 3,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"><span>5</span></div><span class=\"modal-res-sep\">+</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"></div><span class=\"modal-res-sep\">+</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;7</span>",
+          "kind": "cost",
+          "lineCount": 2,
+          "resourceCount": 3,
+          "connectorCount": 3,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Initiative</h3><p>Lorsqu'elle est jouée depuis la main, cette carte produit directement un effet unique.</p></div><div class=\"detail-info\"><h3>Vengeance</h3><p>Ce serviteur déclenche un effet lorsqu'il est envoyé au cimetière depuis le terrain.</p></div><div class=\"detail-info\"><h3>Insensible</h3><p>Ce serviteur ne peut pas être ciblé par les sorts ni les capacités spéciales adverses, sauf exception explicite.</p></div>"
+      },
+      "searchAliases": [
+        "Prêtresse des vents"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "EN000013",
+      "name": "Prêtre impérial du soleil",
+      "type": "Serviteur",
+      "faction": "Elfe noir",
+      "atk": 6,
+      "pdv": 2,
+      "cost": 6,
+      "kw": [
+        "Initiative",
+        "Sang ardent"
+      ],
+      "img": "../assets/elfes-noirs/EN000013.png",
+      "fico": "../assets/icones/FCT00000EDN.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Ajoute <strong class=\"kv\">2</strong> sorts « Boule de feu » à votre main.",
+      "maxOwned": 2,
+      "detail": "<em>Serviteur de la rune</em> <em>Insensible</em> Chaque fois que « Shar Arduin » survit à des dégâts, il se soigne de <strong class=\"kv\">4 </strong> points de vie et inflige en prime <strong class=\"kv\">1 </strong> point de dommage à tous les serviteurs adverses sur le terrain. Cet effet ne peut se produire qu'une fois par tour. <em>Vengeance</em> Piochez <strong class=\"kv\">1 </strong> serviteur de la faction « Elfe noir » de votre deck.",
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "EN000013",
+        "publicName": "Prêtre impérial du soleil",
+        "faction": "Elfe noir",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/elfes-noirs/EN000013.png",
+        "description": "[Initiative] Ajoute 2 sorts « Boule de feu » à votre main.",
+        "detailedEffect": "[Sang ardent] [Initiative] Ajoute 2 sorts « Boule de feu » [ID = S000068] à votre main.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Initiative",
+          "Sang ardent"
+        ],
+        "relatedCardIds": [
+          "S000068"
+        ],
+        "baseAttack": 6,
+        "baseHealth": 2,
+        "baseCost": {
+          "total": 6,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "selene",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 6,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "edn-card",
+          "modalClass": "m-edn",
+          "factionColor": "#d080e8",
+          "borderColor": "#d080e8"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 101,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Ajoute <strong class=\"kv\">2</strong> sorts « Boule de feu » à votre main.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Ajoute <strong class=\"kv\">2</strong> sorts « Boule de feu » à votre main.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;6</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;6</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Initiative</h3><p>Lorsqu'elle est jouée depuis la main, cette carte produit directement un effet unique.</p></div><div class=\"detail-info\"><h3>Sang ardent</h3><p>Protège uniquement contre les effets d'Embrasement : dégâts initiaux, état persistant, dégâts périodiques, zones et ciblages aléatoires.</p></div>"
+      },
+      "searchAliases": [
+        "Prêtre impérial du soleil"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "EN000014",
+      "name": "Esclave Skerg",
+      "type": "Serviteur",
+      "faction": "Elfe noir",
+      "atk": 1,
+      "pdv": 1,
+      "cost": 1,
+      "kw": [
+        "Initiative"
+      ],
+      "img": "../assets/elfes-noirs/EN000014.png",
+      "fico": "../assets/icones/FCT00000EDN.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Améliore aléatoirement un « Autel d&#39;Aria », une « Sombre fonderie » ou une « Champignonnière » de votre main, deck ou terrain, accroissant sa production de façon permanente de <strong class=\"kv\">1</strong>. La carte améliorée conserve ce bonus même lorsqu&#39;elle retourne dans le deck/ la main de son propriétaire ou qu&#39;elle est expédiée au cimetière.",
+      "maxOwned": 5,
+      "detail": "<em>Serviteur de la rune</em> <em>Insensible</em> Chaque fois que « Shar Arduin » survit à des dégâts, il se soigne de <strong class=\"kv\">4 </strong> points de vie et inflige en prime <strong class=\"kv\">1 </strong> point de dommage à tous les serviteurs adverses sur le terrain. Cet effet ne peut se produire qu'une fois par tour. <em>Vengeance</em> Piochez <strong class=\"kv\">1 </strong> serviteur de la faction « Elfe noir » de votre deck.",
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "EN000014",
+        "publicName": "Esclave Skerg",
+        "faction": "Elfe noir",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/elfes-noirs/EN000014.png",
+        "description": "[Initiative] Améliore aléatoirement un « Autel d'Aria », une « Sombre fonderie » ou une « Champignonnière » de votre main, deck ou terrain, accroissant sa production de façon permanente de 1. La carte améliorée conserve ce bonus même lorsqu'elle retourne dans le deck/ la main de son propriétaire ou qu'elle est expédiée au cimetière.",
+        "detailedEffect": "[Initiative] Améliore aléatoirement un « Autel d'Aria » [ID = R000010], une « Sombre fonderie » [ID = R000009] ou une « Champignonnière » [ID = R000030] de votre main, deck ou terrain, accroissant sa production de façon permanente de 1. La carte améliorée conserve ce bonus même lorsqu'elle retourne dans le deck/ la main de son propriétaire ou qu'elle est expédiée au cimetière.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Initiative"
+        ],
+        "relatedCardIds": [
+          "R000010",
+          "R000009",
+          "R000030"
+        ],
+        "baseAttack": 1,
+        "baseHealth": 1,
+        "baseCost": {
+          "total": 1,
+          "groups": []
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 1,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "edn-card",
+          "modalClass": "m-edn",
+          "factionColor": "#d080e8",
+          "borderColor": "#d080e8"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 102,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Améliore aléatoirement un « Autel d&#39;Aria », une « Sombre fonderie » ou une « Champignonnière » de votre main, deck ou terrain, accroissant sa production de façon permanente de <strong class=\"kv\">1</strong>. La carte améliorée conserve ce bonus même lorsqu&#39;elle retourne dans le deck/ la main de son propriétaire ou qu&#39;elle est expédiée au cimetière.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Améliore aléatoirement un « Autel d&#39;Aria », une « Sombre fonderie » ou une « Champignonnière » de votre main, deck ou terrain, accroissant sa production de façon permanente de <strong class=\"kv\">1</strong>. La carte améliorée conserve ce bonus même lorsqu&#39;elle retourne dans le deck/ la main de son propriétaire ou qu&#39;elle est expédiée au cimetière.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>1</span></div>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 0,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>1</span></div>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 0,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Initiative</h3><p>Lorsqu'elle est jouée depuis la main, cette carte produit directement un effet unique.</p></div>"
+      },
+      "searchAliases": [
+        "Esclave Skerg"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "EN000015",
+      "name": "Craig Un'Shallach",
+      "type": "Serviteur",
+      "faction": "Elfe noir",
+      "atk": 3,
+      "pdv": 8,
+      "cost": 8,
+      "kw": [
+        "Insensible",
+        "Rempart",
+        "Vigilance",
+        "Initiative",
+        "Pestilence"
+      ],
+      "img": "../assets/elfes-noirs/EN000015.png",
+      "fico": "../assets/icones/FCT00000EDN.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Pour chaque faction représentée dans votre deck de départ, gagne définitivement <strong class=\"kv\">1</strong> ATK. Si l&#39;ATK de « Craig Un&#39;Shallach » est supérieure ou égale à <strong class=\"kv\">6</strong>, il obtient la capacité pérenne suivante : « Chaque fois que Craig Un&#39;Shallach inflige des dégâts à un serviteur adverse, applique à ce serviteur et aux serviteurs directement adjacents <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>. Une attaque portée par Craig Un&#39;Shallach à un serviteur déjà affecté par <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> accroît de <strong class=\"kv\">1</strong> les dégâts périodiques de l&#39;effet. ».",
+      "maxOwned": 1,
+      "detail": "<em>Serviteur de la rune</em> <em>Insensible</em> Chaque fois que « Shar Arduin » survit à des dégâts, il se soigne de <strong class=\"kv\">4 </strong> points de vie et inflige en prime <strong class=\"kv\">1 </strong> point de dommage à tous les serviteurs adverses sur le terrain. Cet effet ne peut se produire qu'une fois par tour. <em>Vengeance</em> Piochez <strong class=\"kv\">1 </strong> serviteur de la faction « Elfe noir » de votre deck.",
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "EN000015",
+        "publicName": "Craig Un'Shallach",
+        "faction": "Elfe noir",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/elfes-noirs/EN000015.png",
+        "description": "[Insensible] [Rempart] [Vigilance] [Initiative] Pour chaque faction représentée dans votre deck de départ, gagne définitivement 1 ATK. Si l'ATK de « Craig Un'Shallach » est supérieure ou égale à 6, il obtient la capacité pérenne suivante : « Chaque fois que Craig Un'Shallach inflige des dégâts à un serviteur adverse, applique à ce serviteur et aux serviteurs directement adjacents [Pestilence]. Une attaque portée par Craig Un'Shallach à un serviteur déjà affecté par [Pestilence] accroît de 1 les dégâts périodiques de l'effet. ». ",
+        "detailedEffect": "[Insensible] [Rempart] [Vigilance] [Initiative] Pour chaque faction représentée dans votre deck de départ, gagne définitivement 1 ATK. Si l'ATK de « Craig Un'Shallach » est supérieure ou égale à 6, il obtient la capacité pérenne suivante : « Chaque fois que Craig Un'Shallach inflige des dégâts à un serviteur adverse, applique à ce serviteur et aux serviteurs directement adjacents [Pestilence]. Une attaque portée par Craig Un'Shallach à un serviteur déjà affecté par [Pestilence] accroît de 1 les dégâts périodiques de l'effet. ». ",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Insensible",
+          "Rempart",
+          "Vigilance",
+          "Initiative",
+          "Pestilence"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": 3,
+        "baseHealth": 8,
+        "baseCost": {
+          "total": 8,
+          "groups": []
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 8,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "edn-card",
+          "modalClass": "m-edn",
+          "factionColor": "#d080e8",
+          "borderColor": "#d080e8"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 103,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Pour chaque faction représentée dans votre deck de départ, gagne définitivement <strong class=\"kv\">1</strong> ATK. Si l&#39;ATK de « Craig Un&#39;Shallach » est supérieure ou égale à <strong class=\"kv\">6</strong>, il obtient la capacité pérenne suivante : « Chaque fois que Craig Un&#39;Shallach inflige des dégâts à un serviteur adverse, applique à ce serviteur et aux serviteurs directement adjacents <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>. Une attaque portée par Craig Un&#39;Shallach à un serviteur déjà affecté par <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> accroît de <strong class=\"kv\">1</strong> les dégâts périodiques de l&#39;effet. ».",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Pour chaque faction représentée dans votre deck de départ, gagne définitivement <strong class=\"kv\">1</strong> ATK. Si l&#39;ATK de « Craig Un&#39;Shallach » est supérieure ou égale à <strong class=\"kv\">6</strong>, il obtient la capacité pérenne suivante : « Chaque fois que Craig Un&#39;Shallach inflige des dégâts à un serviteur adverse, applique à ce serviteur et aux serviteurs directement adjacents <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>. Une attaque portée par Craig Un&#39;Shallach à un serviteur déjà affecté par <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> accroît de <strong class=\"kv\">1</strong> les dégâts périodiques de l&#39;effet. ».",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>8</span></div>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 0,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>8</span></div>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 0,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Insensible</h3><p>Ce serviteur ne peut pas être ciblé par les sorts ni les capacités spéciales adverses, sauf exception explicite.</p></div><div class=\"detail-info\"><h3>Rempart</h3><p>Tant qu'un serviteur avec Rempart est présent, les serviteurs ennemis ne peuvent pas attaquer une autre cible attaquable.</p></div><div class=\"detail-info\"><h3>Vigilance</h3><p>Aucun serviteur adverse ne peut utiliser Camouflage tant qu'un serviteur allié avec Vigilance est sur le terrain.</p></div><div class=\"detail-info\"><h3>Initiative</h3><p>Lorsqu'elle est jouée depuis la main, cette carte produit directement un effet unique.</p></div><div class=\"detail-info\"><h3>Pestilence</h3><p>Un serviteur affecté par Pestilence subit des dégâts récurrents et peut voir cette maladie renforcée par certains effets.</p></div>"
+      },
+      "searchAliases": [
+        "Craig Un'Shallach"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "H000037",
+      "name": "Ancienne zerbite rescapée",
+      "type": "Serviteur",
+      "faction": "Humain",
+      "atk": 1,
+      "pdv": 5,
+      "cost": 5,
+      "kw": [
+        "Initiative"
+      ],
+      "img": "../assets/humains/H000037.png",
+      "fico": "../assets/icones/FCT00000HUM.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Ajoute <strong class=\"kv\">5</strong> « Larmes zerbites » à votre deck, qui sont jouées quand piochées. Vous piochez ensuite <strong class=\"kv\">2</strong> cartes.",
+      "maxOwned": 1,
+      "detail": "[Insensible] À chacun de vos débuts de tours, invoque 1 « Golem de roche » [ID = DIV000008] pour vous. Chaque fois qu'un serviteur allié est envoyé au cimetière alors que « Gabar, maître-magicien » [ID = H000036] est de votre côté du terrain, piochez 1 sort de votre deck. De même, chaque fois que votre adversaire lance un sort, en ajoute 1 copie dans votre main, sauf si le sort en question appartient à une faction ou qu'il ne peut être joué qu'en dépensant des Échos.",
+      "useDetail": true,
+      "cond": "Joué gratuitement dès qu'il est pioché (sauf si votre terrain est déjà plein). Ne peut être invoqué que par le sort « Craie d'invocation ».",
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "searchAliases": [
+        "Ancienne zerbite rescapée"
+      ],
+      "model": {
+        "id": "H000037",
+        "publicName": "Ancienne zerbite rescapée",
+        "faction": "Humain",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/humains/H000037.png",
+        "description": "[Initiative] Ajoute 5 « Larmes zerbites » à votre deck, qui sont jouées quand piochées. Vous piochez ensuite 2 cartes.",
+        "detailedEffect": "[Initiative] Ajoute 5 « Larmes zerbites » à votre deck, qui sont jouées quand piochées. Vous piochez ensuite 2 cartes.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Initiative"
+        ],
+        "relatedCardIds": [
+          "S000064"
+        ],
+        "baseAttack": 1,
+        "baseHealth": 5,
+        "baseCost": {
+          "total": 5,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 5,
+                  "explicit": true
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 5,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "hum-card",
+          "modalClass": "m-hum",
+          "factionColor": "#26c4ec",
+          "borderColor": "#26c4ec"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 160,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Ajoute <strong class=\"kv\">5</strong> « Larmes zerbites » à votre deck, qui sont jouées quand piochées. Vous piochez ensuite <strong class=\"kv\">2</strong> cartes.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Ajoute <strong class=\"kv\">5</strong> « Larmes zerbites » à votre deck, qui sont jouées quand piochées. Vous piochez ensuite <strong class=\"kv\">2</strong> cartes.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"><span>5</span></div><span class=\"ccard-res-sep\">&ge;&nbsp;5</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 1,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"><span>5</span></div><span class=\"modal-res-sep\">&ge;&nbsp;5</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 1,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Initiative</h3><p>Lorsqu'elle est jouée depuis la main, cette carte produit directement un effet unique.</p></div>"
+      },
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "H000038",
+      "name": "Shan Muir, la guérisseuse",
+      "type": "Serviteur",
+      "faction": "Humain",
+      "atk": 1,
+      "pdv": 5,
+      "cost": 5,
+      "kw": [
+        "Embrasement",
+        "Gel",
+        "Coup de glace",
+        "Pestilence",
+        "Hypnose"
+      ],
+      "img": "../assets/humains/H000038.png",
+      "fico": "../assets/icones/FCT00000HUM.png",
+      "desc": "Au début de chacun de vos tours, tant que « Shan Muir, la guérisseuse » est sur votre terrain, rend <strong class=\"kv\">1</strong> PDV à tous vos serviteurs et <strong class=\"kv\">2</strong> PDV à votre avatar. Supprime également les effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> ou <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> dont souffrent éventuellement vos serviteurs. Ces capacités sont sans effet sur les Morts-vivants.",
+      "maxOwned": 1,
+      "detail": "[Insensible] À chacun de vos débuts de tours, invoque 1 « Golem de roche » [ID = DIV000008] pour vous. Chaque fois qu'un serviteur allié est envoyé au cimetière alors que « Gabar, maître-magicien » [ID = H000036] est de votre côté du terrain, piochez 1 sort de votre deck. De même, chaque fois que votre adversaire lance un sort, en ajoute 1 copie dans votre main, sauf si le sort en question appartient à une faction ou qu'il ne peut être joué qu'en dépensant des Échos.",
+      "useDetail": true,
+      "cond": "Joué gratuitement dès qu'il est pioché (sauf si votre terrain est déjà plein). Ne peut être invoqué que par le sort « Craie d'invocation ».",
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "searchAliases": [
+        "Shan Muir, la guérisseuse"
+      ],
+      "model": {
+        "id": "H000038",
+        "publicName": "Shan Muir, la guérisseuse",
+        "faction": "Humain",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/humains/H000038.png",
+        "description": "Au début de chacun de vos tours, tant que « Shan Muir, la guérisseuse » est sur votre terrain, rend 1 PDV à tous vos serviteurs et 2 PDV à votre avatar. Supprime également les effets d'[Embrasement], [Gel], [Coup de glace], [Pestilence] ou [Hypnose] dont souffrent éventuellement vos serviteurs. Ces capacités sont sans effet sur les Morts-vivants.",
+        "detailedEffect": "Au début de chacun de vos tours, tant que « Shan Muir, la guérisseuse » [ID = H000038] est sur votre terrain, rend 1 PDV à tous vos serviteurs et 2 PDV à votre avatar. Supprime également les effets d'[Embrasement], [Gel], [Coup de glace], [Pestilence] ou [Hypnose] dont souffrent éventuellement vos serviteurs. Ces capacités sont sans effet sur les Morts-vivants.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Embrasement",
+          "Gel",
+          "Coup de glace",
+          "Pestilence",
+          "Hypnose"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": 1,
+        "baseHealth": 5,
+        "baseCost": {
+          "total": 5,
+          "groups": []
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 5,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "hum-card",
+          "modalClass": "m-hum",
+          "factionColor": "#26c4ec",
+          "borderColor": "#26c4ec"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 161,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "Au début de chacun de vos tours, tant que « Shan Muir, la guérisseuse » est sur votre terrain, rend <strong class=\"kv\">1</strong> PDV à tous vos serviteurs et <strong class=\"kv\">2</strong> PDV à votre avatar. Supprime également les effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> ou <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> dont souffrent éventuellement vos serviteurs. Ces capacités sont sans effet sur les Morts-vivants.",
+        "detailed": "Au début de chacun de vos tours, tant que « Shan Muir, la guérisseuse » est sur votre terrain, rend <strong class=\"kv\">1</strong> PDV à tous vos serviteurs et <strong class=\"kv\">2</strong> PDV à votre avatar. Supprime également les effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> ou <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> dont souffrent éventuellement vos serviteurs. Ces capacités sont sans effet sur les Morts-vivants.",
+        "resources": {
+          "html": "<span class=\"ccard-res-sep\">Nourriture, Aria ou Lenya ≥&nbsp;5</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 0,
+          "connectorCount": 0,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<span class=\"modal-res-sep\">Nourriture, Aria ou Lenya ≥&nbsp;5</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 0,
+          "connectorCount": 0,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Embrasement</h3><p>Inflige des dégâts initiaux puis des dégâts périodiques selon sa durée.</p></div><div class=\"detail-info\"><h3>Gel</h3><p>État froid qui empêche temporairement attaque, riposte et capacités.</p></div><div class=\"detail-info\"><h3>Coup de glace</h3><p>État froid qui bloque les actions et inflige des dégâts périodiques selon sa durée.</p></div><div class=\"detail-info\"><h3>Pestilence</h3><p>Un serviteur affecté par Pestilence subit des dégâts récurrents et peut voir cette maladie renforcée par certains effets.</p></div><div class=\"detail-info\"><h3>Hypnose</h3><p>Le serviteur affecté ne peut pas attaquer, riposter ni utiliser de capacité spéciale jusqu'à la fin de l'effet.</p></div>"
+      },
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "MV000031",
+      "name": "Prêtresse de la putréfaction",
+      "type": "Serviteur",
+      "faction": "Mort-vivant",
+      "atk": 2,
+      "pdv": 7,
+      "cost": 4,
+      "kw": [
+        "Pestilence"
+      ],
+      "img": "../assets/morts-vivants/MV000031.png",
+      "fico": "../assets/icones/FCT00000MVS.png",
+      "desc": "Chaque fois que ce serviteur est attaqué, inflige <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à l&#39;attaquant ou accroît les dégâts les dégâts périodiques de l&#39;effet de <strong class=\"kv\">1</strong> si le serviteur adverse est déjà affecté. Les dégâts de <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> de tous les serviteurs infectés, alliés ou ennemis, rendent un montant de PDV équivalent à la « Prêtresse de la putréfaction » à chaque déclenchement.",
+      "detail": "[Insensible] [Rempart] Ne peut ni attaquer ni riposter. Chaque fois que ce serviteur subit des dégâts, ajoute 1 à 3 Échos à vos réserves, fonction des dégâts reçus en une fois : de 0 à 4 dommages, génère 1 Écho ; de 5 à 8 dommages, 2 Échos ; au-delà de 8 points de dégâts, 3 Échos. Cet effet peut se produire plusieurs fois par tour. [Vengeance] Ajoute 1 « Commandant squelette » et 2 « Guerriers cendreux » à votre main.",
+      "useDetail": true,
+      "maxOwned": 2,
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "MV000031",
+        "publicName": "Prêtresse de la putréfaction",
+        "faction": "Mort-vivant",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/morts-vivants/MV000031.png",
+        "description": "Chaque fois que ce serviteur est attaqué, inflige [Pestilence] à l'attaquant ou accroît les dégâts les dégâts périodiques de l'effet de 1 si le serviteur adverse est déjà affecté. Les dégâts de [Pestilence] de tous les serviteurs infectés, alliés ou ennemis, rendent un montant de PDV équivalent à la « Prêtresse de la putréfaction » à chaque déclenchement.",
+        "detailedEffect": "Chaque fois que ce serviteur est attaqué, inflige [Pestilence] à l'attaquant ou accroît les dégâts les dégâts périodiques de l'effet de 1 si le serviteur adverse est déjà affecté. Les dégâts de [Pestilence] de tous les serviteurs infectés, alliés ou ennemis, rendent un montant de PDV équivalent à la « Prêtresse de la putréfaction » à chaque déclenchement.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Pestilence"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": 2,
+        "baseHealth": 7,
+        "baseCost": {
+          "total": 4,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "lenya",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "soul",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 4,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "mvs-card",
+          "modalClass": "m-mvs",
+          "factionColor": "#d080e8",
+          "borderColor": "#d080e8"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 192,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "Chaque fois que ce serviteur est attaqué, inflige <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à l&#39;attaquant ou accroît les dégâts les dégâts périodiques de l&#39;effet de <strong class=\"kv\">1</strong> si le serviteur adverse est déjà affecté. Les dégâts de <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> de tous les serviteurs infectés, alliés ou ennemis, rendent un montant de PDV équivalent à la « Prêtresse de la putréfaction » à chaque déclenchement.",
+        "detailed": "Chaque fois que ce serviteur est attaqué, inflige <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à l&#39;attaquant ou accroît les dégâts les dégâts périodiques de l&#39;effet de <strong class=\"kv\">1</strong> si le serviteur adverse est déjà affecté. Les dégâts de <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> de tous les serviteurs infectés, alliés ou ennemis, rendent un montant de PDV équivalent à la « Prêtresse de la putréfaction » à chaque déclenchement.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000AME.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;4</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000AME.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;4</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Pestilence</h3><p>Un serviteur affecté par Pestilence subit des dégâts récurrents et peut voir cette maladie renforcée par certains effets.</p></div>"
+      },
+      "searchAliases": [
+        "Prêtresse de la putréfaction"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "R000028",
+      "name": "Récolte hiémale",
+      "type": "Approvisionnement",
+      "faction": "/",
+      "atk": null,
+      "pdv": null,
+      "cost": 0,
+      "kw": [],
+      "img": "../assets/approvisionnement/R000028.png",
+      "fico": null,
+      "desc": "<i>Habitués aux rigueurs de l&#39;Hiver, les Elfes de glace tirent le maximum des faibles ressources de leur environnement, tout en veillant à respecter la nature et son rythme immuable.</i>",
+      "maxOwned": 2,
+      "prod": [
+        {
+          "i": "../assets/icones/IC00000ARI.png",
+          "n": 2
+        },
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 1
+        }
+      ],
+      "cond": "Fournit 2 d’Aria et 1 de Lenya au joueur.",
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "searchAliases": [
+        "Récolte hiémale"
+      ],
+      "model": {
+        "id": "R000028",
+        "publicName": "Récolte hiémale",
+        "faction": "/",
+        "type": "Approvisionnement",
+        "subtype": null,
+        "artwork": "../assets/approvisionnement/R000028.png",
+        "description": "Habitués aux rigueurs de l'Hiver, les Elfes de glace tirent le maximum des faibles ressources de leur environnement, tout en veillant à respecter la nature et son rythme immuable.",
+        "detailedEffect": "Fournit 3 de Nourriture au joueur. Diminue de 1 à chaque invocation d'un serviteur allié dont le coût inclut de la Nourriture, quel que soit le coût total de l'invocation, jusqu'à un minimum de 0 (ou 1, si un « Druide des fleurs de glace » est présent de votre côté du terrain). Une fois au minimum de sa production, « Récolte hiémale » génère 1 de Nourriture chaque tour jusqu'à retrouver sa production maximale. Si plusieurs exemplaires de « Récolte hiémale » sont sur le terrain, priorise celui ayant la production actuelle la plus importante pour l'invocation de serviteurs et la diminution de l'apport en Nourriture.",
+        "invocationConditionText": "Votre deck de départ doit contenir au moins 15 serviteurs de la faction des « Elfes de glace ».",
+        "lore": "Habitués aux rigueurs de l'Hiver, les Elfes de glace tirent le maximum des faibles ressources de leur environnement, tout en veillant à respecter la nature et son rythme immuable.",
+        "supplyAbility": "Fournit 3 de Nourriture au joueur. Diminue de 1 à chaque invocation d'un serviteur allié dont le coût inclut de la Nourriture, quel que soit le coût total de l'invocation, jusqu'à un minimum de 0 (ou 1, si un « Druide des fleurs de glace » est présent de votre côté du terrain). Une fois au minimum de sa production, « Récolte hiémale » génère 1 de Nourriture chaque tour jusqu'à retrouver sa production maximale. Si plusieurs exemplaires de « Récolte hiémale » sont sur le terrain, priorise celui ayant la production actuelle la plus importante pour l'invocation de serviteurs et la diminution de l'apport en Nourriture.",
+        "keywords": [],
+        "relatedCardIds": [],
+        "baseAttack": null,
+        "baseHealth": null,
+        "baseCost": {
+          "total": 0,
+          "groups": []
+        },
+        "baseProduction": {
+          "nourriture": 3
+        },
+        "minimumResourceThreshold": 0,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "appro-card",
+          "modalClass": "m-appro",
+          "factionColor": "#8a6820",
+          "borderColor": "#8a6820"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 269,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<i>Habitués aux rigueurs de l&#39;Hiver, les Elfes de glace tirent le maximum des faibles ressources de leur environnement, tout en veillant à respecter la nature et son rythme immuable.</i>",
+        "detailed": "<i>Habitués aux rigueurs de l&#39;Hiver, les Elfes de glace tirent le maximum des faibles ressources de leur environnement, tout en veillant à respecter la nature et son rythme immuable.</i>",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"><span>3</span></div>",
+          "kind": "production",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 0,
+          "expectedCost": false,
+          "expectedProduction": true
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"><span>3</span></div>",
+          "kind": "production",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 0,
+          "expectedCost": false,
+          "expectedProduction": true
+        },
+        "condition": "Votre deck de départ doit contenir au moins <strong class=\"kv\">15</strong> serviteurs de la faction des « Elfes de glace ».",
+        "infos": "<div class=\"detail-info\"><h3>APPROVISIONNEMENT</h3><p>Fournit <strong class=\"kv\">3</strong> de Nourriture au joueur. Diminue de <strong class=\"kv\">1</strong> à chaque invocation d&#39;un serviteur allié dont le coût inclut de la Nourriture, quel que soit le coût total de l&#39;invocation, jusqu&#39;à un minimum de <strong class=\"kv\">0</strong> (ou <strong class=\"kv\">1</strong>, si un « Druide des fleurs de glace » est présent de votre côté du terrain). Une fois au minimum de sa production, « Récolte hiémale » génère <strong class=\"kv\">1</strong> de Nourriture chaque tour jusqu&#39;à retrouver sa production maximale. Si plusieurs exemplaires de « Récolte hiémale » sont sur le terrain, priorise celui ayant la production actuelle la plus importante pour l&#39;invocation de serviteurs et la diminution de l&#39;apport en Nourriture.</p></div><div class=\"detail-info\"><h3>CONDITION D’INVOCATION</h3><p>Votre deck de départ doit contenir au moins <strong class=\"kv\">15</strong> serviteurs de la faction des « Elfes de glace ».</p></div>"
+      },
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "R000029",
+      "name": "Hutte de chaman",
+      "type": "Approvisionnement",
+      "faction": "/",
+      "atk": null,
+      "pdv": null,
+      "cost": 0,
+      "kw": [],
+      "img": "../assets/approvisionnement/R000029.png",
+      "fico": null,
+      "desc": "<i>Les chamans et sorciers orcs consomment le Lenya brut, presque comme une drogue, afin de renforcer leurs pouvoirs.</i>",
+      "maxOwned": 2,
+      "prod": [
+        {
+          "i": "../assets/icones/IC00000ARI.png",
+          "n": 2
+        },
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 1
+        }
+      ],
+      "cond": "Fournit 2 d’Aria et 1 de Lenya au joueur.",
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "searchAliases": [
+        "Hutte de chaman"
+      ],
+      "model": {
+        "id": "R000029",
+        "publicName": "Hutte de chaman",
+        "faction": "/",
+        "type": "Approvisionnement",
+        "subtype": null,
+        "artwork": "../assets/approvisionnement/R000029.png",
+        "description": "Les chamans et sorciers orcs consomment le Lenya brut, presque comme une drogue, afin de renforcer leurs pouvoirs.",
+        "detailedEffect": "Fournit 2 de Lenya au joueur.",
+        "invocationConditionText": "",
+        "lore": "Les chamans et sorciers orcs consomment le Lenya brut, presque comme une drogue, afin de renforcer leurs pouvoirs.",
+        "supplyAbility": "Fournit 2 de Lenya au joueur.",
+        "keywords": [],
+        "relatedCardIds": [],
+        "baseAttack": null,
+        "baseHealth": null,
+        "baseCost": {
+          "total": 0,
+          "groups": []
+        },
+        "baseProduction": {
+          "lenya": 2
+        },
+        "minimumResourceThreshold": 0,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "appro-card",
+          "modalClass": "m-appro",
+          "factionColor": "#8a6820",
+          "borderColor": "#8a6820"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 270,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<i>Les chamans et sorciers orcs consomment le Lenya brut, presque comme une drogue, afin de renforcer leurs pouvoirs.</i>",
+        "detailed": "<i>Les chamans et sorciers orcs consomment le Lenya brut, presque comme une drogue, afin de renforcer leurs pouvoirs.</i>",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"><span>2</span></div>",
+          "kind": "production",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 0,
+          "expectedCost": false,
+          "expectedProduction": true
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"><span>2</span></div>",
+          "kind": "production",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 0,
+          "expectedCost": false,
+          "expectedProduction": true
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>APPROVISIONNEMENT</h3><p>Fournit <strong class=\"kv\">2</strong> de Lenya au joueur.</p></div>"
+      },
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "implemented-tested",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-first-scenario.mjs (executed in native Firefox)"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "R000030",
+      "name": "Champignonnière",
+      "type": "Approvisionnement",
+      "faction": "/",
+      "atk": null,
+      "pdv": null,
+      "cost": 0,
+      "kw": [],
+      "img": "../assets/approvisionnement/R000030.png",
+      "fico": null,
+      "desc": "<i>Dans leurs grandes villes à la surface comme au plus profond de leurs sanctuaires, les elfes noirs raffolent des champignons en tous genres. Pour leur alimentation... et pour la préparation de poisons et décoctions en tous genres.</i>",
+      "maxOwned": 2,
+      "prod": [
+        {
+          "i": "../assets/icones/IC00000ARI.png",
+          "n": 2
+        },
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 1
+        }
+      ],
+      "cond": "Fournit 2 d’Aria et 1 de Lenya au joueur.",
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "searchAliases": [
+        "Champignonnière"
+      ],
+      "model": {
+        "id": "R000030",
+        "publicName": "Champignonnière",
+        "faction": "/",
+        "type": "Approvisionnement",
+        "subtype": null,
+        "artwork": "../assets/approvisionnement/R000030.png",
+        "description": "Dans leurs grandes villes à la surface comme au plus profond de leurs sanctuaires, les elfes noirs raffolent des champignons en tous genres. Pour leur alimentation... et pour la préparation de poisons et décoctions en tous genres.",
+        "detailedEffect": "Fournit 1 de Nourriture au joueur. En cas d'amélioration de la « Champignonnière » par un « Esclave Skerg » [ID = EN000014], accroît le bonus de production de 1 unité supplémentaire.",
+        "invocationConditionText": "Votre deck de départ doit contenir au moins 10 serviteurs de la faction des « Elfes noirs ».",
+        "lore": "Dans leurs grandes villes à la surface comme au plus profond de leurs sanctuaires, les elfes noirs raffolent des champignons en tous genres. Pour leur alimentation... et pour la préparation de poisons et décoctions en tous genres.",
+        "supplyAbility": "Fournit 1 de Nourriture au joueur. En cas d'amélioration de la « Champignonnière » par un « Esclave Skerg » [ID = EN000014], accroît le bonus de production de 1 unité supplémentaire.",
+        "keywords": [],
+        "relatedCardIds": [
+          "EN000014"
+        ],
+        "baseAttack": null,
+        "baseHealth": null,
+        "baseCost": {
+          "total": 0,
+          "groups": []
+        },
+        "baseProduction": {
+          "nourriture": 1
+        },
+        "minimumResourceThreshold": 0,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "appro-card",
+          "modalClass": "m-appro",
+          "factionColor": "#8a6820",
+          "borderColor": "#8a6820"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 271,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<i>Dans leurs grandes villes à la surface comme au plus profond de leurs sanctuaires, les elfes noirs raffolent des champignons en tous genres. Pour leur alimentation... et pour la préparation de poisons et décoctions en tous genres.</i>",
+        "detailed": "<i>Dans leurs grandes villes à la surface comme au plus profond de leurs sanctuaires, les elfes noirs raffolent des champignons en tous genres. Pour leur alimentation... et pour la préparation de poisons et décoctions en tous genres.</i>",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"><span>1</span></div>",
+          "kind": "production",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 0,
+          "expectedCost": false,
+          "expectedProduction": true
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"><span>1</span></div>",
+          "kind": "production",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 0,
+          "expectedCost": false,
+          "expectedProduction": true
+        },
+        "condition": "Votre deck de départ doit contenir au moins <strong class=\"kv\">10</strong> serviteurs de la faction des « Elfes noirs ».",
+        "infos": "<div class=\"detail-info\"><h3>APPROVISIONNEMENT</h3><p>Fournit <strong class=\"kv\">1</strong> de Nourriture au joueur. En cas d&#39;amélioration de la « Champignonnière » par un « Esclave Skerg » , accroît le bonus de production de <strong class=\"kv\">1</strong> unité supplémentaire.</p></div><div class=\"detail-info\"><h3>CONDITION D’INVOCATION</h3><p>Votre deck de départ doit contenir au moins <strong class=\"kv\">10</strong> serviteurs de la faction des « Elfes noirs ».</p></div>"
+      },
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "R000031",
+      "name": "Autel sanglant",
+      "type": "Approvisionnement",
+      "faction": "/",
+      "atk": null,
+      "pdv": null,
+      "cost": 0,
+      "kw": [],
+      "img": "../assets/approvisionnement/R000031.png",
+      "fico": null,
+      "desc": "<i>Les sages orcs sacrifient bêtes, prisonniers et rivaux à Zarrach, le dieu renégat du feu, qui leur a donné naissance. Parfois, ils sont effectivement bénis en retour.</i>",
+      "maxOwned": 2,
+      "prod": [
+        {
+          "i": "../assets/icones/IC00000ARI.png",
+          "n": 2
+        },
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 1
+        }
+      ],
+      "cond": "Fournit 2 d’Aria et 1 de Lenya au joueur.",
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "searchAliases": [
+        "Autel sanglant"
+      ],
+      "model": {
+        "id": "R000031",
+        "publicName": "Autel sanglant",
+        "faction": "/",
+        "type": "Approvisionnement",
+        "subtype": null,
+        "artwork": "../assets/approvisionnement/R000031.png",
+        "description": "Les sages orcs sacrifient bêtes, prisonniers et rivaux à Zarrach, le dieu renégat du feu, qui leur a donné naissance. Parfois, ils sont effectivement bénis en retour.",
+        "detailedEffect": "Fournit 1 de Nourriture et 1 de Lenya au joueur. La production de Lenya évolue en temps réel, s'accroissant de 1 pour chaque lot de 5 serviteurs actuellement dans votre cimetière, jusqu'à une production maximale de Lenya de 5. Attention, la production peut redescendre si votre cimetière se vide ; elle ne peut toutefois pas être inférieure à 1.",
+        "invocationConditionText": "Votre deck de départ doit contenir au moins 10 serviteurs de la faction des « Orcs ».",
+        "lore": "Les sages orcs sacrifient bêtes, prisonniers et rivaux à Zarrach, le dieu renégat du feu, qui leur a donné naissance. Parfois, ils sont effectivement bénis en retour.",
+        "supplyAbility": "Fournit 1 de Nourriture et 1 de Lenya au joueur. La production de Lenya évolue en temps réel, s'accroissant de 1 pour chaque lot de 5 serviteurs actuellement dans votre cimetière, jusqu'à une production maximale de Lenya de 5. Attention, la production peut redescendre si votre cimetière se vide ; elle ne peut toutefois pas être inférieure à 1.",
+        "keywords": [],
+        "relatedCardIds": [],
+        "baseAttack": null,
+        "baseHealth": null,
+        "baseCost": {
+          "total": 0,
+          "groups": []
+        },
+        "baseProduction": {
+          "nourriture": 1,
+          "lenya": 1
+        },
+        "minimumResourceThreshold": 0,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "appro-card",
+          "modalClass": "m-appro",
+          "factionColor": "#8a6820",
+          "borderColor": "#8a6820"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 272,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<i>Les sages orcs sacrifient bêtes, prisonniers et rivaux à Zarrach, le dieu renégat du feu, qui leur a donné naissance. Parfois, ils sont effectivement bénis en retour.</i>",
+        "detailed": "<i>Les sages orcs sacrifient bêtes, prisonniers et rivaux à Zarrach, le dieu renégat du feu, qui leur a donné naissance. Parfois, ils sont effectivement bénis en retour.</i>",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"><span>1</span></div><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"><span>1</span></div>",
+          "kind": "production",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 0,
+          "expectedCost": false,
+          "expectedProduction": true
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"><span>1</span></div><div class=\"modal-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"><span>1</span></div>",
+          "kind": "production",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 0,
+          "expectedCost": false,
+          "expectedProduction": true
+        },
+        "condition": "Votre deck de départ doit contenir au moins <strong class=\"kv\">10</strong> serviteurs de la faction des « Orcs ».",
+        "infos": "<div class=\"detail-info\"><h3>APPROVISIONNEMENT</h3><p>Fournit <strong class=\"kv\">1</strong> de Nourriture et <strong class=\"kv\">1</strong> de Lenya au joueur. La production de Lenya évolue en temps réel, s&#39;accroissant de <strong class=\"kv\">1</strong> pour chaque lot de <strong class=\"kv\">5</strong> serviteurs actuellement dans votre cimetière, jusqu&#39;à une production maximale de Lenya de <strong class=\"kv\">5</strong>. Attention, la production peut redescendre si votre cimetière se vide ; elle ne peut toutefois pas être inférieure à <strong class=\"kv\">1</strong>.</p></div><div class=\"detail-info\"><h3>CONDITION D’INVOCATION</h3><p>Votre deck de départ doit contenir au moins <strong class=\"kv\">10</strong> serviteurs de la faction des « Orcs ».</p></div>"
+      },
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "S000064",
+      "name": "Larme zerbite",
+      "type": "Sort",
+      "faction": "/",
+      "atk": null,
+      "pdv": null,
+      "cost": null,
+      "kw": [],
+      "img": "../assets/sorts/S000064.png",
+      "fico": null,
+      "desc": "Joué quand pioché. Se transforme aléatoirement en « Choc mental », « Secours magique » ou « Quête magique ». Les sorts créés par ce biais et leurs éventuelles copies dans votre main ou votre deck sont renforcés.",
+      "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
+      "useDetail": true,
+      "maxOwned": 0,
+      "res": [
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 2
+        }
+      ],
+      "catalogKind": "CARD",
+      "obtainability": "NON_OBTAINABLE",
+      "obtainabilityReason": "Carte générée ou renforcée non obtenable.",
+      "model": {
+        "id": "S000064",
+        "publicName": "Larme zerbite",
+        "faction": "/",
+        "type": "Sort",
+        "subtype": null,
+        "artwork": "../assets/sorts/S000064.png",
+        "description": "Joué quand pioché. Se transforme aléatoirement en « Choc mental », « Secours magique » ou « Quête magique ». Les sorts créés par ce biais et leurs éventuelles copies dans votre main ou votre deck sont renforcés.",
+        "detailedEffect": "Joué quand pioché. Se transforme aléatoirement en une version plus puissante des sorts « Choc mental » [ID = S000063], « Secours magique » [ID = S000034] ou « Quête magique » [ID = S000017]. Jusqu'à la fin de la partie, toutes vos copies de ces sorts sont également renforcées. [Remplace les sorts du propriétaire ID = S000063, S000034 et S000017 par, respectivement, les sorts correspondants aux ID = S000065, S000066 et S000067.]",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [],
+        "relatedCardIds": [
+          "S000063",
+          "S000065",
+          "S000034",
+          "S000066",
+          "S000017",
+          "S000067"
+        ],
+        "baseAttack": null,
+        "baseHealth": null,
+        "baseCost": {
+          "total": null,
+          "groups": []
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": null,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "sort-card",
+          "modalClass": "m-sort",
+          "factionColor": "#6a3a9a",
+          "borderColor": "#6a3a9a"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 336,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "Joué quand pioché. Se transforme aléatoirement en « Choc mental », « Secours magique » ou « Quête magique ». Les sorts créés par ce biais et leurs éventuelles copies dans votre main ou votre deck sont renforcés.",
+        "detailed": "Joué quand pioché. Se transforme aléatoirement en « Choc mental », « Secours magique » ou « Quête magique ». Les sorts créés par ce biais et leurs éventuelles copies dans votre main ou votre deck sont renforcés.",
+        "resources": {
+          "html": "<span>INVOCATION</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 0,
+          "connectorCount": 0,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<span>INVOCATION</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 0,
+          "connectorCount": 0,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Joué quand pioché. Se transforme aléatoirement en une version plus puissante des sorts « Choc mental » , « Secours magique » ou « Quête magique » . Jusqu&#39;à la fin de la partie, toutes vos copies de ces sorts sont également renforcées.</p></div>"
+      },
+      "searchAliases": [
+        "Larme zerbite"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "S000065",
+      "name": "Choc mental",
+      "type": "Sort",
+      "faction": "/",
+      "atk": null,
+      "pdv": null,
+      "cost": 2,
+      "kw": [
+        "Insensible"
+      ],
+      "img": "../assets/sorts/S000065.png",
+      "fico": null,
+      "desc": "Inflige <strong class=\"kv\">2</strong> à <strong class=\"kv\">3</strong> points de dégâts à tous les serviteurs adverses. Passe outre <strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong>.",
+      "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
+      "useDetail": true,
+      "maxOwned": 0,
+      "res": [
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 2
+        }
+      ],
+      "catalogKind": "CARD",
+      "obtainability": "NON_OBTAINABLE",
+      "obtainabilityReason": "Carte générée ou renforcée non obtenable.",
+      "model": {
+        "id": "S000065",
+        "publicName": "Choc mental",
+        "faction": "/",
+        "type": "Sort",
+        "subtype": null,
+        "artwork": "../assets/sorts/S000065.png",
+        "description": "Inflige 2 à 3 points de dégâts à tous les serviteurs adverses. Passe outre [Insensible].",
+        "detailedEffect": "Inflige 2 à 3 points de dégâts à tous les serviteurs adverses. Passe outre [Insensible].",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Insensible"
+        ],
+        "relatedCardIds": [
+          "S000064"
+        ],
+        "baseAttack": null,
+        "baseHealth": null,
+        "baseCost": {
+          "total": 2,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "lenya",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "selene",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 2,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "sort-card",
+          "modalClass": "m-sort",
+          "factionColor": "#6a3a9a",
+          "borderColor": "#6a3a9a"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 337,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "Inflige <strong class=\"kv\">2</strong> à <strong class=\"kv\">3</strong> points de dégâts à tous les serviteurs adverses. Passe outre <strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong>.",
+        "detailed": "Inflige <strong class=\"kv\">2</strong> à <strong class=\"kv\">3</strong> points de dégâts à tous les serviteurs adverses. Passe outre <strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong>.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;2</span>",
+          "kind": "cost",
+          "lineCount": 2,
+          "resourceCount": 3,
+          "connectorCount": 3,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;2</span>",
+          "kind": "cost",
+          "lineCount": 2,
+          "resourceCount": 3,
+          "connectorCount": 3,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Inflige <strong class=\"kv\">2</strong> à <strong class=\"kv\">3</strong> points de dégâts à tous les serviteurs adverses. Passe outre <strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong>.</p></div><div class=\"detail-info\"><h3>Insensible</h3><p>Ce serviteur ne peut pas être ciblé par les sorts ni les capacités spéciales adverses, sauf exception explicite.</p></div>"
+      },
+      "searchAliases": [
+        "Choc mental"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "S000066",
+      "name": "Secours magique",
+      "type": "Sort",
+      "faction": "/",
+      "atk": null,
+      "pdv": null,
+      "cost": 2,
+      "kw": [],
+      "img": "../assets/sorts/S000066.png",
+      "fico": null,
+      "desc": "La prochaine fois qu&#39;un de vos serviteurs devrait être détruit, annule cet état et le soigne entièrement.",
+      "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
+      "useDetail": true,
+      "maxOwned": 0,
+      "res": [
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 2
+        }
+      ],
+      "catalogKind": "CARD",
+      "obtainability": "NON_OBTAINABLE",
+      "obtainabilityReason": "Carte générée ou renforcée non obtenable.",
+      "model": {
+        "id": "S000066",
+        "publicName": "Secours magique",
+        "faction": "/",
+        "type": "Sort",
+        "subtype": null,
+        "artwork": "../assets/sorts/S000066.png",
+        "description": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état et le soigne entièrement.",
+        "detailedEffect": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état et le soigne entièrement.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [],
+        "relatedCardIds": [
+          "S000064"
+        ],
+        "baseAttack": null,
+        "baseHealth": null,
+        "baseCost": {
+          "total": 2,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "lenya",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 2,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "sort-card",
+          "modalClass": "m-sort",
+          "factionColor": "#6a3a9a",
+          "borderColor": "#6a3a9a"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 338,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "La prochaine fois qu&#39;un de vos serviteurs devrait être détruit, annule cet état et le soigne entièrement.",
+        "detailed": "La prochaine fois qu&#39;un de vos serviteurs devrait être détruit, annule cet état et le soigne entièrement.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;2</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 1,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;2</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 1,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>La prochaine fois qu&#39;un de vos serviteurs devrait être détruit, annule cet état et le soigne entièrement.</p></div>"
+      },
+      "searchAliases": [
+        "Secours magique"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "S000067",
+      "name": "Quête magique",
+      "type": "Sort",
+      "faction": "/",
+      "atk": null,
+      "pdv": null,
+      "cost": 3,
+      "kw": [],
+      "img": "../assets/sorts/S000067.png",
+      "fico": null,
+      "desc": "Vous piochez jusqu&#39;à <strong class=\"kv\">2</strong> cartes : le sort coûtant le moins cher et le sort coûtant le plus cher en ressources restant dans votre deck. Puis, ajoute une seconde copie du sort le moins cher.",
+      "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
+      "useDetail": true,
+      "maxOwned": 0,
+      "res": [
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 2
+        }
+      ],
+      "catalogKind": "CARD",
+      "obtainability": "NON_OBTAINABLE",
+      "obtainabilityReason": "Carte générée ou renforcée non obtenable.",
+      "model": {
+        "id": "S000067",
+        "publicName": "Quête magique",
+        "faction": "/",
+        "type": "Sort",
+        "subtype": null,
+        "artwork": "../assets/sorts/S000067.png",
+        "description": "Vous piochez jusqu'à 2 cartes : le sort coûtant le moins cher et le sort coûtant le plus cher en ressources restant dans votre deck. Puis, ajoute une seconde copie du sort le moins cher.",
+        "detailedEffect": "Vous piochez jusqu'à 2 cartes : le sort coûtant le moins cher et le sort coûtant le plus cher en ressources restant dans votre deck. Puis, ajoute une seconde copie du sort le moins cher.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [],
+        "relatedCardIds": [
+          "S000064"
+        ],
+        "baseAttack": null,
+        "baseHealth": null,
+        "baseCost": {
+          "total": 3,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "lenya",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 3,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "sort-card",
+          "modalClass": "m-sort",
+          "factionColor": "#6a3a9a",
+          "borderColor": "#6a3a9a"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 339,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "Vous piochez jusqu&#39;à <strong class=\"kv\">2</strong> cartes : le sort coûtant le moins cher et le sort coûtant le plus cher en ressources restant dans votre deck. Puis, ajoute une seconde copie du sort le moins cher.",
+        "detailed": "Vous piochez jusqu&#39;à <strong class=\"kv\">2</strong> cartes : le sort coûtant le moins cher et le sort coûtant le plus cher en ressources restant dans votre deck. Puis, ajoute une seconde copie du sort le moins cher.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;3</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;3</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Vous piochez jusqu&#39;à <strong class=\"kv\">2</strong> cartes : le sort coûtant le moins cher et le sort coûtant le plus cher en ressources restant dans votre deck. Puis, ajoute une seconde copie du sort le moins cher.</p></div>"
+      },
+      "searchAliases": [
+        "Quête magique"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "S000068",
+      "name": "Boule de feu",
+      "type": "Sort",
+      "faction": "/",
+      "atk": null,
+      "pdv": null,
+      "cost": 4,
+      "kw": [
+        "Insensible",
+        "Embrasement"
+      ],
+      "img": "../assets/sorts/S000068.png",
+      "fico": null,
+      "desc": "Choisissez <strong class=\"kv\">1</strong> serviteur adverse et infligez-lui <strong class=\"kv\">4</strong> à <strong class=\"kv\">6</strong> points de dégâts et <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>. Si la cible est détruite par les dégâts initiaux de ce sort, <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong> se propage aux serviteurs directement adjacents.",
+      "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
+      "useDetail": true,
+      "maxOwned": 3,
+      "res": [
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 2
+        }
+      ],
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "S000068",
+        "publicName": "Boule de feu",
+        "faction": "/",
+        "type": "Sort",
+        "subtype": null,
+        "artwork": "../assets/sorts/S000068.png",
+        "description": "Choisissez 1 serviteur adverse et infligez-lui 4 à 6 points de dégâts et [Embrasement]. Si la cible est détruite par les dégâts initiaux de ce sort, [Embrasement] se propage aux serviteurs directement adjacents.",
+        "detailedEffect": "Choisissez 1 serviteur adverse et infligez-lui 4 à 6 points de dégâts et [Embrasement]. Si la cible est détruite par les dégâts initiaux de ce sort, [Embrasement] se propage aux serviteurs directement adjacents.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Insensible",
+          "Embrasement"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": null,
+        "baseHealth": null,
+        "baseCost": {
+          "total": 4,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "lenya",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "selene",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 4,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "sort-card",
+          "modalClass": "m-sort",
+          "factionColor": "#6a3a9a",
+          "borderColor": "#6a3a9a"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 340,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "Choisissez <strong class=\"kv\">1</strong> serviteur adverse et infligez-lui <strong class=\"kv\">4</strong> à <strong class=\"kv\">6</strong> points de dégâts et <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>. Si la cible est détruite par les dégâts initiaux de ce sort, <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong> se propage aux serviteurs directement adjacents.",
+        "detailed": "Choisissez <strong class=\"kv\">1</strong> serviteur adverse et infligez-lui <strong class=\"kv\">4</strong> à <strong class=\"kv\">6</strong> points de dégâts et <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>. Si la cible est détruite par les dégâts initiaux de ce sort, <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong> se propage aux serviteurs directement adjacents.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;4</span>",
+          "kind": "cost",
+          "lineCount": 2,
+          "resourceCount": 3,
+          "connectorCount": 3,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;4</span>",
+          "kind": "cost",
+          "lineCount": 2,
+          "resourceCount": 3,
+          "connectorCount": 3,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Choisissez <strong class=\"kv\">1</strong> serviteur adverse et infligez-lui <strong class=\"kv\">4</strong> à <strong class=\"kv\">6</strong> points de dégâts et <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>. Si la cible est détruite par les dégâts initiaux de ce sort, <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong> se propage aux serviteurs directement adjacents.</p></div><div class=\"detail-info\"><h3>Insensible</h3><p>Ce serviteur ne peut pas être ciblé par les sorts ni les capacités spéciales adverses, sauf exception explicite.</p></div><div class=\"detail-info\"><h3>Embrasement</h3><p>Inflige des dégâts initiaux puis des dégâts périodiques selon sa durée.</p></div>"
+      },
+      "searchAliases": [
+        "Boule de feu"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "S000069",
+      "name": "Anneau des ombres",
+      "type": "Sort",
+      "faction": "/",
+      "atk": null,
+      "pdv": null,
+      "cost": 4,
+      "kw": [
+        "Vigilance",
+        "Rempart"
+      ],
+      "img": "../assets/sorts/S000069.png",
+      "fico": null,
+      "desc": "Choisissez un serviteur allié sur le terrain : celui-ci gagne les compétences <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> et <strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong>. Lorsque ce serviteur est détruit ou quitte le terrain, invoque à sa place une « Ombre incarnée » pour vous servir. Le sort « Anneau des ombres » ne peut être dupliqué ou volé par aucun effet de carte.",
+      "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
+      "useDetail": true,
+      "maxOwned": 1,
+      "res": [
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 2
+        }
+      ],
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "S000069",
+        "publicName": "Anneau des ombres",
+        "faction": "/",
+        "type": "Sort",
+        "subtype": null,
+        "artwork": "../assets/sorts/S000069.png",
+        "description": "Choisissez un serviteur allié sur le terrain : celui-ci gagne les compétences [Vigilance] et [Rempart]. Lorsque ce serviteur est détruit ou quitte le terrain, invoque à sa place une « Ombre incarnée » pour vous servir. Le sort « Anneau des ombres » ne peut être dupliqué ou volé par aucun effet de carte.",
+        "detailedEffect": "Choisissez un serviteur allié sur le terrain : celui-ci gagne les compétences [Vigilance] et [Rempart]. Lorsque ce serviteur est détruit ou quitte le terrain, invoque à sa place une « Ombre incarnée » [ID = DIV000021] pour vous servir. Le sort « Anneau des ombres » ne peut être dupliqué ou volé par aucun effet de carte.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Vigilance",
+          "Rempart"
+        ],
+        "relatedCardIds": [
+          "DIV000021"
+        ],
+        "baseAttack": null,
+        "baseHealth": null,
+        "baseCost": {
+          "total": 4,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "selene",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "soul",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 4,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "sort-card",
+          "modalClass": "m-sort",
+          "factionColor": "#6a3a9a",
+          "borderColor": "#6a3a9a"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 341,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "Choisissez un serviteur allié sur le terrain : celui-ci gagne les compétences <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> et <strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong>. Lorsque ce serviteur est détruit ou quitte le terrain, invoque à sa place une « Ombre incarnée » pour vous servir. Le sort « Anneau des ombres » ne peut être dupliqué ou volé par aucun effet de carte.",
+        "detailed": "Choisissez un serviteur allié sur le terrain : celui-ci gagne les compétences <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> et <strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong>. Lorsque ce serviteur est détruit ou quitte le terrain, invoque à sa place une « Ombre incarnée » pour vous servir. Le sort « Anneau des ombres » ne peut être dupliqué ou volé par aucun effet de carte.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000AME.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;4</span>",
+          "kind": "cost",
+          "lineCount": 2,
+          "resourceCount": 3,
+          "connectorCount": 3,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000AME.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;4</span>",
+          "kind": "cost",
+          "lineCount": 2,
+          "resourceCount": 3,
+          "connectorCount": 3,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Choisissez un serviteur allié sur le terrain : celui-ci gagne les compétences <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> et <strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong>. Lorsque ce serviteur est détruit ou quitte le terrain, invoque à sa place une « Ombre incarnée » pour vous servir. Le sort « Anneau des ombres » ne peut être dupliqué ou volé par aucun effet de carte.</p></div><div class=\"detail-info\"><h3>Vigilance</h3><p>Aucun serviteur adverse ne peut utiliser Camouflage tant qu'un serviteur allié avec Vigilance est sur le terrain.</p></div><div class=\"detail-info\"><h3>Rempart</h3><p>Tant qu'un serviteur avec Rempart est présent, les serviteurs ennemis ne peuvent pas attaquer une autre cible attaquable.</p></div>"
+      },
+      "searchAliases": [
+        "Anneau des ombres"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "S000070",
+      "name": "Remède de Shan",
+      "type": "Sort",
+      "faction": "Humain",
+      "atk": null,
+      "pdv": null,
+      "cost": 5,
+      "kw": [
+        "Embrasement",
+        "Gel",
+        "Coup de glace",
+        "Pestilence",
+        "Hypnose"
+      ],
+      "img": "../assets/sorts/S000070.png",
+      "fico": "../assets/icones/FCT00000HUM.png",
+      "desc": "Rend l&#39;intégralité de ses PDV au serviteur allié ciblé et le débarasse des effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> et <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong>. Au début de vos <strong class=\"kv\">3</strong> prochains tours, le serviteur est soigné de <strong class=\"kv\">2</strong> PDV supplémentaires. Si « Shan Muir, la guérisseuse » est présente sur le terrain, le coût de ce sort est réduit à <strong class=\"kv\">1</strong>.",
+      "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
+      "useDetail": true,
+      "maxOwned": 2,
+      "res": [
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 2
+        }
+      ],
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "S000070",
+        "publicName": "Remède de Shan",
+        "faction": "Humain",
+        "type": "Sort",
+        "subtype": null,
+        "artwork": "../assets/sorts/S000070.png",
+        "description": "Rend l'intégralité de ses PDV au serviteur allié ciblé et le débarasse des effets d'[Embrasement], [Gel], [Coup de glace], [Pestilence] et [Hypnose]. Au début de vos 3 prochains tours, le serviteur est soigné de 2 PDV supplémentaires. Si « Shan Muir, la guérisseuse » est présente sur le terrain, le coût de ce sort est réduit à 1.",
+        "detailedEffect": "Rend l'intégralité de ses PDV au serviteur allié ciblé et le débarasse des effets d'[Embrasement], [Gel], [Coup de glace], [Pestilence] et [Hypnose]. Au début de vos 3 prochains tours, le serviteur est soigné de 2 PDV supplémentaires. Si « Shan Muir, la guérisseuse » [ID = H000038] est présente sur le terrain, le coût de ce sort est réduit à 1.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Embrasement",
+          "Gel",
+          "Coup de glace",
+          "Pestilence",
+          "Hypnose"
+        ],
+        "relatedCardIds": [
+          "H000038"
+        ],
+        "baseAttack": null,
+        "baseHealth": null,
+        "baseCost": {
+          "total": 5,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "lenya",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 5,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "sort-card",
+          "modalClass": "m-sort",
+          "factionColor": "#6a3a9a",
+          "borderColor": "#6a3a9a"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 342,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "Rend l&#39;intégralité de ses PDV au serviteur allié ciblé et le débarasse des effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> et <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong>. Au début de vos <strong class=\"kv\">3</strong> prochains tours, le serviteur est soigné de <strong class=\"kv\">2</strong> PDV supplémentaires. Si « Shan Muir, la guérisseuse » est présente sur le terrain, le coût de ce sort est réduit à <strong class=\"kv\">1</strong>.",
+        "detailed": "Rend l&#39;intégralité de ses PDV au serviteur allié ciblé et le débarasse des effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> et <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong>. Au début de vos <strong class=\"kv\">3</strong> prochains tours, le serviteur est soigné de <strong class=\"kv\">2</strong> PDV supplémentaires. Si « Shan Muir, la guérisseuse » est présente sur le terrain, le coût de ce sort est réduit à <strong class=\"kv\">1</strong>.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;5</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;5</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Rend l&#39;intégralité de ses PDV au serviteur allié ciblé et le débarasse des effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> et <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong>. Au début de vos <strong class=\"kv\">3</strong> prochains tours, le serviteur est soigné de <strong class=\"kv\">2</strong> PDV supplémentaires. Si « Shan Muir, la guérisseuse » est présente sur le terrain, le coût de ce sort est réduit à <strong class=\"kv\">1</strong>.</p></div><div class=\"detail-info\"><h3>Embrasement</h3><p>Inflige des dégâts initiaux puis des dégâts périodiques selon sa durée.</p></div><div class=\"detail-info\"><h3>Gel</h3><p>État froid qui empêche temporairement attaque, riposte et capacités.</p></div><div class=\"detail-info\"><h3>Coup de glace</h3><p>État froid qui bloque les actions et inflige des dégâts périodiques selon sa durée.</p></div><div class=\"detail-info\"><h3>Pestilence</h3><p>Un serviteur affecté par Pestilence subit des dégâts récurrents et peut voir cette maladie renforcée par certains effets.</p></div><div class=\"detail-info\"><h3>Hypnose</h3><p>Le serviteur affecté ne peut pas attaquer, riposter ni utiliser de capacité spéciale jusqu'à la fin de l'effet.</p></div>"
+      },
+      "searchAliases": [
+        "Remède de Shan"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "S000071",
+      "name": "Ultime trahison",
+      "type": "Sort",
+      "faction": "/",
+      "atk": null,
+      "pdv": null,
+      "cost": 7,
+      "kw": [],
+      "img": "../assets/sorts/S000071.png",
+      "fico": null,
+      "desc": "Choisit un serviteur adverse, qui inflige les dégâts de son ATK (majorée de <strong class=\"kv\">3</strong>) aux serviteurs directement adjacents. Le serviteur ciblé est ensuite envoyé dans votre deck et son coût passe à <strong class=\"kv\">0</strong>.",
+      "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
+      "useDetail": true,
+      "maxOwned": 1,
+      "res": [
+        {
+          "i": "../assets/icones/IC00000LNY.png",
+          "n": 2
+        }
+      ],
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "S000071",
+        "publicName": "Ultime trahison",
+        "faction": "/",
+        "type": "Sort",
+        "subtype": null,
+        "artwork": "../assets/sorts/S000071.png",
+        "description": "Choisit un serviteur adverse, qui inflige les dégâts de son ATK (majorée de 3) aux serviteurs directement adjacents. Le serviteur ciblé est ensuite envoyé dans votre deck et son coût passe à 0.",
+        "detailedEffect": "Choisit un serviteur adverse, qui inflige les dégâts de son ATK (majorée de 3) aux serviteurs directement adjacents. Le serviteur ciblé est ensuite envoyé dans votre deck et son coût passe à 0.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [],
+        "relatedCardIds": [],
+        "baseAttack": null,
+        "baseHealth": null,
+        "baseCost": {
+          "total": 7,
+          "groups": []
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 7,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "sort-card",
+          "modalClass": "m-sort",
+          "factionColor": "#6a3a9a",
+          "borderColor": "#6a3a9a"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 343,
+          "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "Choisit un serviteur adverse, qui inflige les dégâts de son ATK (majorée de <strong class=\"kv\">3</strong>) aux serviteurs directement adjacents. Le serviteur ciblé est ensuite envoyé dans votre deck et son coût passe à <strong class=\"kv\">0</strong>.",
+        "detailed": "Choisit un serviteur adverse, qui inflige les dégâts de son ATK (majorée de <strong class=\"kv\">3</strong>) aux serviteurs directement adjacents. Le serviteur ciblé est ensuite envoyé dans votre deck et son coût passe à <strong class=\"kv\">0</strong>.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>7</span></div>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 0,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>7</span></div>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 0,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Choisit un serviteur adverse, qui inflige les dégâts de son ATK (majorée de <strong class=\"kv\">3</strong>) aux serviteurs directement adjacents. Le serviteur ciblé est ensuite envoyé dans votre deck et son coût passe à <strong class=\"kv\">0</strong>.</p></div>"
+      },
+      "searchAliases": [
+        "Ultime trahison"
+      ],
+      "implementation": {
+        "data": "present",
+        "render": "verified-native-firefox",
+        "engine": "not-implemented",
+        "automatedTests": [
+          "tests/alpha-p6-catalogue.test.mjs",
+          "Native Firefox: 24 previews, two viewports, unchanged profile"
+        ],
+        "humanValidation": false
       }
     }
   ],
