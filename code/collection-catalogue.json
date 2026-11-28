@@ -43505,10 +43505,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-end-effects.mjs"
         ],
         "humanValidation": false
       }
@@ -43623,10 +43624,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-dynamic-native.mjs"
         ],
         "humanValidation": false
       }
@@ -43762,10 +43764,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-afflictions.mjs"
         ],
         "humanValidation": false
       }
@@ -43878,10 +43881,12 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-shadow-native.mjs",
+          "tests/alpha-p6-shadow-persistence-native.mjs"
         ],
         "humanValidation": false
       }
@@ -44014,10 +44019,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-end-effects.mjs"
         ],
         "humanValidation": false
       }
@@ -44164,10 +44170,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-afflictions.mjs"
         ],
         "humanValidation": false
       }
@@ -44290,10 +44297,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-afflictions.mjs"
         ],
         "humanValidation": false
       }
@@ -44394,10 +44402,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-skerg-native.mjs"
         ],
         "humanValidation": false
       }
@@ -44502,10 +44511,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-dynamic-native.mjs"
         ],
         "humanValidation": false
       }
@@ -44617,10 +44627,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-zerbite-native.mjs"
         ],
         "humanValidation": false
       }
@@ -44759,10 +44770,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-shan-native.mjs"
         ],
         "humanValidation": false
       }
@@ -44881,10 +44893,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-afflictions.mjs"
         ],
         "humanValidation": false
       }
@@ -44989,10 +45002,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-harvest-native.mjs"
         ],
         "humanValidation": false
       }
@@ -45101,7 +45115,8 @@
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
           "Native Firefox: 24 previews, two viewports, unchanged profile",
-          "tests/alpha-p6-first-scenario.mjs (executed in native Firefox)"
+          "tests/alpha-p6-first-scenario.mjs (executed in native Firefox)",
+          "tests/alpha-p6-first-scenario.mjs"
         ],
         "humanValidation": false
       }
@@ -45208,10 +45223,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-skerg-native.mjs"
         ],
         "humanValidation": false
       }
@@ -45317,10 +45333,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-end-effects.mjs"
         ],
         "humanValidation": false
       }
@@ -45427,10 +45444,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-zerbite-native.mjs"
         ],
         "humanValidation": false
       }
@@ -45567,10 +45585,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-zerbite-native.mjs"
         ],
         "humanValidation": false
       }
@@ -45683,10 +45702,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-zerbite-native.mjs"
         ],
         "humanValidation": false
       }
@@ -45809,10 +45829,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-zerbite-native.mjs"
         ],
         "humanValidation": false
       }
@@ -45949,10 +45970,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-afflictions.mjs"
         ],
         "humanValidation": false
       }
@@ -46091,10 +46113,12 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-shadow-native.mjs",
+          "tests/alpha-p6-shadow-persistence-native.mjs"
         ],
         "humanValidation": false
       }
@@ -46229,10 +46253,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-shan-native.mjs"
         ],
         "humanValidation": false
       }
@@ -46332,10 +46357,11 @@
       "implementation": {
         "data": "present",
         "render": "verified-native-firefox",
-        "engine": "not-implemented",
+        "engine": "implemented-tested",
         "automatedTests": [
           "tests/alpha-p6-catalogue.test.mjs",
-          "Native Firefox: 24 previews, two viewports, unchanged profile"
+          "Native Firefox: 24 previews, two viewports, unchanged profile",
+          "tests/alpha-p6-shadow-native.mjs"
         ],
         "humanValidation": false
       }

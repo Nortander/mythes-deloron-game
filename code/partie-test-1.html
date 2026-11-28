@@ -6015,17 +6015,20 @@ function batch15ETrackZone(player, zone) {
   const proxy = new Proxy(entries, {
     get(target, key, receiver) {
       if (key === 'push' || key === 'unshift') return (...items) => {
+        items=items.map(entry=>window.AlphaP6Runtime?.normalizeZoneEntry?.(p,entry)??entry);
         const identities = items.map(entry=>batch15EEntryIdentity(entry,p.key));
         track.records[key](...identities);
         return target[key](...items);
       };
-      if (key === 'pop' || key === 'shift') return () => {track.records[key](); return target[key]();};
+      if (key === 'pop' || key === 'shift') return () => {const i=key==='pop'?target.length-1:0;if(window.AlphaP6Runtime?.canRemoveZoneEntry?.(p,name,target[i])===false)return undefined;track.records[key](); return target[key]();};
       if (key === 'splice') return (...args) => {
         if (!args.length) return [];
         let start = Math.trunc(Number(args[0]) || 0);
         start = start < 0 ? Math.max(0,target.length + start) : Math.min(target.length,start);
         const count = args.length === 1 ? target.length - start : Math.min(target.length-start,Math.max(0,Math.trunc(Number(args[1])||0)));
-        const items = args.slice(2);
+        const items = args.slice(2).map(entry=>window.AlphaP6Runtime?.normalizeZoneEntry?.(p,entry)??entry);
+        const protectedIndexes=[];for(let i=start;i<start+count;i++)if(window.AlphaP6Runtime?.canRemoveZoneEntry?.(p,name,target[i])===false)protectedIndexes.push(i);
+        if(protectedIndexes.length){const removed=[];for(let i=start+count-1;i>=start;i--)if(!protectedIndexes.includes(i)){removed.unshift(...target.splice(i,1));track.records.splice(i,1);}if(items.length){target.splice(start,0,...items);track.records.splice(start,0,...items.map(entry=>batch15EEntryIdentity(entry,p.key)));}return removed;}
         track.records.splice(start,count,...items.map(entry=>batch15EEntryIdentity(entry,p.key)));
         return target.splice(start,count,...items);
       };
@@ -6037,6 +6040,11 @@ function batch15ETrackZone(player, zone) {
         return proxy;
       };
       return Reflect.get(target,key,receiver);
+    },
+    set(target,key,value,receiver){
+      const normalized=window.AlphaP6Runtime?.normalizeZoneEntry?.(p,value)??value;
+      if(normalized!==value&&typeof key==='string'&&/^\d+$/.test(key)&&track.records[key])track.records[key]={...track.records[key],cardId:getRuntimeCardId(normalized)};
+      return Reflect.set(target,key,normalized,receiver);
     }
   });
   track.proxy = proxy;
@@ -6221,7 +6229,7 @@ async function playCard(cardId, slot, options={}) {
 function shuffleDeck(deck) {
   const provenance = collectionBatch15EState.zoneTracks.get(deck);
   for (let i = deck.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(gameRandom() * (i + 1));
     [deck[i], deck[j]] = [deck[j], deck[i]];
     if (provenance) [provenance.records[i],provenance.records[j]]=[provenance.records[j],provenance.records[i]];
   }
@@ -6553,7 +6561,8 @@ function drawCardFromRuntimeDeck(player, options={}) {
     emitDrawTrace({...trace, selectedEntry, deckSizeAfter:pile.length, handSizeAfter:hand.length, result:'failure', reason:result.reason});
     return result;
   }
-  if (capacity.full && !isPrstFavorCard(cardId) && !isBatch15DGabarEvolutionSpell(cardId) && !linkedStoneKeyLockForDraw(p,selectedEntry)) {
+  const p6IsAutomaticDraw=!!window.AlphaP6Runtime?.isAutomaticDraw?.(cardId,p);
+  if (capacity.full && !p6IsAutomaticDraw && !isPrstFavorCard(cardId) && !isBatch15DGabarEvolutionSpell(cardId) && !linkedStoneKeyLockForDraw(p,selectedEntry)) {
     pile.splice(index, 0, selectedEntry);
     if(batch15eOrigin) batch15EAssignZoneIdentity(p,'deck',index,batch15eOrigin);
     const result = {success:false, reason:'hand-full', deckSizeBefore, deckSizeAfter:pile.length, handSizeBefore, handSizeAfter:hand.length, capacity};
@@ -6566,7 +6575,8 @@ function drawCardFromRuntimeDeck(player, options={}) {
   const evolutionRule = COLLECTION_BATCH_02_EVOLUTION?.[cardId] || null;
   const evolutionCanResolve = evolutionRule ? canResolveBatch02Evolution(p, cardId) : false;
   const evolutionResolution = evolutionCanResolve ? resolveBatch02EvolutionDrawImmediate(p, cardId) : (evolutionRule ? {handled:false, success:false, reason:'missing-required-gabar-source', spellId:cardId, requiredSource:evolutionRule.source || evolutionRule.remove} : null);
-  if (!linkedKeyResolution.handled && !evolutionCanResolve && !prstAutoPlayResolution?.handled) {
+  const p6AutoPlayResolution=p6IsAutomaticDraw?window.AlphaP6Runtime.resolveAutomaticDraw(p,selectedEntry,options):null;
+  if (!linkedKeyResolution.handled && !evolutionCanResolve && !prstAutoPlayResolution?.handled && !p6AutoPlayResolution?.handled) {
     hand.push(cardId);
     const occurrenceId = selectedEntry?.batch07OccurrenceId || selectedEntry?.batch14cOccurrenceKey || selectedEntry?.occurrenceId || selectedEntry?.batch14cDeckOccurrenceKey || batch15eOrigin?.occurrenceId || null;
     if (occurrenceId) batch03RegisterHandCard(p, hand.length - 1, occurrenceId);
@@ -6587,7 +6597,7 @@ function drawCardFromRuntimeDeck(player, options={}) {
   }
   const deckDomCountAfter = deckDomCount(p);
   const handDomCountAfter = handDomCount(p);
-  const expectedHandIncrease = linkedKeyResolution.handled || evolutionCanResolve || prstAutoPlayResolution?.handled ? 0 : 1;
+  const expectedHandIncrease = p6AutoPlayResolution?.handled?Number(p6AutoPlayResolution.handDelta||0):(linkedKeyResolution.handled || evolutionCanResolve || prstAutoPlayResolution?.handled ? 0 : 1);
   const runtimeConsistent = pile.length === deckSizeBefore - 1 && hand.length === handSizeBefore + expectedHandIncrease;
   const domConsistent = (deckDomCountAfter == null || deckDomCountAfter === pile.length) &&
     (handDomCountAfter == null || handDomCountAfter === hand.length);
@@ -6603,6 +6613,7 @@ function drawCardFromRuntimeDeck(player, options={}) {
     linkedKeyResolution: linkedKeyResolution.handled ? linkedKeyResolution : null,
     evolutionResolution,
     prstAutoPlayResolution,
+    p6AutoPlayResolution,
     deckDomCountAfter,
     handDomCountAfter,
     runtimeConsistent,
@@ -7438,7 +7449,7 @@ function tryApplyGel({
     isAbility: true,
     bypassInsensitive
   })) {
-    applyGel(targetFC, batch05ColdDuration(sourcePlayer, turns), type);
+    applyGel(targetFC, batch05ColdDuration(sourcePlayer, turns, targetFC), type);
     return true;
   }
   if (targetFC?.dataset.insensible && !bypassInsensitive) {
@@ -7455,6 +7466,7 @@ async function tryApplyAbilityDamage({
   bypassInsensitive = false,
   directSpellDamage = false,
   directSpecialAbilityDamage = false,
+  sourceFC: providedSourceFC = null,
   onDamageRendered = null,
   echoCapture = null
 } = {}) {
@@ -7468,7 +7480,7 @@ async function tryApplyAbilityDamage({
   })) {
     const batch10Redirect = maybeRedirectBatch10CasseCouTarget({sourcePlayer, targetFC, sourceCardId, amount, bypassInsensitive, directSpellDamage, directSpecialAbilityDamage});
     if (batch10Redirect?.redirected) targetFC = batch10Redirect.targetFC;
-    const sourceFC = sourceCardId ? findBoardCard(sourcePlayer, sourceCardId) : null;
+    const sourceFC = providedSourceFC || (sourceCardId ? findBoardCard(sourcePlayer, sourceCardId) : null);
     if (sourceFC) targetFC._killer = sourceFC;
     const batch12aResolutionId = batch12aCurrentResolutionId();
     if (batch12aResolutionId) targetFC._batch12aResolutionId = batch12aResolutionId;
@@ -7677,13 +7689,13 @@ async function triggerDamageDealtEmbrasementHooks(sourceFC, targetFC, {sourcePla
   const sourceId = sourceCardId || sourceFC.dataset.id;
   const controller = sourcePlayer || playerState(sourceFC.dataset.player);
   if (!sourceId || !controller) return null;
-  if (sourceId === 'DIV000006' && Math.random() < 0.5) {
+  if (sourceId === 'DIV000006' && gameRandom() < 0.5) {
     const neighbors = adjacentEnemyServants(targetFC, controller);
     if (!neighbors.length) return {success:false, reason:'no-adjacent-target'};
-    const target = neighbors[Math.floor(Math.random() * neighbors.length)];
+    const target = neighbors[Math.floor(gameRandom() * neighbors.length)];
     return applyEmbrasement(target, {sourcePlayer:controller, sourceCardId:sourceId, sourceInstanceId:sourceFC.dataset.instance, reason:'elementaire-du-feu'});
   }
-  if (sourceId === 'DIV000011' && Math.random() < 0.25) {
+  if (sourceId === 'DIV000011' && gameRandom() < 0.25) {
     return applyEmbrasement(targetFC, {sourcePlayer:controller, sourceCardId:sourceId, sourceInstanceId:sourceFC.dataset.instance, reason:'demon-majeur'});
   }
   if (sourceId === 'ORC000009' && sourceFC !== targetFC && !burnState(targetFC) && canAffectTarget({sourcePlayer:controller, targetFC, sourceCardId:sourceId, effectKind:'embrasement', isAbility:true}) && gameRandom() < 0.25) {
@@ -7777,7 +7789,7 @@ function applySelectedScenario() {
     return;
   }
   const fixedFirstParticipant = Number.isInteger(activeScenario.fixedFirstParticipant) ? activeScenario.fixedFirstParticipant : null;
-  const firstIndex = fixedFirstParticipant !== null ? fixedFirstParticipant : (Math.random() < 0.5 ? 0 : 1);
+  const firstIndex = fixedFirstParticipant !== null ? fixedFirstParticipant : (gameRandom() < 0.5 ? 0 : 1);
   player1 = createRuntimePlayer(defs[firstIndex], 'player1', 'bottom', BACKS.player1);
   player2 = createRuntimePlayer(defs[1 - firstIndex], 'player2', 'top', BACKS.player2);
   bottomPlayer = player1;
@@ -14624,6 +14636,7 @@ async function commitCardPlay(transaction, {resolveSpell=null}={}) {
   addHistEntry(cardId, d.fac);
   updateCamouflageVFX();
   if (modifiersConsumed) renderAllHands();
+  window.AlphaP6Runtime?.onPlayedFromHand?.({player:p,cardId,card:d,paymentPlan:committedAffordability?.paymentPlan||null,classicalContribution:committedAffordability?.classicalContribution||{},occurrenceId:removeOccurrenceId},placedFC);
   if (shouldTriggerInitiative(cardId, d)) {
     traceCardPlay(traceId, 'beforeInitiative', p, cardId, sourceInstanceId);
     const initiativeResult = await triggerInitiative(cardId, p, {traceId, sourceInstanceId, selectedTargetIds});
@@ -15112,17 +15125,17 @@ async function triggerInitiative(cardId, player, context={}) {
     case 'EDB000002': // Mage du froid â†’ Gèle un serviteur adverse
     { const candidates = adverseServants().filter(fc => !fc.dataset.frozen && !fc.dataset.frozen_cdg);
       const ts = getAffectableTargets({ sourcePlayer: player, targets: candidates, sourceCardId: cardId, effectKind: 'gel', isAbility: true });
-      if (ts.length) { const target = ts[Math.floor(Math.random()*ts.length)]; await waitBatch05BeforeEffect(sourceFCForBatch05, 'initiative', {cardId, effect:'gel', target:targetSummary(target)}); batch05InitiativeMutation = !!tryApplyGel({ sourcePlayer: player, targetFC: target, sourceCardId: cardId, turns: 1 }); }
+      if (ts.length) { const target = ts[Math.floor(gameRandom()*ts.length)]; await waitBatch05BeforeEffect(sourceFCForBatch05, 'initiative', {cardId, effect:'gel', target:targetSummary(target)}); batch05InitiativeMutation = !!tryApplyGel({ sourcePlayer: player, targetFC: target, sourceCardId: cardId, turns: 1 }); }
       else showInsensitiveFailureVfx(candidates);
       break; }
     case 'EDB000008': // Maître-archer â†’ détruit 1 carte main adverse + 5 dégâts + gel 1 tour
     { const adv = playerHand(opponentOf(player));
       const discardCandidates = adv.map((entry, index) => ({entry, index, cardId:getRuntimeCardId(entry)})).filter(item => item.cardId && !isBatch15DProtectedGabarSpell(item.cardId));
-      if (discardCandidates.length) { await waitBatch05BeforeEffect(sourceFCForBatch05, 'initiative', {cardId, effect:'discard'}); const target = discardCandidates[Math.floor(Math.random()*discardCandidates.length)]; removeHandCardAt(opponentOf(player), target.index); refreshAdverseHandBacks(player); batch05InitiativeMutation = true; }
+      if (discardCandidates.length) { await waitBatch05BeforeEffect(sourceFCForBatch05, 'initiative', {cardId, effect:'discard'}); const target = discardCandidates[Math.floor(gameRandom()*discardCandidates.length)]; removeHandCardAt(opponentOf(player), target.index); refreshAdverseHandBacks(player); batch05InitiativeMutation = true; }
       const candidates = adverseServants();
       const tt = getAffectableTargets({ sourcePlayer: player, targets: candidates, sourceCardId: cardId, effectKind: 'damage', isAbility: true });
       if (tt.length) {
-        const t = tt[Math.floor(Math.random()*tt.length)];
+        const t = tt[Math.floor(gameRandom()*tt.length)];
         if (!adv.length) await waitBatch05BeforeEffect(sourceFCForBatch05, 'initiative', {cardId, effect:'damage-cdg', target:targetSummary(t)});
         await applyDamage(t, 5);
         batch05InitiativeMutation = true;
@@ -15132,7 +15145,7 @@ async function triggerInitiative(cardId, player, context={}) {
     case 'EDG000001': // Prêtresse de l'Hiver â†’ Coup de glace 3 tours sur 1 cible
     { const candidates = adverseServants();
       const tt2 = getAffectableTargets({ sourcePlayer: player, targets: candidates, sourceCardId: cardId, effectKind: 'cdg', isAbility: true });
-      if (tt2.length) { const target = tt2[Math.floor(Math.random()*tt2.length)]; await waitBatch05BeforeEffect(sourceFCForBatch05, 'initiative', {cardId, effect:'cdg', target:targetSummary(target)}); batch05InitiativeMutation = !!tryApplyGel({ sourcePlayer: player, targetFC: target, sourceCardId: cardId, turns: 3, type: 'cdg' }); }
+      if (tt2.length) { const target = tt2[Math.floor(gameRandom()*tt2.length)]; await waitBatch05BeforeEffect(sourceFCForBatch05, 'initiative', {cardId, effect:'cdg', target:targetSummary(target)}); batch05InitiativeMutation = !!tryApplyGel({ sourcePlayer: player, targetFC: target, sourceCardId: cardId, turns: 3, type: 'cdg' }); }
       else showInsensitiveFailureVfx(candidates);
       break; }
     case 'EN000001':
@@ -15162,7 +15175,7 @@ async function triggerInitiative(cardId, player, context={}) {
       // Léna : Coup de glace à max 3 serviteurs adverses aléatoires pendant 3 tours
       const candidates = adverseServants();
       const ts = getAffectableTargets({ sourcePlayer: player, targets: candidates, sourceCardId: cardId, effectKind: 'cdg', isAbility: true });
-      const shuffled = ts.sort(() => Math.random() - 0.5).slice(0, 3);
+      const shuffled = ts.sort(() => gameRandom() - 0.5).slice(0, 3);
       shuffled.forEach(t => tryApplyGel({ sourcePlayer: player, targetFC: t, sourceCardId: cardId, turns: 3, type: 'cdg' }));
       if (!shuffled.length) showInsensitiveFailureVfx(candidates);
       else showNotif('Léna inflige Coup de glace\u00a0!', 1500);
@@ -15174,7 +15187,7 @@ async function triggerInitiative(cardId, player, context={}) {
         .filter(target => !hasSangFroid(target));
       let cdgTarget = null;
       if (coldEligibleTargets.length) {
-        const candidate = coldEligibleTargets[Math.floor(Math.random()*coldEligibleTargets.length)];
+        const candidate = coldEligibleTargets[Math.floor(gameRandom()*coldEligibleTargets.length)];
         if (tryApplyGel({ sourcePlayer: player, targetFC: candidate, sourceCardId: cardId, turns: 2, type: 'cdg' })) {
           cdgTarget = candidate;
         }
@@ -15182,7 +15195,7 @@ async function triggerInitiative(cardId, player, context={}) {
       const embrasementEligibleTargets = getAffectableTargets({ sourcePlayer: player, targets: candidates, sourceCardId: cardId, effectKind: 'embrasement', isAbility: true })
         .filter(target => target !== cdgTarget);
       if (embrasementEligibleTargets.length) {
-        await applyEmbrasement(embrasementEligibleTargets[Math.floor(Math.random()*embrasementEligibleTargets.length)], {
+        await applyEmbrasement(embrasementEligibleTargets[Math.floor(gameRandom()*embrasementEligibleTargets.length)], {
           sourcePlayer: player,
           sourceCardId: cardId,
           reason: 'mage-de-guerre'
@@ -15228,7 +15241,7 @@ async function triggerInitiative(cardId, player, context={}) {
         if (candidates.length) showInsensitiveFailureVfx(candidates);
         break;
       }
-      const target = valid[Math.floor(Math.random() * valid.length)];
+      const target = valid[Math.floor(gameRandom() * valid.length)];
       const amount = parseInt(self?.dataset.atk) || (CARDS_DATA[cardId]?.atk || 0);
       const died = await tryApplyAbilityDamage({sourcePlayer:player, targetFC:target, sourceCardId:cardId, amount});
       if (died && self && !self.dataset.dead) await applyDamage(self, 1);
@@ -15236,7 +15249,7 @@ async function triggerInitiative(cardId, player, context={}) {
     case 'MV000010': {
       const candidates = validTargets();
       const ts10 = getAffectableTargets({ sourcePlayer: player, targets: candidates, sourceCardId: cardId, effectKind: 'damage', isAbility: true });
-      if (ts10.length) tryApplyAbilityDamage({ sourcePlayer: player, targetFC: ts10[Math.floor(Math.random()*ts10.length)], sourceCardId: cardId, amount: 1 });
+      if (ts10.length) tryApplyAbilityDamage({ sourcePlayer: player, targetFC: ts10[Math.floor(gameRandom()*ts10.length)], sourceCardId: cardId, amount: 1 });
       else showInsensitiveFailureVfx(candidates);
       break; }
     case 'B000002': {
@@ -15348,7 +15361,7 @@ async function triggerInitiative(cardId, player, context={}) {
       const eligible = adverseServants().filter(fc => (parseInt(fc.dataset.atk)||0) < myAtk);
       const targets = getAffectableTargets({ sourcePlayer: player, targets: eligible, sourceCardId: cardId, effectKind: 'destroy', isAbility: true });
       if (targets.length) {
-        const t=targets[Math.floor(Math.random()*targets.length)];
+        const t=targets[Math.floor(gameRandom()*targets.length)];
         sendToCemetery(t).then(()=>addSoulToAppro(player,1));
       } else if (eligible.length) showInsensitiveFailureVfx(eligible);
       else showErr('Aucun serviteur adverse éligible.');
@@ -15374,7 +15387,7 @@ async function triggerInitiative(cardId, player, context={}) {
     { const candidates = adverseServants();
       const ts3 = getAffectableTargets({ sourcePlayer: player, targets: candidates, sourceCardId: cardId, effectKind: 'capture', isAbility: true });
       if (ts3.length) {
-        const t3 = ts3[Math.floor(Math.random()*ts3.length)];
+        const t3 = ts3[Math.floor(gameRandom()*ts3.length)];
         t3.dataset.webbed = '1';
         t3.style.opacity = '0.3';
         t3.title = "Prisonnier — revient à la mort de l’Araignée";
@@ -15629,7 +15642,7 @@ function showEyesInDarkSelection(player, {onSelect, onCancel=null}={}) {
     if (onCancel) onCancel();
     return;
   }
-  const revealed = [...advHand].sort(() => Math.random() - 0.5).slice(0, 3);
+  const revealed = [...advHand].sort(() => gameRandom() - 0.5).slice(0, 3);
   const overlay = document.createElement('div');
   overlay.className = 'sort-choice-overlay';
   overlay.innerHTML = `<div class="sort-choice-panel" style="max-width:680px">
@@ -15816,6 +15829,7 @@ async function batch15AAnimateCardToHand(player, cardId, {sourceZone='deck', rea
   return event;
 }
 async function batch15AFinalizeDrawArrival(player, result, sourceCardId, {sourceZone='deck', remainingSteps=1, glowDurationMs=null, reason=null}={}) {
+  if(result?.p6AutoPlayResolution?.handled)return result;
   const p = playerState(player);
   if (!p || !result?.success || !result.cardId) return null;
   const flightReason = reason || `${sourceCardId || 'spell'}-draw`;
@@ -15900,16 +15914,16 @@ function resolveDesYeuxDansLeNoir(player, payload={}) {
   const diagnostic = {success:true, code:'des-yeux-dans-le-noir-resolved', reason:null, cardId:'S000002', selectedCardId:cardId, selectedOccurrenceId:occurrenceId, revealed:revealed.map(item => ({cardId:item.cardId, occurrenceId:item.occurrenceId || null})), block:{...block}, before:null, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}};
   recordCollectionBatch15AEvent('hand-card-blocked', {viewerKey:p.key, ownerKey:opponent.key, selectedCardId:cardId, selectedOccurrenceId:occurrenceId, revealed:diagnostic.revealed}); recordZoneEffectDiagnostic('S000002', diagnostic); showNotif(COLLECTION_BATCH_15A_MESSAGES.S000002, 2200); return diagnostic;
 }
-async function resolveQueteMagique(player) {
-  const p = playerState(player); if (!p) return {success:false, code:'invalid-player', reason:'invalid-player', cardId:'S000017'}; const pile = playerDrawPile(p); const before = zoneInventorySnapshot(p);
-  const candidates = pile.map((entry, index) => { const cardId = getRuntimeCardId(entry); const cost = Number(CARDS_DATA[cardId]?.cost); return {entry, index, cardId, cost}; }).filter(candidate => candidate.cardId && CARDS_DATA[candidate.cardId]?.type === 'Sort' && Number.isFinite(candidate.cost));
-  if (!candidates.length) { const diagnostic = {success:false, code:'no-eligible-sort', reason:'no-eligible-card', cardId:'S000017', drawn:[], excludedNonNumeric:true, before, after:zoneInventorySnapshot(p)}; recordZoneEffectDiagnostic('S000017', diagnostic); showErr('Aucun sort éligible dans votre deck !'); return diagnostic; }
+async function resolveQueteMagique(player, {sourceCardId='S000017'}={}) {
+  const p = playerState(player); if (!p) return {success:false, code:'invalid-player', reason:'invalid-player', cardId:sourceCardId}; const pile = playerDrawPile(p); const before = zoneInventorySnapshot(p);
+  const candidates = pile.map((entry, index) => { const cardId = getRuntimeCardId(entry); const rawCost=CARDS_DATA[cardId]?.cost; const cost=typeof rawCost==='number'?rawCost:NaN; return {entry, index, cardId, cost}; }).filter(candidate => candidate.cardId && CARDS_DATA[candidate.cardId]?.type === 'Sort' && Number.isFinite(candidate.cost));
+  if (!candidates.length) { const diagnostic = {success:false, code:'no-eligible-sort', reason:'no-eligible-card', cardId:sourceCardId, drawn:[], excludedNonNumeric:true, before, after:zoneInventorySnapshot(p)}; recordZoneEffectDiagnostic(sourceCardId, diagnostic); showErr('Aucun sort éligible dans votre deck !'); return diagnostic; }
   const byCheap = [...candidates].sort((a, b) => (a.cost - b.cost) || (b.index - a.index)); const byPricey = [...candidates].sort((a, b) => (b.cost - a.cost) || (b.index - a.index)); const selected = [byCheap[0]]; if (byPricey[0].index !== byCheap[0].index) selected.push(byPricey[0]);
   const results = []; const orderedTargets = [...selected].sort((a, b) => b.index - a.index);
-  for (let i = 0; i < orderedTargets.length; i++) { const target = orderedTargets[i]; const result = drawCardFromRuntimeDeck(p, {predicate:(_id, index) => index === target.index, refresh:false, sourceCardId:'S000017'}); const enriched = {...result, targetCost:target.cost, targetIndex:target.index, sourceZone:'deck'}; results.push(enriched); if (enriched.success) await batch15AFinalizeDrawArrival(p, enriched, 'S000017', {sourceZone:'deck', remainingSteps:orderedTargets.length - i}); }
+  for (let i = 0; i < orderedTargets.length; i++) { const target = orderedTargets[i]; const result = drawCardFromRuntimeDeck(p, {predicate:(_id, index) => index === target.index, refresh:false, sourceCardId:sourceCardId}); const enriched = {...result, targetCost:target.cost, targetIndex:target.index, sourceZone:'deck'}; results.push(enriched); if (enriched.success) await batch15AFinalizeDrawArrival(p, enriched, sourceCardId, {sourceZone:'deck', remainingSteps:orderedTargets.length - i}); }
   refreshHand(p); updateDeckCount(p); const drawn = results.filter(result => result.success).map(result => result.cardId);
-  const diagnostic = {success:drawn.length > 0, code:drawn.length > 0 ? 'quete-magique-resolved' : 'no-card-drawn', reason:drawn.length > 0 ? null : 'no-card-drawn', cardId:'S000017', drawn, selected:selected.map(item => ({cardId:item.cardId, cost:item.cost, index:item.index})), candidatesBefore:candidates.map(item => ({cardId:item.cardId, cost:item.cost, index:item.index})), tieBreak:'topmost-deck-order', nonNumericCostTreatment:'excluded', before, after:zoneInventorySnapshot(p)};
-  recordZoneEffectDiagnostic('S000017', diagnostic); showNotif(drawn.length ? COLLECTION_BATCH_15A_MESSAGES.S000017 : 'Quête magique ne trouve aucun sort à piocher.', drawn.length ? 2600 : 1600); return diagnostic;
+  const diagnostic = {success:drawn.length > 0, code:drawn.length > 0 ? 'quete-magique-resolved' : 'no-card-drawn', reason:drawn.length > 0 ? null : 'no-card-drawn', cardId:sourceCardId, drawn, selected:selected.map(item => ({cardId:item.cardId, cost:item.cost, index:item.index})), candidatesBefore:candidates.map(item => ({cardId:item.cardId, cost:item.cost, index:item.index})), tieBreak:'topmost-deck-order', nonNumericCostTreatment:'excluded', before, after:zoneInventorySnapshot(p)};
+  recordZoneEffectDiagnostic(sourceCardId, diagnostic); showNotif(drawn.length ? COLLECTION_BATCH_15A_MESSAGES.S000017 : 'Quête magique ne trouve aucun sort à piocher.', drawn.length ? 2600 : 1600); return diagnostic;
 }
 function resolvePierresDeCommunication(player) {
   const p = playerState(player); if (!p) return {success:false, code:'invalid-player', reason:'invalid-player', cardId:'S000019'}; p.batch15aPierresCommunication ||= [];
@@ -15931,12 +15945,12 @@ async function resolveBassinDeDivination(player) {
 }
 function resolveSombreAffaire(player) {
   const p = playerState(player); const opponent = opponentOf(p); if (!p || !opponent) return {success:false, code:'invalid-player', reason:'invalid-player', cardId:'S000030'}; if (p.batch15aSombreAffaire?.active) return {success:false, code:'already-active', reason:'already-active', cardId:'S000030'};
-  ensureBatch03HandOccurrences(p); ensureBatch03HandOccurrences(opponent); const before = {self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}; const pHand = p.hand; const pOccurrences = p.batch03HandOccurrences; p.hand = opponent.hand; p.batch03HandOccurrences = opponent.batch03HandOccurrences; opponent.hand = pHand; opponent.batch03HandOccurrences = pOccurrences;
+  ensureBatch03HandOccurrences(p); ensureBatch03HandOccurrences(opponent); const before = {self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}; AlphaP6ProtectedExchange.exchange(p,opponent);
   p.batch15aSombreAffaire = {active:true, opponentKey:opponent.key, createdTurnSequence:turnSequence, sourceCardId:'S000030'}; opponent.batch15aSombreAffaireCounterpart = {active:true, opponentKey:p.key, createdTurnSequence:turnSequence, sourceCardId:'S000030'}; renderAllHands(); const flashCount = batch15AFlashHands(p, opponent, 'sombre-affaire-exchange'); const diagnostic = {success:true, code:'sombre-affaire-exchanged', reason:null, cardId:'S000030', untilTurnSequence:turnSequence, flashCount, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}}; recordCollectionBatch15AEvent('hands-exchanged', {playerKey:p.key, opponentKey:opponent.key, untilTurnSequence:turnSequence}); recordZoneEffectDiagnostic('S000030', diagnostic); showNotif(COLLECTION_BATCH_15A_MESSAGES.S000030, 2600); return diagnostic;
 }
 function resolveBatch15ASombreAffaireEndTurn(player) {
   const p = playerState(player); const state = p?.batch15aSombreAffaire; const opponent = state ? playerState(state.opponentKey) : null; if (!p || !state?.active || !opponent) return null; const before = {self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)};
-  ensureBatch03HandOccurrences(p); ensureBatch03HandOccurrences(opponent); const pHand = p.hand; const pOccurrences = p.batch03HandOccurrences; p.hand = opponent.hand; p.batch03HandOccurrences = opponent.batch03HandOccurrences; opponent.hand = pHand; opponent.batch03HandOccurrences = pOccurrences; delete p.batch15aSombreAffaire; delete opponent.batch15aSombreAffaireCounterpart; renderAllHands(); const flashCount = batch15AFlashHands(p, opponent, 'sombre-affaire-restore'); const diagnostic = {success:true, code:'sombre-affaire-restored', reason:null, cardId:'S000030', flashCount, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}}; recordCollectionBatch15AEvent('hands-restored', {playerKey:p.key, opponentKey:opponent.key}); recordZoneEffectDiagnostic('S000030', diagnostic); return diagnostic;
+  ensureBatch03HandOccurrences(p); ensureBatch03HandOccurrences(opponent); AlphaP6ProtectedExchange.exchange(p,opponent); delete p.batch15aSombreAffaire; delete opponent.batch15aSombreAffaireCounterpart; renderAllHands(); const flashCount = batch15AFlashHands(p, opponent, 'sombre-affaire-restore'); const diagnostic = {success:true, code:'sombre-affaire-restored', reason:null, cardId:'S000030', flashCount, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}}; recordCollectionBatch15AEvent('hands-restored', {playerKey:p.key, opponentKey:opponent.key}); recordZoneEffectDiagnostic('S000030', diagnostic); return diagnostic;
 }
 
 
@@ -16850,7 +16864,7 @@ async function resolveBatch07IsgrimmInitiative(player, context={}) {
   const candidates = [
     ...zoneCardEntries(p, 'graveyard', {type:'Serviteur'}).map(entry => ({...entry, owner:p, ownerKey:p.key, ownerLabel:'Cimetière allié'})),
     ...zoneCardEntries(opponent, 'graveyard', {type:'Serviteur'}).map(entry => ({...entry, owner:opponent, ownerKey:opponent?.key, ownerLabel:'Cimetière adverse'}))
-  ].filter(entry => entry.owner && entry.cardId);
+  ].filter(entry => entry.owner && entry.cardId && entry.cardId!=='DIV000021');
   const before = {self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)};
   if (!candidates.length) {
     const result = {handled:true, success:false, reason:'no-servant-in-graveyards', cardId:'AVS000013', before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}};
@@ -18744,7 +18758,7 @@ function batch11bReturnServantToOwnerDeck(target, sourcePlayer, sourceCardId, re
   slot.className = 'slot';
   if (parent?.dataset?.player) slot.dataset.player = parent.dataset.player;
   target.replaceWith(slot);
-  owner.drawPile.push(cardId);
+  owner.drawPile.push({cardId,occurrenceId:target.dataset.instance,originalOwnerId:target.dataset.batch15eOriginalOwner||owner.key});
   shuffleDeck(owner.drawPile);
   updateDeckCount(owner);
   const result = {success:true, sourceCardId, reason, returned:before, ownerId:owner.key, deckSize:owner.drawPile.length};
@@ -19658,7 +19672,7 @@ function highlightTargets() {
   // Le joueur courant a-t-il un serviteur avec [Vigilance] ? (révèle le camouflage adverse)
   const myZoneId = playerZoneSelector(currentPlayer, 'servants');
   const iHaveVigilance = Array.from(qs(myZoneId)?.querySelectorAll('.fc:not([data-dead])') || [])
-    .some(fc => { const cd = CARDS_DATA[fc.dataset.id]; return cd && (cd.kws||[]).includes('Vigilance'); });
+    .some(fc => { const cd = CARDS_DATA[fc.dataset.id]; return cd && ((cd.kws||[]).includes('Vigilance') || fc.dataset.p6ShadowRing==='1'); });
 
   // Fonction : un serviteur adverse est-il camouflé et non ciblable ?
   const isHiddenByCamo = fc => {
@@ -20027,6 +20041,7 @@ async function applyDamage(fc, amount, options={}) {
 async function tryBatch05RescueDestruction(fc, context={}) {
   if (!fc || fc.dataset.dead || fc.dataset.type === 'appro') return false;
   if (await tryBatch06DeplacementRescue(fc, context)) return true;
+  if(window.AlphaP6Runtime?.tryFullRescue?.(fc,context))return true;
   const owner = playerState(fc.dataset.player);
   if (!owner || Number(owner.batch05RescueShield || 0) <= 0) return false;
   owner.batch05RescueShield = Math.max(0, Number(owner.batch05RescueShield || 0) - 1);
@@ -20443,7 +20458,7 @@ async function triggerVengeance(cardId, player, dyingFC, killer, context={}) {
 
     showNotif('Vengeance\u00a0!', 1200);
     await new Promise(r => setTimeout(r, 500));
-    const returnedCard = removeHandCardAt(adverse, Math.floor(Math.random() * adverseHand.length));
+    const returnedCard = removeHandCardAt(adverse, Math.floor(gameRandom() * adverseHand.length));
     const adversePile = playerDrawPile(adverse);
     adversePile.push(returnedCard);
     shuffleDeck(adversePile);
@@ -20519,7 +20534,7 @@ async function triggerVengeance(cardId, player, dyingFC, killer, context={}) {
       isAbility: true
     });
     if (validTargets.length) {
-      const target = validTargets[Math.floor(Math.random() * validTargets.length)];
+      const target = validTargets[Math.floor(gameRandom() * validTargets.length)];
       await sendToCemetery(target);
     } else if (eligible.length) {
       showInsensitiveFailureVfx(eligible);
@@ -20546,7 +20561,7 @@ async function triggerVengeance(cardId, player, dyingFC, killer, context={}) {
         }
         break;
       }
-      const target = validTargets[Math.floor(Math.random() * validTargets.length)];
+      const target = validTargets[Math.floor(gameRandom() * validTargets.length)];
       await tryApplyAbilityDamage({ sourcePlayer: player, targetFC: target, sourceCardId: cardId, amount: 1 });
     }
   }
@@ -20566,7 +20581,7 @@ function updateCamouflageVFX() {
     const adversaire = opponentOf(owner);
     const advZone = qs(playerZoneSelector(adversaire, 'servants'));
     const advHasVigilance = advZone && Array.from(advZone.querySelectorAll('.fc:not([data-dead])'))
-      .some(fc => { const cd = CARDS_DATA[fc.dataset.id]; return cd && (cd.kws||[]).includes('Vigilance'); });
+      .some(fc => { const cd = CARDS_DATA[fc.dataset.id]; return cd && ((cd.kws||[]).includes('Vigilance') || fc.dataset.p6ShadowRing==='1'); });
 
     zone.querySelectorAll('.fc:not([data-dead])').forEach(fc => {
       const cd = CARDS_DATA[fc.dataset.id];
@@ -21031,7 +21046,7 @@ function weightedSampleWithoutReplacement(entries, count) {
   const picked = [];
   while (pool.length && picked.length < count) {
     const total = pool.reduce((sum, entry) => sum + entry.weight, 0);
-    let roll = Math.random() * total;
+    let roll = gameRandom() * total;
     const index = pool.findIndex(entry => {
       roll -= entry.weight;
       return roll <= 0;
@@ -21071,7 +21086,7 @@ async function resolveMeteoresEndOfTurn(turnPlayer=activePlayer) {
     effect.lastResolvedTurnSequence=turnSequence;effect.resolvedOnOpponentTurn ||= effect.sourcePlayerId!==turnPlayerKey;
     (effect.resolvedTurnSequences||=[]).push(turnSequence);effect.remainingWaves--;effect.wavesResolved++;waves++;
     const source=playerState(effect.sourcePlayerId),candidates=[player1,player2].flatMap(livingServantCardsForPlayer).filter(fc=>!hasSangArdent(fc)&&canAffectTarget({sourcePlayer:source,targetFC:fc,sourceCardId:'S000035',effectKind:'embrasement',isAbility:true}));
-    const count=candidates.length?1+Math.floor(Math.random()*Math.min(12,candidates.length)):0;
+    const count=candidates.length?1+Math.floor(gameRandom()*Math.min(12,candidates.length)):0;
     const targets=weightedSampleWithoutReplacement(candidates.map(fc=>({fc,weight:fc.dataset.player===source.key?1:1.75})),count);
     const results=[];for(const target of targets)results.push(await applyEmbrasement(target,{sourcePlayer:source,sourceCardId:'S000035',refreshDuration:true,reason:'meteores',onEffectRendered:hit=>{showMeteorImpactVfx(hit);batch15gRenderedPulse(hit,'meteors');}}));
     await batch15gFinishPulses(targets);
@@ -21197,7 +21212,7 @@ function applyEndOfTurnEffects(player) {
       isAbility: true
     }));
     if (validTargets.length) {
-      const target = validTargets[Math.floor(Math.random() * validTargets.length)];
+      const target = validTargets[Math.floor(gameRandom() * validTargets.length)];
       pulseBatch03Ability(destructeur, 'end-turn');
       tryApplyAbilityDamage({ sourcePlayer: player, targetFC: target, sourceCardId: 'EN000004', amount: Number(destructeur.dataset.atk || 7) || 7 });
       recordCollectionBatch06Event('avatar-destruction-end-turn', {source:targetSummary(destructeur), target:targetSummary(target), amount:Number(destructeur.dataset.atk || 7) || 7});
@@ -21217,12 +21232,13 @@ function applyEndOfTurnEffects(player) {
     syncBatch06DiseaseCounter(infected);
     (async () => {
       const before = targetSummary(infected);
-      const died = await tryApplyAbilityDamage({sourcePlayer, targetFC:infected, sourceCardId:'EN000005', amount, effectKind:'disease'});
+      let actualDamage=0;
+      const died = await tryApplyAbilityDamage({sourcePlayer, targetFC:infected, sourceCardId:'EN000005', amount, effectKind:'disease',onDamageRendered:(_fc,result)=>{actualDamage+=result.amount;}});
       if (!died && infected.isConnected && !infected.dataset.dead && Number(infected.dataset.batch06Disease || 0) === amount) {
         infected.dataset.batch06Disease = String(amount + 1);
         syncBatch06DiseaseCounter(infected);
       }
-      recordCollectionBatch06Event('pestilence-tick', {victimPlayerId:playerKey(player), sourcePlayerId:playerKey(sourcePlayer), before, target:targetSummary(infected), amount, nextAmount:Number(infected.dataset.batch06Disease || 0), died});
+      recordCollectionBatch06Event('pestilence-tick', {victimPlayerId:playerKey(player), sourcePlayerId:playerKey(sourcePlayer), before, target:targetSummary(infected), amount, actualDamage, nextAmount:Number(infected.dataset.batch06Disease || 0), died});
     })();
   });
 
@@ -26733,9 +26749,10 @@ async function resolveBatch09Initiative(cardId, player, context={}) {
     const stored = [];
     const sources = [opponentOf(p), p].filter(Boolean);
     for (const owner of sources) {
-      while (stored.length < 3 && owner.graveyard?.length) {
+      while (stored.length < 3 && owner.graveyard?.some(entry=>getRuntimeCardId(entry)!=='DIV000021')) {
         const cemeteryEl = qs(playerZoneSelector(owner, 'cemetery'));
-        const entry = owner.graveyard.pop();
+        const eligibleIndex=owner.graveyard.findLastIndex(entry=>getRuntimeCardId(entry)!=='DIV000021');
+        const entry = owner.graveyard.splice(eligibleIndex,1)[0];
         const cardId = getRuntimeCardId(entry) || entry;
         const stashToken = `${sourceFC.dataset.instance || ensureServantInstanceId(sourceFC)}:stash:${stored.length}:${owner.key}:${cardId}`;
         showBatch09CadaverFlight(cardId, cemeteryEl, sourceFC, 'stash', stashToken);
@@ -27843,7 +27860,7 @@ function syncBatch05Passives() {
       const isGoblinFamily = isBatch10GoblinServant(fc);
       const hasBatch09BoneBonus = Number(fc.dataset.batch09BonePdvBonus || 0) > 0;
       if (isDwarf) applyBatch07FutureFireResistance(fc);
-      const hasVigilance = (CARDS_DATA[fc.dataset.id]?.kws || []).includes('Vigilance');
+      const hasVigilance = (CARDS_DATA[fc.dataset.id]?.kws || []).includes('Vigilance') || fc.dataset.p6ShadowRing==='1';
       const hasDwarfAura = batch05LivingServants(p).some(card => card.dataset.id === 'N000003' && canResolveServantAbility(card, {triggerType:'passive'}));
       const hadDwarfAura = String(fc.dataset.batch05PassiveSources || '').split(',').includes('N000003');
       if (!isWoodOrIce && !hasVigilance && !isDwarf && !isOrcFamily && !isTrollFamily && !isGoblinFamily && !hasBatch09BoneBonus && !hasDwarfAura && !hadDwarfAura && !fc.dataset.batch10FauxJumeauBaseAtk) continue;
@@ -29045,7 +29062,7 @@ async function resolveBatch02Initiative(cardId, player, context={}) {
     const targets = [...livingServantCardsForPlayer(opponentOf(p))].sort(() => gameRandom() - 0.5).slice(0, 3);
     for (const target of targets) {
       const status = ['hypnose','cdg','embrasement'][Math.floor(gameRandom() * 3)];
-      if (status === 'hypnose') applyBatch04Hypnosis(target, {turns:3, sourceCardId:cardId});
+      if (status === 'hypnose') applyBatch04Hypnosis(target, {turns:3, sourceCardId:cardId, sourcePlayer:p});
       if (status === 'cdg') tryApplyGel({sourcePlayer:p,targetFC:target,sourceCardId:cardId,turns:2,type:'cdg'});
       if (status === 'embrasement') await applyEmbrasement(target,{sourcePlayer:p,sourceCardId:cardId,reason:'gabar-devoue'});
       result.affected.push({instanceId:target.dataset.instance,status});
@@ -29779,9 +29796,9 @@ function batch03AdjacentServants(fc) {
     .filter(node => node?.classList?.contains('fc') && !node.dataset.dead && node.dataset.type !== 'appro');
 }
 
-async function summonBatch03Servant(player, cardId, {sourceCardId=null, sourceInstanceId=null, triggerInitiativeEffect=true, ready=false, visualSourceZone=null, visualTransfer=null}={}) {
+async function summonBatch03Servant(player, cardId, {sourceCardId=null, sourceInstanceId=null, triggerInitiativeEffect=true, ready=false, visualSourceZone=null, visualTransfer=null, preferredSlot=null}={}) {
   const p = playerState(player);
-  const slot = qs(playerZoneSelector(p, 'servants'))?.querySelector('.slot');
+  const slot = preferredSlot ? (preferredSlot.isConnected&&preferredSlot.classList.contains('slot')&&preferredSlot.closest('[data-player]')?.dataset.player===p?.key?preferredSlot:null) : qs(playerZoneSelector(p, 'servants'))?.querySelector('.slot');
   if (p && CARDS_DATA[cardId]?.type === 'Serviteur' && batch05TisseurLocksPlayer(p, sourceCardId)) {
     return batch03EventResult('summon-refused', {success:false, reason:'tisseur-summon-lock', playerId:playerKey(p), cardId, sourceCardId});
   }
@@ -31466,11 +31483,35 @@ const BATCH_15G_CANONICAL=[
 for(const[id,patch]of BATCH_15G_CANONICAL)Object.assign(CARDS_DATA[id],patch,{invocationConditionText:patch.cond});
 // Batch15H canonical text; Door remains a linked board object until its Key opens it.
 for(const[id,patch]of [["S000007",{"cap":"Place cette carte sur un emplacement de serviteur adverse libre et le bloque : le joueur ne peut plus jouer de serviteur à cet emplacement jusqu'à ce qu'il joue le sort « Clef de pierre ». Ajoute le sort au deck de votre adversaire.","detail":"Place cette carte sur un emplacement de serviteur adverse libre et le bloque : le joueur ne peut plus jouer de serviteur à cet emplacement jusqu'à ce qu'il joue le sort « Clef de pierre ». Ajoute le sort au deck de votre adversaire. Chaque clef n'ouvre qu'une unique « Porte infranchissable ».","related":["S000008"]}],["S000008",{"cap":"Envoie *1* carte « Porte infranchissable » depuis votre terrain jusqu'au cimetière du joueur adverse. Cette carte est jouée dès qu'elle est piochée et ne coûte pas d'action.","detail":"Envoie *1* carte « Porte infranchissable » depuis votre terrain jusqu'au cimetière du joueur adverse. Cette carte est jouée dès qu'elle est piochée et ne coûte pas d'action.","related":["S000007"]}]])Object.assign(CARDS_DATA[id],patch);
-window.addEventListener('load', playIntro);
+window.addEventListener('load', () => playIntro());
 document.getElementById('btnEndTurn').addEventListener('click', endTurn);
 </script>
 <script src="./alpha-p6-cards.js"></script>
 <script src="./alpha-p6-runtime.js"></script>
+<script src="./alpha-p6-dependencies.js"></script>
+<script src="./alpha-p6-effects.js"></script>
+<script src="./alpha-p6-afflictions.js"></script>
+<script src="./alpha-p6-harvest-rules.js"></script>
+<script src="./alpha-p6-harvest.js"></script>
+<script src="./alpha-p6-skerg.js"></script>
+<script src="./alpha-p6-shan.js"></script>
+<script src="./alpha-p6-supply-display.js"></script>
+<script src="./alpha-p6-zerbite.js"></script>
+<script src="./alpha-p6-dynamic-servants.js"></script>
+<script src="./alpha-p6-protected-exchange.js"></script>
+<script src="./alpha-p6-shadows.js"></script>
+<script src="./alpha-p6-shadow-persistence.js"></script>
+<script src="./alpha-p6-zahaar.js"></script>
+<script src="./alpha-p6-scenarios.js"></script>
+<script src="./alpha-p6-resource-audit.js"></script>
+<script>
+if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
+  window.AlphaP6AISetupPromise=new Promise((resolve,reject)=>{window.AlphaP6AISetupResolve=resolve;window.AlphaP6AISetupReject=reject;});
+  const originalP6Intro=playIntro;
+  playIntro=async function(){await window.AlphaP6AISetupPromise;return originalP6Intro();};
+}
+</script>
+<script type="module" src="./alpha-p6-ai-bridge.js"></script>
 <script type="module" src="./profile-game-preferences.js"></script>
 </body>
 </html>

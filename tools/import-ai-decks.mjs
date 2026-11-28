@@ -1,7 +1,10 @@
 import fs from 'node:fs';
+import crypto from 'node:crypto';
+import path from 'node:path';
 import {importAiDeckSheets} from '../code/ai-deck-import.js';
 const [snapshotPath,cataloguePath,outputPath]=process.argv.slice(2);
 if(!snapshotPath||!cataloguePath||!outputPath)throw Error('Usage: node tools/import-ai-decks.mjs snapshot.json catalogue.json output.json');
 const snapshot=JSON.parse(fs.readFileSync(snapshotPath,'utf8')),catalogue=JSON.parse(fs.readFileSync(cataloguePath,'utf8'));
-const result=importAiDeckSheets({sheets:snapshot.sheets,cards:catalogue.cards,provenance:snapshot.provenance||{},implementedCardIds:snapshot.implementedCardIds||[],implementedAvatarIds:snapshot.implementedAvatarIds||[],exceptions:snapshot.authorizedExceptions||{}});
+const provenance={spreadsheetId:snapshot.metadata?.spreadsheetId||null,url:snapshot.metadata?.spreadsheetUrl||null,title:snapshot.metadata?.properties?.title||null,consultedAt:snapshot.consultedAt||null,modifiedTime:snapshot.modifiedTime||null,...(snapshot.provenance||{}),snapshotFile:path.basename(snapshotPath),snapshotSha256:crypto.createHash('sha256').update(fs.readFileSync(snapshotPath)).digest('hex')};
+const result=importAiDeckSheets({sheets:snapshot.sheets,cards:catalogue.cards,provenance,implementedCardIds:snapshot.implementedCardIds||[],implementedAvatarIds:snapshot.implementedAvatarIds||[],exceptions:snapshot.authorizedExceptions||{}});result.provenance=provenance;
 fs.writeFileSync(outputPath,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({decks:result.decks.length,usable:result.decks.filter(d=>d.status==='usable').length,pending:result.decks.filter(d=>d.status==='pending').length,placeholders:result.placeholders.length,issues:result.issues.length}));

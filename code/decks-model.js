@@ -1,3 +1,4 @@
+import {deckCompositionConditions} from './deck-composition-conditions.js';
 // Deck definitions reference possessions; no copy is reserved or consumed between decks.
 export const DECK_RULES_REVISION='alpha-p4-1';
 export class DeckError extends Error{constructor(code,errors=[]){super(code);this.code=code;this.errors=errors;}}
@@ -48,9 +49,7 @@ export function validateDeck(deck,profile,cards,backs){
     if(c.type==='Avatar'||c.obtainability!=='OBTAINABLE'){add('UNOBTAINABLE_'+id,`${c.name} : carte non admissible dans le deck.`);continue;}
     if(n>cardLimit(c,profile))add('LIMIT_'+id,`${c.name} : ${n} exemplaires demandés, maximum actuel ${cardLimit(c,profile)} (possession ${profile.cards[id]||0}).`);
   }
-  if(deck.cards?.R000026>0&&s.trollIds<5)add('TROLLS','Cache de gros cailloux nécessite au moins 5 IDs de serviteurs Trolls distincts.');
-  if(deck.cards?.R000027>0&&s.undead<15)add('UNDEAD','Cimetière nécessite au moins 15 exemplaires de serviteurs Morts-vivants.');
-  if(deck.cards?.EDB000014>0&&s.woodElves<15)add('WOOD_ELVES','Dryade de l’arbre de vie nécessite au moins 15 serviteurs Elfes des bois.');
+  for(const issue of deckCompositionConditions(deck.cards,cards))add(issue.code,issue.message);
   return{valid:errors.length===0,errors,statistics:s};
 }
 export function createDecksService(storage,catalogue){

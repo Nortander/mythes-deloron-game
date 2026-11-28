@@ -1,0 +1,8 @@
+(() => {
+ 'use strict';
+ const select=document.getElementById('scenarioSelect');
+ const ids=Object.keys(SCENARIOS).filter(id=>id.startsWith('alpha-p6-'));
+ for(const[id,index]of ids.map((id,index)=>[id,index])){const scenario=SCENARIOS[id];scenario.p6Seed=Number.isInteger(scenario.p6ZerbiteBranch)?6301+scenario.p6ZerbiteBranch:6101+index;if(select&&!select.querySelector('option[value="'+id+'"]'))select.add(new Option(scenario.label,id));}
+ const apply=applySelectedScenario;applySelectedScenario=function(...args){const id=selectedScenarioId(),scenario=SCENARIOS[id];if(scenario?.p6Seed){let state=scenario.p6Seed>>>0;window.__mythesRandom=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};}return apply(...args);};
+ AlphaP6Runtime.scenarioSeeds=Object.fromEntries(ids.map(id=>[id,SCENARIOS[id].p6Seed]));
+})();
