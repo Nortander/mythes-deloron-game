@@ -1,0 +1,5677 @@
+{
+  "schemaVersion": 1,
+  "decks": [
+    {
+      "deckId": "DECK_ROHEN_NOV1",
+      "avatarId": "AV000001",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "H000001",
+          "name": "Larron",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 5
+        },
+        {
+          "id": "H000003",
+          "name": "Mentaliste",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 6
+        },
+        {
+          "id": "H000006",
+          "name": "Prêtre de guerre",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 7
+        },
+        {
+          "id": "H000008",
+          "name": "Patrouilleur du village",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 8
+        },
+        {
+          "id": "H000010",
+          "name": "Éclaireur",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 9
+        },
+        {
+          "id": "H000011",
+          "name": "Capitaine des patrouilleurs",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 10
+        },
+        {
+          "id": "H000019",
+          "name": "Hallebardier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 11
+        },
+        {
+          "id": "H000018",
+          "name": "Recrue",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 12
+        },
+        {
+          "id": "H000020",
+          "name": "Chevalier-loup",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 13
+        },
+        {
+          "id": "H000021",
+          "name": "Griffe",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 14
+        },
+        {
+          "id": "H000032",
+          "name": "Gabar, l'apprenti magicien maladroit",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 15
+        },
+        {
+          "id": "R000001",
+          "name": "Mine de fer",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 16
+        },
+        {
+          "id": "R000002",
+          "name": "Marché citadin",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 17
+        },
+        {
+          "id": "R000007",
+          "name": "Ferme céréalière",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "R000006",
+          "name": "Fontaine d'aria",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 19
+        },
+        {
+          "id": "R000018",
+          "name": "Cabanon de pêche",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 20
+        },
+        {
+          "id": "R000016",
+          "name": "Scierie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 21
+        },
+        {
+          "id": "R000020",
+          "name": "Collecteur des impôts débordé",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 22
+        },
+        {
+          "id": "R000024",
+          "name": "Campement de pillards",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 23
+        },
+        {
+          "id": "S000006",
+          "name": "Murmures divins",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 24
+        },
+        {
+          "id": "S000017",
+          "name": "Quête magique",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 25
+        },
+        {
+          "id": "S000061",
+          "name": "Bouclier de glace",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "S000062",
+          "name": "Déferlante de flammes",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 27
+        },
+        {
+          "id": "S000063",
+          "name": "Choc mental",
+          "type": "Sort",
+          "quantity": 3,
+          "sourceRow": 28
+        },
+        {
+          "id": "DIV000014",
+          "name": "Petit-ogre",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 29
+        },
+        {
+          "id": "DIV000015",
+          "name": "Ogre",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "H000002",
+          "name": "Mage ermite",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 31
+        },
+        {
+          "id": "H000004",
+          "name": "Élémentaliste",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 32
+        },
+        {
+          "id": "H000012",
+          "name": "Randall Mainblanche",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 33
+        },
+        {
+          "id": "H000017",
+          "name": "Arbalétrier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 34
+        },
+        {
+          "id": "H000027",
+          "name": "Arcaniste sans âge",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 35
+        },
+        {
+          "id": "S000010",
+          "name": "Main guérisseuse",
+          "type": "Sort",
+          "quantity": 3,
+          "sourceRow": 36
+        },
+        {
+          "id": "N000004",
+          "name": "Naingociant",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 37
+        },
+        {
+          "id": "N000007",
+          "name": "Guerrier",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 38
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 39,
+        "Sort": 11,
+        "Approvisionnement": 10
+      },
+      "strategy": "Avalanche de serviteurs principalement humains à faible coût et de petits sorts d'appoints ; coûts encore réduits par le passif de l'avatar. ",
+      "notes": "Nombreuses options de pioche, mais peu de ressources et peu de serviteurs vraiment puissants.",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "ROHEN TAHIR",
+        "sheetId": 0,
+        "headerRow": 4,
+        "column": 1
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000001"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_ROHEN_NOV2",
+      "avatarId": "AV000001",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "H000007",
+          "name": "Mage de guerre",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 5
+        },
+        {
+          "id": "H000009",
+          "name": "Léna, magicienne du froid",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 6
+        },
+        {
+          "id": "H000006",
+          "name": "Prêtre de guerre",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 7
+        },
+        {
+          "id": "H000002",
+          "name": "Mage ermite",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 8
+        },
+        {
+          "id": "H000003",
+          "name": "Mentaliste",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 9
+        },
+        {
+          "id": "H000010",
+          "name": "Éclaireur",
+          "type": "Serviteur",
+          "quantity": 5,
+          "sourceRow": 10
+        },
+        {
+          "id": "H000013",
+          "name": "Grimaud",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 11
+        },
+        {
+          "id": "H000024",
+          "name": "Enchanteur de légende",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 12
+        },
+        {
+          "id": "H000027",
+          "name": "Arcaniste sans âge",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 13
+        },
+        {
+          "id": "R000011",
+          "name": "Cascades d'aria",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 14
+        },
+        {
+          "id": "R000006",
+          "name": "Fontaine d'aria",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 15
+        },
+        {
+          "id": "R000002",
+          "name": "Marché citadin",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 16
+        },
+        {
+          "id": "R000001",
+          "name": "Mine de fer",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 17
+        },
+        {
+          "id": "R000012",
+          "name": "Partie de chasse",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "R000016",
+          "name": "Scierie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 19
+        },
+        {
+          "id": "R000018",
+          "name": "Cabanon de pêche",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 20
+        },
+        {
+          "id": "R000024",
+          "name": "Campement de pillards",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 21
+        },
+        {
+          "id": "S000005",
+          "name": "Assassinat",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 22
+        },
+        {
+          "id": "S000006",
+          "name": "Murmures divins",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 23
+        },
+        {
+          "id": "S000010",
+          "name": "Main guérisseuse",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 24
+        },
+        {
+          "id": "S000028",
+          "name": "Aura de protection",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 25
+        },
+        {
+          "id": "S000056",
+          "name": "Déplacement instantané",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "S000061",
+          "name": "Bouclier de glace",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 27
+        },
+        {
+          "id": "S000063",
+          "name": "Choc mental",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 28
+        },
+        {
+          "id": "DIV000007",
+          "name": "Élémentaire de glace",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 29
+        },
+        {
+          "id": "DIV000019",
+          "name": "L'Étranger",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "H000001",
+          "name": "Larron",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 31
+        },
+        {
+          "id": "H000008",
+          "name": "Patrouilleur du village",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 32
+        },
+        {
+          "id": "H000018",
+          "name": "Recrue",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 33
+        },
+        {
+          "id": "H000028",
+          "name": "Soldat inféodé",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 34
+        },
+        {
+          "id": "H000019",
+          "name": "Hallebardier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 35
+        },
+        {
+          "id": "EDB000006",
+          "name": "Garde-forestier",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 36
+        },
+        {
+          "id": "N000004",
+          "name": "Naingociant",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 37
+        },
+        {
+          "id": "N000001",
+          "name": "Gardien",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 38
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 40,
+        "Sort": 10,
+        "Approvisionnement": 10
+      },
+      "strategy": "Deck basé sur la défense et le contrôle. Objectif : ralentir la progression de l'adversaire en utilisant les nombreux serviteurs possédant la capacité [Rempart] + les effets de [Gel]/ [Coup de glace] de différentes cartes.",
+      "notes": "Deck pauvre en ressources. L'Enchanteur de légende et l'Arcaniste sans âge peuvent servir à terminer l'adversaire, en fin de partie.",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "ROHEN TAHIR",
+        "sheetId": 0,
+        "headerRow": 4,
+        "column": 9
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000019",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 30,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000001"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_ROHEN_NOV3",
+      "avatarId": "AV000001",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "H000016",
+          "name": "Paladin gardien",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 5
+        },
+        {
+          "id": "H000015",
+          "name": "Chevalier vengeur",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 6
+        },
+        {
+          "id": "H000017",
+          "name": "Arbalétrier",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 7
+        },
+        {
+          "id": "H000018",
+          "name": "Recrue",
+          "type": "Serviteur",
+          "quantity": 5,
+          "sourceRow": 8
+        },
+        {
+          "id": "H000019",
+          "name": "Hallebardier",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 9
+        },
+        {
+          "id": "H000010",
+          "name": "Éclaireur",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 10
+        },
+        {
+          "id": "H000006",
+          "name": "Prêtre de guerre",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 11
+        },
+        {
+          "id": "H000014",
+          "name": "Seigneur-chevalier",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 12
+        },
+        {
+          "id": "H000022",
+          "name": "Vétéran à la hache",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 13
+        },
+        {
+          "id": "H000032",
+          "name": "Gabar, l'apprenti magicien maladroit",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 14
+        },
+        {
+          "id": "R000007",
+          "name": "Ferme céréalière",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 15
+        },
+        {
+          "id": "R000011",
+          "name": "Cascades d'aria",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 16
+        },
+        {
+          "id": "R000016",
+          "name": "Scierie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 17
+        },
+        {
+          "id": "R000018",
+          "name": "Cabanon de pêche",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "R000020",
+          "name": "Collecteur des impôts débordé",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 19
+        },
+        {
+          "id": "R000024",
+          "name": "Campement de pillards",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 20
+        },
+        {
+          "id": "R000006",
+          "name": "Fontaine d'aria",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 21
+        },
+        {
+          "id": "R000001",
+          "name": "Mine de fer",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 22
+        },
+        {
+          "id": "S000004",
+          "name": "Commerce avec les légendes",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 23
+        },
+        {
+          "id": "S000005",
+          "name": "Assassinat",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 24
+        },
+        {
+          "id": "S000006",
+          "name": "Murmures divins",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 25
+        },
+        {
+          "id": "S000010",
+          "name": "Main guérisseuse",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "S000056",
+          "name": "Déplacement instantané",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 27
+        },
+        {
+          "id": "S000068",
+          "name": "Boule de feu",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 28
+        },
+        {
+          "id": "S000069",
+          "name": "Anneau des ombres",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 29
+        },
+        {
+          "id": "DIV000012",
+          "name": "Géant des colines",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "DIV000005",
+          "name": "Élémentaire de la terre",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 31
+        },
+        {
+          "id": "H000020",
+          "name": "Chevalier-loup",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 32
+        },
+        {
+          "id": "H000031",
+          "name": "Igor le Pyromancien",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 33
+        },
+        {
+          "id": "N000004",
+          "name": "Naingociant",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 34
+        },
+        {
+          "id": "N000007",
+          "name": "Guerrier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 35
+        },
+        {
+          "id": "N000008",
+          "name": "Guerrier expérimenté",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 36
+        },
+        {
+          "id": "N000013",
+          "name": "Milicien",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 37
+        },
+        {
+          "id": "N000001",
+          "name": "Gardien",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 38
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 41,
+        "Sort": 9,
+        "Approvisionnement": 10
+      },
+      "strategy": "Deck orienté milieu de partie. Objectif : tenir avec les serviteurs à bas coût (y compris les nains) le temps de rassembler les ressources nécessaires aux serviteurs de puissance supérieure.",
+      "notes": "Ce deck contient quelques cartes intéressantes, entre la dynamique du Paladin gardien et du Chevalier vengeur, les capacités d'Igor le Pyromancien ou encore Gabar et ses évolutions. Tout est question de timing !",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "ROHEN TAHIR",
+        "sheetId": 0,
+        "headerRow": 4,
+        "column": 17
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000068",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 28,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000069",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 29,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000001"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_LESOMBRE_NOV1",
+      "avatarId": "AV000002",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "H000001",
+          "name": "Larron",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 5
+        },
+        {
+          "id": "H000004",
+          "name": "Élémentaliste",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 6
+        },
+        {
+          "id": "H000010",
+          "name": "Éclaireur",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 7
+        },
+        {
+          "id": "H000017",
+          "name": "Arbalétrier",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 8
+        },
+        {
+          "id": "H000018",
+          "name": "Recrue",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 9
+        },
+        {
+          "id": "H000019",
+          "name": "Hallebardier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 10
+        },
+        {
+          "id": "H000031",
+          "name": "Igor le Pyromancien",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 11
+        },
+        {
+          "id": "ORC000001",
+          "name": "Chaman tribal",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 12
+        },
+        {
+          "id": "ORC000002",
+          "name": "Guerrier",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 13
+        },
+        {
+          "id": "ORC000003",
+          "name": "Amasseur",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 14
+        },
+        {
+          "id": "ORC000004",
+          "name": "Sorcier venimeux",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 15
+        },
+        {
+          "id": "ORC000005",
+          "name": "Pillard",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 16
+        },
+        {
+          "id": "ORC000006",
+          "name": "Orc des cavernes",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 17
+        },
+        {
+          "id": "ORC000007",
+          "name": "Rejeton du chaos",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "ORC000008",
+          "name": "Lancier aguerri",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 19
+        },
+        {
+          "id": "ORC000009",
+          "name": "Berserker",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 20
+        },
+        {
+          "id": "ORC000010",
+          "name": "Chef de clan",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 21
+        },
+        {
+          "id": "ORC000013",
+          "name": "Boucher",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 22
+        },
+        {
+          "id": "ORC000014",
+          "name": "Totem chamanique",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 23
+        },
+        {
+          "id": "ORC000015",
+          "name": "Chevaucheur de sanglier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 24
+        },
+        {
+          "id": "ORC000016",
+          "name": "Maléficieur zêlé",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 25
+        },
+        {
+          "id": "ORC000017",
+          "name": "Maître du feu",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 26
+        },
+        {
+          "id": "ORC000018",
+          "name": "Maître de la mêlée",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 27
+        },
+        {
+          "id": "R000031",
+          "name": "Autel sanglant",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 28
+        },
+        {
+          "id": "R000029",
+          "name": "Hutte de chaman",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 29
+        },
+        {
+          "id": "R000024",
+          "name": "Campement de pillards",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "R000011",
+          "name": "Cascades d'aria",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 31
+        },
+        {
+          "id": "R000007",
+          "name": "Ferme céréalière",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 32
+        },
+        {
+          "id": "R000006",
+          "name": "Fontaine d'aria",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 33
+        },
+        {
+          "id": "R000001",
+          "name": "Mine de fer",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 34
+        },
+        {
+          "id": "R000013",
+          "name": "Porcherie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 35
+        },
+        {
+          "id": "R000016",
+          "name": "Scierie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 36
+        },
+        {
+          "id": "S000014",
+          "name": "Pillage en règle",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 37
+        },
+        {
+          "id": "S000019",
+          "name": "Pierres de communication",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 38
+        },
+        {
+          "id": "S000032",
+          "name": "Savoir tribal",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 39
+        },
+        {
+          "id": "S000048",
+          "name": "Grande horde",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 40
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 45,
+        "Sort": 5,
+        "Approvisionnement": 10
+      },
+      "strategy": "Mélange d'humains et d'orcs pour bénéficier du passif de l'avatar. Deck comptant très peu de sorts.",
+      "notes": "Igor le Pyromancien, le Rejeton du chaos et les Maîtres du feu peuvent servir à reprendre rapidement le contrôle du terrain.",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "LE SOMBRE",
+        "sheetId": 20715957,
+        "headerRow": 4,
+        "column": 1
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000031",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 28,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000029",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000002"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_UNDERGAST_NOV1",
+      "avatarId": "AV000003",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "H000037",
+          "name": "Ancienne zerbite rescapée",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 5
+        },
+        {
+          "id": "H000038",
+          "name": "Shan Muir, la guérisseuse",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 6
+        },
+        {
+          "id": "TRL000001",
+          "name": "Caillasseur",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 7
+        },
+        {
+          "id": "TRL000002",
+          "name": "Écrabouilleur d'élite",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 8
+        },
+        {
+          "id": "TRL000005",
+          "name": "Troll peau-de-pierre",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 9
+        },
+        {
+          "id": "TRL000008",
+          "name": "Lance-gobelin",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 10
+        },
+        {
+          "id": "TRL000009",
+          "name": "Troll dévore-magie",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 11
+        },
+        {
+          "id": "TRL000010",
+          "name": "Protectroll",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 12
+        },
+        {
+          "id": "TRL000016",
+          "name": "Troll Sang-furieux",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 13
+        },
+        {
+          "id": "GOB000012",
+          "name": "Gobelassassin",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 14
+        },
+        {
+          "id": "GOB000010",
+          "name": "Chercheur de trésor",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 15
+        },
+        {
+          "id": "GOB000005",
+          "name": "Chapardeur",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 16
+        },
+        {
+          "id": "GOB000002",
+          "name": "Surineur",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 17
+        },
+        {
+          "id": "GOB000001",
+          "name": "Mageobelin lance-cailloux",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 18
+        },
+        {
+          "id": "H000024",
+          "name": "Enchanteur de légende",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 19
+        },
+        {
+          "id": "H000026",
+          "name": "Garde du palais",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 20
+        },
+        {
+          "id": "H000027",
+          "name": "Arcaniste sans âge",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 21
+        },
+        {
+          "id": "H000032",
+          "name": "Gabar, l'apprenti magicien maladroit",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 22
+        },
+        {
+          "id": "H000017",
+          "name": "Arbalétrier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 23
+        },
+        {
+          "id": "H000018",
+          "name": "Recrue",
+          "type": "Serviteur",
+          "quantity": 6,
+          "sourceRow": 24
+        },
+        {
+          "id": "H000006",
+          "name": "Prêtre de guerre",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 25
+        },
+        {
+          "id": "H000003",
+          "name": "Mentaliste",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "H000004",
+          "name": "Élémentaliste",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 27
+        },
+        {
+          "id": "R000026",
+          "name": "Cache de gros cailloux",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 28
+        },
+        {
+          "id": "R000024",
+          "name": "Campement de pillards",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 29
+        },
+        {
+          "id": "R000020",
+          "name": "Collecteur des impôts débordé",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "R000011",
+          "name": "Cascades d'aria",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 31
+        },
+        {
+          "id": "R000007",
+          "name": "Ferme céréalière",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 32
+        },
+        {
+          "id": "R000005",
+          "name": "Carrière",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 33
+        },
+        {
+          "id": "R000001",
+          "name": "Mine de fer",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 34
+        },
+        {
+          "id": "R000002",
+          "name": "Marché citadin",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 35
+        },
+        {
+          "id": "R000029",
+          "name": "Hutte de chaman",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 36
+        },
+        {
+          "id": "S000004",
+          "name": "Commerce avec les légendes",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 37
+        },
+        {
+          "id": "S000007",
+          "name": "Porte infranchissable",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 38
+        },
+        {
+          "id": "S000009",
+          "name": "Réunion au sommet",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 39
+        },
+        {
+          "id": "S000031",
+          "name": "Duel",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 40
+        },
+        {
+          "id": "S000046",
+          "name": "Ça passe ou ça casse",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 41
+        },
+        {
+          "id": "S000047",
+          "name": "Volée de gobelins",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 42
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 43,
+        "Sort": 7,
+        "Approvisionnement": 10
+      },
+      "strategy": "Deck contenant beaucoup de créatures très puissantes, mais aussi ô combien coûteuses. Le joueur doit essayer de tenir avec des plus petits serviteurs (gobelins, humains), des effets de contrôle et de soins, jusqu'à ce qu'il ait suffisamment de ressources des différents types pour invoquer les plus puissants de ses sbires.",
+      "notes": "Faveurs autorisées ",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "UNDERGAST",
+        "sheetId": 335058352,
+        "headerRow": 4,
+        "column": 1
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000037",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 5,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000038",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 6,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000029",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 36,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000003"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_SHAR-DES-ILES_NOV1",
+      "avatarId": "AV000004",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "B000012",
+          "name": "Guerrier homme-chat",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 5
+        },
+        {
+          "id": "B000013",
+          "name": "Lycantrophe",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 6
+        },
+        {
+          "id": "B000014",
+          "name": "Loup-garou",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 7
+        },
+        {
+          "id": "B000001",
+          "name": "Pisteur Rhaekor",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 8
+        },
+        {
+          "id": "B000002",
+          "name": "Rhaekor enragé",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 9
+        },
+        {
+          "id": "B000015",
+          "name": "Minotaure reproducteur",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 10
+        },
+        {
+          "id": "B000016",
+          "name": "Minus minotaure",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 11
+        },
+        {
+          "id": "B000017",
+          "name": "Maginotaure",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 12
+        },
+        {
+          "id": "DIV000003",
+          "name": "Gorgone gardienne",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 13
+        },
+        {
+          "id": "DIV000004",
+          "name": "Gorgone séductrice",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 14
+        },
+        {
+          "id": "DIV000005",
+          "name": "Élémentaire de la terre",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 15
+        },
+        {
+          "id": "DIV000006",
+          "name": "Élémentaire du feu",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 16
+        },
+        {
+          "id": "DIV000007",
+          "name": "Élémentaire de glace",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 17
+        },
+        {
+          "id": "DIV000008",
+          "name": "Golem de roche",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "DIV000009",
+          "name": "Golem magmatique",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 19
+        },
+        {
+          "id": "DIV000010",
+          "name": "Golem du froid",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 20
+        },
+        {
+          "id": "DIV000014",
+          "name": "Petit-ogre",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 21
+        },
+        {
+          "id": "DIV000015",
+          "name": "Ogre",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 22
+        },
+        {
+          "id": "DIV000016",
+          "name": "Xyallah",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 23
+        },
+        {
+          "id": "DIV000012",
+          "name": "Géant des colines",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 24
+        },
+        {
+          "id": "DIV000013",
+          "name": "Embusqué saurien",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 25
+        },
+        {
+          "id": "R000011",
+          "name": "Cascades d'aria",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 26
+        },
+        {
+          "id": "R000012",
+          "name": "Partie de chasse",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 27
+        },
+        {
+          "id": "R000013",
+          "name": "Porcherie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 28
+        },
+        {
+          "id": "R000018",
+          "name": "Cabanon de pêche",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 29
+        },
+        {
+          "id": "R000022",
+          "name": "Chasse à l'orc",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "R000024",
+          "name": "Campement de pillards",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 31
+        },
+        {
+          "id": "R000029",
+          "name": "Hutte de chaman",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 32
+        },
+        {
+          "id": "R000005",
+          "name": "Carrière",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 33
+        },
+        {
+          "id": "R000001",
+          "name": "Mine de fer",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 34
+        },
+        {
+          "id": "S000021",
+          "name": "Pétrification",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 35
+        },
+        {
+          "id": "S000043",
+          "name": "Prendre le taureau par les cornes",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 36
+        },
+        {
+          "id": "S000071",
+          "name": "Ultime trahison",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 37
+        },
+        {
+          "id": "S000006",
+          "name": "Murmures divins",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 38
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 45,
+        "Sort": 5,
+        "Approvisionnement": 10
+      },
+      "strategy": "Deck orienté contrôle, avec notamment un certain nombre de cartes qui peuvent utiliser [Hypnose] ou [Gel], sans parler du sort \"Pétrification\".",
+      "notes": "Les différentes sources d'approvisionnement sont généreuses en ressources, mais la pioche est faible.",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "SHÂR DES ÎLES",
+        "sheetId": 1811877926,
+        "headerRow": 4,
+        "column": 1
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000029",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 32,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000071",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 37,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000004"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_YRIA_NOV1",
+      "avatarId": "AV000005",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "EDB000001",
+          "name": "Druide",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 5
+        },
+        {
+          "id": "EDB000002",
+          "name": "Mage du froid",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 6
+        },
+        {
+          "id": "EDB000003",
+          "name": "Archère du vent",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 7
+        },
+        {
+          "id": "EDB000004",
+          "name": "Ouvrier elfe",
+          "type": "Serviteur",
+          "quantity": 5,
+          "sourceRow": 8
+        },
+        {
+          "id": "EDB000005",
+          "name": "Guérisseur",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 9
+        },
+        {
+          "id": "EDB000006",
+          "name": "Garde-forestier",
+          "type": "Serviteur",
+          "quantity": 5,
+          "sourceRow": 10
+        },
+        {
+          "id": "EDB000010",
+          "name": "Forestier",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 11
+        },
+        {
+          "id": "EDB000012",
+          "name": "Pixie",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 12
+        },
+        {
+          "id": "EDB000013",
+          "name": "Kyra",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 13
+        },
+        {
+          "id": "R000003",
+          "name": "Buissons à baies",
+          "type": "Approvisionnement",
+          "quantity": 3,
+          "sourceRow": 14
+        },
+        {
+          "id": "R000004",
+          "name": "Herboristerie",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 15
+        },
+        {
+          "id": "R000014",
+          "name": "Ailanterie",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 16
+        },
+        {
+          "id": "R000015",
+          "name": "Arbre-murerie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 17
+        },
+        {
+          "id": "R000017",
+          "name": "Foresterie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "R000025",
+          "name": "Bazar ambulant",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 19
+        },
+        {
+          "id": "S000001",
+          "name": "Embuscade elfique",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 20
+        },
+        {
+          "id": "S000002",
+          "name": "Des yeux dans le noir",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 21
+        },
+        {
+          "id": "S000003",
+          "name": "Guérison miraculeuse",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 22
+        },
+        {
+          "id": "S000004",
+          "name": "Commerce avec les légendes",
+          "type": "Sort",
+          "quantity": 3,
+          "sourceRow": 23
+        },
+        {
+          "id": "S000015",
+          "name": "Après la catastrophe",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 24
+        },
+        {
+          "id": "S000018",
+          "name": "Artisanat elfique",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 25
+        },
+        {
+          "id": "S000039",
+          "name": "Vivacité elfique",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "S000040",
+          "name": "Pixiemanie",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 27
+        },
+        {
+          "id": "S000061",
+          "name": "Bouclier de glace",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 28
+        },
+        {
+          "id": "EDB000007",
+          "name": "Lame sylvestre",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 29
+        },
+        {
+          "id": "S000034",
+          "name": "Secours magique",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "DIV000017",
+          "name": "Sylvenier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 31
+        },
+        {
+          "id": "B000019",
+          "name": "Ours territorial",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 32
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 34,
+        "Sort": 16,
+        "Approvisionnement": 10
+      },
+      "strategy": "Deck rapide (mais pas nécessairement très agressif) rempli de serviteurs pour l'essentiel peu coûteux et parallèlement peu puissants. Objectif : accroître rapidement la production de Lenya pour utiliser les sorts de guérison et de renforcement des troupes.",
+      "notes": "Kyra et les Pixies (couplées au sort Piximanie, pour ces dernières) sont sans doute les deux cartes les plus puissantes de ce deck, permettant de déstabiliser voire de submerger l'ennemi.",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "YRIA DE LA LUMIÈRE",
+        "sheetId": 558030018,
+        "headerRow": 4,
+        "column": 1
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000005"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_GOR_NOV1",
+      "avatarId": "AV000006",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "B000006",
+          "name": "Rampant des marais",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 5
+        },
+        {
+          "id": "B000007",
+          "name": "Araignée des bois",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 6
+        },
+        {
+          "id": "B000008",
+          "name": "Araignée tisse-roche",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 7
+        },
+        {
+          "id": "B000009",
+          "name": "Araignée des marais",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 8
+        },
+        {
+          "id": "B000010",
+          "name": "Scaramonstre des bois",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 9
+        },
+        {
+          "id": "B000011",
+          "name": "Scaramonstre des rochers",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 10
+        },
+        {
+          "id": "B000012",
+          "name": "Guerrier homme-chat",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 11
+        },
+        {
+          "id": "B000013",
+          "name": "Lycantrophe",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 12
+        },
+        {
+          "id": "B000014",
+          "name": "Loup-garou",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 13
+        },
+        {
+          "id": "B000018",
+          "name": "Rampant caustique",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 14
+        },
+        {
+          "id": "B000019",
+          "name": "Ours territorial",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 15
+        },
+        {
+          "id": "DIV000014",
+          "name": "Petit-ogre",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 16
+        },
+        {
+          "id": "DIV000015",
+          "name": "Ogre",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 17
+        },
+        {
+          "id": "ORC000001",
+          "name": "Chaman tribal",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 18
+        },
+        {
+          "id": "ORC000002",
+          "name": "Guerrier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 19
+        },
+        {
+          "id": "ORC000003",
+          "name": "Amasseur",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 20
+        },
+        {
+          "id": "ORC000004",
+          "name": "Sorcier venimeux",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 21
+        },
+        {
+          "id": "ORC000005",
+          "name": "Pillard",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 22
+        },
+        {
+          "id": "ORC000008",
+          "name": "Lancier aguerri",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 23
+        },
+        {
+          "id": "ORC000009",
+          "name": "Berserker",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 24
+        },
+        {
+          "id": "ORC000010",
+          "name": "Chef de clan",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 25
+        },
+        {
+          "id": "ORC000014",
+          "name": "Totem chamanique",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "ORC000015",
+          "name": "Chevaucheur de sanglier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 27
+        },
+        {
+          "id": "ORC000017",
+          "name": "Maître du feu",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 28
+        },
+        {
+          "id": "ORC000018",
+          "name": "Maître de la mêlée",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 29
+        },
+        {
+          "id": "ORC000020",
+          "name": "Gultark",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "S000004",
+          "name": "Commerce avec les légendes",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 31
+        },
+        {
+          "id": "S000014",
+          "name": "Pillage en règle",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 32
+        },
+        {
+          "id": "S000032",
+          "name": "Savoir tribal",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 33
+        },
+        {
+          "id": "S000048",
+          "name": "Grande horde",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 34
+        },
+        {
+          "id": "S000062",
+          "name": "Déferlante de flammes",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 35
+        },
+        {
+          "id": "S000068",
+          "name": "Boule de feu",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 36
+        },
+        {
+          "id": "R000004",
+          "name": "Herboristerie",
+          "type": "Approvisionnement",
+          "quantity": 3,
+          "sourceRow": 37
+        },
+        {
+          "id": "R000009",
+          "name": "Sombre fonderie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 38
+        },
+        {
+          "id": "R000012",
+          "name": "Partie de chasse",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 39
+        },
+        {
+          "id": "R000013",
+          "name": "Porcherie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 40
+        },
+        {
+          "id": "R000024",
+          "name": "Campement de pillards",
+          "type": "Approvisionnement",
+          "quantity": 3,
+          "sourceRow": 41
+        },
+        {
+          "id": "R000025",
+          "name": "Bazar ambulant",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 42
+        },
+        {
+          "id": "ORC000019",
+          "name": "Maraborc",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 43
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 41,
+        "Sort": 9,
+        "Approvisionnement": 10
+      },
+      "strategy": "Mélange de bêtes et d'orcs de tous niveaux. Deck équilibré, polyvalent, dont le principal obstacle à la réussite tient dans la pioche rapide des bonnes sources d'approvisionnement.",
+      "notes": "De nombreux serviteurs de ce deck ont des capacités spéciales uniques très puissantes, à utiliser intelligemment.",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "GOR LE CHANGEFORME",
+        "sheetId": 1349041312,
+        "headerRow": 4,
+        "column": 1
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000068",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 36,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000006"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_URAM_NOV1",
+      "avatarId": "AV000007",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "GOB000001",
+          "name": "Mageobelin lance-cailloux",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 5
+        },
+        {
+          "id": "GOB000002",
+          "name": "Surineur",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 6
+        },
+        {
+          "id": "GOB000004",
+          "name": "Globeminator",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 7
+        },
+        {
+          "id": "GOB000005",
+          "name": "Chapardeur",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 8
+        },
+        {
+          "id": "GOB000006",
+          "name": "Mini-furie",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 9
+        },
+        {
+          "id": "GOB000007",
+          "name": "Guéribelin",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 10
+        },
+        {
+          "id": "GOB000008",
+          "name": "Petit nerveux",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 11
+        },
+        {
+          "id": "GOB000009",
+          "name": "Cheffaillon",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 12
+        },
+        {
+          "id": "GOB000010",
+          "name": "Chercheur de trésor",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 13
+        },
+        {
+          "id": "GOB000011",
+          "name": "Dompteur de bestioles",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 14
+        },
+        {
+          "id": "GOB000012",
+          "name": "Gobelassassin",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 15
+        },
+        {
+          "id": "GOB000013",
+          "name": "Moule-gadoue gobelin",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 16
+        },
+        {
+          "id": "GOB000014",
+          "name": "Snarff, héros malgré lui",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 17
+        },
+        {
+          "id": "GOB000015",
+          "name": "Faux jumeau",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "GOB000016",
+          "name": "Casse-cou",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 19
+        },
+        {
+          "id": "GOB000017",
+          "name": "Maître de l'indiscrétion",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 20
+        },
+        {
+          "id": "GOB000018",
+          "name": "Petit futé",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 21
+        },
+        {
+          "id": "GOB000019",
+          "name": "Tyran de poche",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 22
+        },
+        {
+          "id": "GOB000020",
+          "name": "Gitzo",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 23
+        },
+        {
+          "id": "B000010",
+          "name": "Scaramonstre des bois",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 24
+        },
+        {
+          "id": "B000011",
+          "name": "Scaramonstre des rochers",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 25
+        },
+        {
+          "id": "B000001",
+          "name": "Pisteur Rhaekor",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 26
+        },
+        {
+          "id": "R000004",
+          "name": "Herboristerie",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 27
+        },
+        {
+          "id": "R000012",
+          "name": "Partie de chasse",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 28
+        },
+        {
+          "id": "R000013",
+          "name": "Porcherie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 29
+        },
+        {
+          "id": "R000018",
+          "name": "Cabanon de pêche",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "R000022",
+          "name": "Chasse à l'orc",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 31
+        },
+        {
+          "id": "R000024",
+          "name": "Campement de pillards",
+          "type": "Approvisionnement",
+          "quantity": 3,
+          "sourceRow": 32
+        },
+        {
+          "id": "S000005",
+          "name": "Assassinat",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 33
+        },
+        {
+          "id": "S000014",
+          "name": "Pillage en règle",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 34
+        },
+        {
+          "id": "S000037",
+          "name": "Chemins de Ley",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 35
+        },
+        {
+          "id": "S000038",
+          "name": "Code couleurs",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 36
+        },
+        {
+          "id": "S000047",
+          "name": "Volée de gobelins",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 37
+        },
+        {
+          "id": "S000048",
+          "name": "Grande horde",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 38
+        },
+        {
+          "id": "S000049",
+          "name": "Machiavélisme",
+          "type": "Sort",
+          "quantity": 3,
+          "sourceRow": 39
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 39,
+        "Sort": 12,
+        "Approvisionnement": 9
+      },
+      "strategy": "Deck pensé autour du passif d'Uram, pour infliger un maximum de dégâts et nettoyer le plateau rapidement. N'hésitez pas à sacrifier vos serviteurs !",
+      "notes": "Efficace pour gagner rapidement du terrain, ce deck s'enlise aussi très vite. Malgré leur nombre et leur faible coût, vos serviteurs sont très fragiles. Si la partie dure trop longtemps, votre adversaire reprendra presque inévitablement l'avantage.",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "URAM LE ROUGE",
+        "sheetId": 2096426730,
+        "headerRow": 4,
+        "column": 1
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000007"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_HOKHAN_NOV1",
+      "avatarId": "AV000008",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "EN000003",
+          "name": "Nécromancien",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 5
+        },
+        {
+          "id": "H000030",
+          "name": "Nécrâne, Mage des ténèbres",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 6
+        },
+        {
+          "id": "MV000025",
+          "name": "Esprit dérangé",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 7
+        },
+        {
+          "id": "MV000027",
+          "name": "Sang-lié",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 8
+        },
+        {
+          "id": "MV000029",
+          "name": "Gardien du reliquaire",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 9
+        },
+        {
+          "id": "MV000023",
+          "name": "Terreur ancienne réanimée",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 10
+        },
+        {
+          "id": "MV000022",
+          "name": "Commandant squelette",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 11
+        },
+        {
+          "id": "MV000020",
+          "name": "Gobelin mort-vivant",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 12
+        },
+        {
+          "id": "MV000015",
+          "name": "Banshee hurlante",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 13
+        },
+        {
+          "id": "MV000014",
+          "name": "Momie dérangée",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 14
+        },
+        {
+          "id": "MV000011",
+          "name": "Jeteur de sorts réanimé",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 15
+        },
+        {
+          "id": "MV000010",
+          "name": "Zombie nouveau-né",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 16
+        },
+        {
+          "id": "MV000009",
+          "name": "Faucheur d'âmes",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 17
+        },
+        {
+          "id": "MV000007",
+          "name": "Serviteur osseux",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "MV000003",
+          "name": "Gueule du trépas",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 19
+        },
+        {
+          "id": "MV000001",
+          "name": "Guerrier cendreux",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 20
+        },
+        {
+          "id": "MV000002",
+          "name": "Spectre hurlant",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 21
+        },
+        {
+          "id": "MV000028",
+          "name": "Âme explosive",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 22
+        },
+        {
+          "id": "R000010",
+          "name": "Autel d'aria",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 23
+        },
+        {
+          "id": "R000011",
+          "name": "Cascades d'aria",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 24
+        },
+        {
+          "id": "R000006",
+          "name": "Fontaine d'aria",
+          "type": "Approvisionnement",
+          "quantity": 3,
+          "sourceRow": 25
+        },
+        {
+          "id": "S000002",
+          "name": "Des yeux dans le noir",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "S000004",
+          "name": "Commerce avec les légendes",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 27
+        },
+        {
+          "id": "S000005",
+          "name": "Assassinat",
+          "type": "Sort",
+          "quantity": 3,
+          "sourceRow": 28
+        },
+        {
+          "id": "S000006",
+          "name": "Murmures divins",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 29
+        },
+        {
+          "id": "S000019",
+          "name": "Pierres de communication",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "S000042",
+          "name": "Éclipse solaire",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 31
+        },
+        {
+          "id": "S000041",
+          "name": "Puissance du sacrifice",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 32
+        },
+        {
+          "id": "S000044",
+          "name": "Recyclage",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 33
+        },
+        {
+          "id": "S000051",
+          "name": "Rituel occulte",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 34
+        },
+        {
+          "id": "S000052",
+          "name": "Le retour des revenants",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 35
+        },
+        {
+          "id": "S000055",
+          "name": "Triangle des ténèbres",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 36
+        },
+        {
+          "id": "S000069",
+          "name": "Anneau des ombres",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 37
+        },
+        {
+          "id": "S000067",
+          "name": "Quête magique",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 38
+        },
+        {
+          "id": "DIV000020",
+          "name": "Mage corrompu",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 39
+        },
+        {
+          "id": "MV000005",
+          "name": "Amalgame rageur",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 40
+        },
+        {
+          "id": "MV000006",
+          "name": "Amalgame erratique",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 41
+        },
+        {
+          "id": "MV000004",
+          "name": "Amalgame terrifiant",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 42
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 38,
+        "Sort": 16,
+        "Approvisionnement": 6
+      },
+      "strategy": "Deck agressif dont la principale difficulté consiste à réussir son début de partie, en améliorant rapidement ses réserves d'Aria, puis d'Échos. La grande force de ce deck repose dans le nombre de cartes permettant une pioche accélérée.",
+      "notes": "La gestion des Échos n'est pas évidente. La production, faible en début de partie, diminue encore rapidement au fil des invocations. Certains serviteurs ne nécessitant que de l'aria participent à contrebalancer cette lacune.",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "HOKHAN ASHIR",
+        "sheetId": 865025800,
+        "headerRow": 4,
+        "column": 1
+      },
+      "issues": [
+        {
+          "code": "GENERATED_IN_INITIAL_DECK",
+          "id": "MV000025",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000069",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 37,
+            "column": 1
+          }
+        },
+        {
+          "code": "GENERATED_IN_INITIAL_DECK",
+          "id": "S000067",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 38,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000067",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 38,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000020",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 39,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000008"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_RAITH_NOV1",
+      "avatarId": "AV000009",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "EN000001",
+          "name": "Ensorceleur",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 5
+        },
+        {
+          "id": "EN000002",
+          "name": "Assassin nocturne",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 6
+        },
+        {
+          "id": "EN000003",
+          "name": "Nécromancien",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 7
+        },
+        {
+          "id": "EN000007",
+          "name": "Sombre-garde",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 8
+        },
+        {
+          "id": "EN000010",
+          "name": "Sorcier",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 9
+        },
+        {
+          "id": "EN000012",
+          "name": "Shar Arduin",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 10
+        },
+        {
+          "id": "ORC000001",
+          "name": "Chaman tribal",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 11
+        },
+        {
+          "id": "ORC000002",
+          "name": "Guerrier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 12
+        },
+        {
+          "id": "ORC000003",
+          "name": "Amasseur",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 13
+        },
+        {
+          "id": "ORC000004",
+          "name": "Sorcier venimeux",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 14
+        },
+        {
+          "id": "ORC000005",
+          "name": "Pillard",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 15
+        },
+        {
+          "id": "ORC000006",
+          "name": "Orc des cavernes",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 16
+        },
+        {
+          "id": "ORC000008",
+          "name": "Lancier aguerri",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 17
+        },
+        {
+          "id": "ORC000012",
+          "name": "Esclavagiste",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "ORC000013",
+          "name": "Boucher",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 19
+        },
+        {
+          "id": "ORC000015",
+          "name": "Chevaucheur de sanglier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 20
+        },
+        {
+          "id": "ORC000020",
+          "name": "Gultark",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 21
+        },
+        {
+          "id": "S000014",
+          "name": "Pillage en règle",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 22
+        },
+        {
+          "id": "S000032",
+          "name": "Savoir tribal",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 23
+        },
+        {
+          "id": "S000005",
+          "name": "Assassinat",
+          "type": "Sort",
+          "quantity": 3,
+          "sourceRow": 24
+        },
+        {
+          "id": "S000006",
+          "name": "Murmures divins",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 25
+        },
+        {
+          "id": "S000030",
+          "name": "Sombre affaire",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "S000039",
+          "name": "Vivacité elfique",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 27
+        },
+        {
+          "id": "S000042",
+          "name": "Éclipse solaire",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 28
+        },
+        {
+          "id": "S000069",
+          "name": "Anneau des ombres",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 29
+        },
+        {
+          "id": "R000009",
+          "name": "Sombre fonderie",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 30
+        },
+        {
+          "id": "R000010",
+          "name": "Autel d'aria",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 31
+        },
+        {
+          "id": "R000013",
+          "name": "Porcherie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 32
+        },
+        {
+          "id": "R000023",
+          "name": "Gisement de sélène",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 33
+        },
+        {
+          "id": "R000024",
+          "name": "Campement de pillards",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 34
+        },
+        {
+          "id": "R000022",
+          "name": "Chasse à l'orc",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 35
+        },
+        {
+          "id": "R000004",
+          "name": "Herboristerie",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 36
+        },
+        {
+          "id": "GOB000005",
+          "name": "Chapardeur",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 37
+        },
+        {
+          "id": "GOB000017",
+          "name": "Maître de l'indiscrétion",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 38
+        },
+        {
+          "id": "GOB000018",
+          "name": "Petit futé",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 39
+        },
+        {
+          "id": "H000001",
+          "name": "Larron",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 40
+        },
+        {
+          "id": "H000013",
+          "name": "Grimaud",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 41
+        },
+        {
+          "id": "ORC000017",
+          "name": "Maître du feu",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 42
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 40,
+        "Sort": 10,
+        "Approvisionnement": 10
+      },
+      "strategy": "Deck multi-factions axé sur un habile mélange de survavibilité et de bons dégâts. Objectif : surprendre et semer le chaos sur le terrain.",
+      "notes": "Ce deck dispose de deux serviteurs surpuissants - Shar Arduin et Gultark - mais dispose de peu de moyens de piocher pour y accéder rapidement. Utilisez habilement le vol/ la copie de cartes pour tenir.",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "RAITH LE NOIR",
+        "sheetId": 2028713139,
+        "headerRow": 4,
+        "column": 1
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000069",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000009"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_IANNA_NOV1",
+      "avatarId": "AV000010",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "S000009",
+          "name": "Réunion au sommet",
+          "type": "Sort",
+          "quantity": 3,
+          "sourceRow": 5
+        },
+        {
+          "id": "S000037",
+          "name": "Chemins de Ley",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 6
+        },
+        {
+          "id": "S000038",
+          "name": "Code couleurs",
+          "type": "Sort",
+          "quantity": 3,
+          "sourceRow": 7
+        },
+        {
+          "id": "S000047",
+          "name": "Volée de gobelins",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 8
+        },
+        {
+          "id": "S000049",
+          "name": "Machiavélisme",
+          "type": "Sort",
+          "quantity": 3,
+          "sourceRow": 9
+        },
+        {
+          "id": "S000005",
+          "name": "Assassinat",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 10
+        },
+        {
+          "id": "S000006",
+          "name": "Murmures divins",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 11
+        },
+        {
+          "id": "S000032",
+          "name": "Savoir tribal",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 12
+        },
+        {
+          "id": "S000071",
+          "name": "Ultime trahison",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 13
+        },
+        {
+          "id": "S000017",
+          "name": "Quête magique",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 14
+        },
+        {
+          "id": "R000029",
+          "name": "Hutte de chaman",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 15
+        },
+        {
+          "id": "R000024",
+          "name": "Campement de pillards",
+          "type": "Approvisionnement",
+          "quantity": 3,
+          "sourceRow": 16
+        },
+        {
+          "id": "R000022",
+          "name": "Chasse à l'orc",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 17
+        },
+        {
+          "id": "R000011",
+          "name": "Cascades d'aria",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "R000006",
+          "name": "Fontaine d'aria",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 19
+        },
+        {
+          "id": "R000001",
+          "name": "Mine de fer",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 20
+        },
+        {
+          "id": "GOB000001",
+          "name": "Mageobelin lance-cailloux",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 21
+        },
+        {
+          "id": "GOB000002",
+          "name": "Surineur",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 22
+        },
+        {
+          "id": "GOB000004",
+          "name": "Globeminator",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 23
+        },
+        {
+          "id": "GOB000005",
+          "name": "Chapardeur",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 24
+        },
+        {
+          "id": "GOB000006",
+          "name": "Mini-furie",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 25
+        },
+        {
+          "id": "GOB000007",
+          "name": "Guéribelin",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 26
+        },
+        {
+          "id": "GOB000008",
+          "name": "Petit nerveux",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 27
+        },
+        {
+          "id": "GOB000009",
+          "name": "Cheffaillon",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 28
+        },
+        {
+          "id": "GOB000010",
+          "name": "Chercheur de trésor",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 29
+        },
+        {
+          "id": "GOB000012",
+          "name": "Gobelassassin",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 30
+        },
+        {
+          "id": "GOB000013",
+          "name": "Moule-gadoue gobelin",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 31
+        },
+        {
+          "id": "GOB000014",
+          "name": "Snarff, héros malgré lui",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 32
+        },
+        {
+          "id": "GOB000015",
+          "name": "Faux jumeau",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 33
+        },
+        {
+          "id": "GOB000016",
+          "name": "Casse-cou",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 34
+        },
+        {
+          "id": "GOB000017",
+          "name": "Maître de l'indiscrétion",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 35
+        },
+        {
+          "id": "GOB000018",
+          "name": "Petit futé",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 36
+        },
+        {
+          "id": "GOB000019",
+          "name": "Tyran de poche",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 37
+        },
+        {
+          "id": "GOB000020",
+          "name": "Gitzo",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 38
+        },
+        {
+          "id": "R000005",
+          "name": "Carrière",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 39
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 30,
+        "Sort": 20,
+        "Approvisionnement": 10
+      },
+      "strategy": "Deck à très coût mêlant harcèlement et effets de contrôle. Les très nombreux sorts augmentent encore grandement le flux de serviteurs disponibles.",
+      "notes": "À quelques exceptions près, ce deck ne contient pas de cartes naturellement \"puissantes\", sans synergie.",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "IANNA LA CHANTEUSE",
+        "sheetId": 707821316,
+        "headerRow": 4,
+        "column": 1
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000071",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 13,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000029",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000010"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_MAIN-DARGENT_NOV1",
+      "avatarId": "AV000011",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "EDG000001",
+          "name": "Prêtresse de l'Hiver",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 5
+        },
+        {
+          "id": "EDG000002",
+          "name": "Archère hivernale",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 6
+        },
+        {
+          "id": "EDG000003",
+          "name": "Garde hivernale",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 7
+        },
+        {
+          "id": "EDG000004",
+          "name": "Maître-archère hivernale",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 8
+        },
+        {
+          "id": "EDG000005",
+          "name": "Mage de glace",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 9
+        },
+        {
+          "id": "EDG000006",
+          "name": "Jeune dragon des neiges",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 10
+        },
+        {
+          "id": "EDG000007",
+          "name": "Grande-soigneuse",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 11
+        },
+        {
+          "id": "EDG000008",
+          "name": "Druide des fleurs de glace",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 12
+        },
+        {
+          "id": "EDG000009",
+          "name": "Perce-neige",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 13
+        },
+        {
+          "id": "EDG000010",
+          "name": "Mère des loups",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 14
+        },
+        {
+          "id": "EDG000014",
+          "name": "Gardienne hivernale",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 15
+        },
+        {
+          "id": "DIV000007",
+          "name": "Élémentaire de glace",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 16
+        },
+        {
+          "id": "DIV000010",
+          "name": "Golem du froid",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 17
+        },
+        {
+          "id": "DIV000017",
+          "name": "Sylvenier",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 18
+        },
+        {
+          "id": "B000019",
+          "name": "Ours territorial",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 19
+        },
+        {
+          "id": "R000003",
+          "name": "Buissons à baies",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 20
+        },
+        {
+          "id": "R000004",
+          "name": "Herboristerie",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 21
+        },
+        {
+          "id": "R000014",
+          "name": "Ailanterie",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 22
+        },
+        {
+          "id": "R000015",
+          "name": "Arbre-murerie",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 23
+        },
+        {
+          "id": "R000017",
+          "name": "Foresterie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 24
+        },
+        {
+          "id": "R000025",
+          "name": "Bazar ambulant",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 25
+        },
+        {
+          "id": "R000006",
+          "name": "Fontaine d'aria",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "S000001",
+          "name": "Embuscade elfique",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 27
+        },
+        {
+          "id": "S000002",
+          "name": "Des yeux dans le noir",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 28
+        },
+        {
+          "id": "S000003",
+          "name": "Guérison miraculeuse",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 29
+        },
+        {
+          "id": "S000004",
+          "name": "Commerce avec les légendes",
+          "type": "Sort",
+          "quantity": 3,
+          "sourceRow": 30
+        },
+        {
+          "id": "S000011",
+          "name": "Mur de glace",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 31
+        },
+        {
+          "id": "S000015",
+          "name": "Après la catastrophe",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 32
+        },
+        {
+          "id": "S000017",
+          "name": "Quête magique",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 33
+        },
+        {
+          "id": "S000020",
+          "name": "Bassin de divination",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 34
+        },
+        {
+          "id": "S000029",
+          "name": "Patrouille glaciale",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 35
+        },
+        {
+          "id": "S000034",
+          "name": "Secours magique",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 36
+        },
+        {
+          "id": "S000061",
+          "name": "Bouclier de glace",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 37
+        },
+        {
+          "id": "S000036",
+          "name": "Crocs de l'Hiver",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 38
+        },
+        {
+          "id": "S000023",
+          "name": "Pacte millénaire",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 39
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 33,
+        "Sort": 17,
+        "Approvisionnement": 10
+      },
+      "strategy": "Deck basé sur le contrôle (grâce notamment aux effets de [Gel] et de [Coup de glace]) et les invocations spéciales.",
+      "notes": "\"Pacte millénaire\" et les \"Jeunes dragons des neiges\" forment un excellent finisher.",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+        "sheetId": 2012254673,
+        "headerRow": 4,
+        "column": 1
+      },
+      "issues": [
+        {
+          "code": "CATALOGUE_MAX_EXCEEDED",
+          "id": "EDG000010",
+          "quantity": 2,
+          "maximum": 1,
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000011"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_ZAHAAR-SERPENT_NOV1",
+      "avatarId": "AV000012",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "B000018",
+          "name": "Rampant caustique",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 5
+        },
+        {
+          "id": "DIV000019",
+          "name": "L'Étranger",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 6
+        },
+        {
+          "id": "DIV000020",
+          "name": "Mage corrompu",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 7
+        },
+        {
+          "id": "EN000005",
+          "name": "Héraut ténébreux",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 8
+        },
+        {
+          "id": "MV000031",
+          "name": "Prêtresse de la putréfaction",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 9
+        },
+        {
+          "id": "EN000001",
+          "name": "Ensorceleur",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 10
+        },
+        {
+          "id": "EN000002",
+          "name": "Assassin nocturne",
+          "type": "Serviteur",
+          "quantity": 5,
+          "sourceRow": 11
+        },
+        {
+          "id": "EN000004",
+          "name": "Avatar de destruction",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 12
+        },
+        {
+          "id": "EN000007",
+          "name": "Sombre-garde",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 13
+        },
+        {
+          "id": "EN000008",
+          "name": "Dame-araignée",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 14
+        },
+        {
+          "id": "EN000009",
+          "name": "Archonte",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 15
+        },
+        {
+          "id": "EN000010",
+          "name": "Sorcier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 16
+        },
+        {
+          "id": "EN000012",
+          "name": "Shar Arduin",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 17
+        },
+        {
+          "id": "EN000013",
+          "name": "Prêtre impérial du soleil",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "MV000015",
+          "name": "Banshee hurlante",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 19
+        },
+        {
+          "id": "S000042",
+          "name": "Éclipse solaire",
+          "type": "Sort",
+          "quantity": 3,
+          "sourceRow": 20
+        },
+        {
+          "id": "S000069",
+          "name": "Anneau des ombres",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 21
+        },
+        {
+          "id": "S000062",
+          "name": "Déferlante de flammes",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 22
+        },
+        {
+          "id": "S000039",
+          "name": "Vivacité elfique",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 23
+        },
+        {
+          "id": "S000031",
+          "name": "Duel",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 24
+        },
+        {
+          "id": "S000019",
+          "name": "Pierres de communication",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 25
+        },
+        {
+          "id": "S000006",
+          "name": "Murmures divins",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "S000005",
+          "name": "Assassinat",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 27
+        },
+        {
+          "id": "S000002",
+          "name": "Des yeux dans le noir",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 28
+        },
+        {
+          "id": "R000024",
+          "name": "Campement de pillards",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 29
+        },
+        {
+          "id": "R000023",
+          "name": "Gisement de sélène",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 30
+        },
+        {
+          "id": "R000022",
+          "name": "Chasse à l'orc",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 31
+        },
+        {
+          "id": "R000012",
+          "name": "Partie de chasse",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 32
+        },
+        {
+          "id": "R000011",
+          "name": "Cascades d'aria",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 33
+        },
+        {
+          "id": "R000009",
+          "name": "Sombre fonderie",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 34
+        },
+        {
+          "id": "R000010",
+          "name": "Autel d'aria",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 35
+        },
+        {
+          "id": "H000031",
+          "name": "Igor le Pyromancien",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 36
+        },
+        {
+          "id": "TRL000018",
+          "name": "Amasseur de cadavres",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 37
+        },
+        {
+          "id": "TRL000007",
+          "name": "Sorcier des ossements",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 38
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 36,
+        "Sort": 14,
+        "Approvisionnement": 10
+      },
+      "strategy": "Deck centré autour des effets d'affaiblissement continus, encore renforcés par le passif de Zahaar le Serpent. Coûteux et lacunaire en défense, ce deck exige une réflexion stratégique poussée derrière chaque carte.",
+      "notes": "Faveurs autorisées ",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "ZAHAAR LE SERPENT",
+        "sheetId": 1501684191,
+        "headerRow": 4,
+        "column": 1
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000019",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 6,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000020",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000031",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000013",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 18,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000069",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000012"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_ISGRIMM_NOV1",
+      "avatarId": "AV000013",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "DIV000005",
+          "name": "Élémentaire de la terre",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 5
+        },
+        {
+          "id": "DIV000008",
+          "name": "Golem de roche",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 6
+        },
+        {
+          "id": "DIV000012",
+          "name": "Géant des colines",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 7
+        },
+        {
+          "id": "H000022",
+          "name": "Vétéran à la hache",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 8
+        },
+        {
+          "id": "H000014",
+          "name": "Seigneur-chevalier",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 9
+        },
+        {
+          "id": "N000001",
+          "name": "Gardien",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 10
+        },
+        {
+          "id": "N000002",
+          "name": "Cognemarteau d'élite",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 11
+        },
+        {
+          "id": "N000003",
+          "name": "Vénérable",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 12
+        },
+        {
+          "id": "N000004",
+          "name": "Naingociant",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 13
+        },
+        {
+          "id": "N000005",
+          "name": "Haut-seigneur Alfric Cassebibine",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 14
+        },
+        {
+          "id": "N000006",
+          "name": "Démolisseur",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 15
+        },
+        {
+          "id": "N000007",
+          "name": "Guerrier",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 16
+        },
+        {
+          "id": "N000008",
+          "name": "Guerrier expérimenté",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 17
+        },
+        {
+          "id": "N000009",
+          "name": "Gardien de pierre runelié",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "N000010",
+          "name": "Bélier de pierre",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 19
+        },
+        {
+          "id": "N000011",
+          "name": "Prêtre-combattant",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 20
+        },
+        {
+          "id": "N000012",
+          "name": "Lance-marteaux",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 21
+        },
+        {
+          "id": "N000013",
+          "name": "Milicien",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 22
+        },
+        {
+          "id": "N000014",
+          "name": "Glamrig",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 23
+        },
+        {
+          "id": "R000019",
+          "name": "Maçon",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 24
+        },
+        {
+          "id": "R000018",
+          "name": "Cabanon de pêche",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 25
+        },
+        {
+          "id": "R000012",
+          "name": "Partie de chasse",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "R000008",
+          "name": "Mine de sélène",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 27
+        },
+        {
+          "id": "R000005",
+          "name": "Carrière",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 28
+        },
+        {
+          "id": "R000001",
+          "name": "Mine de fer",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 29
+        },
+        {
+          "id": "R000020",
+          "name": "Collecteur des impôts débordé",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "R000023",
+          "name": "Gisement de sélène",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 31
+        },
+        {
+          "id": "R000011",
+          "name": "Cascades d'aria",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 32
+        },
+        {
+          "id": "S000007",
+          "name": "Porte infranchissable",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 33
+        },
+        {
+          "id": "S000010",
+          "name": "Main guérisseuse",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 34
+        },
+        {
+          "id": "S000012",
+          "name": "Fruits de l'entraînement",
+          "type": "Sort",
+          "quantity": 3,
+          "sourceRow": 35
+        },
+        {
+          "id": "S000013",
+          "name": "Expérience du combat",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 36
+        },
+        {
+          "id": "S000024",
+          "name": "Secrets de forge",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 37
+        },
+        {
+          "id": "S000031",
+          "name": "Duel",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 38
+        },
+        {
+          "id": "S000053",
+          "name": "Chaud-froid",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 39
+        },
+        {
+          "id": "S000056",
+          "name": "Déplacement instantané",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 40
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 39,
+        "Sort": 11,
+        "Approvisionnement": 10
+      },
+      "strategy": "Deck équilibré articulé autour des nains et leurs alliés élémentaires et humains. La principale difficulté tient dans la pioche quasi inexistante et dans l'équilibre des ressources : il y a tout juste de quoi invoquer les serviteurs les plus puissants.",
+      "notes": "Glamrig, le Haut-seigneur Alfric Cassebibine et le Seigneur-chevalier sont d'excellentes cartes de milieu/ fin de partie, pour porter le coup de grâce.",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "ISGRIMM LE FORGERON",
+        "sheetId": 1769289683,
+        "headerRow": 4,
+        "column": 1
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000013"
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_JOUEUR-DE-FLUTE_NOV1",
+      "avatarId": "AV000014",
+      "difficulty": "novice",
+      "composition": [
+        {
+          "id": "H000003",
+          "name": "Mentaliste",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 5
+        },
+        {
+          "id": "H000002",
+          "name": "Mage ermite",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 6
+        },
+        {
+          "id": "H000037",
+          "name": "Ancienne zerbite rescapée",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 7
+        },
+        {
+          "id": "ORC000003",
+          "name": "Amasseur",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 8
+        },
+        {
+          "id": "ORC000005",
+          "name": "Pillard",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 9
+        },
+        {
+          "id": "ORC000006",
+          "name": "Orc des cavernes",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 10
+        },
+        {
+          "id": "R000002",
+          "name": "Marché citadin",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 11
+        },
+        {
+          "id": "R000001",
+          "name": "Mine de fer",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 12
+        },
+        {
+          "id": "R000004",
+          "name": "Herboristerie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 13
+        },
+        {
+          "id": "R000011",
+          "name": "Cascades d'aria",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 14
+        },
+        {
+          "id": "R000012",
+          "name": "Partie de chasse",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 15
+        },
+        {
+          "id": "R000013",
+          "name": "Porcherie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 16
+        },
+        {
+          "id": "R000016",
+          "name": "Scierie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 17
+        },
+        {
+          "id": "R000020",
+          "name": "Collecteur des impôts débordé",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "R000025",
+          "name": "Bazar ambulant",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 19
+        },
+        {
+          "id": "S000063",
+          "name": "Choc mental",
+          "type": "Sort",
+          "quantity": 3,
+          "sourceRow": 20
+        },
+        {
+          "id": "TRL000003",
+          "name": "Brute très épaisse",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 21
+        },
+        {
+          "id": "TRL000002",
+          "name": "Écrabouilleur d'élite",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 22
+        },
+        {
+          "id": "TRL000001",
+          "name": "Caillasseur",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 23
+        },
+        {
+          "id": "S000046",
+          "name": "Ça passe ou ça casse",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 24
+        },
+        {
+          "id": "S000034",
+          "name": "Secours magique",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 25
+        },
+        {
+          "id": "S000014",
+          "name": "Pillage en règle",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "S000009",
+          "name": "Réunion au sommet",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 27
+        },
+        {
+          "id": "S000004",
+          "name": "Commerce avec les légendes",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 28
+        },
+        {
+          "id": "R000026",
+          "name": "Cache de gros cailloux",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 29
+        },
+        {
+          "id": "ORC000019",
+          "name": "Maraborc",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "ORC000011",
+          "name": "Dresseur de gobelins",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 31
+        },
+        {
+          "id": "ORC000010",
+          "name": "Chef de clan",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 32
+        },
+        {
+          "id": "H000027",
+          "name": "Arcaniste sans âge",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 33
+        },
+        {
+          "id": "GOB000016",
+          "name": "Casse-cou",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 34
+        },
+        {
+          "id": "GOB000012",
+          "name": "Gobelassassin",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 35
+        },
+        {
+          "id": "GOB000011",
+          "name": "Dompteur de bestioles",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 36
+        },
+        {
+          "id": "GOB000008",
+          "name": "Petit nerveux",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 37
+        },
+        {
+          "id": "GOB000004",
+          "name": "Globeminator",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 38
+        },
+        {
+          "id": "GOB000002",
+          "name": "Surineur",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 39
+        },
+        {
+          "id": "DIV000014",
+          "name": "Petit-ogre",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 40
+        },
+        {
+          "id": "B000018",
+          "name": "Rampant caustique",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 41
+        },
+        {
+          "id": "B000015",
+          "name": "Minotaure reproducteur",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 42
+        },
+        {
+          "id": "B000016",
+          "name": "Minus minotaure",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 43
+        },
+        {
+          "id": "B000017",
+          "name": "Maginotaure",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 44
+        },
+        {
+          "id": "TRL000008",
+          "name": "Lance-gobelin",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 45
+        },
+        {
+          "id": "TRL000015",
+          "name": "Troll-nain",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 46
+        },
+        {
+          "id": "TRL000018",
+          "name": "Amasseur de cadavres",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 47
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 40,
+        "Sort": 10,
+        "Approvisionnement": 10
+      },
+      "strategy": "Deck très varié demandant des ressources de beaucoup de types différents, mais proposant en contrepartie une ribambelle de serviteurs plus ou moins coûteux et, pour beaucoup, relativement puissants. Le but du jeu ici est de temporiser grâce aux petits serviteurs et aux capacités spéciales du Mentaliste et du Mage ermite + d'invoquer en masse via les cartes qui le permettent, puis d'écraser l'ennemi en jouant les Orcs et les Trolls les plus coûteux.",
+      "notes": "La capacité unique de l'Ancienne zerbite rescapée peut renverser le cours d'une bataille, pour peu que le joueur ait un peu de chance avec sa pioche.",
+      "favors": false,
+      "provenance": {
+        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "consultedAt": "2026-11-28T16:03:13.093Z",
+        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "sheet": "LE JOUEUR DE FLÛTE",
+        "sheetId": 352776071,
+        "headerRow": 4,
+        "column": 1
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000037",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_AVATAR",
+          "id": "AV000014"
+        }
+      ],
+      "status": "pending"
+    }
+  ],
+  "placeholders": [
+    {
+      "deckId": "DECK_ROHEN_ADPT1",
+      "avatarId": "AV000001",
+      "difficulty": "adept",
+      "sheet": "ROHEN TAHIR"
+    },
+    {
+      "deckId": "DECK_ROHEN_ADPT2",
+      "avatarId": "AV000001",
+      "difficulty": "adept",
+      "sheet": "ROHEN TAHIR"
+    },
+    {
+      "deckId": "DECK_ROHEN_ADP3",
+      "avatarId": "AV000001",
+      "difficulty": "adept",
+      "sheet": "ROHEN TAHIR"
+    },
+    {
+      "deckId": "DECK_ROHEN_MTR1",
+      "avatarId": "AV000001",
+      "difficulty": "master",
+      "sheet": "ROHEN TAHIR"
+    },
+    {
+      "deckId": "DECK_ROHEN_MTR2",
+      "avatarId": "AV000001",
+      "difficulty": "master",
+      "sheet": "ROHEN TAHIR"
+    },
+    {
+      "deckId": "DECK_ROHEN_MTR3",
+      "avatarId": "AV000001",
+      "difficulty": "master",
+      "sheet": "ROHEN TAHIR"
+    },
+    {
+      "deckId": "DECK_ROHEN_MGC1",
+      "avatarId": "AV000001",
+      "difficulty": "circle",
+      "sheet": "ROHEN TAHIR"
+    },
+    {
+      "deckId": "DECK_ROHEN_MGC2",
+      "avatarId": "AV000001",
+      "difficulty": "circle",
+      "sheet": "ROHEN TAHIR"
+    },
+    {
+      "deckId": "DECK_ROHEN_MGC3",
+      "avatarId": "AV000001",
+      "difficulty": "circle",
+      "sheet": "ROHEN TAHIR"
+    },
+    {
+      "deckId": "DECK_LESOMBRE_NOV2",
+      "avatarId": "AV000002",
+      "difficulty": "novice",
+      "sheet": "LE SOMBRE"
+    },
+    {
+      "deckId": "DECK_LESOMBRE_NOV3",
+      "avatarId": "AV000002",
+      "difficulty": "novice",
+      "sheet": "LE SOMBRE"
+    },
+    {
+      "deckId": "DECK_LESOMBRE_ADPT1",
+      "avatarId": "AV000002",
+      "difficulty": "adept",
+      "sheet": "LE SOMBRE"
+    },
+    {
+      "deckId": "DECK_LESOMBRE_ADPT2",
+      "avatarId": "AV000002",
+      "difficulty": "adept",
+      "sheet": "LE SOMBRE"
+    },
+    {
+      "deckId": "DECK_LESOMBRE_ADP3",
+      "avatarId": "AV000002",
+      "difficulty": "adept",
+      "sheet": "LE SOMBRE"
+    },
+    {
+      "deckId": "DECK_LESOMBRE_MTR1",
+      "avatarId": "AV000002",
+      "difficulty": "master",
+      "sheet": "LE SOMBRE"
+    },
+    {
+      "deckId": "DECK_LESOMBRE_MTR2",
+      "avatarId": "AV000002",
+      "difficulty": "master",
+      "sheet": "LE SOMBRE"
+    },
+    {
+      "deckId": "DECK_LESOMBRE_MTR3",
+      "avatarId": "AV000002",
+      "difficulty": "master",
+      "sheet": "LE SOMBRE"
+    },
+    {
+      "deckId": "DECK_LESOMBRE_MGC1",
+      "avatarId": "AV000002",
+      "difficulty": "circle",
+      "sheet": "LE SOMBRE"
+    },
+    {
+      "deckId": "DECK_LESOMBRE_MGC2",
+      "avatarId": "AV000002",
+      "difficulty": "circle",
+      "sheet": "LE SOMBRE"
+    },
+    {
+      "deckId": "DECK_LESOMBRE_MGC3",
+      "avatarId": "AV000002",
+      "difficulty": "circle",
+      "sheet": "LE SOMBRE"
+    },
+    {
+      "deckId": "DECK_UNDERGAST_NOV2",
+      "avatarId": "AV000003",
+      "difficulty": "novice",
+      "sheet": "UNDERGAST"
+    },
+    {
+      "deckId": "DECK_UNDERGAST_NOV3",
+      "avatarId": "AV000003",
+      "difficulty": "novice",
+      "sheet": "UNDERGAST"
+    },
+    {
+      "deckId": "DECK_UNDERGAST_ADPT1",
+      "avatarId": "AV000003",
+      "difficulty": "adept",
+      "sheet": "UNDERGAST"
+    },
+    {
+      "deckId": "DECK_UNDERGAST_ADPT2",
+      "avatarId": "AV000003",
+      "difficulty": "adept",
+      "sheet": "UNDERGAST"
+    },
+    {
+      "deckId": "DECK_UNDERGAST_ADP3",
+      "avatarId": "AV000003",
+      "difficulty": "adept",
+      "sheet": "UNDERGAST"
+    },
+    {
+      "deckId": "DECK_UNDERGAST_MTR1",
+      "avatarId": "AV000003",
+      "difficulty": "master",
+      "sheet": "UNDERGAST"
+    },
+    {
+      "deckId": "DECK_UNDERGAST_MTR2",
+      "avatarId": "AV000003",
+      "difficulty": "master",
+      "sheet": "UNDERGAST"
+    },
+    {
+      "deckId": "DECK_UNDERGAST_MTR3",
+      "avatarId": "AV000003",
+      "difficulty": "master",
+      "sheet": "UNDERGAST"
+    },
+    {
+      "deckId": "DECK_UNDERGAST_MGC1",
+      "avatarId": "AV000003",
+      "difficulty": "circle",
+      "sheet": "UNDERGAST"
+    },
+    {
+      "deckId": "DECK_UNDERGAST_MGC2",
+      "avatarId": "AV000003",
+      "difficulty": "circle",
+      "sheet": "UNDERGAST"
+    },
+    {
+      "deckId": "DECK_UNDERGAST_MGC3",
+      "avatarId": "AV000003",
+      "difficulty": "circle",
+      "sheet": "UNDERGAST"
+    },
+    {
+      "deckId": "DECK_SHAR-DES-ILES_NOV2",
+      "avatarId": "AV000004",
+      "difficulty": "novice",
+      "sheet": "SHÂR DES ÎLES"
+    },
+    {
+      "deckId": "DECK_SHAR-DES-ILES_NOV3",
+      "avatarId": "AV000004",
+      "difficulty": "novice",
+      "sheet": "SHÂR DES ÎLES"
+    },
+    {
+      "deckId": "DECK_SHAR-DES-ILES_ADPT1",
+      "avatarId": "AV000004",
+      "difficulty": "adept",
+      "sheet": "SHÂR DES ÎLES"
+    },
+    {
+      "deckId": "DECK_SHAR-DES-ILES_ADPT2",
+      "avatarId": "AV000004",
+      "difficulty": "adept",
+      "sheet": "SHÂR DES ÎLES"
+    },
+    {
+      "deckId": "DECK_SHAR-DES-ILES_ADP3",
+      "avatarId": "AV000004",
+      "difficulty": "adept",
+      "sheet": "SHÂR DES ÎLES"
+    },
+    {
+      "deckId": "DECK_SHAR-DES-ILES_MTR1",
+      "avatarId": "AV000004",
+      "difficulty": "master",
+      "sheet": "SHÂR DES ÎLES"
+    },
+    {
+      "deckId": "DECK_SHAR-DES-ILES_MTR2",
+      "avatarId": "AV000004",
+      "difficulty": "master",
+      "sheet": "SHÂR DES ÎLES"
+    },
+    {
+      "deckId": "DECK_SHAR-DES-ILES_MTR3",
+      "avatarId": "AV000004",
+      "difficulty": "master",
+      "sheet": "SHÂR DES ÎLES"
+    },
+    {
+      "deckId": "DECK_SHAR-DES-ILES_MGC1",
+      "avatarId": "AV000004",
+      "difficulty": "circle",
+      "sheet": "SHÂR DES ÎLES"
+    },
+    {
+      "deckId": "DECK_SHAR-DES-ILES_MGC2",
+      "avatarId": "AV000004",
+      "difficulty": "circle",
+      "sheet": "SHÂR DES ÎLES"
+    },
+    {
+      "deckId": "DECK_SHAR-DES-ILES_MGC3",
+      "avatarId": "AV000004",
+      "difficulty": "circle",
+      "sheet": "SHÂR DES ÎLES"
+    },
+    {
+      "deckId": "DECK_YRIA_NOV2",
+      "avatarId": "AV000005",
+      "difficulty": "novice",
+      "sheet": "YRIA DE LA LUMIÈRE"
+    },
+    {
+      "deckId": "DECK_YRIA_NOV3",
+      "avatarId": "AV000005",
+      "difficulty": "novice",
+      "sheet": "YRIA DE LA LUMIÈRE"
+    },
+    {
+      "deckId": "DECK_YRIA_ADPT1",
+      "avatarId": "AV000005",
+      "difficulty": "adept",
+      "sheet": "YRIA DE LA LUMIÈRE"
+    },
+    {
+      "deckId": "DECK_YRIA_ADPT2",
+      "avatarId": "AV000005",
+      "difficulty": "adept",
+      "sheet": "YRIA DE LA LUMIÈRE"
+    },
+    {
+      "deckId": "DECK_YRIA_ADP3",
+      "avatarId": "AV000005",
+      "difficulty": "adept",
+      "sheet": "YRIA DE LA LUMIÈRE"
+    },
+    {
+      "deckId": "DECK_YRIA_MTR1",
+      "avatarId": "AV000005",
+      "difficulty": "master",
+      "sheet": "YRIA DE LA LUMIÈRE"
+    },
+    {
+      "deckId": "DECK_YRIA_MTR2",
+      "avatarId": "AV000005",
+      "difficulty": "master",
+      "sheet": "YRIA DE LA LUMIÈRE"
+    },
+    {
+      "deckId": "DECK_YRIA_MTR3",
+      "avatarId": "AV000005",
+      "difficulty": "master",
+      "sheet": "YRIA DE LA LUMIÈRE"
+    },
+    {
+      "deckId": "DECK_YRIA_MGC1",
+      "avatarId": "AV000005",
+      "difficulty": "circle",
+      "sheet": "YRIA DE LA LUMIÈRE"
+    },
+    {
+      "deckId": "DECK_YRIA_MGC2",
+      "avatarId": "AV000005",
+      "difficulty": "circle",
+      "sheet": "YRIA DE LA LUMIÈRE"
+    },
+    {
+      "deckId": "DECK_YRIA_MGC3",
+      "avatarId": "AV000005",
+      "difficulty": "circle",
+      "sheet": "YRIA DE LA LUMIÈRE"
+    },
+    {
+      "deckId": "DECK_GOR_NOV2",
+      "avatarId": "AV000006",
+      "difficulty": "novice",
+      "sheet": "GOR LE CHANGEFORME"
+    },
+    {
+      "deckId": "DECK_GOR_NOV3",
+      "avatarId": "AV000006",
+      "difficulty": "novice",
+      "sheet": "GOR LE CHANGEFORME"
+    },
+    {
+      "deckId": "DECK_GOR_ADPT1",
+      "avatarId": "AV000006",
+      "difficulty": "adept",
+      "sheet": "GOR LE CHANGEFORME"
+    },
+    {
+      "deckId": "DECK_GOR_ADPT2",
+      "avatarId": "AV000006",
+      "difficulty": "adept",
+      "sheet": "GOR LE CHANGEFORME"
+    },
+    {
+      "deckId": "DECK_GOR_ADP3",
+      "avatarId": "AV000006",
+      "difficulty": "adept",
+      "sheet": "GOR LE CHANGEFORME"
+    },
+    {
+      "deckId": "DECK_GOR_MTR1",
+      "avatarId": "AV000006",
+      "difficulty": "master",
+      "sheet": "GOR LE CHANGEFORME"
+    },
+    {
+      "deckId": "DECK_GOR_MTR2",
+      "avatarId": "AV000006",
+      "difficulty": "master",
+      "sheet": "GOR LE CHANGEFORME"
+    },
+    {
+      "deckId": "DECK_GOR_MTR3",
+      "avatarId": "AV000006",
+      "difficulty": "master",
+      "sheet": "GOR LE CHANGEFORME"
+    },
+    {
+      "deckId": "DECK_GOR_MGC1",
+      "avatarId": "AV000006",
+      "difficulty": "circle",
+      "sheet": "GOR LE CHANGEFORME"
+    },
+    {
+      "deckId": "DECK_GOR_MGC2",
+      "avatarId": "AV000006",
+      "difficulty": "circle",
+      "sheet": "GOR LE CHANGEFORME"
+    },
+    {
+      "deckId": "DECK_GOR_MGC3",
+      "avatarId": "AV000006",
+      "difficulty": "circle",
+      "sheet": "GOR LE CHANGEFORME"
+    },
+    {
+      "deckId": "DECK_URAM_NOV2",
+      "avatarId": "AV000007",
+      "difficulty": "novice",
+      "sheet": "URAM LE ROUGE"
+    },
+    {
+      "deckId": "DECK_URAM_NOV3",
+      "avatarId": "AV000007",
+      "difficulty": "novice",
+      "sheet": "URAM LE ROUGE"
+    },
+    {
+      "deckId": "DECK_URAM_ADPT1",
+      "avatarId": "AV000007",
+      "difficulty": "adept",
+      "sheet": "URAM LE ROUGE"
+    },
+    {
+      "deckId": "DECK_URAM_ADPT2",
+      "avatarId": "AV000007",
+      "difficulty": "adept",
+      "sheet": "URAM LE ROUGE"
+    },
+    {
+      "deckId": "DECK_URAM_ADP3",
+      "avatarId": "AV000007",
+      "difficulty": "adept",
+      "sheet": "URAM LE ROUGE"
+    },
+    {
+      "deckId": "DECK_URAM_MTR1",
+      "avatarId": "AV000007",
+      "difficulty": "master",
+      "sheet": "URAM LE ROUGE"
+    },
+    {
+      "deckId": "DECK_URAM_MTR2",
+      "avatarId": "AV000007",
+      "difficulty": "master",
+      "sheet": "URAM LE ROUGE"
+    },
+    {
+      "deckId": "DECK_URAM_MTR3",
+      "avatarId": "AV000007",
+      "difficulty": "master",
+      "sheet": "URAM LE ROUGE"
+    },
+    {
+      "deckId": "DECK_URAM_MGC1",
+      "avatarId": "AV000007",
+      "difficulty": "circle",
+      "sheet": "URAM LE ROUGE"
+    },
+    {
+      "deckId": "DECK_URAM_MGC2",
+      "avatarId": "AV000007",
+      "difficulty": "circle",
+      "sheet": "URAM LE ROUGE"
+    },
+    {
+      "deckId": "DECK_URAM_MGC3",
+      "avatarId": "AV000007",
+      "difficulty": "circle",
+      "sheet": "URAM LE ROUGE"
+    },
+    {
+      "deckId": "DECK_HOKHAN_NOV2",
+      "avatarId": "AV000008",
+      "difficulty": "novice",
+      "sheet": "HOKHAN ASHIR"
+    },
+    {
+      "deckId": "DECK_HOKHAN_NOV3",
+      "avatarId": "AV000008",
+      "difficulty": "novice",
+      "sheet": "HOKHAN ASHIR"
+    },
+    {
+      "deckId": "DECK_HOKHAN_ADPT1",
+      "avatarId": "AV000008",
+      "difficulty": "adept",
+      "sheet": "HOKHAN ASHIR"
+    },
+    {
+      "deckId": "DECK_HOKHAN_ADPT2",
+      "avatarId": "AV000008",
+      "difficulty": "adept",
+      "sheet": "HOKHAN ASHIR"
+    },
+    {
+      "deckId": "DECK_HOKHAN_ADP3",
+      "avatarId": "AV000008",
+      "difficulty": "adept",
+      "sheet": "HOKHAN ASHIR"
+    },
+    {
+      "deckId": "DECK_HOKHAN_MTR1",
+      "avatarId": "AV000008",
+      "difficulty": "master",
+      "sheet": "HOKHAN ASHIR"
+    },
+    {
+      "deckId": "DECK_HOKHAN_MTR2",
+      "avatarId": "AV000008",
+      "difficulty": "master",
+      "sheet": "HOKHAN ASHIR"
+    },
+    {
+      "deckId": "DECK_HOKHAN_MTR3",
+      "avatarId": "AV000008",
+      "difficulty": "master",
+      "sheet": "HOKHAN ASHIR"
+    },
+    {
+      "deckId": "DECK_HOKHAN_MGC1",
+      "avatarId": "AV000008",
+      "difficulty": "circle",
+      "sheet": "HOKHAN ASHIR"
+    },
+    {
+      "deckId": "DECK_HOKHAN_MGC2",
+      "avatarId": "AV000008",
+      "difficulty": "circle",
+      "sheet": "HOKHAN ASHIR"
+    },
+    {
+      "deckId": "DECK_HOKHAN_MGC3",
+      "avatarId": "AV000008",
+      "difficulty": "circle",
+      "sheet": "HOKHAN ASHIR"
+    },
+    {
+      "deckId": "DECK_RAITH_NOV2",
+      "avatarId": "AV000009",
+      "difficulty": "novice",
+      "sheet": "RAITH LE NOIR"
+    },
+    {
+      "deckId": "DECK_RAITH_NOV3",
+      "avatarId": "AV000009",
+      "difficulty": "novice",
+      "sheet": "RAITH LE NOIR"
+    },
+    {
+      "deckId": "DECK_RAITH_ADPT1",
+      "avatarId": "AV000009",
+      "difficulty": "adept",
+      "sheet": "RAITH LE NOIR"
+    },
+    {
+      "deckId": "DECK_RAITH_ADPT2",
+      "avatarId": "AV000009",
+      "difficulty": "adept",
+      "sheet": "RAITH LE NOIR"
+    },
+    {
+      "deckId": "DECK_RAITH_ADP3",
+      "avatarId": "AV000009",
+      "difficulty": "adept",
+      "sheet": "RAITH LE NOIR"
+    },
+    {
+      "deckId": "DECK_RAITH_MTR1",
+      "avatarId": "AV000009",
+      "difficulty": "master",
+      "sheet": "RAITH LE NOIR"
+    },
+    {
+      "deckId": "DECK_RAITH_MTR2",
+      "avatarId": "AV000009",
+      "difficulty": "master",
+      "sheet": "RAITH LE NOIR"
+    },
+    {
+      "deckId": "DECK_RAITH_MTR3",
+      "avatarId": "AV000009",
+      "difficulty": "master",
+      "sheet": "RAITH LE NOIR"
+    },
+    {
+      "deckId": "DECK_RAITH_MGC1",
+      "avatarId": "AV000009",
+      "difficulty": "circle",
+      "sheet": "RAITH LE NOIR"
+    },
+    {
+      "deckId": "DECK_RAITH_MGC2",
+      "avatarId": "AV000009",
+      "difficulty": "circle",
+      "sheet": "RAITH LE NOIR"
+    },
+    {
+      "deckId": "DECK_RAITH_MGC3",
+      "avatarId": "AV000009",
+      "difficulty": "circle",
+      "sheet": "RAITH LE NOIR"
+    },
+    {
+      "deckId": "DECK_IANNA_NOV2",
+      "avatarId": "AV000010",
+      "difficulty": "novice",
+      "sheet": "IANNA LA CHANTEUSE"
+    },
+    {
+      "deckId": "DECK_IANNA_NOV3",
+      "avatarId": "AV000010",
+      "difficulty": "novice",
+      "sheet": "IANNA LA CHANTEUSE"
+    },
+    {
+      "deckId": "DECK_IANNA_ADPT1",
+      "avatarId": "AV000010",
+      "difficulty": "adept",
+      "sheet": "IANNA LA CHANTEUSE"
+    },
+    {
+      "deckId": "DECK_IANNA_ADPT2",
+      "avatarId": "AV000010",
+      "difficulty": "adept",
+      "sheet": "IANNA LA CHANTEUSE"
+    },
+    {
+      "deckId": "DECK_IANNA_ADP3",
+      "avatarId": "AV000010",
+      "difficulty": "adept",
+      "sheet": "IANNA LA CHANTEUSE"
+    },
+    {
+      "deckId": "DECK_IANNA_MTR1",
+      "avatarId": "AV000010",
+      "difficulty": "master",
+      "sheet": "IANNA LA CHANTEUSE"
+    },
+    {
+      "deckId": "DECK_IANNA_MTR2",
+      "avatarId": "AV000010",
+      "difficulty": "master",
+      "sheet": "IANNA LA CHANTEUSE"
+    },
+    {
+      "deckId": "DECK_IANNA_MTR3",
+      "avatarId": "AV000010",
+      "difficulty": "master",
+      "sheet": "IANNA LA CHANTEUSE"
+    },
+    {
+      "deckId": "DECK_IANNA_MGC1",
+      "avatarId": "AV000010",
+      "difficulty": "circle",
+      "sheet": "IANNA LA CHANTEUSE"
+    },
+    {
+      "deckId": "DECK_IANNA_MGC2",
+      "avatarId": "AV000010",
+      "difficulty": "circle",
+      "sheet": "IANNA LA CHANTEUSE"
+    },
+    {
+      "deckId": "DECK_IANNA_MGC3",
+      "avatarId": "AV000010",
+      "difficulty": "circle",
+      "sheet": "IANNA LA CHANTEUSE"
+    },
+    {
+      "deckId": "DECK_MAIN-DARGENT_NOV2",
+      "avatarId": "AV000011",
+      "difficulty": "novice",
+      "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS"
+    },
+    {
+      "deckId": "DECK_MAIN-DARGENT_NOV3",
+      "avatarId": "AV000011",
+      "difficulty": "novice",
+      "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS"
+    },
+    {
+      "deckId": "DECK_MAIN-DARGENT_ADPT1",
+      "avatarId": "AV000011",
+      "difficulty": "adept",
+      "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS"
+    },
+    {
+      "deckId": "DECK_MAIN-DARGENT_ADPT2",
+      "avatarId": "AV000011",
+      "difficulty": "adept",
+      "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS"
+    },
+    {
+      "deckId": "DECK_MAIN-DARGENT_ADP3",
+      "avatarId": "AV000011",
+      "difficulty": "adept",
+      "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS"
+    },
+    {
+      "deckId": "DECK_MAIN-DARGENT_MTR1",
+      "avatarId": "AV000011",
+      "difficulty": "master",
+      "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS"
+    },
+    {
+      "deckId": "DECK_MAIN-DARGENT_MTR2",
+      "avatarId": "AV000011",
+      "difficulty": "master",
+      "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS"
+    },
+    {
+      "deckId": "DECK_MAIN-DARGENT_MTR3",
+      "avatarId": "AV000011",
+      "difficulty": "master",
+      "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS"
+    },
+    {
+      "deckId": "DECK_MAIN-DARGENT_MGC1",
+      "avatarId": "AV000011",
+      "difficulty": "circle",
+      "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS"
+    },
+    {
+      "deckId": "DECK_MAIN-DARGENT_MGC2",
+      "avatarId": "AV000011",
+      "difficulty": "circle",
+      "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS"
+    },
+    {
+      "deckId": "DECK_MAIN-DARGENT_MGC3",
+      "avatarId": "AV000011",
+      "difficulty": "circle",
+      "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS"
+    },
+    {
+      "deckId": "DECK_ZAHAAR-SERPENT_NOV2",
+      "avatarId": "AV000012",
+      "difficulty": "novice",
+      "sheet": "ZAHAAR LE SERPENT"
+    },
+    {
+      "deckId": "DECK_ZAHAAR-SERPENT_NOV3",
+      "avatarId": "AV000012",
+      "difficulty": "novice",
+      "sheet": "ZAHAAR LE SERPENT"
+    },
+    {
+      "deckId": "DECK_ZAHAAR-SERPENT_ADPT1",
+      "avatarId": "AV000012",
+      "difficulty": "adept",
+      "sheet": "ZAHAAR LE SERPENT"
+    },
+    {
+      "deckId": "DECK_ZAHAAR-SERPENT_ADPT2",
+      "avatarId": "AV000012",
+      "difficulty": "adept",
+      "sheet": "ZAHAAR LE SERPENT"
+    },
+    {
+      "deckId": "DECK_ZAHAAR-SERPENT_ADP3",
+      "avatarId": "AV000012",
+      "difficulty": "adept",
+      "sheet": "ZAHAAR LE SERPENT"
+    },
+    {
+      "deckId": "DECK_ZAHAAR-SERPENT_MTR1",
+      "avatarId": "AV000012",
+      "difficulty": "master",
+      "sheet": "ZAHAAR LE SERPENT"
+    },
+    {
+      "deckId": "DECK_ZAHAAR-SERPENT_MTR2",
+      "avatarId": "AV000012",
+      "difficulty": "master",
+      "sheet": "ZAHAAR LE SERPENT"
+    },
+    {
+      "deckId": "DECK_ZAHAAR-SERPENT_MTR3",
+      "avatarId": "AV000012",
+      "difficulty": "master",
+      "sheet": "ZAHAAR LE SERPENT"
+    },
+    {
+      "deckId": "DECK_ZAHAAR-SERPENT_MGC1",
+      "avatarId": "AV000012",
+      "difficulty": "circle",
+      "sheet": "ZAHAAR LE SERPENT"
+    },
+    {
+      "deckId": "DECK_ZAHAAR-SERPENT_MGC2",
+      "avatarId": "AV000012",
+      "difficulty": "circle",
+      "sheet": "ZAHAAR LE SERPENT"
+    },
+    {
+      "deckId": "DECK_ZAHAAR-SERPENT_MGC3",
+      "avatarId": "AV000012",
+      "difficulty": "circle",
+      "sheet": "ZAHAAR LE SERPENT"
+    },
+    {
+      "deckId": "DECK_ISGRIMM_NOV2",
+      "avatarId": "AV000013",
+      "difficulty": "novice",
+      "sheet": "ISGRIMM LE FORGERON"
+    },
+    {
+      "deckId": "DECK_ISGRIMM_NOV3",
+      "avatarId": "AV000013",
+      "difficulty": "novice",
+      "sheet": "ISGRIMM LE FORGERON"
+    },
+    {
+      "deckId": "DECK_ISGRIMM_ADPT1",
+      "avatarId": "AV000013",
+      "difficulty": "adept",
+      "sheet": "ISGRIMM LE FORGERON"
+    },
+    {
+      "deckId": "DECK_ISGRIMM_ADPT2",
+      "avatarId": "AV000013",
+      "difficulty": "adept",
+      "sheet": "ISGRIMM LE FORGERON"
+    },
+    {
+      "deckId": "DECK_ISGRIMM_ADP3",
+      "avatarId": "AV000013",
+      "difficulty": "adept",
+      "sheet": "ISGRIMM LE FORGERON"
+    },
+    {
+      "deckId": "DECK_ISGRIMM_MTR1",
+      "avatarId": "AV000013",
+      "difficulty": "master",
+      "sheet": "ISGRIMM LE FORGERON"
+    },
+    {
+      "deckId": "DECK_ISGRIMM_MTR2",
+      "avatarId": "AV000013",
+      "difficulty": "master",
+      "sheet": "ISGRIMM LE FORGERON"
+    },
+    {
+      "deckId": "DECK_ISGRIMM_MTR3",
+      "avatarId": "AV000013",
+      "difficulty": "master",
+      "sheet": "ISGRIMM LE FORGERON"
+    },
+    {
+      "deckId": "DECK_ISGRIMM_MGC1",
+      "avatarId": "AV000013",
+      "difficulty": "circle",
+      "sheet": "ISGRIMM LE FORGERON"
+    },
+    {
+      "deckId": "DECK_ISGRIMM_MGC2",
+      "avatarId": "AV000013",
+      "difficulty": "circle",
+      "sheet": "ISGRIMM LE FORGERON"
+    },
+    {
+      "deckId": "DECK_ISGRIMM_MGC3",
+      "avatarId": "AV000013",
+      "difficulty": "circle",
+      "sheet": "ISGRIMM LE FORGERON"
+    },
+    {
+      "deckId": "DECK_JOUEUR-DE-FLUTE_NOV2",
+      "avatarId": "AV000014",
+      "difficulty": "novice",
+      "sheet": "LE JOUEUR DE FLÛTE"
+    },
+    {
+      "deckId": "DECK_JOUEUR-DE-FLUTE_NOV3",
+      "avatarId": "AV000014",
+      "difficulty": "novice",
+      "sheet": "LE JOUEUR DE FLÛTE"
+    },
+    {
+      "deckId": "DECK_JOUEUR-DE-FLUTE_ADPT1",
+      "avatarId": "AV000014",
+      "difficulty": "adept",
+      "sheet": "LE JOUEUR DE FLÛTE"
+    },
+    {
+      "deckId": "DECK_JOUEUR-DE-FLUTE_ADPT2",
+      "avatarId": "AV000014",
+      "difficulty": "adept",
+      "sheet": "LE JOUEUR DE FLÛTE"
+    },
+    {
+      "deckId": "DECK_JOUEUR-DE-FLUTE_ADP3",
+      "avatarId": "AV000014",
+      "difficulty": "adept",
+      "sheet": "LE JOUEUR DE FLÛTE"
+    },
+    {
+      "deckId": "DECK_JOUEUR-DE-FLUTE_MTR1",
+      "avatarId": "AV000014",
+      "difficulty": "master",
+      "sheet": "LE JOUEUR DE FLÛTE"
+    },
+    {
+      "deckId": "DECK_JOUEUR-DE-FLUTE_MTR2",
+      "avatarId": "AV000014",
+      "difficulty": "master",
+      "sheet": "LE JOUEUR DE FLÛTE"
+    },
+    {
+      "deckId": "DECK_JOUEUR-DE-FLUTE_MTR3",
+      "avatarId": "AV000014",
+      "difficulty": "master",
+      "sheet": "LE JOUEUR DE FLÛTE"
+    },
+    {
+      "deckId": "DECK_JOUEUR-DE-FLUTE_MGC1",
+      "avatarId": "AV000014",
+      "difficulty": "circle",
+      "sheet": "LE JOUEUR DE FLÛTE"
+    },
+    {
+      "deckId": "DECK_JOUEUR-DE-FLUTE_MGC2",
+      "avatarId": "AV000014",
+      "difficulty": "circle",
+      "sheet": "LE JOUEUR DE FLÛTE"
+    },
+    {
+      "deckId": "DECK_JOUEUR-DE-FLUTE_MGC3",
+      "avatarId": "AV000014",
+      "difficulty": "circle",
+      "sheet": "LE JOUEUR DE FLÛTE"
+    }
+  ],
+  "issues": [],
+  "provenance": {
+    "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+    "consultedAt": "2026-11-28T16:03:13.093Z",
+    "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+    "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+    "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+    "exportMatchesLive": false,
+    "differentDecks": [
+      "DECK_LESOMBRE_NOV1",
+      "DECK_YRIA_NOV1"
+    ]
+  }
+}
