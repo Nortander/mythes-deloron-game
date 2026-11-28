@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "recipes": [
+    {
+      "group": "0",
+      "title": "Hutte de chaman",
+      "scenario": "hutte",
+      "url": "./partie-test-1.html?scenario=alpha-p6-hutte",
+      "newIds": [
+        "R000029"
+      ],
+      "seed": 6101,
+      "initial": "La main contient une Hutte, aucune ressource.",
+      "actions": "Glissez la Hutte dans un emplacement d’approvisionnement.",
+      "expected": "Lenya : 0 → 2 ; une seule action consommée.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "A",
+      "title": "Skerg et production physique",
+      "scenario": "skerg",
+      "url": "./partie-test-1.html?scenario=alpha-p6-skerg",
+      "newIds": [
+        "EN000014",
+        "R000029",
+        "R000030"
+      ],
+      "seed": 6109,
+      "initial": "Deux Skerg, Hutte, Champignonnière et Commerce avec les légendes en main ; deux Fontaines distinctes dans le deck. Le Bazar de soutien fournit les paiements.",
+      "actions": "Jouez un Skerg ; examinez la carte améliorée en main ou au deck, puis posez-la. Un second Skerg peut améliorer un autre exemplaire éligible.",
+      "expected": "Chaque Skerg améliore un seul exemplaire : +1 Fer/Aria pour Mine/Fontaine, ou +2 Nourriture pour Champignonnière. Les autres copies gardent leur production. Hutte produit 2 Lenya.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "B1",
+      "title": "Récoltes et cycles",
+      "scenario": "harvest",
+      "url": "./partie-test-1.html?scenario=alpha-p6-harvest",
+      "newIds": [
+        "R000028"
+      ],
+      "seed": 6108,
+      "initial": "Deux Récoltes, Petit-ogre, Ogre et Druide en main. Le deck de contexte satisfait les 15 Elfes de glace.",
+      "actions": "Posez une Récolte ; jouez ensuite un serviteur payé en Nourriture. Alternez les tours pour suivre les cycles. Rechargez pour recommencer.",
+      "expected": "Départ à 3 Nourriture. Une seule Récolte, choisie parmi les plus productives admissibles, perd 1 par serviteur concerné. À 0 elle reste sur le terrain ; à chaque début de tour suivant, +1 jusqu’à 3. Le Druide impose un plancher de 1.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "B2",
+      "title": "Arrivée du Druide à 0 et 1",
+      "scenario": "harvest",
+      "url": "./partie-test-1.html?scenario=alpha-p6-harvest&case=druid-arrival",
+      "newIds": [
+        "R000028"
+      ],
+      "seed": 6108,
+      "initial": "Deux Récoltes sont déjà posées, à 0 et à 1. Le Druide est en main.",
+      "actions": "Examinez le zéro visible, puis jouez le Druide.",
+      "expected": "0 → 1 immédiatement ; l’autre reste à 1. Les deux cycles sont actifs. Le départ du Druide ne retire pas immédiatement de Nourriture.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "B3",
+      "title": "Autel sanglant",
+      "scenario": "altar",
+      "url": "./partie-test-1.html?scenario=alpha-p6-altar",
+      "newIds": [
+        "R000031"
+      ],
+      "seed": 6104,
+      "initial": "10 serviteurs Orcs au cimetière ; prérequis de 10 Orcs dans le deck initial.",
+      "actions": "Posez l’Autel et examinez ses deux ressources et leur infobulle.",
+      "expected": "3 Nourriture + 3 Lenya. La règle est 1 + un palier par 5 serviteurs du cimetière, plafonné à 5. Le contrôle automatique vérifie aussi le retour à 1 lorsque le cimetière est vidé.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "C",
+      "title": "Mage, putréfaction et Boule de feu",
+      "scenario": "afflictions",
+      "url": "./partie-test-1.html?scenario=alpha-p6-afflictions",
+      "newIds": [
+        "DIV000020",
+        "MV000031",
+        "S000068"
+      ],
+      "seed": 6105,
+      "initial": "Trois adversaires à 4, 12 et 12 PV. Les trois nouvelles cartes sont en main.",
+      "actions": "Jouez le Mage et choisissez une cible. Jouez la Prêtresse. Lancez la Boule de feu sur le serviteur à 4 PV. Utilisez les deux côtés pour les attaques et les fins de tours.",
+      "expected": "Boule de feu : 4–6 dégâts initiaux. Si cette frappe tue, seuls les voisins immédiats reçoivent Embrasement. Pestilence infligée à l’attaquant augmente de 1 à chaque attaque de la Prêtresse ; le soin suit les dégâts réels de Pestilence, une fois par événement.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "D1",
+      "title": "Shal’Ulm",
+      "scenario": "shal",
+      "url": "./partie-test-1.html?scenario=alpha-p6-shal",
+      "newIds": [
+        "DIV000018"
+      ],
+      "seed": 6102,
+      "initial": "Deux Morts-vivants adverses à 1 et 4 PV ; un Humain à 4 PV.",
+      "actions": "Jouez Shal’Ulm puis terminez le tour. Observez les deux Morts-vivants et le soin si Shal est blessé.",
+      "expected": "1 dégât à chaque Mort-vivant affectable : total réel 2, soin plafonné aux PV manquants. Le Mort-vivant à 1 meurt, l’autre passe à 3, l’Humain reste à 4. Pas de double déclenchement dans le même tour.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "D2",
+      "title": "Dryade vengeresse",
+      "scenario": "dryad",
+      "url": "./partie-test-1.html?scenario=alpha-p6-dryad",
+      "newIds": [
+        "EDB000015"
+      ],
+      "seed": 6103,
+      "initial": "Adversaires à 5, 6 et 5 PV ; le dernier possède Insensible. 15 Elfes des bois dans le deck initial.",
+      "actions": "Jouez la Dryade puis terminez le tour.",
+      "expected": "Le premier adversaire est détruit ; le deuxième passe de 6 à 5 ; le serviteur Insensible reste à 5. Le prérequis insuffisant est refusé dans les essais automatiques.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "E",
+      "title": "L’Étranger et Craig",
+      "scenario": "dynamic",
+      "url": "./partie-test-1.html?scenario=alpha-p6-dynamic",
+      "newIds": [
+        "DIV000019",
+        "EN000015"
+      ],
+      "seed": 6114,
+      "initial": "L’Étranger, Craig et quatre anciennes cartes en main ; dix factions distinctes dans le deck de contexte.",
+      "actions": "Jouez L’Étranger puis Craig. Faites évoluer la main et alternez les tours pour les états et les attaques.",
+      "expected": "L’Étranger prend les statistiques de la taille de main ; après une blessure, un changement de taille remet ses PV à cette taille. Il ne reprend pas la même cible au tour suivant. Craig gagne +10 ATK, soit 13, et sa capacité Pestilence.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "F",
+      "title": "Prêtresse des vents",
+      "scenario": "winds",
+      "url": "./partie-test-1.html?scenario=alpha-p6-winds",
+      "newIds": [
+        "EDB000016"
+      ],
+      "seed": 6107,
+      "initial": "L’adversaire a 2 cartes en main et 3 au deck.",
+      "actions": "Jouez la Prêtresse et observez le mélange puis la nouvelle main. Pour sa Vengeance, donnez un Approvisionnement à l’adversaire avant sa destruction.",
+      "expected": "Les 5 cartes sont conservées : 3 en main et 2 au deck après l’Initiative. La Vengeance retire uniquement l’Approvisionnement adverse choisi.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "G",
+      "title": "Shan et son Remède",
+      "scenario": "shan",
+      "url": "./partie-test-1.html?scenario=alpha-p6-shan",
+      "newIds": [
+        "H000038",
+        "S000070"
+      ],
+      "seed": 6110,
+      "initial": "Un Humain à 2/10 PV et un Mort-vivant à 1/10 ; avatar à 25 PV.",
+      "actions": "Jouez Shan ; examinez le coût du Remède. Lancez le Remède sur l’Humain blessé, puis alternez les tours.",
+      "expected": "Avec Shan présent, Remède coûte 1 Aria/Lenya ; sinon 5. Soin intégral et dissipation sans rendre une unité épuisée prête. Trois soins futurs de +2 aux trois débuts de tours concernés ; aucun quatrième. Shan exclut les Morts-vivants de son soin périodique et rend +2 à l’avatar.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "H",
+      "title": "Prêtre impérial du soleil",
+      "scenario": "sun",
+      "url": "./partie-test-1.html?scenario=alpha-p6-sun",
+      "newIds": [
+        "EN000013",
+        "S000068"
+      ],
+      "seed": 6106,
+      "initial": "Le Prêtre est en main ; un ancien serviteur adverse à 20 PV.",
+      "actions": "Jouez le Prêtre, examinez Sang ardent puis les deux Boules de feu ajoutées.",
+      "expected": "Deux sorts générés, dans la limite de main ordinaire. Sang ardent figure dans le texte et dans le comportement natif.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "I",
+      "title": "Anneau et Ombre",
+      "scenario": "shadow",
+      "url": "./partie-test-1.html?scenario=alpha-p6-shadow",
+      "newIds": [
+        "S000069",
+        "DIV000021"
+      ],
+      "seed": 6115,
+      "initial": "Deux Anneaux et Sombre affaire en main ; un allié et un adversaire déjà posés.",
+      "actions": "Enchantez l’allié. Faites-le quitter le terrain ou mourir au combat. Examinez l’Ombre, puis sa Vengeance à sa mort. Rechargez pour tester deux Anneaux sur le même serviteur.",
+      "expected": "Vigilance et Rempart sont acquis. Une seule Ombre 5/5 apparaît à la même place, même avec deux Anneaux. Sa Vengeance ajoute un Anneau à la main adverse si elle a de la place. Les Anneaux restent propriétaires lors de Sombre affaire ; cet échange et son retour peuvent dépasser la limite de main.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "J",
+      "title": "Zerbite — Choc mental",
+      "scenario": "zerbite-choc",
+      "url": "./partie-test-1.html?scenario=alpha-p6-zerbite-choc",
+      "newIds": [
+        "H000037",
+        "S000064",
+        "S000065"
+      ],
+      "seed": 6301,
+      "initial": "Ancienne et Choc mental de base en main ; copies de base dans les zones des deux joueurs.",
+      "actions": "Jouez l’Ancienne, observez les deux Larmes jouées à la pioche et les versions renforcées, puis lancez le Choc.",
+      "expected": "5 Larmes ajoutées au deck puis 2 pioches automatiques ; une seule action pour l’Ancienne. Toutes les copies présentes et futures du joueur sont renforcées, les copies adverses restent de base. Choc : 2–3 dégâts tirés séparément pour chaque adversaire, y compris Insensible.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "K",
+      "title": "Zerbite — Secours magique",
+      "scenario": "zerbite-secours",
+      "url": "./partie-test-1.html?scenario=alpha-p6-zerbite-secours",
+      "newIds": [
+        "H000037",
+        "S000064",
+        "S000066"
+      ],
+      "seed": 6302,
+      "initial": "Même chaîne, limitée à la branche Secours magique.",
+      "actions": "Jouez l’Ancienne puis Secours renforcé. Faites subir des dégâts létaux à un de vos serviteurs.",
+      "expected": "Le bouclier de secours empêche cette destruction et rend tous les PV du serviteur. La pioche de Larme se résout aussi avec une main pleine, sans action supplémentaire.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "L",
+      "title": "Zerbite — Quête magique",
+      "scenario": "zerbite-quete",
+      "url": "./partie-test-1.html?scenario=alpha-p6-zerbite-quete",
+      "newIds": [
+        "H000037",
+        "S000064",
+        "S000067"
+      ],
+      "seed": 6303,
+      "initial": "Même chaîne, limitée à Quête ; deux anciens sorts de coûts différents sont au deck.",
+      "actions": "Jouez l’Ancienne puis Quête renforcée.",
+      "expected": "Le sort le moins cher et le plus cher sont piochés ; une copie supplémentaire du moins cher est ajoutée si la main le permet. Les Larmes sans coût numérique ne sont pas des sorts à coût zéro. L’Anneau est exclu de la duplication.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "M",
+      "title": "Ultime trahison",
+      "scenario": "treachery",
+      "url": "./partie-test-1.html?scenario=alpha-p6-treachery",
+      "newIds": [
+        "S000071"
+      ],
+      "seed": 6116,
+      "initial": "Trois ennemis à 12 PV ; celui du milieu a 4 ATK. Ultime trahison est en main.",
+      "actions": "Ciblez celui du milieu. À votre tour suivant, piochez l’exemplaire transféré et examinez son coût, puis jouez-le.",
+      "expected": "Les deux voisins immédiats reçoivent 4 + 3 = 7 dégâts et passent à 5 PV. La cible va dans votre deck ; seule cette occurrence coûte zéro. Son propriétaire d’origine reste conservé.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "Z",
+      "title": "Zahaar — durées finies",
+      "scenario": "zahaar",
+      "url": "./partie-test-1.html?scenario=alpha-p6-zahaar",
+      "newIds": [
+        "S000068"
+      ],
+      "seed": 6117,
+      "initial": "Zahaar est l’avatar de recette ; Gabar dévoué allié et trois anciens adversaires à 30 PV.",
+      "actions": "Lancez une Boule de feu ; comparez sa durée à une brûlure ordinaire. Utilisez Gabar pour les autres états.",
+      "expected": "+1 tour aux durées finies de Gel, Coup de glace, Hypnose et Embrasement. Aucun nouveau compteur pour Pestilence ou Hypnose jusqu’aux prochains dégâts. Aucun bonus sur les alliés.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    }
+  ],
+  "ai": {
+    "url": "./partie-test-1.html?scenario=alpha-p6-ai-rohen",
+    "seed": 61009,
+    "deckId": "DECK_ROHEN_NOV1",
+    "status": "isolated-initial-demonstration",
+    "productionSoloEnabled": false
+  }
+}

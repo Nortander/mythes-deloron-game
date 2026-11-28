@@ -1,6 +1,10 @@
 # AV000012 — Zahaar le serpent : durée des états négatifs
 
-Statut : **à implémenter — pas réalisé dans P4B**.
+Statut actuel P6 : **durées finies intégrées et testées dans la recette native isolée ; validation humaine en attente**. L'historique P4B ci-dessous reste conservé.
+
+L'arbitrage explicite de Daddy du 28 novembre 2026 ajoute un tour aux durées finies de Gel, Coup de glace, Hypnose temporaire et Embrasement. Aucun compteur n'est inventé pour Pestilence ni pour l'Hypnose qui cesse aux prochains dégâts. Les immunités et les règles natives de réapplication demeurent applicables ; les effets sur des alliés ne bénéficient pas du bonus. La réduction de coût de Raith n'est pas attribuée à Zahaar.
+
+Le raccordement se trouve dans `code/alpha-p6-zahaar.js`. `tests/alpha-p6-zahaar-native.mjs` vérifie notamment 2→3 tours de Gel, 3→4 d'Hypnose, le cumul avec Chute de neige, la brûlure, les états sans durée et l'absence de bonus sur une cible alliée. Preuve locale : `TEST-ZAHAAR-NATIVE.json` sous le dossier de recette P6. Cela ne déclare pas tous les decks ni le parcours Solo opérationnels.
 
 Décision Daddy du 21 novembre 2026, commande ALPHA-P4B et « Sélection d'avatar et infos - Maquettes de Daddy.pdf », page 12. Texte officiel exact :
 

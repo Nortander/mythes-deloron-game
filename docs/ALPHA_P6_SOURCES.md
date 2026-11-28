@@ -24,6 +24,12 @@ Shan accepte un total de 5 ressources dans le mélange Nourriture/Aria/Lenya ; S
 
 Deux dépendances anciennes de DECK_ROHEN_NOV1 manquaient entièrement au moteur malgré leur présence dans la Collection : Petit-ogre et Ogre. Leurs lignes 48–49, statistiques, coûts et simples textes d’ambiance sont conservés dans `alpha-p6-dependency-source.v1.json`. Leur raccordement n’invente aucune capacité. Leurs originaux PNG restent dans le corpus local.
 
+L’intégration des 24 effets P6 et leurs scénarios est maintenant raccordée ; la validation humaine reste en attente. Les arbitrages supplémentaires sur L’Étranger, les tirages indépendants de Choc renforcé et Anneau/Ombre sont conservés dans le même fichier d’arbitrages. L’échange Sombre affaire et son retour peuvent exceptionnellement dépasser la limite de main, les Anneaux restant propriétaires ; les pioches/générations ordinaires gardent leur plafond. Gabar garde son Anneau en évoluant, plusieurs Anneaux ne créent qu’une Ombre au départ.
+
+Le guide durable est `code/alpha-p6-review.html` avec son manifeste `code/alpha-p6-review.v1.json`. La couverture par carte est explicitement ventilée dans `code/alpha-p6-coverage.v1.json` ; un succès automatique ne renseigne jamais `humanValidation` à vrai. Le point de reprise et les réserves sont dans `docs/ALPHA_P6_PROGRESS.md` et le rapport local.
+
+L’import hors ligne est reproductible avec `node tools/import-ai-decks.mjs <instantané.json> code/collection-catalogue.json <sortie.json>`. Le CLI reconnaît l’instantané des 14 feuilles et conserve son nom/empreinte, la date de consultation et la révision lorsqu’elles sont fournies. Les déclarations de couverture moteur restent explicites ; une ligne éditoriale ou une miniature ne rend pas un deck utilisable. Les contraintes statiques de composition sont communes à la Collection et à l’import (`deck-composition-conditions.js`). Aucun accès Google n’a lieu dans le jeu.
+
 ## Nettoyage récupérable
 
 Commande P6 spécifique : seuls les exports principaux antérieurs au 1er novembre 2026 et les fichiers directement nommés « Résultats visuels — Batch … » sont retirés. Elle prévaut sur la rétention générique de deux exports ; tous les exports de novembre et ultérieurs sont conservés.
