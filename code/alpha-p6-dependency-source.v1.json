@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "file": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+    "sha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+    "sheet": "Cartes et description"
+  },
+  "reason": "Existing Collection entries absent from the actual match runtime, required by DECK_ROHEN_NOV1",
+  "cards": [
+    {
+      "id": "DIV000014",
+      "name": "Petit-ogre",
+      "type": "Serviteur",
+      "faction": "Non-affiliés",
+      "attack": 2,
+      "health": 4,
+      "totalCost": 2,
+      "resourceText": "Nourriture",
+      "condition": "/",
+      "description": "Les ogres ne sont déjà pas très malins de manière générale, alors imaginez leurs adolescents ! ",
+      "detailedEffect": "/",
+      "keywordText": "/",
+      "maxOwned": 6,
+      "obtainability": "OBTAINABLE",
+      "sourceRow": 48
+    },
+    {
+      "id": "DIV000015",
+      "name": "Ogre",
+      "type": "Serviteur",
+      "faction": "Non-affiliés",
+      "attack": 4,
+      "health": 6,
+      "totalCost": 4,
+      "resourceText": "Nourriture (3)",
+      "condition": "/",
+      "description": "Ce que cet ogre manque en neurones, il le compense largement en muscles. Outch !",
+      "detailedEffect": "/",
+      "keywordText": "/",
+      "maxOwned": 4,
+      "obtainability": "OBTAINABLE",
+      "sourceRow": 49
+    }
+  ]
+}

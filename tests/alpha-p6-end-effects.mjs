@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+export async function verifyEndEffects(page){
+ const open=async scenario=>{await page.goto('http://127.0.0.1:4173/code/partie-test-1.html?scenario='+scenario,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#btnEndTurn')?.classList.contains('vis')&&!turnTransitionInProgress);};
+ await open('alpha-p6-shal');
+ const shal=await page.evaluate(async()=>{const paid=await playCard('DIV000018',qs(playerZoneSelector(player1,'servants')).querySelector('.slot'),{returnActionValidation:true});const source=findBoardCard(player1,'DIV000018');source.dataset.pdv='3';source.querySelector('.fc-pdv-val').textContent='3';await applyBatch03EndTurnAbilities(player1);const first=Number(source.dataset.pdv);await applyBatch03EndTurnAbilities(player1);return{paid,first,second:Number(source.dataset.pdv),enemy:livingServantCardsForPlayer(player2).map(targetSummary),event:AlphaP6Runtime.events.find(e=>e.type==='shal-end-turn')};});
+ assert.equal(shal.paid.success,true);assert.equal(shal.event.actualDamage,2);assert.equal(shal.first,5);assert.equal(shal.second,5);assert.equal(shal.enemy.find(c=>c.id==='H000001').pdv,4);assert.equal(shal.enemy.find(c=>c.id==='MV000002').pdv,3);
+ await open('alpha-p6-dryad');
+ const dryad=await page.evaluate(async()=>{findBoardCard(player2,'DIV000006').dataset.insensible='1';const paid=await playCard('EDB000015',qs(playerZoneSelector(player1,'servants')).querySelector('.slot'),{returnActionValidation:true});await applyBatch03EndTurnAbilities(player1);return{paid,enemy:livingServantCardsForPlayer(player2).map(targetSummary)};});
+ assert.equal(dryad.paid.success,true);assert(!dryad.enemy.some(c=>c.id==='H000001'));assert.equal(dryad.enemy.find(c=>c.id==='H000005').pdv,5);assert.equal(dryad.enemy.find(c=>c.id==='DIV000006').pdv,5);
+ await open('alpha-p6-altar');
+ const altar=await page.evaluate(async()=>{const paid=await playCard('R000031',qs(playerZoneSelector(player1,'appro')).querySelector('.slot-appro'),{returnActionValidation:true});const i=player1.supplies.find(i=>i.cardId==='R000031');const at10={...batch14CEffectiveSupplyProduction(player1,i)};player1.graveyard.push(...Array(30).fill('ORC000001'));refreshCemeteryVisual(player1);const capped={...i.currentProduction};player1.graveyard.splice(0);refreshCemeteryVisual(player1);return{paid,at10,capped,empty:{...i.currentProduction}};});
+ assert.equal(altar.paid.success,true);assert.deepEqual(altar.at10,{nourriture:1,lenya:3});assert.equal(altar.capped.lenya,5);assert.deepEqual(altar.empty,{nourriture:1,lenya:1});return{shal,dryad,altar};
+}
