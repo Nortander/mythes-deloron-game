@@ -3587,7 +3587,7 @@
       "img": "../assets/betes/B000019.png",
       "fico": "../assets/icones/FCT00000BET.png",
       "desc": "<em>Rage</em>",
-      "maxOwned": 6,
+      "maxOwned": 3,
       "res": [
         {
           "i": "../assets/icones/IC00000NRT.png",
@@ -3685,6 +3685,12 @@
         },
         "condition": "",
         "infos": "<div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Rage</div><div class=\"modal-kw-def\">Ce serviteur gagne <strong class=\"kv\">+2</strong> d'attaque tant que ses points de vie sont inférieurs à leur maximum.</div></div>"
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 34,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -3699,7 +3705,7 @@
       "img": "../assets/autres/DIV000017.png",
       "fico": "../assets/icones/FCT00000RDM.png",
       "desc": "<i>Les « Esprits des arbres » ou « Arbres animés » étaient jadis de paisibles créatures. Mais l'abattage intensif des forêts pour le bois et la culture a durablement endurci le coeur des Sylveniers. Désormais, ils se montrent hostiles et agressifs envers toutes les races, sauf les elfes des bois et de glace.</i>",
-      "maxOwned": 4,
+      "maxOwned": 3,
       "res": [
         {
           "i": "../assets/icones/IC00000LNY.png",
@@ -3811,6 +3817,12 @@
         },
         "condition": "",
         "infos": ""
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 51,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -8625,7 +8637,7 @@
       "img": "../assets/elfes-de-glace/EDG000014.png",
       "fico": "../assets/icones/FCT00000EDG.png",
       "desc": "<i>Les elfes de glace forment un peuple isolationniste. Ses représentants n'ont plus guère de contact volontaire qu'avec leurs cousins des bois et les marchands courageux qui osent s'aventurer jusque dans les terres inhospitalières du Nord. Pour les elfes de glace, seul compte la préservation de leur pacte sacré avec le Tisseur de Givre, qui leur a accordé pouvoir sur la glace. Toute la société est articulée autour de ce grand serment.</i>",
-      "maxOwned": 4,
+      "maxOwned": 3,
       "res": [
         {
           "i": "../assets/icones/IC00000BOI.png",
@@ -8751,6 +8763,12 @@
         },
         "condition": "",
         "infos": ""
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 85,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -8769,7 +8787,7 @@
       "img": "../assets/elfes-de-glace/EDG000015.png",
       "fico": "../assets/icones/FCT00000EDG.png",
       "desc": "<em>Rempart</em> <em>Vigilance</em> Chaque fois qu'un serviteur adverse lui inflige des dégâts autrement que par une capacité spéciale, la « Veilleuse hivernale » lui inflige <em>Gel</em> pendant <strong class=\"kv\">1</strong> tour.",
-      "maxOwned": 4,
+      "maxOwned": 3,
       "res": [
         {
           "i": "../assets/icones/IC00000LNY.png",
@@ -8886,6 +8904,12 @@
         },
         "condition": "",
         "infos": "<div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Rempart</div><div class=\"modal-kw-def\">Tant qu'un serviteur avec Rempart est présent, les serviteurs ennemis ne peuvent attaquer aucune autre carte. Les sorts et capacités spéciales ne sont pas affectés.</div></div><div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Vigilance</div><div class=\"modal-kw-def\">Aucun serviteur adverse ne peut utiliser le mot-clef Camouflage tant qu'un serviteur allié avec Vigilance est sur le terrain.</div></div><div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Gel</div><div class=\"modal-kw-def\">Empêche le serviteur ciblé d'attaquer ou d'utiliser ses capacités spéciales pendant X tours. Le serviteur gelé ne peut riposter.</div></div>"
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 86,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -10698,7 +10722,7 @@
       "img": "../assets/humains/H000004.png",
       "fico": "../assets/icones/FCT00000HUM.png",
       "desc": "<em>Sang ardent</em> <em>Sang-froid</em> <em>Initiative</em> Inflige <strong class=\"kv\">1</strong> point de dégât à tous les serviteurs adverses, puis encore <strong class=\"kv\">1</strong> autre point de dégât au début de votre prochain tour.",
-      "maxOwned": 4,
+      "maxOwned": 6,
       "res": [
         {
           "i": "../assets/icones/IC00000ARI.png",
@@ -10798,6 +10822,12 @@
         },
         "condition": "",
         "infos": "<div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Initiative</div><div class=\"modal-kw-def\">Lorsqu'elle est jouée depuis la main, cette carte produit directement un effet unique.</div></div><div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Sang ardent</div><div class=\"modal-kw-def\">Protège uniquement contre les effets d'<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>&nbsp;: dégâts initiaux, état persistant, dégâts périodiques, zones et ciblages aléatoires.</div></div><div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Sang-froid</div><div class=\"modal-kw-def\">Protège contre les effets de Gel et de Coup de glace.</div></div>"
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 127,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -14794,7 +14824,7 @@
       "faction": "Mort-vivant",
       "atk": 2,
       "pdv": 2,
-      "cost": 0,
+      "cost": 1,
       "kw": [
         "Rempart",
         "Vigilance"
@@ -14853,7 +14883,7 @@
           ]
         },
         "baseProduction": {},
-        "minimumResourceThreshold": null,
+        "minimumResourceThreshold": 1,
         "formattingAnnotations": [],
         "theme": {
           "factionClass": "mvs-card",
@@ -14885,27 +14915,31 @@
         "text": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> <i>Ranimé par la magie noire, ce squelette servira aveuglément son maître jusqu'à sa seconde mort.</i>",
         "detailed": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> <i>Ranimé par la magie noire, ce squelette servira aveuglément son maître jusqu'à sa seconde mort.</i>",
         "resources": {
-          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000AME.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;1</span>",
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000AME.png\" alt=\"\"><span>1</span></div><span class=\"ccard-res-sep\">&ge;&nbsp;1</span>",
           "kind": "cost",
           "lineCount": 1,
           "resourceCount": 1,
           "connectorCount": 1,
-          "signature": "<div class=\"\"><img src=\"../assets/icones/IC00000AME.png\" alt=\"\"></div><span class=\"\">&ge;&nbsp;1</span>",
           "expectedCost": true,
           "expectedProduction": false
         },
         "modalResources": {
-          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000AME.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;1</span>",
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000AME.png\" alt=\"\"><span>1</span></div><span class=\"modal-res-sep\">&ge;&nbsp;1</span>",
           "kind": "cost",
           "lineCount": 1,
           "resourceCount": 1,
           "connectorCount": 1,
-          "signature": "<div class=\"\"><img src=\"../assets/icones/IC00000AME.png\" alt=\"\"></div><span class=\"\">&ge;&nbsp;1</span>",
           "expectedCost": true,
           "expectedProduction": false
         },
         "condition": "",
         "infos": "<div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Rempart</div><div class=\"modal-kw-def\">Tant qu'un serviteur avec Rempart est présent, les serviteurs ennemis ne peuvent attaquer aucune autre carte. Les sorts et capacités spéciales ne sont pas affectés.</div></div><div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Vigilance</div><div class=\"modal-kw-def\">Aucun serviteur adverse ne peut utiliser le mot-clef Camouflage tant qu'un serviteur allié avec Vigilance est sur le terrain.</div></div>"
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 168,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -17249,7 +17283,7 @@
       "faction": "Orc",
       "atk": 2,
       "pdv": 1,
-      "cost": 0,
+      "cost": 1,
       "kw": [],
       "img": "../assets/orcs/ORC000005.png",
       "fico": "../assets/icones/FCT00000ORC.png",
@@ -17282,10 +17316,31 @@
         "baseAbilityPower": null,
         "baseCost": {
           "total": 1,
-          "groups": []
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "nourriture",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "bois",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
         },
         "baseProduction": {},
-        "minimumResourceThreshold": null,
+        "minimumResourceThreshold": 1,
         "formattingAnnotations": [],
         "theme": {
           "factionClass": "orc-card",
@@ -17317,27 +17372,31 @@
         "text": "<i>Pour la plupart, les guerriers orcs sont des brutes sans entraînement se servant d'outils primitifs. Néanmoins, aussi archaïque soit leur équipement, un coup de massue reste un coup de massue.</i>",
         "detailed": "<i>Pour la plupart, les guerriers orcs sont des brutes sans entraînement se servant d'outils primitifs. Néanmoins, aussi archaïque soit leur équipement, un coup de massue reste un coup de massue.</i>",
         "resources": {
-          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>1</span></div>",
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;1</span>",
           "kind": "cost",
           "lineCount": 1,
-          "resourceCount": 1,
-          "connectorCount": 0,
-          "signature": "<div class=\"\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>1</span></div>",
+          "resourceCount": 2,
+          "connectorCount": 2,
           "expectedCost": true,
           "expectedProduction": false
         },
         "modalResources": {
-          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>1</span></div>",
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;1</span>",
           "kind": "cost",
           "lineCount": 1,
-          "resourceCount": 1,
-          "connectorCount": 0,
-          "signature": "<div class=\"\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>1</span></div>",
+          "resourceCount": 2,
+          "connectorCount": 2,
           "expectedCost": true,
           "expectedProduction": false
         },
         "condition": "",
         "infos": ""
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 212,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -19623,7 +19682,7 @@
       "faction": "/",
       "atk": null,
       "pdv": null,
-      "cost": 2,
+      "cost": 3,
       "kw": [
         "Lenya"
       ],
@@ -19672,7 +19731,7 @@
           ]
         },
         "baseProduction": {},
-        "minimumResourceThreshold": null,
+        "minimumResourceThreshold": 3,
         "formattingAnnotations": [],
         "theme": {
           "factionClass": "sort-card",
@@ -19709,7 +19768,6 @@
           "lineCount": 1,
           "resourceCount": 1,
           "connectorCount": 1,
-          "signature": "<div class=\"\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"\">&ge;&nbsp;3</span>",
           "expectedCost": true,
           "expectedProduction": false
         },
@@ -19719,12 +19777,17 @@
           "lineCount": 1,
           "resourceCount": 1,
           "connectorCount": 1,
-          "signature": "<div class=\"\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"\">&ge;&nbsp;3</span>",
           "expectedCost": true,
           "expectedProduction": false
         },
         "condition": "",
         "infos": ""
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 273,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -24176,7 +24239,7 @@
       "img": "../assets/morts-vivants/MV000009.png",
       "fico": "../assets/icones/FCT00000MVS.png",
       "desc": "Chaque fois que ce serviteur détruit un adversaire, ajoute <strong class=\"kv\">1</strong> à <strong class=\"kv\">3</strong> Échos à votre approvisionnement. [Vengeance] Génère son coût en Échos et l'ajoute à vos réserves.",
-      "maxOwned": 4,
+      "maxOwned": 2,
       "resType": "Écho",
       "res": [
         {
@@ -24275,6 +24338,12 @@
         },
         "condition": "",
         "infos": "<div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Vengeance</div><div class=\"modal-kw-def\">Ce serviteur déclenche un effet lorsqu'il est envoyé au cimetière depuis le terrain.</div></div><div class=\"modal-kw-box\"><div class=\"modal-kw-name\">RÉCOLTE D'ÉCHOS</div><div class=\"modal-kw-def\">Les serviteurs et sorts qui génèrent de l'Écho en détruisant/ capturant d'autres cartes récoltent plus ou moins de ressources en fonction du coût de base de leurs victimes (<strong class=\"kv\">1</strong> Écho pour un coût de <strong class=\"kv\">0</strong> à <strong class=\"kv\">4</strong>&nbsp;; <strong class=\"kv\">2</strong> Échos pour un coût entre <strong class=\"kv\">5</strong> et <strong class=\"kv\">8</strong>&nbsp;; <strong class=\"kv\">3</strong> Échos au-delà de <strong class=\"kv\">8</strong>). Cette règle peut connaître des exceptions, si une carte mentionne explicitement des chiffres différents.</div></div>"
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 170,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -24772,7 +24841,7 @@
       "img": "../assets/morts-vivants/MV000014.png",
       "fico": "../assets/icones/FCT00000MVS.png",
       "desc": "Ce serviteur revient automatiquement dans votre deck quand il est détruit alors qu'il se trouvait sur le terrain. Votre deck est ensuite remélangé.",
-      "maxOwned": 4,
+      "maxOwned": 3,
       "resType": "Âme",
       "res": [
         {
@@ -24868,6 +24937,12 @@
         },
         "condition": "",
         "infos": ""
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 175,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -27064,7 +27139,7 @@
       "faction": "/",
       "atk": null,
       "pdv": null,
-      "cost": 2,
+      "cost": 3,
       "kw": [
         "Aria",
         "Lenya"
@@ -27131,7 +27206,7 @@
           ]
         },
         "baseProduction": {},
-        "minimumResourceThreshold": null,
+        "minimumResourceThreshold": 3,
         "formattingAnnotations": [],
         "theme": {
           "factionClass": "sort-card",
@@ -27168,7 +27243,6 @@
           "lineCount": 1,
           "resourceCount": 2,
           "connectorCount": 2,
-          "signature": "<div class=\"\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"\">OU</span><div class=\"\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"\">&ge;&nbsp;3</span>",
           "expectedCost": true,
           "expectedProduction": false
         },
@@ -27178,12 +27252,17 @@
           "lineCount": 1,
           "resourceCount": 2,
           "connectorCount": 2,
-          "signature": "<div class=\"\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"\">OU</span><div class=\"\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"\">&ge;&nbsp;3</span>",
           "expectedCost": true,
           "expectedProduction": false
         },
         "condition": "",
         "infos": ""
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 289,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -28426,7 +28505,7 @@
       "id": "S000029",
       "name": "Patrouille glaciale",
       "type": "Sort",
-      "faction": "/",
+      "faction": "Elfe de glace",
       "atk": null,
       "pdv": null,
       "cost": 5,
@@ -28462,7 +28541,7 @@
       "model": {
         "id": "S000029",
         "publicName": "Patrouille glaciale",
-        "faction": "/",
+        "faction": "Elfe de glace",
         "type": "Sort",
         "subtype": null,
         "artwork": "../assets/sorts/S000029.png",
@@ -28563,6 +28642,12 @@
         },
         "condition": "",
         "infos": ""
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 301,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -35323,7 +35408,7 @@
       "fico": null,
       "desc": "<i>On trouve de tout sur les routes, spécialement quand on suit les armées. C'est fou tout ce que les gens jettent alors qu'ils pourraient le revendre à prix d'or.</i>",
       "cond": "Quand cette carte est jouée, choisissez <strong class=\"kv\">1 </strong>ressource. Vous gagnez temporairement <strong class=\"kv\">3 </strong>unités de cette ressource. À chacun de vos débuts de tour, choisissez une nouvelle ressource différente de celle choisie précédemment. La production est remplacée, non ajoutée. Cette carte ne peut jamais produire d'Âmes.",
-      "maxOwned": 2,
+      "maxOwned": 1,
       "catalogKind": "CARD",
       "obtainability": "OBTAINABLE",
       "obtainabilityReason": "Carte canonique obtenable avec maximum possédé supérieur à 0.",
@@ -35400,6 +35485,12 @@
         },
         "condition": "Quand cette carte est jouée, choisissez <strong class=\"kv\">1 </strong>ressource. Vous gagnez temporairement <strong class=\"kv\">3 </strong>unités de cette ressource. À chacun de vos débuts de tour, choisissez une nouvelle ressource différente de celle choisie précédemment. La production est remplacée, non ajoutée. Cette carte ne peut jamais produire d'Échos.",
         "infos": "<div class=\"modal-cond-box\" data-definition-key=\"Approvisionnement\"><div class=\"modal-cond-title\">APPROVISIONNEMENT</div><div class=\"modal-cond-text\">Quand cette carte est jouée, choisissez <strong class=\"kv\">1 </strong>ressource. Vous gagnez temporairement <strong class=\"kv\">3 </strong>unités de cette ressource. À chacun de vos débuts de tour, choisissez une nouvelle ressource différente de celle choisie précédemment. La production est remplacée, non ajoutée. Cette carte ne peut jamais produire d'Échos.</div></div>"
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 266,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -35514,7 +35605,7 @@
       "id": "S000037",
       "name": "Chemins de Ley",
       "type": "Sort",
-      "faction": "/",
+      "faction": "Gobelin",
       "atk": null,
       "pdv": null,
       "cost": 5,
@@ -35537,7 +35628,7 @@
       "model": {
         "id": "S000037",
         "publicName": "Chemins de Ley",
-        "faction": "/",
+        "faction": "Gobelin",
         "type": "Sort",
         "subtype": null,
         "artwork": "../assets/sorts/S000037.png",
@@ -35618,6 +35709,12 @@
         },
         "condition": "",
         "infos": ""
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 309,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -36261,7 +36358,7 @@
       "id": "S000043",
       "name": "Prendre le taureau par les cornes",
       "type": "Sort",
-      "faction": "/",
+      "faction": "Bête",
       "atk": null,
       "pdv": null,
       "cost": 6,
@@ -36269,7 +36366,7 @@
         "Nourriture"
       ],
       "img": "../assets/sorts/S000043.png",
-      "fico": null,
+      "fico": "../assets/icones/FCT00000BET.png",
       "desc": "Piochez immédiatement tous les serviteurs de type « Minotaure » restant dans votre deck.",
       "detail": "Piochez immédiatement tous les serviteurs de type « Minotaure » [ID = B0<strong class=\"kv\">00015</strong>, B0<strong class=\"kv\">00016 </strong>et B0<strong class=\"kv\">00017</strong>] restant dans votre deck.",
       "useDetail": true,
@@ -36291,7 +36388,7 @@
       "model": {
         "id": "S000043",
         "publicName": "Prendre le taureau par les cornes",
-        "faction": "/",
+        "faction": "Bête",
         "type": "Sort",
         "subtype": null,
         "artwork": "../assets/sorts/S000043.png",
@@ -36376,13 +36473,19 @@
         },
         "condition": "",
         "infos": ""
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 315,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
       "id": "S000044",
       "name": "Recyclage",
       "type": "Sort",
-      "faction": "/",
+      "faction": "Mort-vivant",
       "atk": null,
       "pdv": null,
       "cost": 6,
@@ -36406,7 +36509,7 @@
       "model": {
         "id": "S000044",
         "publicName": "Recyclage",
-        "faction": "/",
+        "faction": "Mort-vivant",
         "type": "Sort",
         "subtype": null,
         "artwork": "../assets/sorts/S000044.png",
@@ -36497,6 +36600,12 @@
         },
         "condition": "",
         "infos": ""
+      },
+      "p6SourceUpdate": {
+        "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx",
+        "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
+        "sourceRow": 316,
+        "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
       }
     },
     {
@@ -44077,7 +44186,7 @@
       ],
       "img": "../assets/elfes-noirs/EN000013.png",
       "fico": "../assets/icones/FCT00000EDN.png",
-      "desc": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Ajoute <strong class=\"kv\">2</strong> sorts « Boule de feu » à votre main.",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Sang ardent\">Sang ardent</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Ajoute <strong class=\"kv\">2</strong> sorts « Boule de feu » à votre main.",
       "maxOwned": 2,
       "detail": "<em>Serviteur de la rune</em> <em>Insensible</em> Chaque fois que « Shar Arduin » survit à des dégâts, il se soigne de <strong class=\"kv\">4 </strong> points de vie et inflige en prime <strong class=\"kv\">1 </strong> point de dommage à tous les serviteurs adverses sur le terrain. Cet effet ne peut se produire qu'une fois par tour. <em>Vengeance</em> Piochez <strong class=\"kv\">1 </strong> serviteur de la faction « Elfe noir » de votre deck.",
       "catalogKind": "CARD",
@@ -44090,7 +44199,7 @@
         "type": "Serviteur",
         "subtype": null,
         "artwork": "../assets/elfes-noirs/EN000013.png",
-        "description": "[Initiative] Ajoute 2 sorts « Boule de feu » à votre main.",
+        "description": "[Sang ardent] [Initiative] Ajoute 2 sorts « Boule de feu » à votre main.",
         "detailedEffect": "[Sang ardent] [Initiative] Ajoute 2 sorts « Boule de feu » [ID = S000068] à votre main.",
         "invocationConditionText": "",
         "lore": "",
@@ -44147,12 +44256,13 @@
           "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
           "fallbackUsed": false,
           "onlineSourceVerified": false,
-          "richTextAvailable": false
+          "richTextAvailable": false,
+          "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
         }
       },
       "render": {
-        "text": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Ajoute <strong class=\"kv\">2</strong> sorts « Boule de feu » à votre main.",
-        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Ajoute <strong class=\"kv\">2</strong> sorts « Boule de feu » à votre main.",
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Sang ardent\">Sang ardent</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Ajoute <strong class=\"kv\">2</strong> sorts « Boule de feu » à votre main.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Sang ardent\">Sang ardent</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Ajoute <strong class=\"kv\">2</strong> sorts « Boule de feu » à votre main.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;6</span>",
           "kind": "cost",
@@ -44567,7 +44677,38 @@
         "baseHealth": 5,
         "baseCost": {
           "total": 5,
-          "groups": []
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "nourriture",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "lenya",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
         },
         "baseProduction": {},
         "minimumResourceThreshold": 5,
@@ -44587,27 +44728,28 @@
           "sourceSha256": "02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece",
           "fallbackUsed": false,
           "onlineSourceVerified": false,
-          "richTextAvailable": false
+          "richTextAvailable": false,
+          "arbitrationSource": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28"
         }
       },
       "render": {
         "text": "Au début de chacun de vos tours, tant que « Shan Muir, la guérisseuse » est sur votre terrain, rend <strong class=\"kv\">1</strong> PDV à tous vos serviteurs et <strong class=\"kv\">2</strong> PDV à votre avatar. Supprime également les effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> ou <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> dont souffrent éventuellement vos serviteurs. Ces capacités sont sans effet sur les Morts-vivants.",
         "detailed": "Au début de chacun de vos tours, tant que « Shan Muir, la guérisseuse » est sur votre terrain, rend <strong class=\"kv\">1</strong> PDV à tous vos serviteurs et <strong class=\"kv\">2</strong> PDV à votre avatar. Supprime également les effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> ou <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> dont souffrent éventuellement vos serviteurs. Ces capacités sont sans effet sur les Morts-vivants.",
         "resources": {
-          "html": "<span class=\"ccard-res-sep\">Nourriture, Aria ou Lenya ≥&nbsp;5</span>",
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;5</span>",
           "kind": "cost",
-          "lineCount": 1,
-          "resourceCount": 0,
-          "connectorCount": 0,
+          "lineCount": 2,
+          "resourceCount": 3,
+          "connectorCount": 3,
           "expectedCost": true,
           "expectedProduction": false
         },
         "modalResources": {
-          "html": "<span class=\"modal-res-sep\">Nourriture, Aria ou Lenya ≥&nbsp;5</span>",
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;5</span>",
           "kind": "cost",
-          "lineCount": 1,
-          "resourceCount": 0,
-          "connectorCount": 0,
+          "lineCount": 2,
+          "resourceCount": 3,
+          "connectorCount": 3,
           "expectedCost": true,
           "expectedProduction": false
         },

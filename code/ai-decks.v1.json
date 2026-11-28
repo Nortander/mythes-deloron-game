@@ -255,15 +255,326 @@
       "notes": "Nombreuses options de pioche, mais peu de ressources et peu de serviteurs vraiment puissants.",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "ROHEN TAHIR",
         "sheetId": 0,
         "headerRow": 4,
         "column": 1
       },
       "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000001",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 5,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000003",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 6,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000006",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000008",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 8,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000010",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000011",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 10,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000019",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 11,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000018",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 12,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000020",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 13,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000021",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000032",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000001",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 16,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000002",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 17,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000007",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 18,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000006",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 19,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000018",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 20,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000016",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000020",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 22,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000024",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 23,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000006",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 24,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000017",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 25,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000061",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 26,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000062",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 27,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000063",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 28,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000014",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000015",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 30,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000002",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 31,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000004",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 32,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000012",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 33,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000017",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 34,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000027",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 35,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000010",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 36,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000004",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 37,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000007",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 38,
+            "column": 1
+          }
+        },
         {
           "code": "UNIMPLEMENTED_AVATAR",
           "id": "AV000001"
@@ -525,9 +836,14 @@
       "notes": "Deck pauvre en ressources. L'Enchanteur de légende et l'Arcaniste sans âge peuvent servir à terminer l'adversaire, en fin de partie.",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "ROHEN TAHIR",
         "sheetId": 0,
         "headerRow": 4,
@@ -536,10 +852,307 @@
       "issues": [
         {
           "code": "UNIMPLEMENTED_CARD",
+          "id": "H000007",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 5,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000009",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 6,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000006",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 7,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000002",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 8,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000003",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 9,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000010",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 10,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000013",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 11,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000024",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 12,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000027",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 13,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000011",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 14,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000006",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 15,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000002",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 16,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000001",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 17,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000012",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 18,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000016",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 19,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000018",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 20,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000024",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 21,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000005",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 22,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000006",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 23,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000010",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 24,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000028",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 25,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000056",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 26,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000061",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 27,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000063",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 28,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000007",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 29,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
           "id": "DIV000019",
           "where": {
             "sheet": "ROHEN TAHIR",
             "row": 30,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000001",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 31,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000008",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 32,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000018",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 33,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000028",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 34,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000019",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 35,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDB000006",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 36,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000004",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 37,
+            "column": 9
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000001",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 38,
             "column": 9
           }
         },
@@ -804,15 +1417,227 @@
       "notes": "Ce deck contient quelques cartes intéressantes, entre la dynamique du Paladin gardien et du Chevalier vengeur, les capacités d'Igor le Pyromancien ou encore Gabar et ses évolutions. Tout est question de timing !",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "ROHEN TAHIR",
         "sheetId": 0,
         "headerRow": 4,
         "column": 17
       },
       "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000016",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 5,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000015",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 6,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000017",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 7,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000018",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 8,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000019",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 9,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000010",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 10,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000006",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 11,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000014",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 12,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000022",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 13,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000032",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 14,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000007",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 15,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000011",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 16,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000016",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 17,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000018",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 18,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000020",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 19,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000024",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 20,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000006",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 21,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000001",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 22,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000004",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 23,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000005",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 24,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000006",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 25,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000010",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 26,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000056",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 27,
+            "column": 17
+          }
+        },
         {
           "code": "UNIMPLEMENTED_CARD",
           "id": "S000068",
@@ -828,6 +1653,87 @@
           "where": {
             "sheet": "ROHEN TAHIR",
             "row": 29,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000012",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 30,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000005",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 31,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000020",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 32,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000031",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 33,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000004",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 34,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000007",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 35,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000008",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 36,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000013",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 37,
+            "column": 17
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000001",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 38,
             "column": 17
           }
         },
@@ -1106,15 +2012,227 @@
       "notes": "Igor le Pyromancien, le Rejeton du chaos et les Maîtres du feu peuvent servir à reprendre rapidement le contrôle du terrain.",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "LE SOMBRE",
         "sheetId": 20715957,
         "headerRow": 4,
         "column": 1
       },
       "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000001",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 5,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000004",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 6,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000010",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000017",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 8,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000018",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000019",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 10,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000031",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 11,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000001",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 12,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000002",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 13,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000003",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000004",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000005",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 16,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000006",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 17,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000007",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 18,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000008",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 19,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000009",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 20,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000010",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000013",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 22,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000014",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 23,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000015",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 24,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000016",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 25,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000017",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 26,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000018",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 27,
+            "column": 1
+          }
+        },
         {
           "code": "UNIMPLEMENTED_CARD",
           "id": "R000031",
@@ -1130,6 +2248,105 @@
           "where": {
             "sheet": "LE SOMBRE",
             "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000024",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 30,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000011",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 31,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000007",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 32,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000006",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 33,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000001",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 34,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000013",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 35,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000016",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 36,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000014",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 37,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000019",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 38,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000032",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 39,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000048",
+          "where": {
+            "sheet": "LE SOMBRE",
+            "row": 40,
             "column": 1
           }
         },
@@ -1422,9 +2639,14 @@
       "notes": "Faveurs autorisées ",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "UNDERGAST",
         "sheetId": 335058352,
         "headerRow": 4,
@@ -1451,10 +2673,325 @@
         },
         {
           "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000001",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000002",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 8,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000005",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000008",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 10,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000009",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 11,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000010",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 12,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000016",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 13,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000012",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000010",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000005",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 16,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000002",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 17,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000001",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 18,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000024",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 19,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000026",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 20,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000027",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000032",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 22,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000017",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 23,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000018",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 24,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000006",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 25,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000003",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 26,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000004",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 27,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000026",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 28,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000024",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000020",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 30,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000011",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 31,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000007",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 32,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000005",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 33,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000001",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 34,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000002",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 35,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
           "id": "R000029",
           "where": {
             "sheet": "UNDERGAST",
             "row": 36,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000004",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 37,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000007",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 38,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000009",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 39,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000031",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 40,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000046",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 41,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000047",
+          "where": {
+            "sheet": "UNDERGAST",
+            "row": 42,
             "column": 1
           }
         },
@@ -1719,15 +3256,263 @@
       "notes": "Les différentes sources d'approvisionnement sont généreuses en ressources, mais la pioche est faible.",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "SHÂR DES ÎLES",
         "sheetId": 1811877926,
         "headerRow": 4,
         "column": 1
       },
       "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000012",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 5,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000013",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 6,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000014",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000001",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 8,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000002",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000015",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 10,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000016",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 11,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000017",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 12,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000003",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 13,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000004",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000005",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000006",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 16,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000007",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 17,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000008",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 18,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000009",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 19,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000010",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 20,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000014",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000015",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 22,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000016",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 23,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000012",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 24,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000013",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 25,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000011",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 26,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000012",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 27,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000013",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 28,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000018",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000022",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 30,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000024",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 31,
+            "column": 1
+          }
+        },
         {
           "code": "UNIMPLEMENTED_CARD",
           "id": "R000029",
@@ -1739,10 +3524,55 @@
         },
         {
           "code": "UNIMPLEMENTED_CARD",
+          "id": "R000005",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 33,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000001",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 34,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000021",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 35,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000043",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 36,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
           "id": "S000071",
           "where": {
             "sheet": "SHÂR DES ÎLES",
             "row": 37,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000006",
+          "where": {
+            "sheet": "SHÂR DES ÎLES",
+            "row": 38,
             "column": 1
           }
         },
@@ -1965,15 +3795,272 @@
       "notes": "Kyra et les Pixies (couplées au sort Piximanie, pour ces dernières) sont sans doute les deux cartes les plus puissantes de ce deck, permettant de déstabiliser voire de submerger l'ennemi.",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "YRIA DE LA LUMIÈRE",
         "sheetId": 558030018,
         "headerRow": 4,
         "column": 1
       },
       "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDB000001",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 5,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDB000002",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 6,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDB000003",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDB000004",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 8,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDB000005",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDB000006",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 10,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDB000010",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 11,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDB000012",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 12,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDB000013",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 13,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000003",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000004",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000014",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 16,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000015",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 17,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000017",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 18,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000025",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 19,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000001",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 20,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000002",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000003",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 22,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000004",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 23,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000015",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 24,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000018",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 25,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000039",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 26,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000040",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 27,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000061",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 28,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDB000007",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000034",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 30,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000017",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 31,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000019",
+          "where": {
+            "sheet": "YRIA DE LA LUMIÈRE",
+            "row": 32,
+            "column": 1
+          }
+        },
         {
           "code": "UNIMPLEMENTED_AVATAR",
           "id": "AV000005"
@@ -2270,9 +4357,14 @@
       "notes": "De nombreux serviteurs de ce deck ont des capacités spéciales uniques très puissantes, à utiliser intelligemment.",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "GOR LE CHANGEFORME",
         "sheetId": 1349041312,
         "headerRow": 4,
@@ -2281,10 +4373,352 @@
       "issues": [
         {
           "code": "UNIMPLEMENTED_CARD",
+          "id": "B000006",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 5,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000007",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 6,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000008",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000009",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 8,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000010",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000011",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 10,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000012",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 11,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000013",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 12,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000014",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 13,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000018",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000019",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000014",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 16,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000015",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 17,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000001",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 18,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000002",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 19,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000003",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 20,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000004",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000005",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 22,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000008",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 23,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000009",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 24,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000010",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 25,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000014",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 26,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000015",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 27,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000017",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 28,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000018",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000020",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 30,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000004",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 31,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000014",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 32,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000032",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 33,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000048",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 34,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000062",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 35,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
           "id": "S000068",
           "where": {
             "sheet": "GOR LE CHANGEFORME",
             "row": 36,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000004",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 37,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000009",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 38,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000012",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 39,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000013",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 40,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000024",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 41,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000025",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 42,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000019",
+          "where": {
+            "sheet": "GOR LE CHANGEFORME",
+            "row": 43,
             "column": 1
           }
         },
@@ -2556,15 +4990,335 @@
       "notes": "Efficace pour gagner rapidement du terrain, ce deck s'enlise aussi très vite. Malgré leur nombre et leur faible coût, vos serviteurs sont très fragiles. Si la partie dure trop longtemps, votre adversaire reprendra presque inévitablement l'avantage.",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "URAM LE ROUGE",
         "sheetId": 2096426730,
         "headerRow": 4,
         "column": 1
       },
       "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000001",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 5,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000002",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 6,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000004",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000005",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 8,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000006",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000007",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 10,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000008",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 11,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000009",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 12,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000010",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 13,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000011",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000012",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000013",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 16,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000014",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 17,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000015",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 18,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000016",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 19,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000017",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 20,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000018",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000019",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 22,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000020",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 23,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000010",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 24,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000011",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 25,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000001",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 26,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000004",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 27,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000012",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 28,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000013",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000018",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 30,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000022",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 31,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000024",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 32,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000005",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 33,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000014",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 34,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000037",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 35,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000038",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 36,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000047",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 37,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000048",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 38,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000049",
+          "where": {
+            "sheet": "URAM LE ROUGE",
+            "row": 39,
+            "column": 1
+          }
+        },
         {
           "code": "UNIMPLEMENTED_AVATAR",
           "id": "AV000007"
@@ -2592,10 +5346,10 @@
           "sourceRow": 6
         },
         {
-          "id": "MV000025",
-          "name": "Esprit dérangé",
+          "id": "MV000026",
+          "name": "Adepte de Bélial",
           "type": "Serviteur",
-          "quantity": 2,
+          "quantity": 1,
           "sourceRow": 7
         },
         {
@@ -2809,10 +5563,10 @@
           "sourceRow": 37
         },
         {
-          "id": "S000067",
+          "id": "S000017",
           "name": "Quête magique",
           "type": "Sort",
-          "quantity": 1,
+          "quantity": 2,
           "sourceRow": 38
         },
         {
@@ -2846,17 +5600,22 @@
       ],
       "total": 60,
       "totals": {
-        "Serviteur": 38,
-        "Sort": 16,
+        "Serviteur": 37,
+        "Sort": 17,
         "Approvisionnement": 6
       },
       "strategy": "Deck agressif dont la principale difficulté consiste à réussir son début de partie, en améliorant rapidement ses réserves d'Aria, puis d'Échos. La grande force de ce deck repose dans le nombre de cartes permettant une pioche accélérée.",
       "notes": "La gestion des Échos n'est pas évidente. La production, faible en début de partie, diminue encore rapidement au fil des invocations. Certains serviteurs ne nécessitant que de l'aria participent à contrebalancer cette lacune.",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "HOKHAN ASHIR",
         "sheetId": 865025800,
         "headerRow": 4,
@@ -2864,11 +5623,290 @@
       },
       "issues": [
         {
-          "code": "GENERATED_IN_INITIAL_DECK",
-          "id": "MV000025",
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000003",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 5,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000030",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 6,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000026",
           "where": {
             "sheet": "HOKHAN ASHIR",
             "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000027",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 8,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000029",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000023",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 10,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000022",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 11,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000020",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 12,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000015",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 13,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000014",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000011",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000010",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 16,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000009",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 17,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000007",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 18,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000003",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 19,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000001",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 20,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000002",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000028",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 22,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000010",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 23,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000011",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 24,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000006",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 25,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000002",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 26,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000004",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 27,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000005",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 28,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000006",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000019",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 30,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000042",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 31,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000041",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 32,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000044",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 33,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000051",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 34,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000052",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 35,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000055",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 36,
             "column": 1
           }
         },
@@ -2882,17 +5920,8 @@
           }
         },
         {
-          "code": "GENERATED_IN_INITIAL_DECK",
-          "id": "S000067",
-          "where": {
-            "sheet": "HOKHAN ASHIR",
-            "row": 38,
-            "column": 1
-          }
-        },
-        {
           "code": "UNIMPLEMENTED_CARD",
-          "id": "S000067",
+          "id": "S000017",
           "where": {
             "sheet": "HOKHAN ASHIR",
             "row": 38,
@@ -2905,6 +5934,33 @@
           "where": {
             "sheet": "HOKHAN ASHIR",
             "row": 39,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000005",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 40,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000006",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 41,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000004",
+          "where": {
+            "sheet": "HOKHAN ASHIR",
+            "row": 42,
             "column": 1
           }
         },
@@ -3197,9 +6253,14 @@
       "notes": "Ce deck dispose de deux serviteurs surpuissants - Shar Arduin et Gultark - mais dispose de peu de moyens de piocher pour y accéder rapidement. Utilisez habilement le vol/ la copie de cartes pour tenir.",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "RAITH LE NOIR",
         "sheetId": 2028713139,
         "headerRow": 4,
@@ -3208,10 +6269,343 @@
       "issues": [
         {
           "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000001",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 5,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000002",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 6,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000003",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000007",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 8,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000010",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000012",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 10,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000001",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 11,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000002",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 12,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000003",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 13,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000004",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000005",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000006",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 16,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000008",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 17,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000012",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 18,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000013",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 19,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000015",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 20,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000020",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000014",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 22,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000032",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 23,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000005",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 24,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000006",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 25,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000030",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 26,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000039",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 27,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000042",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 28,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
           "id": "S000069",
           "where": {
             "sheet": "RAITH LE NOIR",
             "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000009",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 30,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000010",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 31,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000013",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 32,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000023",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 33,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000024",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 34,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000022",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 35,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000004",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 36,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000005",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 37,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000017",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 38,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000018",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 39,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000001",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 40,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000013",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 41,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000017",
+          "where": {
+            "sheet": "RAITH LE NOIR",
+            "row": 42,
             "column": 1
           }
         },
@@ -3483,15 +6877,92 @@
       "notes": "À quelques exceptions près, ce deck ne contient pas de cartes naturellement \"puissantes\", sans synergie.",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "IANNA LA CHANTEUSE",
         "sheetId": 707821316,
         "headerRow": 4,
         "column": 1
       },
       "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000009",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 5,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000037",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 6,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000038",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000047",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 8,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000049",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000005",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 10,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000006",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 11,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000032",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 12,
+            "column": 1
+          }
+        },
         {
           "code": "UNIMPLEMENTED_CARD",
           "id": "S000071",
@@ -3503,10 +6974,235 @@
         },
         {
           "code": "UNIMPLEMENTED_CARD",
+          "id": "S000017",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
           "id": "R000029",
           "where": {
             "sheet": "IANNA LA CHANTEUSE",
             "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000024",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 16,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000022",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 17,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000011",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 18,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000006",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 19,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000001",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 20,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000001",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000002",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 22,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000004",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 23,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000005",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 24,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000006",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 25,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000007",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 26,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000008",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 27,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000009",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 28,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000010",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000012",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 30,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000013",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 31,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000014",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 32,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000015",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 33,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000016",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 34,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000017",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 35,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000018",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 36,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000019",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 37,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000020",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 38,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000005",
+          "where": {
+            "sheet": "IANNA LA CHANTEUSE",
+            "row": 39,
             "column": 1
           }
         },
@@ -3540,7 +7236,7 @@
           "id": "EDG000003",
           "name": "Garde hivernale",
           "type": "Serviteur",
-          "quantity": 4,
+          "quantity": 5,
           "sourceRow": 7
         },
         {
@@ -3589,7 +7285,7 @@
           "id": "EDG000010",
           "name": "Mère des loups",
           "type": "Serviteur",
-          "quantity": 2,
+          "quantity": 1,
           "sourceRow": 14
         },
         {
@@ -3778,9 +7474,14 @@
       "notes": "\"Pacte millénaire\" et les \"Jeunes dragons des neiges\" forment un excellent finisher.",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
         "sheetId": 2012254673,
         "headerRow": 4,
@@ -3788,13 +7489,317 @@
       },
       "issues": [
         {
-          "code": "CATALOGUE_MAX_EXCEEDED",
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDG000001",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 5,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDG000002",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 6,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDG000003",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDG000004",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 8,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDG000005",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDG000006",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 10,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDG000007",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 11,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDG000008",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 12,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDG000009",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 13,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
           "id": "EDG000010",
-          "quantity": 2,
-          "maximum": 1,
           "where": {
             "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
             "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDG000014",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000007",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 16,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000010",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 17,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000017",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 18,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000019",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 19,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000003",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 20,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000004",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000014",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 22,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000015",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 23,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000017",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 24,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000025",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 25,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000006",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 26,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000001",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 27,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000002",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 28,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000003",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000004",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 30,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000011",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 31,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000015",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 32,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000017",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 33,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000020",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 34,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000029",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 35,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000034",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 36,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000061",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 37,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000036",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 38,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000023",
+          "where": {
+            "sheet": "MAIN D'ARGENT, MAÎTRE DES MIROIRS",
+            "row": 39,
             "column": 1
           }
         },
@@ -4059,15 +8064,29 @@
       "notes": "Faveurs autorisées ",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "ZAHAAR LE SERPENT",
         "sheetId": 1501684191,
         "headerRow": 4,
         "column": 1
       },
       "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000018",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 5,
+            "column": 1
+          }
+        },
         {
           "code": "UNIMPLEMENTED_CARD",
           "id": "DIV000019",
@@ -4088,10 +8107,91 @@
         },
         {
           "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000005",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 8,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
           "id": "MV000031",
           "where": {
             "sheet": "ZAHAAR LE SERPENT",
             "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000001",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 10,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000002",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 11,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000004",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 12,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000007",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 13,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000008",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000009",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000010",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 16,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EN000012",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 17,
             "column": 1
           }
         },
@@ -4106,10 +8206,181 @@
         },
         {
           "code": "UNIMPLEMENTED_CARD",
+          "id": "MV000015",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 19,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000042",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 20,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
           "id": "S000069",
           "where": {
             "sheet": "ZAHAAR LE SERPENT",
             "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000062",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 22,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000039",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 23,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000031",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 24,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000019",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 25,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000006",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 26,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000005",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 27,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000002",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 28,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000024",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000023",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 30,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000022",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 31,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000012",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 32,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000011",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 33,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000009",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 34,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000010",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 35,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000031",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 36,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000018",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 37,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000007",
+          "where": {
+            "sheet": "ZAHAAR LE SERPENT",
+            "row": 38,
             "column": 1
           }
         },
@@ -4388,15 +8659,344 @@
       "notes": "Glamrig, le Haut-seigneur Alfric Cassebibine et le Seigneur-chevalier sont d'excellentes cartes de milieu/ fin de partie, pour porter le coup de grâce.",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "ISGRIMM LE FORGERON",
         "sheetId": 1769289683,
         "headerRow": 4,
         "column": 1
       },
       "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000005",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 5,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000008",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 6,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000012",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000022",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 8,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000014",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000001",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 10,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000002",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 11,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000003",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 12,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000004",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 13,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000005",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000006",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000007",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 16,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000008",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 17,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000009",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 18,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000010",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 19,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000011",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 20,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000012",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000013",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 22,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "N000014",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 23,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000019",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 24,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000018",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 25,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000012",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 26,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000008",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 27,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000005",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 28,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000001",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000020",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 30,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000023",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 31,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000011",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 32,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000007",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 33,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000010",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 34,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000012",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 35,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000013",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 36,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000024",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 37,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000031",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 38,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000053",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 39,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000056",
+          "where": {
+            "sheet": "ISGRIMM LE FORGERON",
+            "row": 40,
+            "column": 1
+          }
+        },
         {
           "code": "UNIMPLEMENTED_AVATAR",
           "id": "AV000013"
@@ -4721,9 +9321,14 @@
       "notes": "La capacité unique de l'Ancienne zerbite rescapée peut renverser le cours d'une bataille, pour peu que le joueur ait un peu de chance avec sa pioche.",
       "favors": false,
       "provenance": {
-        "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "consultedAt": "2026-11-28T16:03:13.093Z",
-        "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+        "title": "Mythes d'Eloron - Decks IA (V0.1)",
+        "consultedAt": "2026-11-28T21:47:03.311Z",
+        "modifiedTime": "2026-11-28T16:41:41.178Z",
+        "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
+        "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
+        "exportMatchesLive": false,
         "sheet": "LE JOUEUR DE FLÛTE",
         "sheetId": 352776071,
         "headerRow": 4,
@@ -4732,10 +9337,388 @@
       "issues": [
         {
           "code": "UNIMPLEMENTED_CARD",
+          "id": "H000003",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 5,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000002",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 6,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
           "id": "H000037",
           "where": {
             "sheet": "LE JOUEUR DE FLÛTE",
             "row": 7,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000003",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 8,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000005",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 9,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000006",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 10,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000002",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 11,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000001",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 12,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000004",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 13,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000011",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 14,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000012",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 15,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000013",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 16,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000016",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 17,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000020",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 18,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000025",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 19,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000063",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 20,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000003",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 21,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000002",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 22,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000001",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 23,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000046",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 24,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000034",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 25,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000014",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 26,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000009",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 27,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000004",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 28,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000026",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 29,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000019",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 30,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000011",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 31,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "ORC000010",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 32,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000027",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 33,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000016",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 34,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000012",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 35,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000011",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 36,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000008",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 37,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000004",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 38,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "GOB000002",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 39,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000014",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 40,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000018",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 41,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000015",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 42,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000016",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 43,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000017",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 44,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000008",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 45,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000015",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 46,
+            "column": 1
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "TRL000018",
+          "where": {
+            "sheet": "LE JOUEUR DE FLÛTE",
+            "row": 47,
             "column": 1
           }
         },
@@ -5663,15 +10646,13 @@
   ],
   "issues": [],
   "provenance": {
-    "sourceUrl": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-    "consultedAt": "2026-11-28T16:03:13.093Z",
-    "snapshotSha256": "0d29cc4abe92666f1dcfa45ecadd925c0ef6636e21f1c7063e712c206e82dfd6",
+    "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
+    "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
+    "title": "Mythes d'Eloron - Decks IA (V0.1)",
+    "consultedAt": "2026-11-28T21:47:03.311Z",
+    "modifiedTime": "2026-11-28T16:41:41.178Z",
     "exportFile": "Mythes d'Eloron - Decks IA (V0.1).xlsx",
     "exportSha256": "41cdb9b6bbf8da9c17753dde5eafe72f8f9eda0815eb75d8633a522a7da83ec0",
-    "exportMatchesLive": false,
-    "differentDecks": [
-      "DECK_LESOMBRE_NOV1",
-      "DECK_YRIA_NOV1"
-    ]
+    "exportMatchesLive": false
   }
 }
