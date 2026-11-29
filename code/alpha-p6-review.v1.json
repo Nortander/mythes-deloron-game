@@ -74,6 +74,38 @@
       "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
     },
     {
+      "group": "B4",
+      "title": "Paiement sans Nourriture disponible",
+      "scenario": "harvest",
+      "url": "./partie-test-1.html?scenario=alpha-p6-harvest&case=payment-choice",
+      "newIds": [
+        "R000028",
+        "H000038",
+        "DIV000019"
+      ],
+      "seed": 6108,
+      "initial": "Deux Récoltes à 3 ; Bazar réglé sur Aria, Fontaine et Collecteur : 5 Aria disponibles. Shan et L’Étranger sont en main. Les cinq Approvisionnements sont de vrais exemplaires avec leur production native.",
+      "actions": "Jouez Shan puis L’Étranger.",
+      "expected": "Les deux paiements peuvent être réalisés sans Nourriture : ils le sont par défaut. Les deux Récoltes restent à 3 ; aucun déclenchement alimentaire.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
+      "group": "B5",
+      "title": "Nourriture indispensable au paiement",
+      "scenario": "harvest",
+      "url": "./partie-test-1.html?scenario=alpha-p6-harvest&case=payment-food",
+      "newIds": [
+        "R000028",
+        "H000038",
+        "DIV000019"
+      ],
+      "seed": 6108,
+      "initial": "Deux Récoltes à 3 et une Mine de fer : 6 Nourritures et 1 Fer. Shan et L’Étranger sont en main.",
+      "actions": "Jouez Shan, puis rechargez cette URL et jouez L’Étranger pour comparer le coût alternatif et le coût générique.",
+      "expected": "Shan doit utiliser 5 Nourritures. Le coût générique de L’Étranger nécessite aussi de la Nourriture, car le Fer seul ne suffit pas. Dans chaque cas, une seule Récolte passe de 3 à 2. Un minimum alimentaire obligatoire reste obligatoire.",
+      "automatic": "Essais natifs ciblés conservés ; revue humaine en attente"
+    },
+    {
       "group": "C",
       "title": "Mage, putréfaction et Boule de feu",
       "scenario": "afflictions",

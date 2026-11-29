@@ -2,14 +2,75 @@
   "schemaVersion": 1,
   "source": "Daddy, explicit answers in this conversation after the P6 usage-limit interruption, 2026-11-28",
   "cards": {
-    "H000038": {"resourceText": "Nourriture ou Aria ou Lenya"},
-    "EN000013": {"description": "[Sang ardent] [Initiative] Ajoute 2 sorts « Boule de feu » à votre main."}
+    "H000038": {
+      "resourceText": "Nourriture ou Aria ou Lenya"
+    },
+    "EN000013": {
+      "description": "[Sang ardent] [Initiative] Ajoute 2 sorts « Boule de feu » à votre main."
+    }
   },
-  "stranger": {"resetCurrentHealthOnHandSizeChange": true, "retainDamageWhileHandSizeUnchanged": true},
-  "reinforcedMentalShock": {"randomRoll": "independent-per-enemy-servant", "minimum": 2, "maximum": 3},
-  "shadowRing": {"cannotBeStolenIncludingTemporaryHandExchange": true, "gabarEvolutionRetainsRing": true, "oneShadowPerDepartingServantEvenWithMultipleRings": true, "temporaryHandExchangeAndRestorationMayExceedHandLimit": true, "ordinaryDrawAndGenerationStillRespectHandLimit": true},
-  "zerbite": {"allOwnZones": true, "futureCopies": true, "replacements": {"S000063": "S000065", "S000034": "S000066", "S000017": "S000067"}},
-  "existingCatalogue": {"synchronizeCosts": ["S000001","S000017","MV000007","ORC000005"], "synchronizeMaxima": ["B000019","DIV000017","EDG000014","EDG000015","H000004","MV000009","MV000014","R000025"], "synchronizeFactions": ["S000029","S000037","S000043","S000044"], "preserveSavedDefinitions": true},
-  "zahaar": {"extendFiniteDurationsBy": 1, "doNotCreateDurationsForIndefiniteEffects": true},
-  "harvest": {"reference": "docs/R000028-Recolte-hiemale-specification-fonctionnelle.md"}
+  "stranger": {
+    "resetCurrentHealthOnHandSizeChange": true,
+    "retainDamageWhileHandSizeUnchanged": true
+  },
+  "reinforcedMentalShock": {
+    "randomRoll": "independent-per-enemy-servant",
+    "minimum": 2,
+    "maximum": 3
+  },
+  "shadowRing": {
+    "cannotBeStolenIncludingTemporaryHandExchange": true,
+    "gabarEvolutionRetainsRing": true,
+    "oneShadowPerDepartingServantEvenWithMultipleRings": true,
+    "temporaryHandExchangeAndRestorationMayExceedHandLimit": true,
+    "ordinaryDrawAndGenerationStillRespectHandLimit": true
+  },
+  "zerbite": {
+    "allOwnZones": true,
+    "futureCopies": true,
+    "replacements": {
+      "S000063": "S000065",
+      "S000034": "S000066",
+      "S000017": "S000067"
+    }
+  },
+  "existingCatalogue": {
+    "synchronizeCosts": [
+      "S000001",
+      "S000017",
+      "MV000007",
+      "ORC000005"
+    ],
+    "synchronizeMaxima": [
+      "B000019",
+      "DIV000017",
+      "EDG000014",
+      "EDG000015",
+      "H000004",
+      "MV000009",
+      "MV000014",
+      "R000025"
+    ],
+    "synchronizeFactions": [
+      "S000029",
+      "S000037",
+      "S000043",
+      "S000044"
+    ],
+    "preserveSavedDefinitions": true
+  },
+  "zahaar": {
+    "extendFiniteDurationsBy": 1,
+    "doNotCreateDurationsForIndefiniteEffects": true
+  },
+  "harvest": {
+    "reference": "docs/R000028-Recolte-hiemale-specification-fonctionnelle.md"
+  },
+  "foodPayment": {
+    "source": "Daddy, explicit answer 2026-11-29",
+    "harvestUsesActualFoodContribution": true,
+    "preferCompleteFoodFreePaymentWhenPossible": true,
+    "includesConsumableEchoAlternatives": true,
+    "ordinaryPaymentAndResourceRestrictionsStillApply": true
+  }
 }

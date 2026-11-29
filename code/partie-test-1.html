@@ -11842,8 +11842,14 @@ function evaluateCardAffordability({player, cardId, costDefinition, modifiers=nu
       requirement.resources?.includes('soul') ||
       requirement.options?.some(option => option.resource === 'soul'));
   const maximumSouls = soulIsRelevant ? soulsAvailable : 0;
+  // Daddy P6: avoid Food whenever another complete legal payment exists.
+  // Keep the same native allocator, minima, modifiers and soul accounting.
+  const paymentChoices = classicalAvailable.nourriture > 0
+    ? [{...classicalAvailable, nourriture:0}, classicalAvailable]
+    : [classicalAvailable];
+  for (const paymentAvailable of paymentChoices) {
   for (let soulsToTest = 0; soulsToTest <= maximumSouls; soulsToTest++) {
-    const availability = {...classicalAvailable, soul:soulsToTest};
+    const availability = {...paymentAvailable, soul:soulsToTest};
     const allocations = findRequirementAllocation(effectiveCostDefinition.requirements, availability);
     if (!allocations) continue;
     const totalAvailable = effectiveCostDefinition.allowedForTotal
@@ -11866,6 +11872,8 @@ function evaluateCardAffordability({player, cardId, costDefinition, modifiers=nu
       ),
       paymentPlan: buildPaymentPlan(runtimePlayer, cardId, effectiveCostDefinition, costResolution.appliedModifiers, soulsToConsume)
     };
+  }
+
   }
 
   const fullAvailability = {...classicalAvailable, soul:soulsAvailable};

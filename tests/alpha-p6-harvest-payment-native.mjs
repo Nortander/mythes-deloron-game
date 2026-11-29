@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+export async function verifyHarvestPayment(page){
+ const open=async mode=>{await page.goto('http://127.0.0.1:4173/code/partie-test-1.html?scenario=alpha-p6-harvest&case='+mode,{waitUntil:'load'});await page.waitForFunction(()=>document.querySelector('#btnEndTurn')?.classList.contains('vis')&&!turnTransitionInProgress,null,{polling:100});};
+ await open('payment-choice');
+ const matrix=await page.evaluate(()=>{
+  const check=(vector,souls,cost)=>{const p=makeRuntimeCostTestPlayer(vector,souls),before=JSON.stringify(p),result=evaluateCardAffordability({player:p,cardId:'H000018',costDefinition:cost,modifiers:[]});return{result,unchanged:before===JSON.stringify(p)};};
+  const generic=createCostDefinition(4,COST_RESOURCE_ORDER,[]),alternative=createCompatiblePoolCostDefinition(5,['nourriture','aria','lenya']);
+  return{genericChoice:check({nourriture:6,selene:4},0,generic),genericFood:check({nourriture:6},0,generic),alternativeChoice:check({nourriture:6,aria:5},0,alternative),alternativeFood:check({nourriture:6},0,alternative),mandatoryFood:check({nourriture:2,aria:30},0,createCostDefinition(4,COST_RESOURCE_ORDER,[{kind:'minimum',resource:'nourriture',amount:2}])),echoAlternative:check({nourriture:4},4,createCompatiblePoolCostDefinition(4,['nourriture','soul'])),refused:check({nourriture:4,aria:0},0,alternative)};
+ });
+ for(const item of Object.values(matrix))assert.equal(item.unchanged,true);
+ assert.equal(matrix.genericChoice.result.classicalContribution.nourriture,undefined);assert.equal(matrix.genericChoice.result.classicalContribution.selene,4);
+ assert.equal(matrix.genericFood.result.classicalContribution.nourriture,4);assert.equal(matrix.alternativeChoice.result.classicalContribution.aria,5);assert.equal(matrix.alternativeChoice.result.classicalContribution.nourriture,undefined);assert.equal(matrix.alternativeFood.result.classicalContribution.nourriture,5);assert.equal(matrix.mandatoryFood.result.classicalContribution.nourriture,2);assert.equal(matrix.echoAlternative.result.classicalContribution.nourriture,undefined);assert.equal(matrix.echoAlternative.result.soulsToConsume,4);assert.equal(matrix.refused.result.playable,false);
+ const choice=await page.evaluate(async()=>{const before=AlphaP6Runtime.harvest.harvests(player1).map(i=>i.currentProduction.nourriture),resources={...player1.resourceState.classical},shan=await playCard('H000038',qs(playerZoneSelector(player1,'servants')).querySelector('.slot'),{returnActionValidation:true}),stranger=await playCard('DIV000019',qs(playerZoneSelector(player1,'servants')).querySelector('.slot'),{returnActionValidation:true});return{resources,before,shan,stranger,after:AlphaP6Runtime.harvest.harvests(player1).map(i=>i.currentProduction.nourriture),events:AlphaP6Runtime.events.filter(e=>e.type==='harvest-consumed')};});
+ assert.equal(choice.resources.aria,5);assert.deepEqual(choice.before,[3,3]);assert.equal(choice.shan.success,true);assert.equal(choice.stranger.success,true);assert.deepEqual(choice.after,[3,3]);assert.equal(choice.events.length,0);
+ await open('payment-food');
+ const required=await page.evaluate(async()=>{const played=await playCard('H000038',qs(playerZoneSelector(player1,'servants')).querySelector('.slot'),{returnActionValidation:true});return{played,after:AlphaP6Runtime.harvest.harvests(player1).map(i=>i.currentProduction.nourriture),events:AlphaP6Runtime.events.filter(e=>e.type==='harvest-consumed')};});assert.equal(required.played.success,true);assert.deepEqual([...required.after].sort(),[2,3]);assert.equal(required.events.length,1);
+ await open('payment-food');
+ const generic=await page.evaluate(async()=>{const played=await playCard('DIV000019',qs(playerZoneSelector(player1,'servants')).querySelector('.slot'),{returnActionValidation:true});return{played,after:AlphaP6Runtime.harvest.harvests(player1).map(i=>i.currentProduction.nourriture),events:AlphaP6Runtime.events.filter(e=>e.type==='harvest-consumed')};});assert.equal(generic.played.success,true);assert.deepEqual([...generic.after].sort(),[2,3]);assert.equal(generic.events.length,1);
+ return{matrix,choice,required,generic};
+}

@@ -165,7 +165,8 @@
       "automatedTests": [
         "tests/alpha-p6-catalogue.test.mjs",
         "Native Firefox: 24 previews, two viewports, unchanged profile",
-        "tests/alpha-p6-harvest-native.mjs"
+        "tests/alpha-p6-harvest-native.mjs",
+        "tests/alpha-p6-harvest-payment-native.mjs"
       ],
       "humanValidation": false,
       "pending": null,
