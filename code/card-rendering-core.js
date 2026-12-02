@@ -140,21 +140,33 @@
     return options && options.audit ? { source: original, normalized, changed: original !== normalized } : normalized;
   }
 
+  function decodeCardTextEntities(value) {
+    const named={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:'\u00a0',thinsp:'\u202f',ge:'\u2265',le:'\u2264',eacute:'\u00e9',agrave:'\u00e0',egrave:'\u00e8',ocirc:'\u00f4',rsquo:'\u2019',lsquo:'\u2018',laquo:'\u00ab',raquo:'\u00bb',hellip:'\u2026',ndash:'\u2013',mdash:'\u2014'};
+    let text=String(value??''),previous;
+    do {
+      previous=text;
+      text=text.replace(/&nbsp[ \u00a0\u202f]*;/giu,'\u00a0').replace(/&(#x[\da-f]+|#\d+|[a-z]+);/giu,(match,key)=>{
+        if(key[0]==='#'){
+          const n=key[1].toLowerCase()==='x'?parseInt(key.slice(2),16):Number(key.slice(1));
+          return n>0&&n<=0x10ffff&&!(n>=0xd800&&n<=0xdfff)?String.fromCodePoint(n):match;
+        }
+        return Object.hasOwn(named,key.toLowerCase())?named[key.toLowerCase()]:match;
+      });
+    } while(text!==previous);
+    return text;
+  }
   function normalizeFrenchTypography(text, options) {
-    const original = String(text == null ? "" : text);
-    const imported = normalizeImportedCardText(original);
-    const normalized = imported
-      .normalize("NFC")
-      .replace(/\u00a0/g, " ")
-      .replace(/[’`]/g, "'")
-      .replace(/\s+([:;!?])/g, "\u00a0$1")
-      .replace(/«\s*/g, "«\u00a0")
-      .replace(/\s*»/g, "\u00a0»")
-      .replace(/\s+\+\s+/g, " + ")
-      .replace(/\s*(>=|≥)\s*/g, " ≥\u00a0")
-      .replace(/[ \t]{2,}/g, " ")
-      .trim();
-    return options && options.audit ? { source: original, normalized, changed: original !== normalized } : normalized;
+    const original=String(text??'');
+    const normalized=decodeCardTextEntities(normalizeImportedCardText(original)).normalize('NFC')
+      .replace(/\r\n?/g,'\n')
+      .replace(/[\u2019\x60]/g,"'")
+      .replace(/[ \t\u00a0\u202f]+/g,' ')
+      .replace(/[ ]+([:;!?])/g,'\u00a0$1')
+      .replace(/\u00ab */g,'\u00ab\u00a0')
+      .replace(/ *\u00bb/g,'\u00a0\u00bb')
+      .replace(/ *(>=|\u2265) */g,' \u2265\u00a0')
+      .replace(/ *\n */g,'\n').trim();
+    return options?.audit?{source:original,normalized,changed:original!==normalized}:normalized;
   }
 
   function resolveRegistryToken(rawToken, options) {
@@ -207,7 +219,7 @@
   function stripTechnicalIdsForDisplay(text) {
     return String(text == null ? "" : text)
       .replace(/\[\s*(?:\d+\s*x\s*)?ID(?:\s+carte)?\s*=\s*[^\]]+\]/gi, "")
-      .replace(/\s{2,}/g, " ")
+      .replace(/[ \t\u00a0\u202f]{2,}/g, " ")
       .trim();
   }
 
@@ -251,32 +263,38 @@
   }
 
   function formatPlayerFacingCardText(rawText, cardModel, options) {
-    const opts = options || {};
-    const normalized = normalizeFrenchTypography(rawText);
-    const resolved = resolvePublicCardReferences(normalized, opts);
-    let html = normalizePlayerFacingResourceNames(stripTechnicalIdsForDisplay(resolved.htmlOrTokens));
-    html = formatCanonicalValueMarkers(html);
-    html = html.replace(/\[([^\]]+)\]/g, (match, content) => {
-      const resolution = resolveRegistryToken(content);
-      if (!resolution.matched) return match;
-      const entry = resolution.entry;
-      if (resolution.registry === "resource") return match;
-      const cls = entry.formattingClass || "card-keyword";
-      const label = entry.publicTitle || entry.canonicalName;
-      const dataAttr = resolution.registry === "keyword" ? "data-keyword" : "data-token";
-      return `<strong class="${escapeHtml(cls)}" ${dataAttr}="${escapeHtml(entry.canonicalName)}">${escapeHtml(label)}</strong>`;
-    });
-    html = html.replace(/<em>([^<]+)<\/em>/gi, (match, content) => {
-      const resolution = resolveRegistryToken(content);
-      if (!resolution.matched || resolution.registry === "resource") return match;
-      const entry = resolution.entry;
-      const cls = entry.formattingClass || "card-keyword";
-      const label = entry.publicTitle || entry.canonicalName;
-      const dataAttr = resolution.registry === "keyword" ? "data-keyword" : "data-token";
-      return `<strong class="${escapeHtml(cls)}" ${dataAttr}="${escapeHtml(entry.canonicalName)}">${escapeHtml(label)}</strong>`;
-    });
-    html = restoreAllowedSuperscriptMarkup(html);
-    return opts.tokens ? { html, resolvedIds: resolved.resolvedIds, unresolvedIds: resolved.unresolvedIds } : html;
+    const opts=options||{};
+    const resolved=resolvePublicCardReferences(normalizeFrenchTypography(rawText),opts);
+    const text=normalizePlayerFacingResourceNames(stripTechnicalIdsForDisplay(resolved.htmlOrTokens));
+    const render=(source,emphasized=false)=>{
+      const tokens=/<em>[^<]+<\/em>|<\/?[a-z][^>]*>|\*([^*]+)\*|\[([^\]]+)\]|\b(?:ATK|PDV|Approvisionnement)\b|[+-]?\d+/giu;
+      let html='',last=0,strongDepth=0;const stack=[];
+      for(const match of source.matchAll(tokens)){
+        html+=escapeHtml(source.slice(last,match.index));last=match.index+match[0].length;
+        const token=match[0];
+        if(token[0]==='<'){
+          const wrapped=token.match(/^<em>([^<]+)<\/em>$/iu);
+          if(wrapped){const r=resolveRegistryToken(wrapped[1]);html+=r.matched&&r.registry!=='resource'?'<strong class="'+escapeHtml(r.entry.formattingClass)+'" data-keyword="'+escapeHtml(r.canonicalName)+'">'+escapeHtml(r.entry.publicTitle)+'</strong>':'<em>'+render(wrapped[1],emphasized)+'</em>';continue;}
+          const close=token.match(/^<\/(strong|em|i|b|sup|span)>$/iu);
+          if(close){if(stack.at(-1)===close[1].toLowerCase()){const name=stack.pop();html+='</'+name+'>';if(name==='strong')strongDepth--;}else html+=escapeHtml(token);continue;}
+          const plain=token.match(/^<(i|b|sup)>$/iu),span=token.match(/^<span\s+class=["']nw["']\s*>$/iu);
+          const strong=token.match(/^<strong(?:\s+class=["'](?:kv|card-keyword|card-named-ability|canonical-keyword-inline)(?: (?:card-keyword|canonical-keyword-inline))*["'])?(?:\s+data-(?:keyword|token)=["']([^"']+)["'])?\s*>$/iu);
+          if(plain||span||strong){const name=plain?plain[1].toLowerCase():span?'span':'strong';stack.push(name);if(name==='strong'){strongDepth++;const kw=strong[1]&&resolveRegistryToken(strong[1]);html+=kw?.matched?'<strong class="card-keyword" data-keyword="'+escapeHtml(kw.canonicalName)+'">':'<strong class="kv">';}else html+=span?'<span class="nw">':'<'+name+'>';}
+          else if(/^<br\s*\/?>$/iu.test(token))html+='<br>';
+          else if(/^<em>$/iu.test(token)){stack.push('em');html+='<em>';}
+          else html+=escapeHtml(token);
+          continue;
+        }
+        if(match[1]!=null){html+='<strong class="kv">'+render(match[1],true)+'</strong>';continue;}
+        if(match[2]!=null){const r=resolveRegistryToken(match[2]);if(r.matched&&r.registry!=='resource'){
+          const entry=r.entry,attr=r.registry==='keyword'?'data-keyword':'data-token';html+='<strong class="'+escapeHtml(entry.formattingClass||'card-keyword')+'" '+attr+'="'+escapeHtml(entry.canonicalName)+'">'+escapeHtml(entry.publicTitle||entry.canonicalName)+'</strong>';
+        }else html+=escapeHtml(token);continue;}
+        html+=strongDepth||emphasized?escapeHtml(token):'<strong class="kv">'+escapeHtml(token)+'</strong>';
+      }
+      html+=escapeHtml(source.slice(last));while(stack.length)html+='</'+stack.pop()+'>';return html;
+    };
+    const html=render(text);
+    return opts.tokens?{html,resolvedIds:resolved.resolvedIds,unresolvedIds:resolved.unresolvedIds}:html;
   }
 
   function buildCanonicalResourceExpression(input, context) {
@@ -341,7 +359,9 @@
     const duplicateIds = [];
     const unresolvedIds = [];
     const resolvedCards = [];
+    const explicitRelations={S000064:['H000037'],R000028:['EDG000008'],EDG000008:['R000028'],EN000014:['R000010','R000009','R000030'],H000038:['S000070'],S000070:['H000038'],S000003:['EDB000005','EDB000001'],EDB000005:['S000003'],EDB000001:['S000003']};
     const relatedIds = unique([
+      ...(explicitRelations[model.id] || []),
       ...(model.relatedCardIds || []),
       ...extractTechnicalCardIds(model.detailedEffect || ""),
       ...extractTechnicalCardIds(model.description || "")

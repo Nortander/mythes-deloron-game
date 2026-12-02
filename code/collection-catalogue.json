@@ -43393,7 +43393,7 @@
       ],
       "img": "../assets/autres/DIV000018.png",
       "fico": "../assets/icones/FCT00000RDM.png",
-      "desc": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> Tant que cette carte est dans sur le terrain, tous les serviteurs adverses de la faction des morts-vivants subissent <strong class=\"kv\">1</strong> point de dégât, à chaque fin de tour du joueur propriétaire de Shal&#39;Ulm le paria. Shal&#39;Ulm se soigne ensuite d&#39;un montant de points de vie équivalent à la somme des dégâts infligés par sa capacité spéciale.",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> Tant que cette carte est dans sur le terrain, tous les serviteurs adverses de la faction des morts-vivants subissent <strong class=\"kv\">1</strong> point de dégât, à chaque fin de tour du joueur propriétaire de Shal'Ulm le paria. Shal'Ulm se soigne ensuite d'un montant de points de vie équivalent à la somme des dégâts infligés par sa capacité spéciale.",
       "maxOwned": 1,
       "res": [
         {
@@ -43476,8 +43476,8 @@
         }
       },
       "render": {
-        "text": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> Tant que cette carte est dans sur le terrain, tous les serviteurs adverses de la faction des morts-vivants subissent <strong class=\"kv\">1</strong> point de dégât, à chaque fin de tour du joueur propriétaire de Shal&#39;Ulm le paria. Shal&#39;Ulm se soigne ensuite d&#39;un montant de points de vie équivalent à la somme des dégâts infligés par sa capacité spéciale.",
-        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> Tant que cette carte est dans sur le terrain, tous les serviteurs adverses de la faction des morts-vivants subissent <strong class=\"kv\">1</strong> point de dégât, à chaque fin de tour du joueur propriétaire de Shal&#39;Ulm le paria. Shal&#39;Ulm se soigne ensuite d&#39;un montant de points de vie équivalent à la somme des dégâts infligés par sa capacité spéciale.",
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> Tant que cette carte est dans sur le terrain, tous les serviteurs adverses de la faction des morts-vivants subissent <strong class=\"kv\">1</strong> point de dégât, à chaque fin de tour du joueur propriétaire de Shal'Ulm le paria. Shal'Ulm se soigne ensuite d'un montant de points de vie équivalent à la somme des dégâts infligés par sa capacité spéciale.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> Tant que cette carte est dans sur le terrain, tous les serviteurs adverses de la faction des morts-vivants subissent <strong class=\"kv\">1</strong> point de dégât, à chaque fin de tour du joueur propriétaire de Shal'Ulm le paria. Shal'Ulm se soigne ensuite d'un montant de points de vie équivalent à la somme des dégâts infligés par sa capacité spéciale.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;7</span>",
           "kind": "cost",
@@ -43530,7 +43530,7 @@
       ],
       "img": "../assets/autres/DIV000019.png",
       "fico": "../assets/icones/FCT00000RDM.png",
-      "desc": "Les PDV et l&#39;ATK de l&#39;Étranger sont égaux au nombre de cartes dans votre main. À chacun de vos débuts de tour, l&#39;Étranger inflige aléatoirement <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> (pendant <strong class=\"kv\">2</strong> tours), <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> ou <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à un serviteur adverse choisi au hasard. Cette capacité ne peut pas affecter un même serviteur deux tours de suite. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, prolonge l&#39;effet de <strong class=\"kv\">1</strong> tour. Si elle subit déjà <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, inflige à la place instantanément <strong class=\"kv\">3</strong> points de dégât. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>, ajoute <strong class=\"kv\">1</strong> point aux dégâts périodiques de l&#39;effet.",
+      "desc": "Les <strong class=\"kv\">PDV</strong> et l'<strong class=\"kv\">ATK</strong> de l'Étranger sont égaux au nombre de cartes dans votre main. À chacun de vos débuts de tour, l'Étranger inflige aléatoirement <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> (pendant <strong class=\"kv\">2</strong> tours), <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> ou <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à un serviteur adverse choisi au hasard. Cette capacité ne peut pas affecter un même serviteur deux tours de suite. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, prolonge l'effet de <strong class=\"kv\">1</strong> tour. Si elle subit déjà <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, inflige à la place instantanément <strong class=\"kv\">3</strong> points de dégât. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>, ajoute <strong class=\"kv\">1</strong> point aux dégâts périodiques de l'effet.",
       "maxOwned": 1,
       "res": [
         {
@@ -43595,8 +43595,8 @@
         }
       },
       "render": {
-        "text": "Les PDV et l&#39;ATK de l&#39;Étranger sont égaux au nombre de cartes dans votre main. À chacun de vos débuts de tour, l&#39;Étranger inflige aléatoirement <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> (pendant <strong class=\"kv\">2</strong> tours), <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> ou <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à un serviteur adverse choisi au hasard. Cette capacité ne peut pas affecter un même serviteur deux tours de suite. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, prolonge l&#39;effet de <strong class=\"kv\">1</strong> tour. Si elle subit déjà <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, inflige à la place instantanément <strong class=\"kv\">3</strong> points de dégât. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>, ajoute <strong class=\"kv\">1</strong> point aux dégâts périodiques de l&#39;effet.",
-        "detailed": "Les PDV et l&#39;ATK de l&#39;Étranger sont égaux au nombre de cartes dans votre main. À chacun de vos débuts de tour, l&#39;Étranger inflige aléatoirement <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> (pendant <strong class=\"kv\">2</strong> tours), <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> ou <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à un serviteur adverse choisi au hasard. Cette capacité ne peut pas affecter un même serviteur deux tours de suite. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, prolonge l&#39;effet de <strong class=\"kv\">1</strong> tour. Si elle subit déjà <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, inflige à la place instantanément <strong class=\"kv\">3</strong> points de dégât. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>, ajoute <strong class=\"kv\">1</strong> point aux dégâts périodiques de l&#39;effet.",
+        "text": "Les <strong class=\"kv\">PDV</strong> et l'<strong class=\"kv\">ATK</strong> de l'Étranger sont égaux au nombre de cartes dans votre main. À chacun de vos débuts de tour, l'Étranger inflige aléatoirement <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> (pendant <strong class=\"kv\">2</strong> tours), <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> ou <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à un serviteur adverse choisi au hasard. Cette capacité ne peut pas affecter un même serviteur deux tours de suite. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, prolonge l'effet de <strong class=\"kv\">1</strong> tour. Si elle subit déjà <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, inflige à la place instantanément <strong class=\"kv\">3</strong> points de dégât. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>, ajoute <strong class=\"kv\">1</strong> point aux dégâts périodiques de l'effet.",
+        "detailed": "Les <strong class=\"kv\">PDV</strong> et l'<strong class=\"kv\">ATK</strong> de l'Étranger sont égaux au nombre de cartes dans votre main. À chacun de vos débuts de tour, l'Étranger inflige aléatoirement <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> (pendant <strong class=\"kv\">2</strong> tours), <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> ou <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à un serviteur adverse choisi au hasard. Cette capacité ne peut pas affecter un même serviteur deux tours de suite. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, prolonge l'effet de <strong class=\"kv\">1</strong> tour. Si elle subit déjà <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, inflige à la place instantanément <strong class=\"kv\">3</strong> points de dégât. Si la cible subit déjà <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>, ajoute <strong class=\"kv\">1</strong> point aux dégâts périodiques de l'effet.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>5</span></div>",
           "kind": "cost",
@@ -43904,7 +43904,7 @@
       ],
       "img": "../assets/elfes-des-bois/EDB000015.png",
       "fico": "../assets/icones/FCT00000EDB.png",
-      "desc": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> À la fin de chacun de vos tours, libère une vague d&#39;énergie mortelle qui détruit instantanément tous les serviteurs adverses dont le montant actuel de PDV est inférieur ou égal à <strong class=\"kv\">5</strong>. Inflige <strong class=\"kv\">1</strong> point de dégât aux autres.",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> À la fin de chacun de vos tours, libère une vague d'énergie mortelle qui détruit instantanément tous les serviteurs adverses dont le montant actuel de <strong class=\"kv\">PDV</strong> est inférieur ou égal à <strong class=\"kv\">5</strong>. Inflige <strong class=\"kv\">1</strong> point de dégât aux autres.",
       "detail": "<em>Insensible</em> <em>Initiative</em> Soigne entièrement vos autres serviteurs sur le terrain et retire la plupart des effets négatifs (soit, <em>Embrasement</em>, <em>Gel</em>, <em>Coup de glace</em> et <em>Hypnose</em>). Si vous n'avez pas d'autre serviteur de votre côté du terrain, invoque pour vous jusqu'à <strong class=\"kv\">4 </strong>« Pixies » [ID = EDB000012] et <strong class=\"kv\">1 </strong>« Père des arbres » [ID = EDB000009]. Tant que la « Dryade de l'Arbre de vie » reste sur le terrain, vos autres serviteurs de la faction « Elfe des bois » voient leurs points de vie maximaux et actuels augmentés de <strong class=\"kv\">+2</strong>. De plus, ces mêmes serviteurs sont soignés de <strong class=\"kv\">1 </strong>point de vie à chaque fin de tour.",
       "useDetail": true,
       "cond": "Votre deck de départ doit comporter au moins <strong class=\"kv\">15 </strong>serviteurs de la faction « Elfe des bois ».",
@@ -43990,8 +43990,8 @@
         }
       },
       "render": {
-        "text": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> À la fin de chacun de vos tours, libère une vague d&#39;énergie mortelle qui détruit instantanément tous les serviteurs adverses dont le montant actuel de PDV est inférieur ou égal à <strong class=\"kv\">5</strong>. Inflige <strong class=\"kv\">1</strong> point de dégât aux autres.",
-        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> À la fin de chacun de vos tours, libère une vague d&#39;énergie mortelle qui détruit instantanément tous les serviteurs adverses dont le montant actuel de PDV est inférieur ou égal à <strong class=\"kv\">5</strong>. Inflige <strong class=\"kv\">1</strong> point de dégât aux autres.",
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> À la fin de chacun de vos tours, libère une vague d'énergie mortelle qui détruit instantanément tous les serviteurs adverses dont le montant actuel de <strong class=\"kv\">PDV</strong> est inférieur ou égal à <strong class=\"kv\">5</strong>. Inflige <strong class=\"kv\">1</strong> point de dégât aux autres.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> À la fin de chacun de vos tours, libère une vague d'énergie mortelle qui détruit instantanément tous les serviteurs adverses dont le montant actuel de <strong class=\"kv\">PDV</strong> est inférieur ou égal à <strong class=\"kv\">5</strong>. Inflige <strong class=\"kv\">1</strong> point de dégât aux autres.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"><span>6</span></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"><span>4</span></div><span class=\"ccard-res-sep\">&ge;&nbsp;10</span>",
           "kind": "cost",
@@ -44043,7 +44043,7 @@
       ],
       "img": "../assets/elfes-des-bois/EDB000016.png",
       "fico": "../assets/icones/FCT00000EDB.png",
-      "desc": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Renvoie l&#39;intégralité de la main adverse dans son deck, qui est remélangé. L&#39;adversaire pioche ensuite <strong class=\"kv\">3</strong> cartes. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Expédie <strong class=\"kv\">1</strong> carte Approvisionnement de votre adversaire de son terrain jusqu&#39;au cimetière.",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Renvoie l'intégralité de la main adverse dans son deck, qui est remélangé. L'adversaire pioche ensuite <strong class=\"kv\">3</strong> cartes. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Expédie <strong class=\"kv\">1</strong> carte <strong class=\"kv\">Approvisionnement</strong> de votre adversaire de son terrain jusqu'au cimetière.",
       "detail": "<em>Insensible</em> <em>Initiative</em> Soigne entièrement vos autres serviteurs sur le terrain et retire la plupart des effets négatifs (soit, <em>Embrasement</em>, <em>Gel</em>, <em>Coup de glace</em> et <em>Hypnose</em>). Si vous n'avez pas d'autre serviteur de votre côté du terrain, invoque pour vous jusqu'à <strong class=\"kv\">4 </strong>« Pixies » [ID = EDB000012] et <strong class=\"kv\">1 </strong>« Père des arbres » [ID = EDB000009]. Tant que la « Dryade de l'Arbre de vie » reste sur le terrain, vos autres serviteurs de la faction « Elfe des bois » voient leurs points de vie maximaux et actuels augmentés de <strong class=\"kv\">+2</strong>. De plus, ces mêmes serviteurs sont soignés de <strong class=\"kv\">1 </strong>point de vie à chaque fin de tour.",
       "useDetail": true,
       "cond": "Votre deck de départ doit comporter au moins <strong class=\"kv\">15 </strong>serviteurs de la faction « Elfe des bois ».",
@@ -44141,8 +44141,8 @@
         }
       },
       "render": {
-        "text": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Renvoie l&#39;intégralité de la main adverse dans son deck, qui est remélangé. L&#39;adversaire pioche ensuite <strong class=\"kv\">3</strong> cartes. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Expédie <strong class=\"kv\">1</strong> carte Approvisionnement de votre adversaire de son terrain jusqu&#39;au cimetière.",
-        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Renvoie l&#39;intégralité de la main adverse dans son deck, qui est remélangé. L&#39;adversaire pioche ensuite <strong class=\"kv\">3</strong> cartes. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Expédie <strong class=\"kv\">1</strong> carte Approvisionnement de votre adversaire de son terrain jusqu&#39;au cimetière.",
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Renvoie l'intégralité de la main adverse dans son deck, qui est remélangé. L'adversaire pioche ensuite <strong class=\"kv\">3</strong> cartes. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Expédie <strong class=\"kv\">1</strong> carte <strong class=\"kv\">Approvisionnement</strong> de votre adversaire de son terrain jusqu'au cimetière.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Renvoie l'intégralité de la main adverse dans son deck, qui est remélangé. L'adversaire pioche ensuite <strong class=\"kv\">3</strong> cartes. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Expédie <strong class=\"kv\">1</strong> carte <strong class=\"kv\">Approvisionnement</strong> de votre adversaire de son terrain jusqu'au cimetière.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"><span>5</span></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;7</span>",
           "kind": "cost",
@@ -44319,7 +44319,7 @@
       ],
       "img": "../assets/elfes-noirs/EN000014.png",
       "fico": "../assets/icones/FCT00000EDN.png",
-      "desc": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Améliore aléatoirement un « Autel d&#39;Aria », une « Sombre fonderie » ou une « Champignonnière » de votre main, deck ou terrain, accroissant sa production de façon permanente de <strong class=\"kv\">1</strong>. La carte améliorée conserve ce bonus même lorsqu&#39;elle retourne dans le deck/ la main de son propriétaire ou qu&#39;elle est expédiée au cimetière.",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Améliore aléatoirement un « Autel d'Aria », une « Sombre fonderie » ou une « Champignonnière » de votre main, deck ou terrain, accroissant sa production de façon permanente de <strong class=\"kv\">1</strong>. La carte améliorée conserve ce bonus même lorsqu'elle retourne dans le deck/ la main de son propriétaire ou qu'elle est expédiée au cimetière.",
       "maxOwned": 5,
       "detail": "<em>Serviteur de la rune</em> <em>Insensible</em> Chaque fois que « Shar Arduin » survit à des dégâts, il se soigne de <strong class=\"kv\">4 </strong> points de vie et inflige en prime <strong class=\"kv\">1 </strong> point de dommage à tous les serviteurs adverses sur le terrain. Cet effet ne peut se produire qu'une fois par tour. <em>Vengeance</em> Piochez <strong class=\"kv\">1 </strong> serviteur de la faction « Elfe noir » de votre deck.",
       "catalogKind": "CARD",
@@ -44373,8 +44373,8 @@
         }
       },
       "render": {
-        "text": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Améliore aléatoirement un « Autel d&#39;Aria », une « Sombre fonderie » ou une « Champignonnière » de votre main, deck ou terrain, accroissant sa production de façon permanente de <strong class=\"kv\">1</strong>. La carte améliorée conserve ce bonus même lorsqu&#39;elle retourne dans le deck/ la main de son propriétaire ou qu&#39;elle est expédiée au cimetière.",
-        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Améliore aléatoirement un « Autel d&#39;Aria », une « Sombre fonderie » ou une « Champignonnière » de votre main, deck ou terrain, accroissant sa production de façon permanente de <strong class=\"kv\">1</strong>. La carte améliorée conserve ce bonus même lorsqu&#39;elle retourne dans le deck/ la main de son propriétaire ou qu&#39;elle est expédiée au cimetière.",
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Améliore aléatoirement un « Autel d'Aria », une « Sombre fonderie » ou une « Champignonnière » de votre main, deck ou terrain, accroissant sa production de façon permanente de <strong class=\"kv\">1</strong>. La carte améliorée conserve ce bonus même lorsqu'elle retourne dans le deck/ la main de son propriétaire ou qu'elle est expédiée au cimetière.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Améliore aléatoirement un « Autel d'Aria », une « Sombre fonderie » ou une « Champignonnière » de votre main, deck ou terrain, accroissant sa production de façon permanente de <strong class=\"kv\">1</strong>. La carte améliorée conserve ce bonus même lorsqu'elle retourne dans le deck/ la main de son propriétaire ou qu'elle est expédiée au cimetière.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>1</span></div>",
           "kind": "cost",
@@ -44428,7 +44428,7 @@
       ],
       "img": "../assets/elfes-noirs/EN000015.png",
       "fico": "../assets/icones/FCT00000EDN.png",
-      "desc": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Pour chaque faction représentée dans votre deck de départ, gagne définitivement <strong class=\"kv\">1</strong> ATK. Si l&#39;ATK de « Craig Un&#39;Shallach » est supérieure ou égale à <strong class=\"kv\">6</strong>, il obtient la capacité pérenne suivante : « Chaque fois que Craig Un&#39;Shallach inflige des dégâts à un serviteur adverse, applique à ce serviteur et aux serviteurs directement adjacents <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>. Une attaque portée par Craig Un&#39;Shallach à un serviteur déjà affecté par <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> accroît de <strong class=\"kv\">1</strong> les dégâts périodiques de l&#39;effet. ».",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Pour chaque faction représentée dans votre deck de départ, gagne définitivement <strong class=\"kv\">1</strong> <strong class=\"kv\">ATK</strong>. Si l'<strong class=\"kv\">ATK</strong> de « Craig Un'Shallach » est supérieure ou égale à <strong class=\"kv\">6</strong>, il obtient la capacité pérenne suivante : « Chaque fois que Craig Un'Shallach inflige des dégâts à un serviteur adverse, applique à ce serviteur et aux serviteurs directement adjacents <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>. Une attaque portée par Craig Un'Shallach à un serviteur déjà affecté par <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> accroît de <strong class=\"kv\">1</strong> les dégâts périodiques de l'effet. ».",
       "maxOwned": 1,
       "detail": "<em>Serviteur de la rune</em> <em>Insensible</em> Chaque fois que « Shar Arduin » survit à des dégâts, il se soigne de <strong class=\"kv\">4 </strong> points de vie et inflige en prime <strong class=\"kv\">1 </strong> point de dommage à tous les serviteurs adverses sur le terrain. Cet effet ne peut se produire qu'une fois par tour. <em>Vengeance</em> Piochez <strong class=\"kv\">1 </strong> serviteur de la faction « Elfe noir » de votre deck.",
       "catalogKind": "CARD",
@@ -44482,8 +44482,8 @@
         }
       },
       "render": {
-        "text": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Pour chaque faction représentée dans votre deck de départ, gagne définitivement <strong class=\"kv\">1</strong> ATK. Si l&#39;ATK de « Craig Un&#39;Shallach » est supérieure ou égale à <strong class=\"kv\">6</strong>, il obtient la capacité pérenne suivante : « Chaque fois que Craig Un&#39;Shallach inflige des dégâts à un serviteur adverse, applique à ce serviteur et aux serviteurs directement adjacents <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>. Une attaque portée par Craig Un&#39;Shallach à un serviteur déjà affecté par <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> accroît de <strong class=\"kv\">1</strong> les dégâts périodiques de l&#39;effet. ».",
-        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Pour chaque faction représentée dans votre deck de départ, gagne définitivement <strong class=\"kv\">1</strong> ATK. Si l&#39;ATK de « Craig Un&#39;Shallach » est supérieure ou égale à <strong class=\"kv\">6</strong>, il obtient la capacité pérenne suivante : « Chaque fois que Craig Un&#39;Shallach inflige des dégâts à un serviteur adverse, applique à ce serviteur et aux serviteurs directement adjacents <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>. Une attaque portée par Craig Un&#39;Shallach à un serviteur déjà affecté par <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> accroît de <strong class=\"kv\">1</strong> les dégâts périodiques de l&#39;effet. ».",
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Pour chaque faction représentée dans votre deck de départ, gagne définitivement <strong class=\"kv\">1</strong> <strong class=\"kv\">ATK</strong>. Si l'<strong class=\"kv\">ATK</strong> de « Craig Un'Shallach » est supérieure ou égale à <strong class=\"kv\">6</strong>, il obtient la capacité pérenne suivante : « Chaque fois que Craig Un'Shallach inflige des dégâts à un serviteur adverse, applique à ce serviteur et aux serviteurs directement adjacents <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>. Une attaque portée par Craig Un'Shallach à un serviteur déjà affecté par <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> accroît de <strong class=\"kv\">1</strong> les dégâts périodiques de l'effet. ».",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong> <strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> <strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Pour chaque faction représentée dans votre deck de départ, gagne définitivement <strong class=\"kv\">1</strong> <strong class=\"kv\">ATK</strong>. Si l'<strong class=\"kv\">ATK</strong> de « Craig Un'Shallach » est supérieure ou égale à <strong class=\"kv\">6</strong>, il obtient la capacité pérenne suivante : « Chaque fois que Craig Un'Shallach inflige des dégâts à un serviteur adverse, applique à ce serviteur et aux serviteurs directement adjacents <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong>. Une attaque portée par Craig Un'Shallach à un serviteur déjà affecté par <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> accroît de <strong class=\"kv\">1</strong> les dégâts périodiques de l'effet. ».",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>8</span></div>",
           "kind": "cost",
@@ -44653,7 +44653,7 @@
       ],
       "img": "../assets/humains/H000038.png",
       "fico": "../assets/icones/FCT00000HUM.png",
-      "desc": "Au début de chacun de vos tours, tant que « Shan Muir, la guérisseuse » est sur votre terrain, rend <strong class=\"kv\">1</strong> PDV à tous vos serviteurs et <strong class=\"kv\">2</strong> PDV à votre avatar. Supprime également les effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> ou <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> dont souffrent éventuellement vos serviteurs. Ces capacités sont sans effet sur les Morts-vivants.",
+      "desc": "Au début de chacun de vos tours, tant que « Shan Muir, la guérisseuse » est sur votre terrain, rend <strong class=\"kv\">1</strong> <strong class=\"kv\">PDV</strong> à tous vos serviteurs et <strong class=\"kv\">2</strong> <strong class=\"kv\">PDV</strong> à votre avatar. Supprime également les effets d'<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> ou <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> dont souffrent éventuellement vos serviteurs. Ces capacités sont sans effet sur les Morts-vivants.",
       "maxOwned": 1,
       "detail": "[Insensible] À chacun de vos débuts de tours, invoque 1 « Golem de roche » [ID = DIV000008] pour vous. Chaque fois qu'un serviteur allié est envoyé au cimetière alors que « Gabar, maître-magicien » [ID = H000036] est de votre côté du terrain, piochez 1 sort de votre deck. De même, chaque fois que votre adversaire lance un sort, en ajoute 1 copie dans votre main, sauf si le sort en question appartient à une faction ou qu'il ne peut être joué qu'en dépensant des Échos.",
       "useDetail": true,
@@ -44744,8 +44744,8 @@
         }
       },
       "render": {
-        "text": "Au début de chacun de vos tours, tant que « Shan Muir, la guérisseuse » est sur votre terrain, rend <strong class=\"kv\">1</strong> PDV à tous vos serviteurs et <strong class=\"kv\">2</strong> PDV à votre avatar. Supprime également les effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> ou <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> dont souffrent éventuellement vos serviteurs. Ces capacités sont sans effet sur les Morts-vivants.",
-        "detailed": "Au début de chacun de vos tours, tant que « Shan Muir, la guérisseuse » est sur votre terrain, rend <strong class=\"kv\">1</strong> PDV à tous vos serviteurs et <strong class=\"kv\">2</strong> PDV à votre avatar. Supprime également les effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> ou <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> dont souffrent éventuellement vos serviteurs. Ces capacités sont sans effet sur les Morts-vivants.",
+        "text": "Au début de chacun de vos tours, tant que « Shan Muir, la guérisseuse » est sur votre terrain, rend <strong class=\"kv\">1</strong> <strong class=\"kv\">PDV</strong> à tous vos serviteurs et <strong class=\"kv\">2</strong> <strong class=\"kv\">PDV</strong> à votre avatar. Supprime également les effets d'<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> ou <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> dont souffrent éventuellement vos serviteurs. Ces capacités sont sans effet sur les Morts-vivants.",
+        "detailed": "Au début de chacun de vos tours, tant que « Shan Muir, la guérisseuse » est sur votre terrain, rend <strong class=\"kv\">1</strong> <strong class=\"kv\">PDV</strong> à tous vos serviteurs et <strong class=\"kv\">2</strong> <strong class=\"kv\">PDV</strong> à votre avatar. Supprime également les effets d'<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> ou <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong> dont souffrent éventuellement vos serviteurs. Ces capacités sont sans effet sur les Morts-vivants.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;5</span>",
           "kind": "cost",
@@ -44792,7 +44792,7 @@
       ],
       "img": "../assets/morts-vivants/MV000031.png",
       "fico": "../assets/icones/FCT00000MVS.png",
-      "desc": "Chaque fois que ce serviteur est attaqué, inflige <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à l&#39;attaquant ou accroît les dégâts les dégâts périodiques de l&#39;effet de <strong class=\"kv\">1</strong> si le serviteur adverse est déjà affecté. Les dégâts de <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> de tous les serviteurs infectés, alliés ou ennemis, rendent un montant de PDV équivalent à la « Prêtresse de la putréfaction » à chaque déclenchement.",
+      "desc": "Chaque fois que ce serviteur est attaqué, inflige <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à l'attaquant ou accroît les dégâts les dégâts périodiques de l'effet de <strong class=\"kv\">1</strong> si le serviteur adverse est déjà affecté. Les dégâts de <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> de tous les serviteurs infectés, alliés ou ennemis, rendent un montant de <strong class=\"kv\">PDV</strong> équivalent à la « Prêtresse de la putréfaction » à chaque déclenchement.",
       "detail": "[Insensible] [Rempart] Ne peut ni attaquer ni riposter. Chaque fois que ce serviteur subit des dégâts, ajoute 1 à 3 Échos à vos réserves, fonction des dégâts reçus en une fois : de 0 à 4 dommages, génère 1 Écho ; de 5 à 8 dommages, 2 Échos ; au-delà de 8 points de dégâts, 3 Échos. Cet effet peut se produire plusieurs fois par tour. [Vengeance] Ajoute 1 « Commandant squelette » et 2 « Guerriers cendreux » à votre main.",
       "useDetail": true,
       "maxOwned": 2,
@@ -44864,8 +44864,8 @@
         }
       },
       "render": {
-        "text": "Chaque fois que ce serviteur est attaqué, inflige <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à l&#39;attaquant ou accroît les dégâts les dégâts périodiques de l&#39;effet de <strong class=\"kv\">1</strong> si le serviteur adverse est déjà affecté. Les dégâts de <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> de tous les serviteurs infectés, alliés ou ennemis, rendent un montant de PDV équivalent à la « Prêtresse de la putréfaction » à chaque déclenchement.",
-        "detailed": "Chaque fois que ce serviteur est attaqué, inflige <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à l&#39;attaquant ou accroît les dégâts les dégâts périodiques de l&#39;effet de <strong class=\"kv\">1</strong> si le serviteur adverse est déjà affecté. Les dégâts de <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> de tous les serviteurs infectés, alliés ou ennemis, rendent un montant de PDV équivalent à la « Prêtresse de la putréfaction » à chaque déclenchement.",
+        "text": "Chaque fois que ce serviteur est attaqué, inflige <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à l'attaquant ou accroît les dégâts les dégâts périodiques de l'effet de <strong class=\"kv\">1</strong> si le serviteur adverse est déjà affecté. Les dégâts de <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> de tous les serviteurs infectés, alliés ou ennemis, rendent un montant de <strong class=\"kv\">PDV</strong> équivalent à la « Prêtresse de la putréfaction » à chaque déclenchement.",
+        "detailed": "Chaque fois que ce serviteur est attaqué, inflige <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> à l'attaquant ou accroît les dégâts les dégâts périodiques de l'effet de <strong class=\"kv\">1</strong> si le serviteur adverse est déjà affecté. Les dégâts de <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> de tous les serviteurs infectés, alliés ou ennemis, rendent un montant de <strong class=\"kv\">PDV</strong> équivalent à la « Prêtresse de la putréfaction » à chaque déclenchement.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000AME.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;4</span>",
           "kind": "cost",
@@ -44913,7 +44913,7 @@
       "kw": [],
       "img": "../assets/approvisionnement/R000028.png",
       "fico": null,
-      "desc": "<i>Habitués aux rigueurs de l&#39;Hiver, les Elfes de glace tirent le maximum des faibles ressources de leur environnement, tout en veillant à respecter la nature et son rythme immuable.</i>",
+      "desc": "<i>Habitués aux rigueurs de l'Hiver, les Elfes de glace tirent le maximum des faibles ressources de leur environnement, tout en veillant à respecter la nature et son rythme immuable.</i>",
       "maxOwned": 2,
       "prod": [
         {
@@ -44976,8 +44976,8 @@
         }
       },
       "render": {
-        "text": "<i>Habitués aux rigueurs de l&#39;Hiver, les Elfes de glace tirent le maximum des faibles ressources de leur environnement, tout en veillant à respecter la nature et son rythme immuable.</i>",
-        "detailed": "<i>Habitués aux rigueurs de l&#39;Hiver, les Elfes de glace tirent le maximum des faibles ressources de leur environnement, tout en veillant à respecter la nature et son rythme immuable.</i>",
+        "text": "<i>Habitués aux rigueurs de l'Hiver, les Elfes de glace tirent le maximum des faibles ressources de leur environnement, tout en veillant à respecter la nature et son rythme immuable.</i>",
+        "detailed": "<i>Habitués aux rigueurs de l'Hiver, les Elfes de glace tirent le maximum des faibles ressources de leur environnement, tout en veillant à respecter la nature et son rythme immuable.</i>",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"><span>3</span></div>",
           "kind": "production",
@@ -44997,7 +44997,7 @@
           "expectedProduction": true
         },
         "condition": "Votre deck de départ doit contenir au moins <strong class=\"kv\">15</strong> serviteurs de la faction des « Elfes de glace ».",
-        "infos": "<div class=\"detail-info\"><h3>APPROVISIONNEMENT</h3><p>Fournit <strong class=\"kv\">3</strong> de Nourriture au joueur. Diminue de <strong class=\"kv\">1</strong> à chaque invocation d&#39;un serviteur allié dont le coût inclut de la Nourriture, quel que soit le coût total de l&#39;invocation, jusqu&#39;à un minimum de <strong class=\"kv\">0</strong> (ou <strong class=\"kv\">1</strong>, si un « Druide des fleurs de glace » est présent de votre côté du terrain). Une fois au minimum de sa production, « Récolte hiémale » génère <strong class=\"kv\">1</strong> de Nourriture chaque tour jusqu&#39;à retrouver sa production maximale. Si plusieurs exemplaires de « Récolte hiémale » sont sur le terrain, priorise celui ayant la production actuelle la plus importante pour l&#39;invocation de serviteurs et la diminution de l&#39;apport en Nourriture.</p></div><div class=\"detail-info\"><h3>CONDITION D’INVOCATION</h3><p>Votre deck de départ doit contenir au moins <strong class=\"kv\">15</strong> serviteurs de la faction des « Elfes de glace ».</p></div>"
+        "infos": "<div class=\"detail-info\"><h3>APPROVISIONNEMENT</h3><p>Fournit <strong class=\"kv\">3</strong> de Nourriture au joueur. Diminue de <strong class=\"kv\">1</strong> à chaque invocation d'un serviteur allié dont le coût inclut de la Nourriture, quel que soit le coût total de l'invocation, jusqu'à un minimum de <strong class=\"kv\">0</strong> (ou <strong class=\"kv\">1</strong>, si un « Druide des fleurs de glace » est présent de votre côté du terrain). Une fois au minimum de sa production, « Récolte hiémale » génère <strong class=\"kv\">1</strong> de Nourriture chaque tour jusqu'à retrouver sa production maximale. Si plusieurs exemplaires de « Récolte hiémale » sont sur le terrain, priorise celui ayant la production actuelle la plus importante pour l'invocation de serviteurs et la diminution de l'apport en Nourriture.</p></div><div class=\"detail-info\"><h3>CONDITION D’INVOCATION</h3><p>Votre deck de départ doit contenir au moins <strong class=\"kv\">15</strong> serviteurs de la faction des « Elfes de glace ».</p></div>"
       },
       "implementation": {
         "data": "present",
@@ -45219,7 +45219,7 @@
           "expectedProduction": true
         },
         "condition": "Votre deck de départ doit contenir au moins <strong class=\"kv\">10</strong> serviteurs de la faction des « Elfes noirs ».",
-        "infos": "<div class=\"detail-info\"><h3>APPROVISIONNEMENT</h3><p>Fournit <strong class=\"kv\">1</strong> de Nourriture au joueur. En cas d&#39;amélioration de la « Champignonnière » par un « Esclave Skerg » , accroît le bonus de production de <strong class=\"kv\">1</strong> unité supplémentaire.</p></div><div class=\"detail-info\"><h3>CONDITION D’INVOCATION</h3><p>Votre deck de départ doit contenir au moins <strong class=\"kv\">10</strong> serviteurs de la faction des « Elfes noirs ».</p></div>"
+        "infos": "<div class=\"detail-info\"><h3>APPROVISIONNEMENT</h3><p>Fournit <strong class=\"kv\">1</strong> de Nourriture au joueur. En cas d'amélioration de la « Champignonnière » par un « Esclave Skerg » , accroît le bonus de production de <strong class=\"kv\">1</strong> unité supplémentaire.</p></div><div class=\"detail-info\"><h3>CONDITION D’INVOCATION</h3><p>Votre deck de départ doit contenir au moins <strong class=\"kv\">10</strong> serviteurs de la faction des « Elfes noirs ».</p></div>"
       },
       "implementation": {
         "data": "present",
@@ -45329,7 +45329,7 @@
           "expectedProduction": true
         },
         "condition": "Votre deck de départ doit contenir au moins <strong class=\"kv\">10</strong> serviteurs de la faction des « Orcs ».",
-        "infos": "<div class=\"detail-info\"><h3>APPROVISIONNEMENT</h3><p>Fournit <strong class=\"kv\">1</strong> de Nourriture et <strong class=\"kv\">1</strong> de Lenya au joueur. La production de Lenya évolue en temps réel, s&#39;accroissant de <strong class=\"kv\">1</strong> pour chaque lot de <strong class=\"kv\">5</strong> serviteurs actuellement dans votre cimetière, jusqu&#39;à une production maximale de Lenya de <strong class=\"kv\">5</strong>. Attention, la production peut redescendre si votre cimetière se vide ; elle ne peut toutefois pas être inférieure à <strong class=\"kv\">1</strong>.</p></div><div class=\"detail-info\"><h3>CONDITION D’INVOCATION</h3><p>Votre deck de départ doit contenir au moins <strong class=\"kv\">10</strong> serviteurs de la faction des « Orcs ».</p></div>"
+        "infos": "<div class=\"detail-info\"><h3>APPROVISIONNEMENT</h3><p>Fournit <strong class=\"kv\">1</strong> de Nourriture et <strong class=\"kv\">1</strong> de Lenya au joueur. La production de Lenya évolue en temps réel, s'accroissant de <strong class=\"kv\">1</strong> pour chaque lot de <strong class=\"kv\">5</strong> serviteurs actuellement dans votre cimetière, jusqu'à une production maximale de Lenya de <strong class=\"kv\">5</strong>. Attention, la production peut redescendre si votre cimetière se vide ; elle ne peut toutefois pas être inférieure à <strong class=\"kv\">1</strong>.</p></div><div class=\"detail-info\"><h3>CONDITION D’INVOCATION</h3><p>Votre deck de départ doit contenir au moins <strong class=\"kv\">10</strong> serviteurs de la faction des « Orcs ».</p></div>"
       },
       "implementation": {
         "data": "present",
@@ -45353,7 +45353,7 @@
       "cost": null,
       "kw": [],
       "img": "../assets/sorts/S000064.png",
-      "fico": null,
+      "fico": "../assets/icones/FCT00000RDM.png",
       "desc": "Joué quand pioché. Se transforme aléatoirement en « Choc mental », « Secours magique » ou « Quête magique ». Les sorts créés par ce biais et leurs éventuelles copies dans votre main ou votre deck sont renforcés.",
       "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
       "useDetail": true,
@@ -45437,7 +45437,7 @@
           "expectedProduction": false
         },
         "condition": "",
-        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Joué quand pioché. Se transforme aléatoirement en une version plus puissante des sorts « Choc mental » , « Secours magique » ou « Quête magique » . Jusqu&#39;à la fin de la partie, toutes vos copies de ces sorts sont également renforcées.</p></div>"
+        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Joué quand pioché. Se transforme aléatoirement en une version plus puissante des sorts « Choc mental » , « Secours magique » ou « Quête magique » . Jusqu'à la fin de la partie, toutes vos copies de ces sorts sont également renforcées.</p></div>"
       },
       "searchAliases": [
         "Larme zerbite"
@@ -45466,7 +45466,7 @@
         "Insensible"
       ],
       "img": "../assets/sorts/S000065.png",
-      "fico": null,
+      "fico": "../assets/icones/FCT00000RDM.png",
       "desc": "Inflige <strong class=\"kv\">2</strong> à <strong class=\"kv\">3</strong> points de dégâts à tous les serviteurs adverses. Passe outre <strong class=\"card-keyword\" data-keyword=\"Insensible\">Insensible</strong>.",
       "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
       "useDetail": true,
@@ -45605,8 +45605,8 @@
       "cost": 2,
       "kw": [],
       "img": "../assets/sorts/S000066.png",
-      "fico": null,
-      "desc": "La prochaine fois qu&#39;un de vos serviteurs devrait être détruit, annule cet état et le soigne entièrement.",
+      "fico": "../assets/icones/FCT00000RDM.png",
+      "desc": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état et le soigne entièrement.",
       "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
       "useDetail": true,
       "maxOwned": 0,
@@ -45674,8 +45674,8 @@
         }
       },
       "render": {
-        "text": "La prochaine fois qu&#39;un de vos serviteurs devrait être détruit, annule cet état et le soigne entièrement.",
-        "detailed": "La prochaine fois qu&#39;un de vos serviteurs devrait être détruit, annule cet état et le soigne entièrement.",
+        "text": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état et le soigne entièrement.",
+        "detailed": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état et le soigne entièrement.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;2</span>",
           "kind": "cost",
@@ -45695,7 +45695,7 @@
           "expectedProduction": false
         },
         "condition": "",
-        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>La prochaine fois qu&#39;un de vos serviteurs devrait être détruit, annule cet état et le soigne entièrement.</p></div>"
+        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état et le soigne entièrement.</p></div>"
       },
       "searchAliases": [
         "Secours magique"
@@ -45722,8 +45722,8 @@
       "cost": 3,
       "kw": [],
       "img": "../assets/sorts/S000067.png",
-      "fico": null,
-      "desc": "Vous piochez jusqu&#39;à <strong class=\"kv\">2</strong> cartes : le sort coûtant le moins cher et le sort coûtant le plus cher en ressources restant dans votre deck. Puis, ajoute une seconde copie du sort le moins cher.",
+      "fico": "../assets/icones/FCT00000RDM.png",
+      "desc": "Vous piochez jusqu'à <strong class=\"kv\">2</strong> cartes : le sort coûtant le moins cher et le sort coûtant le plus cher en ressources restant dans votre deck. Puis, ajoute une seconde copie du sort le moins cher.",
       "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
       "useDetail": true,
       "maxOwned": 0,
@@ -45801,8 +45801,8 @@
         }
       },
       "render": {
-        "text": "Vous piochez jusqu&#39;à <strong class=\"kv\">2</strong> cartes : le sort coûtant le moins cher et le sort coûtant le plus cher en ressources restant dans votre deck. Puis, ajoute une seconde copie du sort le moins cher.",
-        "detailed": "Vous piochez jusqu&#39;à <strong class=\"kv\">2</strong> cartes : le sort coûtant le moins cher et le sort coûtant le plus cher en ressources restant dans votre deck. Puis, ajoute une seconde copie du sort le moins cher.",
+        "text": "Vous piochez jusqu'à <strong class=\"kv\">2</strong> cartes : le sort coûtant le moins cher et le sort coûtant le plus cher en ressources restant dans votre deck. Puis, ajoute une seconde copie du sort le moins cher.",
+        "detailed": "Vous piochez jusqu'à <strong class=\"kv\">2</strong> cartes : le sort coûtant le moins cher et le sort coûtant le plus cher en ressources restant dans votre deck. Puis, ajoute une seconde copie du sort le moins cher.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;3</span>",
           "kind": "cost",
@@ -45822,7 +45822,7 @@
           "expectedProduction": false
         },
         "condition": "",
-        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Vous piochez jusqu&#39;à <strong class=\"kv\">2</strong> cartes : le sort coûtant le moins cher et le sort coûtant le plus cher en ressources restant dans votre deck. Puis, ajoute une seconde copie du sort le moins cher.</p></div>"
+        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Vous piochez jusqu'à <strong class=\"kv\">2</strong> cartes : le sort coûtant le moins cher et le sort coûtant le plus cher en ressources restant dans votre deck. Puis, ajoute une seconde copie du sort le moins cher.</p></div>"
       },
       "searchAliases": [
         "Quête magique"
@@ -45852,7 +45852,7 @@
         "Embrasement"
       ],
       "img": "../assets/sorts/S000068.png",
-      "fico": null,
+      "fico": "../assets/icones/FCT00000RDM.png",
       "desc": "Choisissez <strong class=\"kv\">1</strong> serviteur adverse et infligez-lui <strong class=\"kv\">4</strong> à <strong class=\"kv\">6</strong> points de dégâts et <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>. Si la cible est détruite par les dégâts initiaux de ce sort, <strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong> se propage aux serviteurs directement adjacents.",
       "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
       "useDetail": true,
@@ -45993,7 +45993,7 @@
         "Rempart"
       ],
       "img": "../assets/sorts/S000069.png",
-      "fico": null,
+      "fico": "../assets/icones/FCT00000RDM.png",
       "desc": "Choisissez un serviteur allié sur le terrain : celui-ci gagne les compétences <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> et <strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong>. Lorsque ce serviteur est détruit ou quitte le terrain, invoque à sa place une « Ombre incarnée » pour vous servir. Le sort « Anneau des ombres » ne peut être dupliqué ou volé par aucun effet de carte.",
       "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
       "useDetail": true,
@@ -46141,7 +46141,7 @@
       ],
       "img": "../assets/sorts/S000070.png",
       "fico": "../assets/icones/FCT00000HUM.png",
-      "desc": "Rend l&#39;intégralité de ses PDV au serviteur allié ciblé et le débarasse des effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> et <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong>. Au début de vos <strong class=\"kv\">3</strong> prochains tours, le serviteur est soigné de <strong class=\"kv\">2</strong> PDV supplémentaires. Si « Shan Muir, la guérisseuse » est présente sur le terrain, le coût de ce sort est réduit à <strong class=\"kv\">1</strong>.",
+      "desc": "Rend l'intégralité de ses <strong class=\"kv\">PDV</strong> au serviteur allié ciblé et le débarasse des effets d'<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> et <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong>. Au début de vos <strong class=\"kv\">3</strong> prochains tours, le serviteur est soigné de <strong class=\"kv\">2</strong> <strong class=\"kv\">PDV</strong> supplémentaires. Si « Shan Muir, la guérisseuse » est présente sur le terrain, le coût de ce sort est réduit à <strong class=\"kv\">1</strong>.",
       "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
       "useDetail": true,
       "maxOwned": 2,
@@ -46225,8 +46225,8 @@
         }
       },
       "render": {
-        "text": "Rend l&#39;intégralité de ses PDV au serviteur allié ciblé et le débarasse des effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> et <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong>. Au début de vos <strong class=\"kv\">3</strong> prochains tours, le serviteur est soigné de <strong class=\"kv\">2</strong> PDV supplémentaires. Si « Shan Muir, la guérisseuse » est présente sur le terrain, le coût de ce sort est réduit à <strong class=\"kv\">1</strong>.",
-        "detailed": "Rend l&#39;intégralité de ses PDV au serviteur allié ciblé et le débarasse des effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> et <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong>. Au début de vos <strong class=\"kv\">3</strong> prochains tours, le serviteur est soigné de <strong class=\"kv\">2</strong> PDV supplémentaires. Si « Shan Muir, la guérisseuse » est présente sur le terrain, le coût de ce sort est réduit à <strong class=\"kv\">1</strong>.",
+        "text": "Rend l'intégralité de ses <strong class=\"kv\">PDV</strong> au serviteur allié ciblé et le débarasse des effets d'<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> et <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong>. Au début de vos <strong class=\"kv\">3</strong> prochains tours, le serviteur est soigné de <strong class=\"kv\">2</strong> <strong class=\"kv\">PDV</strong> supplémentaires. Si « Shan Muir, la guérisseuse » est présente sur le terrain, le coût de ce sort est réduit à <strong class=\"kv\">1</strong>.",
+        "detailed": "Rend l'intégralité de ses <strong class=\"kv\">PDV</strong> au serviteur allié ciblé et le débarasse des effets d'<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> et <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong>. Au début de vos <strong class=\"kv\">3</strong> prochains tours, le serviteur est soigné de <strong class=\"kv\">2</strong> <strong class=\"kv\">PDV</strong> supplémentaires. Si « Shan Muir, la guérisseuse » est présente sur le terrain, le coût de ce sort est réduit à <strong class=\"kv\">1</strong>.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;5</span>",
           "kind": "cost",
@@ -46246,7 +46246,7 @@
           "expectedProduction": false
         },
         "condition": "",
-        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Rend l&#39;intégralité de ses PDV au serviteur allié ciblé et le débarasse des effets d&#39;<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> et <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong>. Au début de vos <strong class=\"kv\">3</strong> prochains tours, le serviteur est soigné de <strong class=\"kv\">2</strong> PDV supplémentaires. Si « Shan Muir, la guérisseuse » est présente sur le terrain, le coût de ce sort est réduit à <strong class=\"kv\">1</strong>.</p></div><div class=\"detail-info\"><h3>Embrasement</h3><p>Inflige des dégâts initiaux puis des dégâts périodiques selon sa durée.</p></div><div class=\"detail-info\"><h3>Gel</h3><p>État froid qui empêche temporairement attaque, riposte et capacités.</p></div><div class=\"detail-info\"><h3>Coup de glace</h3><p>État froid qui bloque les actions et inflige des dégâts périodiques selon sa durée.</p></div><div class=\"detail-info\"><h3>Pestilence</h3><p>Un serviteur affecté par Pestilence subit des dégâts récurrents et peut voir cette maladie renforcée par certains effets.</p></div><div class=\"detail-info\"><h3>Hypnose</h3><p>Le serviteur affecté ne peut pas attaquer, riposter ni utiliser de capacité spéciale jusqu'à la fin de l'effet.</p></div>"
+        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Rend l'intégralité de ses <strong class=\"kv\">PDV</strong> au serviteur allié ciblé et le débarasse des effets d'<strong class=\"card-keyword\" data-keyword=\"Embrasement\">Embrasement</strong>, <strong class=\"card-keyword\" data-keyword=\"Gel\">Gel</strong>, <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong>, <strong class=\"card-keyword\" data-keyword=\"Pestilence\">Pestilence</strong> et <strong class=\"card-keyword\" data-keyword=\"Hypnose\">Hypnose</strong>. Au début de vos <strong class=\"kv\">3</strong> prochains tours, le serviteur est soigné de <strong class=\"kv\">2</strong> <strong class=\"kv\">PDV</strong> supplémentaires. Si « Shan Muir, la guérisseuse » est présente sur le terrain, le coût de ce sort est réduit à <strong class=\"kv\">1</strong>.</p></div><div class=\"detail-info\"><h3>Embrasement</h3><p>Inflige des dégâts initiaux puis des dégâts périodiques selon sa durée.</p></div><div class=\"detail-info\"><h3>Gel</h3><p>État froid qui empêche temporairement attaque, riposte et capacités.</p></div><div class=\"detail-info\"><h3>Coup de glace</h3><p>État froid qui bloque les actions et inflige des dégâts périodiques selon sa durée.</p></div><div class=\"detail-info\"><h3>Pestilence</h3><p>Un serviteur affecté par Pestilence subit des dégâts récurrents et peut voir cette maladie renforcée par certains effets.</p></div><div class=\"detail-info\"><h3>Hypnose</h3><p>Le serviteur affecté ne peut pas attaquer, riposter ni utiliser de capacité spéciale jusqu'à la fin de l'effet.</p></div>"
       },
       "searchAliases": [
         "Remède de Shan"
@@ -46273,8 +46273,8 @@
       "cost": 7,
       "kw": [],
       "img": "../assets/sorts/S000071.png",
-      "fico": null,
-      "desc": "Choisit un serviteur adverse, qui inflige les dégâts de son ATK (majorée de <strong class=\"kv\">3</strong>) aux serviteurs directement adjacents. Le serviteur ciblé est ensuite envoyé dans votre deck et son coût passe à <strong class=\"kv\">0</strong>.",
+      "fico": "../assets/icones/FCT00000RDM.png",
+      "desc": "Choisit un serviteur adverse, qui inflige les dégâts de son <strong class=\"kv\">ATK</strong> (majorée de <strong class=\"kv\">3</strong>) aux serviteurs directement adjacents. Le serviteur ciblé est ensuite envoyé dans votre deck et son coût passe à <strong class=\"kv\">0</strong>.",
       "detail": "La prochaine fois qu'un de vos serviteurs devrait être détruit, annule cet état. En contrepartie, le serviteur en question perd tous ses points de vie sauf <strong class=\"kv\">1</strong>.",
       "useDetail": true,
       "maxOwned": 1,
@@ -46329,8 +46329,8 @@
         }
       },
       "render": {
-        "text": "Choisit un serviteur adverse, qui inflige les dégâts de son ATK (majorée de <strong class=\"kv\">3</strong>) aux serviteurs directement adjacents. Le serviteur ciblé est ensuite envoyé dans votre deck et son coût passe à <strong class=\"kv\">0</strong>.",
-        "detailed": "Choisit un serviteur adverse, qui inflige les dégâts de son ATK (majorée de <strong class=\"kv\">3</strong>) aux serviteurs directement adjacents. Le serviteur ciblé est ensuite envoyé dans votre deck et son coût passe à <strong class=\"kv\">0</strong>.",
+        "text": "Choisit un serviteur adverse, qui inflige les dégâts de son <strong class=\"kv\">ATK</strong> (majorée de <strong class=\"kv\">3</strong>) aux serviteurs directement adjacents. Le serviteur ciblé est ensuite envoyé dans votre deck et son coût passe à <strong class=\"kv\">0</strong>.",
+        "detailed": "Choisit un serviteur adverse, qui inflige les dégâts de son <strong class=\"kv\">ATK</strong> (majorée de <strong class=\"kv\">3</strong>) aux serviteurs directement adjacents. Le serviteur ciblé est ensuite envoyé dans votre deck et son coût passe à <strong class=\"kv\">0</strong>.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>7</span></div>",
           "kind": "cost",
@@ -46350,7 +46350,7 @@
           "expectedProduction": false
         },
         "condition": "",
-        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Choisit un serviteur adverse, qui inflige les dégâts de son ATK (majorée de <strong class=\"kv\">3</strong>) aux serviteurs directement adjacents. Le serviteur ciblé est ensuite envoyé dans votre deck et son coût passe à <strong class=\"kv\">0</strong>.</p></div>"
+        "infos": "<div class=\"detail-info\"><h3>Capacité</h3><p>Choisit un serviteur adverse, qui inflige les dégâts de son <strong class=\"kv\">ATK</strong> (majorée de <strong class=\"kv\">3</strong>) aux serviteurs directement adjacents. Le serviteur ciblé est ensuite envoyé dans votre deck et son coût passe à <strong class=\"kv\">0</strong>.</p></div>"
       },
       "searchAliases": [
         "Ultime trahison"

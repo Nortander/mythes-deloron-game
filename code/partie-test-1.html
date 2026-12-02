@@ -2053,6 +2053,8 @@ body.dragging-card .hc.dragging {
  .sort-choice-panel.door-slot-choice-panel .batch15e2-choice-actions button{min-width:0;flex:1;padding:10px 12px!important}
 }
 
+/* Crop the source illustration without stretching or changing its pixels. */
+.hc[data-id="S000064"] .hc-art,.canonical-card-preview[data-preview-card-id="S000064"] .fz-img{object-position:center center}
 </style>
 </head>
 <body>
@@ -8662,6 +8664,7 @@ const SOURCE_MECHANICAL_IDS_20260622 = new Set(["B000018","AVS000001","AVS000002
 
 function isLoreOnlyCard(card) {
   if (!card) return false;
+  if (['S000066','S000071'].includes(card.id || card.cardId)) return false;
   let sourceId = card.id || card.cardId || '';
   if (!sourceId && typeof CARDS_DATA !== 'undefined') {
     sourceId = Object.entries(CARDS_DATA).find(([, value]) => value === card)?.[0] || '';

@@ -17,3 +17,15 @@ Tests avant commit : tests P6B natifs couts (32 cas synthetiques et couts reels)
 A poursuivre : rendu partage (normalisation sure/emphase/liens/geometrie), valeurs et infobulles reactives, selecteurs, presentations causales/messages/cadence IA, preuve animee native aux deux tailles, matrice finale et guide. Le declencheur zerbite n'est pas encore certifie P6B : le jeu de l'Ancienne est actuellement suivi de deux pioches sur les cartes ajoutees en sommet de deck ; separer avant/apres premiere Larme sans supposer un renforcement premature.
 
 Reserve Firefox historique : Image corrupt or truncated., cause indeterminee ; conserver toute occurrence nouvelle. Profils humains intacts. Nouveau profil Firefox isole P6B, prefixe IndexedDB recette-alpha-p6b-, initialisation depuis l'instantane de recette P6, jamais un reset du stockage habituel.
+
+## Lot rendu partage
+
+Premier lot enregistre : 2bc9034. Cout alternatif, Craig, cible Ombre et enumeration pure verifies ; regressions natives paiement alimentaire/Echos, Skerg, Stranger/Craig et Anneau/Trahison reussies.
+
+Rendu : lecture semantique unique du texte, entites decodees avant typographie, sorties HTML limitees aux marqueurs de format connus ; ATK/PDV/nombres partagent la meme emphase. Les valeurs techniques des attributs HTML ne sont pas traitees comme du texte. Triangle montrait des entites mal formees (&nbsp suivi d'une espace et d'un point-virgule), Patrouille des insécables cumulees : normalisation idempotente et ponctuation legitime conservee. Les anciennes donnees sources ne sont pas reecrites pour masquer le probleme. Compilation P6 utilise le meme rendu.
+
+Liens explicites et non transitifs ajoutes au resolveur commun ; Ancienne premiere pour Larme. Cadrage CSS centre de la Larme, sans retoucher l'asset. Fallback icone Non-affilies pour les nouveaux sorts sans faction, sans changer leur faction metier. S66/S71 explicitement fonctionnels dans la classification de partie.
+
+Descriptions longues : le paragraphe de contenu porte le fond et la bordure ; la fenetre conserve son defilement local et ses arrondis. Firefox : Stranger, Craig et Jardins botaniques (S000045), haut/milieu/bas aux hauteurs 947 et 900, 18 captures. Un premier passage a aussi capture R000026 : preuve conservee, ne prouve pas Jardins ; passage corrige ensuite.
+
+Tests : 14 tests source/catalogue/rendu reussis ; 13 descriptions natives en main et agrandies, aucune occurrence demandee non marquee ; Larme premiere relation H000037 et cadrage 50/50 verifies. Deux erreurs du dispositif de test sont conservees : echappement de regexp de recherche ; attente de nombres dans S66, dont la prose n'en contient pas. Assertions corrigees sur leurs attendus, aucune assertion produit assouplie. Approbation esthetique finale toujours a Daddy.
