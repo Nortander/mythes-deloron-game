@@ -26,7 +26,11 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
    const requirement=cardTargetRequirement(id),possible=requirement?legalTargetsForRequirement(id,p).map(fc=>[fc.dataset.instance||fc.dataset.supplyInstance]):[null];
    for(const selectedTargetIds of possible){const check=validateCardActionStart({player:p,cardId:id,slot,selectedTargetIds,handOccurrenceId:occurrenceId}),cost=getCardAffordabilityResult(id,p,{handOccurrenceId:occurrenceId});if(!check.valid||!cost?.playable)continue;const score=card.type==='Approvisionnement'?50:card.type==='Serviteur'?30+Math.min(10,Number(card.atk||0)):20;actions.push({key:'play:'+occurrenceId+':'+(selectedTargetIds||[]).join(','),type:'play',id,occurrenceId,selectedTargetIds,score});}
   }
-  for(const attacker of livingServantCardsForPlayer(p)){cancelAttack();tryAttack(attacker);if(attackingFC!==attacker)continue;for(const target of document.querySelectorAll('.fc-valid-target'))actions.push({key:'attack:'+attacker.dataset.instance+':'+target.dataset.instance,type:'attack',attacker:attacker.dataset.instance,target:target.dataset.instance,score:10+(Number(attacker.dataset.atk)>=Number(target.dataset.pdv)?8:0)});if(document.querySelector('.av-valid-target'))actions.push({key:'avatar:'+attacker.dataset.instance,type:'avatar',attacker:attacker.dataset.instance,score:15});cancelAttack();}
+  for(const attacker of livingServantCardsForPlayer(p)){
+   const model=attackTargetModel(attacker);
+   for(const target of model.servants)actions.push({key:'attack:'+attacker.dataset.instance+':'+target.dataset.instance,type:'attack',attacker:attacker.dataset.instance,target:target.dataset.instance,score:10+(Number(attacker.dataset.atk)>=Number(target.dataset.pdv)?8:0)});
+   if(model.avatar)actions.push({key:'avatar:'+attacker.dataset.instance,type:'avatar',attacker:attacker.dataset.instance,score:15});
+  }
   actions.push({key:'end',type:'end-turn',score:-100});return actions;
  }
  const adapter={token:()=>({generation,turn:turnSequence,player:own()}),sameToken:t=>t.generation===generation&&t.turn===turnSequence&&t.player===own()&&currentPlayer===own()?.key,finished:()=>gameOver,observe,enumerate,execute:async(action,{signal,token})=>{
@@ -36,10 +40,10 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
   }finally{scope=null;}
  }};
  ai=createNoviceAI(adapter,{seed:61009,maxActions:24,maxMilliseconds:18000});
- window.AlphaP6Novice={ai,adapter,deckId:deck.deckId,resourceReserve:'Randall: 4 Aria required, deck supplies at most 3',cancel:()=>ai.cancel()};
+ window.AlphaP6Novice={ai,adapter,deckId:deck.deckId,resourceReserve:'Randall: minimum 4 Aria, reachable with the refreshed NOV1 composition; bounded native witness retained in the P6B audit',cancel:()=>ai.cancel()};
  addEventListener('pagehide',()=>{generation++;ai.cancel();},{once:true});
  const previousApply=applySelectedScenario;applySelectedScenario=function(...args){generation++;ai.cancel();return previousApply(...args);};
- const panel=document.createElement('div');panel.style.cssText='position:fixed;right:15px;bottom:15px;z-index:20000;background:#170e20;color:#ecd78e;border:1px solid #c8a84b;padding:8px;max-width:330px;font:14px Georgia';panel.textContent='Recette IA Novice — Rohen NOV1. Alerte ressources : Randall nécessite 4 Aria, deck limité à 3. ';
+ const panel=document.createElement('div');panel.style.cssText='position:fixed;right:15px;bottom:15px;z-index:20000;background:#170e20;color:#ecd78e;border:1px solid #c8a84b;padding:8px;max-width:330px;font:14px Georgia';panel.textContent='Recette IA Novice — Rohen NOV1. Composition actualisée : le minimum de 4 Aria de Randall est atteignable. ';
  const button=document.createElement('button');button.textContent='Jouer le tour de l’IA';button.onclick=async()=>{button.disabled=true;try{const result=await ai.runTurn();panel.dataset.lastResult=result.reason;console.info('P6 AI turn',result);}finally{button.disabled=false;}};panel.append(button);document.body.append(panel);
  window.AlphaP6AISetupResolve();
  }catch(error){window.AlphaP6AISetupReject(error);throw error;}

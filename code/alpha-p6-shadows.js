@@ -38,7 +38,7 @@
  const steal=removeBatch14EStealableEntry;removeBatch14EStealableEntry=function(player,entry){if(entry?.cardId===RING||(entry?.zone==='graveyard'&&entry?.cardId===SHADOW))return null;return steal(player,entry);};
  const ianna=resolveBatch03IannaDrawSteal;resolveBatch03IannaDrawSteal=async function(player,id,...args){return id===RING?{success:false,reason:'protected-card'}:ianna(player,id,...args);};
  const vengeance=triggerVengeance;triggerVengeance=async function(id,player,fc,killer,context={}){if(id!==SHADOW)return vengeance(id,player,fc,killer,context);if(isColdLocked(fc)||fc.dataset.batch15cPetrified==='1')return{success:false,reason:'ability-locked',destination:'graveyard'};pulseBatch03Ability(fc,'vengeance');const gifted=addCardToHand(opponentOf(player),RING);rt.events.push({type:'shadow-ring-gift',gifted,owner:playerKey(player)});return{success:true,gifted,destination:'graveyard'};};
- const requirement=cardTargetRequirement;cardTargetRequirement=function(id){return[RING,TREACHERY].includes(id)?{side:id===RING?'self':'enemy',zone:'servants',cardType:'Serviteur',required:true,min:1,max:1,effectKind:id===RING?'enchantment':'control'}:requirement(id);};
+ const requirement=cardTargetRequirement;cardTargetRequirement=function(id){return[RING,TREACHERY].includes(id)?{side:id===RING?'self':'enemy',zone:'servants',cardType:'Serviteur',excludeCardIds:id===RING?[SHADOW]:[],required:true,min:1,max:1,effectKind:id===RING?'enchantment':'control'}:requirement(id);};
  // A generated Shadow has no printed manual cost. Only a physically stolen,
  // explicitly zero-cost instance may be played from hand.
  EXTRA_CARD_COST_DEFINITIONS[SHADOW]=createCostDefinition(0,COST_RESOURCE_ORDER,[]);

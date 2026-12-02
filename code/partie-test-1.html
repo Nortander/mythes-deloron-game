@@ -11504,6 +11504,18 @@ function publicCostModifier(modifier) {
 
 function resolveCostModifiers(printedCost, modifiers=[], context={}) {
   let effective = cloneCostDefinition(printedCost);
+  // A symbol survives requirement adjustments without becoming stored/card data.
+  const wholeCostAlternative = Symbol('whole-cost-alternative');
+  const markWholeAlternatives = cost => {
+    for (const r of cost?.requirements || []) {
+      const sameResources = [...new Set((r.resources || []).map(normalizeResourceKey))].sort().join(',') ===
+        [...new Set((cost.allowedForTotal || []).map(normalizeResourceKey))].sort().join(',');
+      if ((r.kind === 'compatiblePool' && Number(r.requiredAmount ?? r.amount) === Number(cost.total) && sameResources) ||
+          (r.kind === 'oneOf' && r.options?.length && r.options.every(option=>Number(option.amount)===Number(cost.total)))) r[wholeCostAlternative]=true;
+    }
+    return cost;
+  };
+  markWholeAlternatives(effective);
   if (!effective) return {effectiveCost:null, appliedModifiers:[]};
   const applicable = (modifiers || [])
     .filter(modifier => modifierAppliesTo(modifier, {...context, printedCost}))
@@ -11516,7 +11528,7 @@ function resolveCostModifiers(printedCost, modifiers=[], context={}) {
         .filter(operation => (operation.type || operation.kind) === operationType)
         .forEach(operation => {
           if (operationType === 'replaceCost' && operation.cost) {
-            effective = cloneCostDefinition(operation.cost);
+            effective = markWholeAlternatives(cloneCostDefinition(operation.cost));
           } else if (operationType === 'removeRequirement') {
             effective.requirements = effective.requirements.filter(requirement =>
               !operationMatchesRequirement(operation, requirement));
@@ -11547,6 +11559,15 @@ function resolveCostModifiers(printedCost, modifiers=[], context={}) {
     });
   });
 
+  effective.requirements = effective.requirements.map(requirement => {
+    // Never lower a typed minimum or apply a requirement reduction twice.
+    if (!requirement[wholeCostAlternative]) return requirement;
+    if (requirement.kind === 'compatiblePool') {
+      const amount = Math.min(Number(requirement.requiredAmount ?? requirement.amount ?? 0), effective.total);
+      return {...requirement, amount, requiredAmount:amount};
+    }
+    return {...requirement, amount:Math.min(Number(requirement.amount),effective.total), ...(requirement.requiredAmount == null ? {} : {requiredAmount:Math.min(Number(requirement.requiredAmount),effective.total)}), options:requirement.options.map(option => ({...option,amount:Math.min(Number(option.amount),effective.total)}))};
+  });
   effective.requirements = effective.requirements.filter(requirement => {
     if (requirement.kind === 'oneOf') {
       return (requirement.options || []).some(option => Number(option.amount || 0) > 0);
@@ -12781,6 +12802,9 @@ function legalTargetsForRequirement(cardId, player, requirement=cardTargetRequir
   if (!requirement) return [];
   const p = playerState(player);
   let candidates = boardTargetsForRequirement(p, requirement);
+  if (Array.isArray(requirement.excludeCardIds)) {
+    candidates = candidates.filter(fc => !requirement.excludeCardIds.includes(fc.dataset.id));
+  }
   if (requirement.cardType) {
     candidates = candidates.filter(fc => (CARDS_DATA[fc.dataset.id]?.type || fc.dataset.type || '') === requirement.cardType);
   }
@@ -19659,53 +19683,45 @@ function refreshHand(player) {
 // ════════════════════════════════════════════════════════════
 // ── COMBAT ──
 // ════════════════════════════════════════════════════════════
+// Read-only legality, shared by human highlighting and AI enumeration.
+function attackRefusal(fc) {
+  if (!fc?.isConnected || fc.dataset.dead) return {reason:'missing-attacker'};
+  if (gameOver || turnTransitionInProgress || pendingDecisionModal) return {reason:'game-unavailable'};
+  if (fc.dataset.player !== currentPlayer) return {reason:'wrong-player'};
+  const checks = [
+    [isDemonicGateCard(fc), 'demonic-gate-cannot-attack', 'La Porte démoniaque ne peut ni attaquer ni riposter.'],
+    [fc.dataset.id === 'MV000030', 'undead-wall', 'Le Mur non-mort ne peut pas attaquer.'],
+    [isBatch15CPetrified(fc), 'petrified-attacker', 'Ce serviteur est pétrifié et ne peut pas attaquer.'],
+    [fc.dataset.batch09InstableNoAttack === '1', 'unstable-no-attack', 'Le Troll instable ne peut pas attaquer avec ce comportement.'],
+    [isBatch14ETiaraEntraved(fc), 'tiara-entraved-attacker', 'Ce serviteur est entravé par <b>Tiara</b> et ne peut pas attaquer.'],
+    [isBatch04Hypnotized(fc), 'attacker-hypnotized', 'Ce serviteur est sous <b>Hypnose</b> et ne peut pas attaquer.'],
+    [fc.dataset.new, 'preparing', 'Ce serviteur <b>se prépare</b> et ne peut pas attaquer ce tour.'],
+    [fc.dataset.exhausted, 'exhausted', 'Ce serviteur a déjà attaqué ce tour.'],
+    [fc.dataset.frozen, 'frozen', 'Ce serviteur est <b>gelé</b> et ne peut pas attaquer.'],
+    [fc.dataset.frozen_cdg, 'cold-strike', 'Ce serviteur est sous <b>Coup de glace</b> et ne peut pas attaquer.']
+  ];
+  const match=checks.find(([blocked])=>blocked);
+  return match ? {reason:match[1],message:match[2]} : null;
+}
+function attackTargetModel(attacker) {
+  const refusal=attackRefusal(attacker);
+  if(refusal)return {refusal,servants:[],blocked:[],avatar:false};
+  const p=playerState(attacker.dataset.player),adverse=opponentOf(p);
+  const all=livingServantCardsForPlayer(adverse);
+  const printedBypass=['EN000006','N000006','TRL000011'].includes(attacker.dataset.id);
+  const ignoresRempart=printedBypass || attacker.dataset.batch14dHirinBypassRempart==='1';
+  const hasRempart=!ignoresRempart && all.some(fc=>fc.dataset.rempart==='1'&&!fc.dataset.frozen&&!fc.dataset.frozen_cdg&&!isBatch04Hypnotized(fc));
+  const vigilance=livingServantCardsForPlayer(p).some(fc=>(CARDS_DATA[fc.dataset.id]?.kws||[]).includes('Vigilance')||fc.dataset.p6ShadowRing==='1');
+  const visible=all.filter(fc=>!(CARDS_DATA[fc.dataset.id]?.kws||[]).includes('Camouflage')||fc.dataset.camoBroken==='1'||vigilance);
+  return {refusal:null,servants:visible.filter(fc=>!hasRempart||fc.dataset.rempart==='1'),blocked:visible.filter(fc=>hasRempart&&fc.dataset.rempart!=='1'),avatar:all.length===0||printedBypass};
+}
 function highlightTargets() {
   syncBatch14DPrstFavorEffects();
   syncBatch14EPrstFavorEffects();
-  const adversePlayer  = opponentOf(currentPlayer);
-  const adverseZoneId  = playerZoneSelector(adversePlayer, 'servants');
-  const adverseZone    = qs(adverseZoneId);
-
-  // Serviteurs adverses (exclure appro et morts)
-  const adverseServants = adverseZone
-    ? Array.from(adverseZone.querySelectorAll('.fc:not([data-type="appro"]):not([data-dead])'))
-    : [];
-
-  // Y a-t-il un Rempart actif ?
-  const printedRempartBypass = ['EN000006','N000006','TRL000011'].includes(attackingFC?.dataset?.id || '');
-  const hirinRempartBypass = attackingFC?.dataset?.batch14dHirinBypassRempart === '1';
-  const ignoresRempart = printedRempartBypass || hirinRempartBypass;
-  const hasRempart = !ignoresRempart && adverseServants.some(fc => fc.dataset.rempart === '1' && !fc.dataset.frozen && !fc.dataset.frozen_cdg && !isBatch04Hypnotized(fc));
-
-  // Le joueur courant a-t-il un serviteur avec [Vigilance] ? (révèle le camouflage adverse)
-  const myZoneId = playerZoneSelector(currentPlayer, 'servants');
-  const iHaveVigilance = Array.from(qs(myZoneId)?.querySelectorAll('.fc:not([data-dead])') || [])
-    .some(fc => { const cd = CARDS_DATA[fc.dataset.id]; return cd && ((cd.kws||[]).includes('Vigilance') || fc.dataset.p6ShadowRing==='1'); });
-
-  // Fonction : un serviteur adverse est-il camouflé et non ciblable ?
-  const isHiddenByCamo = fc => {
-    const cd = CARDS_DATA[fc.dataset.id];
-    const hasCamo = cd && (cd.kws||[]).includes('Camouflage');
-    return hasCamo && fc.dataset.camoBroken !== '1' && !iHaveVigilance;
-  };
-
-  adverseServants.forEach(fc => {
-    if (isHiddenByCamo(fc)) {
-      // Serviteur camouflé : pas une cible valide (ni invalide visible)
-      return;
-    }
-    if (hasRempart && fc.dataset.rempart !== '1') {
-      fc.classList.add('fc-invalid-target');
-    } else {
-      fc.classList.add('fc-valid-target');
-    }
-  });
-
-  // Avatar : ciblable seulement s'il n'y a aucun serviteur (ou Rempart déjà géré)
-  const avatarEl = qs(playerZoneSelector(adversePlayer, 'avatar') + ' .av-portrait');
-  if (avatarEl && (adverseServants.length === 0 || printedRempartBypass)) {
-    avatarEl.classList.add('av-valid-target');
-  }
+  const model=attackTargetModel(attackingFC);
+  model.servants.forEach(fc=>fc.classList.add('fc-valid-target'));
+  model.blocked.forEach(fc=>fc.classList.add('fc-invalid-target'));
+  if(model.avatar)qs(playerZoneSelector(opponentOf(currentPlayer),'avatar')+' .av-portrait')?.classList.add('av-valid-target');
 }
 
 function cancelAttack() {
@@ -19794,17 +19810,12 @@ function canServantCounterAttack(fc) {
   return !!fc && !isDemonicGateCard(fc) && fc.dataset.id !== 'MV000030' && !isBatch15CPetrified(fc);
 }
 function tryAttack(fc) {
-  if (isDemonicGateCard(fc)) { showErr('La Porte démoniaque ne peut ni attaquer ni riposter.'); recordDemonicGateCombatRefusal('demonic-gate-cannot-attack', fc); return; }
-  if (fc.dataset.id === 'MV000030') { showErr('Le Mur non-mort ne peut pas attaquer.'); return; }
-  if (isBatch15CPetrified(fc)) { showErr('Ce serviteur est pétrifié et ne peut pas attaquer.'); return; }
-  if (fc.dataset.batch09InstableNoAttack === '1') { showErr('Le Troll instable ne peut pas attaquer avec ce comportement.'); return; }
-  if (isBatch14ETiaraEntraved(fc)) { showErr('Ce serviteur est entravé par <b>Tiara</b> et ne peut pas attaquer.'); return; }
-  if (isBatch04Hypnotized(fc)) { showErr('Ce serviteur est sous <b>Hypnose</b> et ne peut pas attaquer.'); return; }
-  if (fc.dataset.new)       { showErr('Ce serviteur <b>se prépare</b> et ne peut pas attaquer ce tour.'); return; }
-  if (fc.dataset.exhausted) { showErr('Ce serviteur a déjà attaqué ce tour.'); return; }
-  if (fc.dataset.frozen)    { showErr('Ce serviteur est <b>gelé</b> et ne peut pas attaquer.'); return; }
-  if (fc.dataset.frozen_cdg){ showErr('Ce serviteur est sous <b>Coup de glace</b> et ne peut pas attaquer.'); return; }
-  if (fc.dataset.player !== currentPlayer) return;
+  const refusal=attackRefusal(fc);
+  if(refusal){
+    if(refusal.message)showErr(refusal.message);
+    if(refusal.reason==='demonic-gate-cannot-attack')recordDemonicGateCombatRefusal(refusal.reason,fc);
+    return;
+  }
   attackingFC = fc;
   fc.classList.add('fc-attacking');
   highlightTargets();
