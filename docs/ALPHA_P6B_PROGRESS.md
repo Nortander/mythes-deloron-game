@@ -29,3 +29,19 @@ Liens explicites et non transitifs ajoutes au resolveur commun ; Ancienne premie
 Descriptions longues : le paragraphe de contenu porte le fond et la bordure ; la fenetre conserve son defilement local et ses arrondis. Firefox : Stranger, Craig et Jardins botaniques (S000045), haut/milieu/bas aux hauteurs 947 et 900, 18 captures. Un premier passage a aussi capture R000026 : preuve conservee, ne prouve pas Jardins ; passage corrige ensuite.
 
 Tests : 14 tests source/catalogue/rendu reussis ; 13 descriptions natives en main et agrandies, aucune occurrence demandee non marquee ; Larme premiere relation H000037 et cadrage 50/50 verifies. Deux erreurs du dispositif de test sont conservees : echappement de regexp de recherche ; attente de nombres dans S66, dont la prose n'en contient pas. Assertions corrigees sur leurs attendus, aucune assertion produit assouplie. Approbation esthetique finale toujours a Daddy.
+
+## Lot affichages reactifs et selecteurs
+
+Deux premiers lots locaux : 2bc9034 et c3b7e53.
+
+Les productions de R28 sont rouges sous 3, normales a 3, vertes au-dessus. Skerg conserve son bonus physique et une unique infobulle LABEUR SKERG, determinee par sa provenance. La regeneration utilise le vrai indicateur de cycle ; VEILLE DRUIDIQUE exige le Druide actif sur le terrain. L'Autel ne colore que le Lenya augmente, et retire SACRIFICES APPRECIES en revenant a 1. PRODUCTION ACTUELLE retiree. Les nombres a plusieurs chiffres restent centres sous rotation et changement d'echelle.
+
+Descriptions dynamiques du Remede (sans toucher ses compteurs), de l'Anneau et de Craig acquis, infobulle Pestilence dynamique ; Stranger positif vert meme blesse, Craig vert seulement au-dessus de 3. Shan actualise le petit format de la main immediatement a son arrivee et a son depart. Une actualisation de main ne rejoue plus l'arrivee d'un exemplaire physique deja represente ; test de vraie nouvelle pioche conserve.
+
+Quatre selecteurs harmonises : annulation gauche, confirmation droite sur une ligne, charte existante d'annulation, cartes 124x220 hors hover, cout/description reactifs, parcours clavier et confirmation unique. Huit parcours natifs aux hauteurs 947/900, annulation sans mutation puis confirmation, souris et clavier. Erreur de fixture initiale (absence de serviteur allie pour examiner l'indicateur) conservee puis corrigee en prenant un serviteur present de l'un ou l'autre camp. L'artefact de fin d'action etait bien un glyphe de pause mal decode dans le CSS : echappement Unicode valide, controle humain/elfe noir/orc, avec et sans froid.
+
+Zahaar : seule la phrase editoriale demandee est retiree, pas sa mecanique. Regressions natives Shan, Recolte et Zahaar reussies. Tests natifs supplementaires des seuils, de l'Autel, du cumul/provenance de Skerg et des quatre branches du Stranger reussis. Deux premieres captures de partie prises pendant l'entree en fondu sont impropres a valider le rendu stable ; elles restent conservees. Recolte stable capturee et inspectee ensuite ; preuves automatiques de donnees et de geometrie independantes.
+
+Nouvelle occurrence du message Firefox reserve : 2026-12-02T19:52:33.357Z, recette Hutte, dans BROWSER.json. Cause indeterminee ; aucune campagne generale de diagnostic, aucune assertion desactivee.
+
+A faire ensuite : file de presentation cancellable et chronologies/messages F/H/J/K/L/M/I ; pulsations B2 et mort du Stranger ; halo circulaire de soin ; controles avant/apres premiere Larme et isolation ; cadence IA humaine attendant les resolutions ; preuve animee normale, index/guide/matrice finale, controle des pages et PID, rapport final sans publication.

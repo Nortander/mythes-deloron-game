@@ -641,7 +641,7 @@ body.collection-batch-15d-gabar-active .test-resource-panel{left:18px;right:auto
 @keyframes targetPulse{0%,100%{box-shadow:0 0 0 2px rgba(255,80,40,0.8),0 0 16px rgba(255,80,40,0.4);}50%{box-shadow:0 0 0 3px rgba(255,80,40,1),0 0 28px rgba(255,80,40,0.7);}}
 .fc-invalid-target{opacity:0.35;pointer-events:none;}
 .fc-exhausted{opacity:0.6;filter:saturate(0.35);}
-.fc-exhausted::after{content:'â¸';position:absolute;top:4px;right:5px;font-size:14px;z-index:16;text-shadow:0 0 6px rgba(0,0,0,1);}
+.fc-exhausted::after{content:'\23F8';position:absolute;top:4px;right:5px;font-size:14px;z-index:16;text-shadow:0 0 6px rgba(0,0,0,1);}
 .hc-blocked-temporary{filter:saturate(.45) brightness(.58);cursor:not-allowed;box-shadow:0 0 0 2px rgba(255,215,96,.95),0 0 24px rgba(255,140,40,.9);}
 .hc-blocked-temporary::before{content:'';position:absolute;inset:5px;border-radius:10px;background:rgba(0,0,0,.42);z-index:29;pointer-events:none;}
 .hc-blocked-temporary::after{content:'🔒';position:absolute;top:6px;right:7px;z-index:30;font-size:17px;text-shadow:0 1px 4px #000;color:#ffd760;}
@@ -2055,6 +2055,20 @@ body.dragging-card .hc.dragging {
 
 /* Crop the source illustration without stretching or changing its pixels. */
 .hc[data-id="S000064"] .hc-art,.canonical-card-preview[data-preview-card-id="S000064"] .fz-img{object-position:center center}
+/* Numbers stay centered within their resource token under hand rotation and scaling. */
+.hc-res.cost-resource-token{position:relative;display:grid;place-items:center}
+.hc-res.cost-resource-token>img{position:absolute;inset:0}
+.p6-positive-atk .fc-atk-val,.p6-positive-atk .fz-atk span,.p6-positive-health .fc-pdv-val,.p6-positive-health .fc-pdv-val-z,.p6-positive-health .fz-pdv span{color:#50e870!important}
+.hc-cost-z .resource-vector-token{position:relative;width:20px;height:20px;flex:0 0 20px}
+.hc-cost-z .resource-vector-token>img{width:100%;height:100%}
+
+/* Shared spell selector: one action row, fixed card proportions, full preview on hover. */
+.p6-spell-choice-panel .sort-choice-cards{align-items:flex-start;padding:12px 14px 28px;max-height:min(480px,calc(100dvh - 260px))}
+.p6-spell-choice-panel .selection-card{width:124px;height:220px;min-height:220px;display:grid;grid-template-rows:110px 24px 12px 28px minmax(0,1fr)}
+.p6-spell-choice-panel .selection-card-art{height:110px}
+.p6-spell-choice-panel .selection-card-text{max-height:none;min-height:0;overflow:auto;text-align:left}
+.p6-positive-atk .selection-card-stat:first-child span,.p6-positive-health .selection-card-stat:last-child span{color:#50e870!important}
+
 </style>
 </head>
 <body>
@@ -8119,7 +8133,7 @@ function renderResourceVectorTokens(vector, options={}) {
   const entries = supplyProductionEntries(vector);
   if (!entries.length) return '';
   const valueClass = productionValueClass(options.direction || 'fixed');
-  const classFor=(key,amount)=>options.baseVector?productionValueClass(amount>Number(options.baseVector[key]||0)?'positive':'fixed'):valueClass;
+  const classFor=(key,amount)=>options.baseVector?productionValueClass(amount>Number(options.baseVector[key]||0)?'positive':amount<Number(options.baseVector[key]||0)?'negative':'fixed'):valueClass;
   if (options.context === 'board') {
     const html = entries.map(({key,icon, amount}) =>
       `<span class="board-supply-resource-token"><img src="${GH}/icones/${icon}.png"><span class="${classFor(key,amount)}">${amount}</span></span>`
@@ -15634,7 +15648,7 @@ function showSortChoice(cardId, player, options, onCancel=null) {
 }
 
 function renderDecisionCard(cardId, {occurrenceId=null, context='selection', selectable=false,sourceElement=null}={}) {
-  const d = sourceElement?.dataset?.batch06DeplacementInstantane==='1'?batch03PreviewCardData(cardId,CARDS_DATA[cardId],{sourceElement}):CARDS_DATA[cardId];
+  const d = sourceElement ? {...batch03PreviewCardData(cardId,CARDS_DATA[cardId],{sourceElement}),atk:CARDS_DATA[cardId]?.atk==null?null:Number(sourceElement.dataset.atk),pdv:CARDS_DATA[cardId]?.pdv==null?null:Number(sourceElement.dataset.pdv)} : CARDS_DATA[cardId];
   if (!d) {
     return `<div class="selection-card is-missing" data-selection-context="${escapeHtml(context)}"${occurrenceId ? ` data-occurrence-id="${escapeHtml(occurrenceId)}"` : ''}>
       <div class="selection-card-name">Carte inconnue</div>
@@ -15653,7 +15667,7 @@ function renderDecisionCard(cardId, {occurrenceId=null, context='selection', sel
   const text = d.cap || d.detail || d.lore || '';
   const rawFormattedText = formatPlayerFacingCardText(text, getCanonicalCardDisplayModel(cardId));
   const formattedText=sourceElement?.dataset?.batch06DeplacementInstantane==='1'?batch15ESpacingInHtml(rawFormattedText):rawFormattedText;
-  return `<div class="selection-card${selectable ? ' is-selectable' : ''}${sourceElement?.dataset?.batch06DeplacementInstantane==='1'?' '+facCls(d.fac):''}" ${sourceElement?.dataset?.batch06DeplacementInstantane==='1'?`style="--card-faction-color:${humanDescriptionAccentColor(d,col)};--card-kw:${humanDescriptionAccentColor(d,col)}"`:''} data-selection-context="${escapeHtml(context)}"${occurrenceId ? ` data-occurrence-id="${escapeHtml(occurrenceId)}"` : ''}>
+  return `<div class="selection-card${selectable ? ' is-selectable' : ''}${' '+facCls(d.fac)}" style="--card-faction-color:${humanDescriptionAccentColor(d,col)};--card-kw:${humanDescriptionAccentColor(d,col)}" data-selection-context="${escapeHtml(context)}"${occurrenceId ? ` data-occurrence-id="${escapeHtml(occurrenceId)}"` : ''}>
     <div class="selection-card-art">
       <img class="selection-card-illustration" src="${cardArtworkSrc(cardId, folder)}" alt="" onerror="this.style.opacity='0.12';this.removeAttribute('src')">
       ${iconFile ? `<img class="selection-card-faction" src="${GH}/icones/${iconFile}" alt="">` : ''}
@@ -15661,7 +15675,7 @@ function renderDecisionCard(cardId, {occurrenceId=null, context='selection', sel
     </div>
     <div class="selection-card-name">${escapeHtml(d.name || 'Carte inconnue')}</div>
     <div class="selection-card-meta">${d.type || ''}</div>
-    <div class="selection-card-cost">${renderCostHTML(cardId, null)}</div>
+    <div class="selection-card-cost">${renderCostHTML(cardId,sourceElement?.dataset.player||currentPlayer,{sourceElement,handOccurrenceId:sourceElement?.dataset.handOccurrence})}</div>
     <div class="selection-card-text">${formattedText}</div>
   </div>`;
 }
@@ -20845,7 +20859,7 @@ function applyHealerEffect() {
 
 function chooseBoardTargets({title, prompt, targets, maxCount=1, minCount=1, panelClass='board-target-choice-panel', confirmLabel='CONFIRMER',canCancel=false}={}) {
   const available = Array.from(targets || []).filter(fc => fc && !fc.dataset.dead);
-  const polishedSelection=/triangle-sacrifice-choice-panel|deplacement-instantane-choice-panel|batch15g-fire-choice-panel/.test(panelClass);
+  const polishedSelection=/triangle-sacrifice-choice-panel|deplacement-instantane-choice-panel|batch15g-fire-choice-panel|p6-spell-choice-panel/.test(panelClass);
   if (typeof document === 'undefined' || !document.body) return Promise.resolve(available.slice(0, maxCount));
   if (!available.length) return Promise.resolve([]);
   return new Promise(resolve => {
@@ -20879,6 +20893,13 @@ function chooseBoardTargets({title, prompt, targets, maxCount=1, minCount=1, pan
     modal.onRender = () => {
       const overlay = modal.overlay;
       if (!overlay) return;
+      if(panelClass==='p6-spell-choice-panel'){
+        overlay.querySelectorAll('[data-testid="board-target-choice"]').forEach(item=>{
+          item.setAttribute('role','button');item.tabIndex=0;
+          item.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();item.click();}});
+        });
+        overlay.addEventListener('keydown',event=>{if(event.key==='Escape'&&canCancel){event.preventDefault();overlay.querySelector('.sort-choice-cancel-button')?.click();}});
+      }
       overlay.querySelectorAll('.sort-choice-item').forEach((el, i) => {
         el.addEventListener('click', () => {
           if (selected.has(i)) selected.delete(i);
@@ -20888,12 +20909,15 @@ function chooseBoardTargets({title, prompt, targets, maxCount=1, minCount=1, pan
         });
       });
       overlay.querySelector('.sort-choice-confirm')?.addEventListener('click', () => {
+        if(modal.resolved)return;
+        overlay.querySelector('.sort-choice-confirm').disabled=true;
         const chosen = [...selected].map(index => available[index]).filter(Boolean);
         modal.close({selected:[...selected]});
         resolve(chosen);
       });
       prepareBatch15ESelectionFocus(modal);
       update();
+      if(panelClass==='p6-spell-choice-panel')overlay.querySelector('.sort-choice-cancel-button')?.focus({preventScroll:true});
     };
     modal.onRender();
   });
@@ -21580,6 +21604,11 @@ function renderPlayerHand(player, {faceUp=null, drawLast=false, preserveLayout=f
   const handEl = qs(playerZoneSelector(p, 'hand'));
   if (!handEl) return null;
   const hand = playerHand(p);
+  // A refresh is not a draw: animate only an occurrence absent from the previous projection.
+  const projected=ensureBatch03HandOccurrences(p),prior=handEl.p6ProjectedHand;
+  const previous=prior?.player===p&&prior.generation===(p.batch15fGeneration||0)?new Set(prior.occurrences):new Set();
+  drawLast=!!drawLast&&projected.length>0&&!previous.has(projected.at(-1));
+  handEl.p6ProjectedHand={player:p,generation:p.batch15fGeneration||0,occurrences:[...projected]};
   const batch15AVisibility = batch15AHandVisibility(p, currentPlayer);
   const showFace = faceUp === null ? (p.key === currentPlayer || batch15AVisibility.all) : (!!faceUp || batch15AVisibility.all);
   const occurrences=JSON.stringify(ensureBatch03HandOccurrences(p));
@@ -31526,6 +31555,7 @@ document.getElementById('btnEndTurn').addEventListener('click', endTurn);
 <script src="./alpha-p6-zahaar.js"></script>
 <script src="./alpha-p6-scenarios.js"></script>
 <script src="./alpha-p6-resource-audit.js"></script>
+<script src="./alpha-p6-reactive-display.js"></script>
 <script>
 if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
   window.AlphaP6AISetupPromise=new Promise((resolve,reject)=>{window.AlphaP6AISetupResolve=resolve;window.AlphaP6AISetupReject=reject;});
