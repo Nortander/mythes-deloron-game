@@ -8,6 +8,8 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
  const ids=deck.composition.flatMap(c=>Array(c.quantity).fill(c.id));if(ids.some(id=>!CARDS_DATA[id]||!getCanonicalCostDefinition(id)))throw Error('Missing card/payment dependency in AI review deck');
  CHARACTER_DEFS.p6Novice={...CHARACTER_DEFS.rohen,characterId:'rohen',name:'IA Novice — Rohen Tahir',deck:ids,startOui:[],startMaybe:[]};
  SCENARIOS['alpha-p6-ai-rohen']={label:'P6 — IA Novice : composition Rohen NOV1',participants:['p6Novice','raith'],fixedFirstParticipant:0,showTestResourcePanel:true};
+ const reviewSelect=document.getElementById('scenarioSelect');
+ if(reviewSelect&&!reviewSelect.querySelector('option[value="alpha-p6-ai-rohen"]'))reviewSelect.add(new Option(SCENARIOS['alpha-p6-ai-rohen'].label,'alpha-p6-ai-rohen'));
  window.__mythesRandom=seededRandom(61009);
  const initialHands=setupInitialHands;setupInitialHands=function(...args){const result=initialHands(...args);if(selectedScenarioId()==='alpha-p6-ai-rohen'){for(let i=0;i<5;i++)drawCardFromRuntimeDeck(player1,{refresh:false});}return result;};
  const timeline=[];let ai=null,scope=null,generation=0;
