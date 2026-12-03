@@ -6591,7 +6591,7 @@ function drawCardFromRuntimeDeck(player, options={}) {
   const evolutionRule = COLLECTION_BATCH_02_EVOLUTION?.[cardId] || null;
   const evolutionCanResolve = evolutionRule ? canResolveBatch02Evolution(p, cardId) : false;
   const evolutionResolution = evolutionCanResolve ? resolveBatch02EvolutionDrawImmediate(p, cardId) : (evolutionRule ? {handled:false, success:false, reason:'missing-required-gabar-source', spellId:cardId, requiredSource:evolutionRule.source || evolutionRule.remove} : null);
-  const p6AutoPlayResolution=p6IsAutomaticDraw?window.AlphaP6Runtime.resolveAutomaticDraw(p,selectedEntry,options):null;
+  const p6AutoPlayResolution=p6IsAutomaticDraw?window.AlphaP6Runtime.resolveAutomaticDraw(p,selectedEntry,{...options,drawOrigin:batch15eOrigin}):null;
   if (!linkedKeyResolution.handled && !evolutionCanResolve && !prstAutoPlayResolution?.handled && !p6AutoPlayResolution?.handled) {
     hand.push(cardId);
     const occurrenceId = selectedEntry?.batch07OccurrenceId || selectedEntry?.batch14cOccurrenceKey || selectedEntry?.occurrenceId || selectedEntry?.batch14cDeckOccurrenceKey || batch15eOrigin?.occurrenceId || null;
@@ -9668,9 +9668,8 @@ function buildCanonicalCardPreview(cardId, sourceContext={}) {
   const pdvH = d.pdv != null ? `<div class="fc-zoom-pdv"><div class="fz-sb"><img src="${GH}/icones/IC00000PDV.png" alt=""><span class="fc-pdv-val-z">${d.pdv}</span></div></div>` : '';
   const typeH = `<p class="fz-desc-text" style="opacity:.78;text-align:center;letter-spacing:.08em">${d.type || ''}</p>`;
   const player = sourceContext.playerId || sourceContext.player || currentPlayer;
-  const costContext = d.batch08MaraborcCopy && sourceContext.sourceElement?.dataset?.handOccurrence
-    ? {handOccurrenceId:sourceContext.sourceElement.dataset.handOccurrence}
-    : {};
+  const physicalCostId=sourceContext.sourceElement?.dataset?.handOccurrence||sourceContext.sourceElement?.dataset?.instance;
+  const costContext = physicalCostId ? {handOccurrenceId:physicalCostId} : {};
   const botanicalView=batch15fBotanicalView(sourceContext.sourceElement);
   const costH = d.type === 'Avatar' ? '' : `<div class="fc-zoom-cost-z">${botanicalView?renderResourceVectorTokens(botanicalView.vector,{context:'zoom',baseVector:botanicalView.printed}):renderCostHTML(cardId, player, costContext)}</div>`;
   const runtimeArtworkSrc = sourceContext.sourceElement?.dataset?.batch15cPetrifiedVfx === 'VFX000014' ? batch15CPetrificationVfxUrl() : null;
@@ -15951,7 +15950,8 @@ async function resolveCommerceAvecLesLegendes(player, mode='draw3') {
   const drawn = results.filter(result => result.success).map(result => result.cardId);
   const diagnostic = {success:added > 0, code:added > 0 ? 'commerce-legendes-resolved' : 'no-card-drawn', reason:added > 0 ? null : (results[0]?.reason || 'no-card-drawn'), cardId:'S000004', mode, count:added, drawn, results, before, after:zoneInventorySnapshot(p)};
   recordZoneEffectDiagnostic('S000004', diagnostic);
-  showNotif(mode === 'supplies' ? `${added} carte(s) Approvisionnement tirée(s).` : `${added} carte(s) piochée(s) !`, 1400);
+  if(added && window.AlphaP6Presentation)await AlphaP6Presentation.message("LES ÉCHANGES COMMERCIAUX LIENT LES RACES ENTRE ELLES, MÊME EN TEMPS DE GUERRE !");
+  else if(!added)showNotif("Aucune carte éligible à tirer.",1600);
   return diagnostic;
 }
 function resolveDesYeuxDansLeNoir(player, payload={}) {
@@ -15963,7 +15963,7 @@ function resolveDesYeuxDansLeNoir(player, payload={}) {
   const diagnostic = {success:true, code:'des-yeux-dans-le-noir-resolved', reason:null, cardId:'S000002', selectedCardId:cardId, selectedOccurrenceId:occurrenceId, revealed:revealed.map(item => ({cardId:item.cardId, occurrenceId:item.occurrenceId || null})), block:{...block}, before:null, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}};
   recordCollectionBatch15AEvent('hand-card-blocked', {viewerKey:p.key, ownerKey:opponent.key, selectedCardId:cardId, selectedOccurrenceId:occurrenceId, revealed:diagnostic.revealed}); recordZoneEffectDiagnostic('S000002', diagnostic); showNotif(COLLECTION_BATCH_15A_MESSAGES.S000002, 2200); return diagnostic;
 }
-async function resolveQueteMagique(player, {sourceCardId='S000017'}={}) {
+async function resolveQueteMagique(player, {sourceCardId='S000017',notify=true}={}) {
   const p = playerState(player); if (!p) return {success:false, code:'invalid-player', reason:'invalid-player', cardId:sourceCardId}; const pile = playerDrawPile(p); const before = zoneInventorySnapshot(p);
   const candidates = pile.map((entry, index) => { const cardId = getRuntimeCardId(entry); const rawCost=CARDS_DATA[cardId]?.cost; const cost=typeof rawCost==='number'?rawCost:NaN; return {entry, index, cardId, cost}; }).filter(candidate => candidate.cardId && CARDS_DATA[candidate.cardId]?.type === 'Sort' && Number.isFinite(candidate.cost));
   if (!candidates.length) { const diagnostic = {success:false, code:'no-eligible-sort', reason:'no-eligible-card', cardId:sourceCardId, drawn:[], excludedNonNumeric:true, before, after:zoneInventorySnapshot(p)}; recordZoneEffectDiagnostic(sourceCardId, diagnostic); showErr('Aucun sort éligible dans votre deck !'); return diagnostic; }
@@ -15972,7 +15972,7 @@ async function resolveQueteMagique(player, {sourceCardId='S000017'}={}) {
   for (let i = 0; i < orderedTargets.length; i++) { const target = orderedTargets[i]; const result = drawCardFromRuntimeDeck(p, {predicate:(_id, index) => index === target.index, refresh:false, sourceCardId:sourceCardId}); const enriched = {...result, targetCost:target.cost, targetIndex:target.index, sourceZone:'deck'}; results.push(enriched); if (enriched.success) await batch15AFinalizeDrawArrival(p, enriched, sourceCardId, {sourceZone:'deck', remainingSteps:orderedTargets.length - i}); }
   refreshHand(p); updateDeckCount(p); const drawn = results.filter(result => result.success).map(result => result.cardId);
   const diagnostic = {success:drawn.length > 0, code:drawn.length > 0 ? 'quete-magique-resolved' : 'no-card-drawn', reason:drawn.length > 0 ? null : 'no-card-drawn', cardId:sourceCardId, drawn, selected:selected.map(item => ({cardId:item.cardId, cost:item.cost, index:item.index})), candidatesBefore:candidates.map(item => ({cardId:item.cardId, cost:item.cost, index:item.index})), tieBreak:'topmost-deck-order', nonNumericCostTreatment:'excluded', before, after:zoneInventorySnapshot(p)};
-  recordZoneEffectDiagnostic(sourceCardId, diagnostic); showNotif(drawn.length ? COLLECTION_BATCH_15A_MESSAGES.S000017 : 'Quête magique ne trouve aucun sort à piocher.', drawn.length ? 2600 : 1600); return diagnostic;
+  recordZoneEffectDiagnostic(sourceCardId, diagnostic); if(notify)showNotif(drawn.length ? COLLECTION_BATCH_15A_MESSAGES.S000017 : 'Quête magique ne trouve aucun sort à piocher.', drawn.length ? 2600 : 1600); return diagnostic;
 }
 function resolvePierresDeCommunication(player) {
   const p = playerState(player); if (!p) return {success:false, code:'invalid-player', reason:'invalid-player', cardId:'S000019'}; p.batch15aPierresCommunication ||= [];
@@ -31556,6 +31556,8 @@ document.getElementById('btnEndTurn').addEventListener('click', endTurn);
 <script src="./alpha-p6-scenarios.js"></script>
 <script src="./alpha-p6-resource-audit.js"></script>
 <script src="./alpha-p6-reactive-display.js"></script>
+<script src="./alpha-p6-presentation-core.js"></script>
+<script src="./alpha-p6-presentation.js"></script>
 <script>
 if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
   window.AlphaP6AISetupPromise=new Promise((resolve,reject)=>{window.AlphaP6AISetupResolve=resolve;window.AlphaP6AISetupReject=reject;});

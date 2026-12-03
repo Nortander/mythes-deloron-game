@@ -10,7 +10,7 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
  SCENARIOS['alpha-p6-ai-rohen']={label:'P6 — IA Novice : composition Rohen NOV1',participants:['p6Novice','raith'],fixedFirstParticipant:0,showTestResourcePanel:true};
  window.__mythesRandom=seededRandom(61009);
  const initialHands=setupInitialHands;setupInitialHands=function(...args){const result=initialHands(...args);if(selectedScenarioId()==='alpha-p6-ai-rohen'){for(let i=0;i<5;i++)drawCardFromRuntimeDeck(player1,{refresh:false});}return result;};
- let ai=null,scope=null,generation=0;
+ const timeline=[];let ai=null,scope=null,generation=0;
  const own=()=>player1,owns=()=>scope&&scope.generation===generation&&!scope.signal.aborted&&currentPlayer===own()?.key&&!gameOver;
  const boardChoice=chooseBoardTargets;chooseBoardTargets=function(config){if(!owns())return boardChoice(config);const available=[...(config.targets||[])].filter(fc=>fc.isConnected&&!fc.dataset.dead),chosen=available.slice(0,Math.min(config.maxCount??1,available.length));ai.journal.push({type:'board-choice',offered:available.map(targetSummary),chosen:chosen.map(targetSummary)});return Promise.resolve(chosen);};
  const zoneChoice=chooseZoneCards;chooseZoneCards=function(config){if(!owns())return zoneChoice(config);const chosen=[...(config.candidates||[])].slice(0,config.maxCount??1);ai.journal.push({type:'legal-zone-choice',count:chosen.length});return Promise.resolve(chosen);};
@@ -20,7 +20,7 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
  const commit=commitCardPlay;commitCardPlay=function(transaction,options){if(scope&&(scope.generation!==generation||scope.signal.aborted))return Promise.resolve({success:false,reason:'stale-ai-action'});return commit(transaction,options);};
  function observe(){const p=own(),enemy=opponentOf(p);return{turn:turnSequence,playerId:p.key,ownHand:p.hand.map((id,i)=>({id,occurrenceId:batch03HandOccurrenceAt(p,i)})),ownResources:{...p.resourceState.classical,souls:p.resourceState.souls},ownBoard:livingServantCardsForPlayer(p).map(targetSummary),enemyBoard:livingServantCardsForPlayer(enemy).map(targetSummary),enemyHandCount:enemy.hand.length,enemyDeckCount:enemy.drawPile.length,enemyAvatarHp:batch09AvatarHp(enemy),ownAvatarHp:batch09AvatarHp(p)};}
  function enumerate(){
-  const p=own();if(currentPlayer!==p?.key||gameOver||turnTransitionInProgress||pendingDecisionModal)return[];
+  const p=own();if(currentPlayer!==p?.key||gameOver||turnTransitionInProgress||pendingDecisionModal||window.AlphaP6Presentation?.busy)return[];
   const actions=[],servantSlot=qs(playerZoneSelector(p,'servants'))?.querySelector('.slot'),supplySlot=qs(playerZoneSelector(p,'appro'))?.querySelector('.slot-appro');
   for(let i=0;i<p.hand.length;i++){const id=p.hand[i],card=CARDS_DATA[id],occurrenceId=batch03HandOccurrenceAt(p,i);if(!card)continue;const slot=card.type==='Serviteur'?servantSlot:card.type==='Approvisionnement'?supplySlot:null;
    const requirement=cardTargetRequirement(id),possible=requirement?legalTargetsForRequirement(id,p).map(fc=>[fc.dataset.instance||fc.dataset.supplyInstance]):[null];
@@ -35,12 +35,15 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
  }
  const adapter={token:()=>({generation,turn:turnSequence,player:own()}),sameToken:t=>t.generation===generation&&t.turn===turnSequence&&t.player===own()&&currentPlayer===own()?.key,finished:()=>gameOver,observe,enumerate,execute:async(action,{signal,token})=>{
   if(signal.aborted||!adapter.sameToken(token))return{success:false,reason:'stale-ai-action'};if(!enumerate().some(a=>a.key===action.key))return{success:false,reason:'action-became-illegal'};
-  scope={generation,signal};try{if(action.type==='end-turn'){await endTurn();return{success:true};}if(action.type==='play'){const p=own(),card=CARDS_DATA[action.id],slot=card.type==='Sort'?null:qs(playerZoneSelector(p,card.type==='Serviteur'?'servants':'appro')).querySelector(card.type==='Serviteur'?'.slot':'.slot-appro');return await playCard(action.id,slot,{handOccurrenceId:action.occurrenceId,selectedTargetIds:action.selectedTargetIds,returnActionValidation:true});}
+  timeline.push({phase:'action-start',time:performance.now(),generation,turn:turnSequence,key:action.key});scope={generation,signal};try{if(action.type==='end-turn'){await endTurn();return{success:true};}if(action.type==='play'){const p=own(),card=CARDS_DATA[action.id],slot=card.type==='Sort'?null:qs(playerZoneSelector(p,card.type==='Serviteur'?'servants':'appro')).querySelector(card.type==='Serviteur'?'.slot':'.slot-appro');return await playCard(action.id,slot,{handOccurrenceId:action.occurrenceId,selectedTargetIds:action.selectedTargetIds,returnActionValidation:true});}
    const attacker=document.querySelector('.fc[data-instance="'+CSS.escape(action.attacker)+'"]');if(!attacker)return{success:false,reason:'attacker-disappeared'};tryAttack(attacker);if(attackingFC!==attacker)return{success:false,reason:'attack-no-longer-legal'};if(action.type==='avatar')await attackAvatar(attacker,opponentOf(own()));else await resolveCombat(attacker,document.querySelector('.fc[data-instance="'+CSS.escape(action.target)+'"]'));cancelAttack();return{success:true};
-  }finally{scope=null;}
+  }finally{try{await batch15fDrainDraws();await window.AlphaP6Presentation?.drain();}finally{timeline.push({phase:'action-settled',time:performance.now(),generation,turn:turnSequence,key:action.key});scope=null;}}
  }};
- ai=createNoviceAI(adapter,{seed:61009,maxActions:24,maxMilliseconds:18000});
- window.AlphaP6Novice={ai,adapter,deckId:deck.deckId,resourceReserve:'Randall: minimum 4 Aria, reachable with the refreshed NOV1 composition; bounded native witness retained in the P6B audit',cancel:()=>ai.cancel()};
+ ai=createNoviceAI(adapter,{seed:61009,maxActions:24,maxMilliseconds:180000,yieldControl:async signal=>{
+  await window.AlphaP6Presentation?.drain();
+  await AlphaP6PresentationCore.delay(AlphaP6Presentation.durations.think*AlphaP6Presentation.scale,signal);
+ }});
+ window.AlphaP6Novice={ai,adapter,timeline,deckId:deck.deckId,resourceReserve:'Randall: minimum 4 Aria, reachable with the refreshed NOV1 composition; bounded native witness retained in the P6B audit',cancel:()=>ai.cancel()};
  addEventListener('pagehide',()=>{generation++;ai.cancel();},{once:true});
  const previousApply=applySelectedScenario;applySelectedScenario=function(...args){generation++;ai.cancel();return previousApply(...args);};
  const panel=document.createElement('div');panel.style.cssText='position:fixed;right:15px;bottom:15px;z-index:20000;background:#170e20;color:#ecd78e;border:1px solid #c8a84b;padding:8px;max-width:330px;font:14px Georgia';panel.textContent='Recette IA Novice — Rohen NOV1. Composition actualisée : le minimum de 4 Aria de Randall est atteignable. ';

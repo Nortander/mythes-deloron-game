@@ -22,6 +22,7 @@ export function createNoviceAI(adapter,{seed=61009,maxActions=24,maxMilliseconds
    // Budget exhaustion ends a still-current turn through the same normal action adapter.
    if(valid()){const end=adapter.enumerate(adapter.observe()).find(a=>a.type==='end-turn');if(end)await adapter.execute(end,{signal,token});}
    journal.push({type:'stop',reason,steps});return{reason,steps,journal};
+  }catch(error){if(error?.name==='AbortError'&&signal.aborted){journal.push({type:'stop',reason:'cancelled',steps});return{reason:'cancelled',steps,journal};}throw error;
   }finally{running=false;}
  }
  return{runTurn,cancel,journal,get running(){return running;},random};
