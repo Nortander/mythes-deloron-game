@@ -58,3 +58,5 @@ A terminer : regressions natives des composants partages, journal et annulation 
 
 Validation du lot presentation achevee : 34 tests Node cibles, syntaxe des modules et scripts inline, controle projet et smoke HTTP reussis. Regressions natives Skerg/production physique, Shan (quatre cycles) et six tours IA reussies. Aucun tour IA n'a atteint le plafond technique. Annulation explicite et changement de generation verifies ; mesure de cadence normale : six intervalles entre actions de 650 a 663 ms, aucune action tardive apres changement de scenario.
 Les premiers essais et captures impropres restent dans les preuves ; nouvelle reserve Firefox du 3 decembre a 15:05:54.243Z, sur la recette Soleil. Aucune erreur HTTP. Le probleme Firefox reste indetermine.
+
+Lot presentation enregistre : 0cea8f0. La revue est preparee dans docs/ALPHA_P6B_REVIEW.md et l’index P6B. Rapport, matrice exhaustive, import IA, audit et animations restent dans le dossier de preuves. Finalisation de la remise et controles des trois pages en cours, aucun push.
