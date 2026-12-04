@@ -75,3 +75,15 @@ export async function verifyP6CTurnBarrierFilm(page,proof){
  assert(first);assert(ends.some(e=>e.stage==='turn')&&ends.some(e=>e.stage==='draw'));assert(first.time-Math.max(...ends.map(e=>e.time))>=1000);
  return{frames:frames.length,targetTurn,turnFrames:turnAnnouncement.length,drawFrames:drawAnnouncement.length,firstCard:first.time,announcementsEnd:ends.map(e=>({stage:e.stage,time:e.time})),engine:result.timeline.filter(e=>e.phase.startsWith('engine-resolution')).length,startedDuringTransition:result.startedDuringTransition};
 }
+
+export async function verifyP6CSkippedTurn(page,proof){
+ await openP6C(page,'ai-rohen',1);await page.bringToFront();
+ await page.evaluate(async()=>{AlphaP6Novice.cadence.setTestControls({random:()=>0});await AlphaP6Novice.ai.runTurn();player1.batch03SkipNextTurn={sourceCardId:'p6c-skip-turn-witness'};window.p6cSkipTransition=endTurn();});
+ await page.waitForFunction(()=>currentPlayer==='player1'&&turnTransitionInProgress,null,{polling:25});
+ const skippedTurn=await page.evaluate(()=>{window.p6cSkipRun=AlphaP6Novice.ai.runTurn();return turnSequence;});
+ await page.evaluate(()=>p6cSkipTransition);
+ await page.waitForFunction(()=>!AlphaP6Novice.ai.running,null,{timeout:10000});
+ const result=await page.evaluate(async skippedTurn=>({result:await p6cSkipRun,currentPlayer,turn:turnSequence,running:AlphaP6Novice.ai.running,actions:AlphaP6Novice.timeline.filter(e=>e.phase==='action-start'&&e.turn===skippedTurn),gate:AlphaP6Turns.snapshot(player2)}),skippedTurn);
+ assert.equal(result.result.reason,'stale-turn');assert.equal(result.running,false);assert.equal(result.currentPlayer,'player2');assert.equal(result.actions.length,0);assert(result.gate.ready);
+ fs.writeFileSync(path.join(proof,'APRES-TOUR-PASSE.json'),JSON.stringify(result,null,2));return result;
+}

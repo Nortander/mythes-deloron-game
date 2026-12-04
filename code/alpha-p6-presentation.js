@@ -10,7 +10,7 @@ const turnTrace=(event)=>trace.push({time:performance.now(),...event});
 const turnGates=new Map(),nativeNotices=new Set();
 const turnKey=p=>[queue.epoch,turnSequence,playerKey(p)].join(':');
 const turns={
- begin(p){const identity={epoch:queue.epoch,turn:turnSequence,player:playerKey(p)},key=turnKey(p);if(!turnGates.has(key)){turnGates.set(key,AlphaP6PresentationCore.createTurnGate(identity,turnTrace));turnTrace({phase:'turn-intent',...identity});}return turnGates.get(key);},
+ begin(p){const identity={epoch:queue.epoch,turn:turnSequence,player:playerKey(p)},key=turnKey(p);if(identity.player===currentPlayer){for(const [oldKey,gate] of turnGates)if(oldKey!==key&&!gate.snapshot().ready)gate.cancel();}if(!turnGates.has(key)){turnGates.set(key,AlphaP6PresentationCore.createTurnGate(identity,turnTrace));turnTrace({phase:'turn-intent',...identity});}return turnGates.get(key);},
  async announce(p,stage,show){const gate=this.begin(p),identity=gate.snapshot();turnTrace({phase:'announcement-start',stage,...identity});await show();if(identity.epoch!==queue.epoch)throw AlphaP6PresentationCore.cancelled();turnTrace({phase:'announcement-end',stage,...identity});gate.mark(stage);},
  trackNotice(promise,text){const key={epoch:queue.epoch,turn:turnSequence,player:currentPlayer};nativeNotices.add(promise);turnTrace({phase:'native-message-start',text,...key});promise.then(()=>turnTrace({phase:'native-message-end',text,...key})).finally(()=>nativeNotices.delete(promise));},
  async notices(){while(nativeNotices.size)await Promise.all([...nativeNotices]);},
