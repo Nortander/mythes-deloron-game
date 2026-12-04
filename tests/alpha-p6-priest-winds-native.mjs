@@ -6,8 +6,8 @@ export async function verifyPriestAndVengeance(page){
  assert.equal(priest.paid.success,true);assert.equal(priest.legal,true);assert.equal(priest.infected,1);assert.equal(priest.after,priest.before+1);assert.equal(priest.heals.length,1);assert.equal(priest.heals[0].actualDamage,1);
  await open('alpha-p6-winds');
  const before=await page.evaluate(async()=>{const paid=await playCard('EDB000016',qs(playerZoneSelector(player1,'servants')).querySelector('.slot'),{returnActionValidation:true});const supplies=player2.supplies.length;window.p6VengeanceForTest=applyDamage(findBoardCard(player1,'EDB000016'),100);return{paid,supplies};});
- await page.waitForFunction(()=>document.querySelector('#supply-select-confirm'),null,{polling:100});
- await page.evaluate(()=>{document.querySelector('.sort-choice-overlay .sort-choice-item[data-idx="0"]').click();document.querySelector('#supply-select-confirm').click();});
+ // P6C §7: the native Vengeance resolves randomly and never opens a selector.
+ assert.equal(await page.locator('#supply-select-confirm').count(),0);
  const after=await page.evaluate(async()=>{await window.p6VengeanceForTest;return{supplies:player2.supplies.length,graveyard:player2.graveyard.map(getRuntimeCardId),events:AlphaP6Runtime.events.filter(e=>e.type==='winds-vengeance')};});
  assert.equal(before.paid.success,true);assert.equal(after.supplies,before.supplies-1);assert.equal(after.events.length,1);assert.equal(after.events[0].success,true);assert(after.graveyard.includes('R000020'));return{priest,winds:{before,after}};
 }

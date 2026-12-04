@@ -2054,7 +2054,7 @@ body.dragging-card .hc.dragging {
 }
 
 /* Crop the source illustration without stretching or changing its pixels. */
-.hc[data-id="S000064"] .hc-art,.canonical-card-preview[data-preview-card-id="S000064"] .fz-img{object-position:center center}
+.hc[data-id="S000064"] .hc-art,.canonical-card-preview[data-preview-card-id="S000064"] .fz-img{object-position:center 35%}
 /* Numbers stay centered within their resource token under hand rotation and scaling. */
 .hc-res.cost-resource-token{position:relative;display:grid;place-items:center}
 .hc-res.cost-resource-token>img{position:absolute;inset:0}
@@ -2069,6 +2069,40 @@ body.dragging-card .hc.dragging {
 .p6-spell-choice-panel .selection-card-text{max-height:none;min-height:0;overflow:auto;text-align:left}
 .p6-positive-atk .selection-card-stat:first-child span,.p6-positive-health .selection-card-stat:last-child span{color:#50e870!important}
 
+
+/* P6C: same native hand renderer in read-only choices; no engine identity/drag. */
+.hc.edb .hc-desc-text .card-keyword,.fc.edb-fc .fz-desc-text .card-keyword{color:#2a5a10}
+.hc.sort .hc-desc-text strong.kv{color:#5a1a8a}
+.hc[data-visual-card-id="S000064"] .hc-art{object-position:center 35%}
+.card-invocation-label{flex:0 1 auto;width:auto;height:auto;max-width:100%;font:700 8px/1.2 'Cinzel',serif;text-align:center;white-space:nowrap;transform:none}
+.zerbite-invocation{color:var(--gold-lt)}
+.shadow-invocation{color:#e06080}
+.fc-zoom-cost-z .card-invocation-label{font-size:14px}
+.sort-choice-panel .selection-card.native-choice{box-sizing:border-box;display:block;width:170px;height:302px;min-height:302px;padding:0;border:0;border-radius:13px;background:none;overflow:visible;transform:none!important;flex:0 0 170px;pointer-events:none}
+.selection-card.native-choice .hc-frame{box-sizing:border-box;pointer-events:none}
+.selection-card.native-choice .hc-name-b{flex-basis:36px}
+.selection-card.native-choice .hc-name{height:auto;min-height:0;padding:0 5px;font-size:10px;white-space:normal;overflow:visible}
+.selection-card.native-choice .hc-desc-z{min-height:0;align-items:flex-start;overflow:auto;pointer-events:auto;padding:5px 6px;scrollbar-width:thin}
+.selection-card.native-choice .hc-desc-inner{min-height:100%;box-sizing:border-box}
+.selection-card.native-choice .hc-desc-text{font-size:11px;line-height:1.3;text-align:left;padding:0;max-height:none;overflow:visible}
+.selection-card.native-choice .hc-cost-z{flex-basis:36px;height:auto;min-height:36px;padding:1px 3px}
+.selection-card.native-choice .hc-badge span{font-size:8px}
+.selection-card.native-choice .hc-sb{width:32px;height:32px}
+.selection-card.native-choice .hc-sb span{font-size:14px}
+.sort-choice-item:has(>.native-choice){box-sizing:content-box!important;width:170px!important;max-width:170px;min-width:170px;padding:0!important;outline:none!important;box-shadow:none!important;border:0!important;border-radius:13px}
+.sort-choice-item:has(>.native-choice):hover,.sort-choice-item:has(>.native-choice):focus-visible{z-index:40;transform:translateY(-6px) scale(1.04)}
+.sort-choice-item:is(.is-selected,.selected):has(>.native-choice)>.native-choice,
+.sort-choice-item[style*="outline:"]:not([style*="outline: ;"]):has(>.native-choice)>.native-choice{outline:2px solid #ff9a40;outline-offset:0}
+.sort-choice-item:has(>.native-choice):focus-visible>.native-choice{box-shadow:0 0 0 3px #f4d58a}
+.sort-choice-cards:has(.native-choice){gap:22px;align-items:flex-start;padding:12px 12px 28px;overflow:auto;max-height:min(510px,calc(100dvh - 260px))}
+.p6-spell-choice-panel{max-width:min(1100px,96vw)}
+.selection-card.native-choice .hc-frame,.selection-card.native-choice .hc-frame:hover{filter:none}
+.selection-card.native-choice{cursor:inherit!important}
+
+@media(prefers-reduced-motion:reduce){.heal-glow{animation:none;box-shadow:inset 0 0 18px 5px rgba(60,230,90,.6)}}
+.sort-choice-cards:has(.native-choice){display:flex!important;flex-wrap:wrap!important;justify-content:center}
+.assassination-supply-grid:has(.native-choice){grid-template-columns:repeat(auto-fit,170px);gap:22px;justify-content:center}
+.batch15e2-choice-actions .sort-choice-cancel-button:hover{transform:none}
 </style>
 </head>
 <body>
@@ -5806,7 +5840,7 @@ async function resolveBatch15gMeteores(player){
     reveal.cancel();
     closeCardPreview('meteor-cast-complete');
   }
-  showNotif(batch15EText(playerName(p)+' appelle une pluie de météorites sur le champ de bataille !'),1800);
+  showSpellResolutionNotif(null,null,batch15EText(playerName(p)+' appelle une pluie de météorites sur le champ de bataille !'),1800);
   return {success:true,cardId:'S000035',remainingWaves:3};
 }
 function batch15gRenderedPulse(fc,reason){
@@ -5840,14 +5874,14 @@ async function resolveBatch15gCrocs(player){
   const cold=chosen.map(fc=>{const target=targetSummary(fc),applied=tryApplyGel({sourcePlayer:p,targetFC:fc,sourceCardId:'S000036',turns:2,type:'cdg'});if(applied)batch15gRenderedPulse(fc,'crocs-cold');return {target,applied};});
   await batch15gFinishPulses(chosen);
   const result={success:true,cardId:'S000036',damage,cold};recordBatch15GEvent('crocs-resolved',result);
-  showNotif("D'IMMENSES PICS DE GLACE S'ÉCRASENT PARTOUT SUR LE CHAMP DE BATAILLE DEPUIS LES CIEUX !",1800);return result;
+  showSpellResolutionNotif(null,null,"D'IMMENSES PICS DE GLACE S'ÉCRASENT PARTOUT SUR LE CHAMP DE BATAILLE DEPUIS LES CIEUX !",1800);return result;
 }
 async function resolveBatch15gChaudFroid(player){
   const p=playerState(player),target=opponentOf(p),targets=livingServantCardsForPlayer(target).filter(fc=>!hasSangFroid(fc)&&canAffectTarget({sourcePlayer:p,targetFC:fc,sourceCardId:'S000053',effectKind:'cdg',isAbility:true}));
   const cold=targets.map(fc=>{const target=targetSummary(fc),applied=tryApplyGel({sourcePlayer:p,targetFC:fc,sourceCardId:'S000053',turns:1,type:'cdg'});if(applied)batch15gRenderedPulse(fc,'chaud-froid-initial');return {target,applied};});
   await batch15gFinishPulses(targets);
   (ongoingEffects.chaudFroid||=[]).push({sourcePlayerId:p.key,targetPlayerId:target.key,sourceGeneration:Number(p.batch15fGeneration||0),targetGeneration:Number(target.batch15fGeneration||0),phase:'waiting-freeze',createdTurnSequence:turnSequence,lastAdvancedTurn:null});batch15gSyncCounters();
-  recordBatch15GEvent('hot-cold-cast',{playerId:p.key,targetPlayerId:target.key,cold});showNotif("L'UTILISATION DES MAGIES DE FEU ET DE GLACE EN ALTERNANCE SÈME LA PAGAILLE SUR LE CHAMP DE BATAILLE !",1800);return {success:true,cardId:'S000053',cold};
+  recordBatch15GEvent('hot-cold-cast',{playerId:p.key,targetPlayerId:target.key,cold});showSpellResolutionNotif(null,null,"L'UTILISATION DES MAGIES DE FEU ET DE GLACE EN ALTERNANCE SÈME LA PAGAILLE SUR LE CHAMP DE BATAILLE !",1800);return {success:true,cardId:'S000053',cold};
 }
 async function resolveBatch15gHotColdStart(player){
   const p=playerState(player);batch15gPruneEffects();
@@ -6003,7 +6037,7 @@ async function resolveBatch15fRenforts(player,def){
   await batch15fAppear(qs(playerZoneSelector(p,'deckBack')));
   const draws=[];for(let i=0;i<5;i++){const draw=drawCardFromRuntimeDeck(p,{sourceCardId:'S000050',refresh:false});draws.push(draw);await batch15fAnimateHandArrival(p,draw,{origin:'deck',reason:'renforts'});}
   await batch15fDrainDraws();renderAllHands();refreshCemeteryVisual(p);syncBatch05Passives();
-  showNotif(batch15EText('DES RENFORTS SONT ARRIVÉS ! LE MAGE DU CERCLE '+upperFr(def.name)+' ET SES TROUPES PRENNENT LE RELAIS !'),2600);
+  showSpellResolutionNotif(null,null,batch15EText('DES RENFORTS SONT ARRIVÉS ! LE MAGE DU CERCLE '+upperFr(def.name)+' ET SES TROUPES PRENNENT LE RELAIS !'),2600);
   return {success:true,cardId:'S000050',avatarId:p.characterId,retired:retired.length,drawn:draws.filter(result=>result.success).length};
 }
 
@@ -6109,7 +6143,7 @@ function batch15ESpacingInHtml(html) {
   return template.innerHTML;
 }
 function batch15EMessage(message, duration=2200) {
-  return showNotif(batch15EText(message),duration);
+  return showSpellResolutionNotif(null,null,batch15EText(message),duration);
 }
 function batch15EGraveyardCandidates(player, cardId) {
   const owner = cardId === 'S000022' ? opponentOf(player) : playerState(player);
@@ -7262,7 +7296,7 @@ function chooseZoneCards({title, prompt, candidates, maxCount=1, minCount=1, can
     const cardsHTML = available.map((candidate, i) => {
       const id = candidate.cardId;
       return `<div class="sort-choice-item" data-testid="zone-card-choice" data-card-id="${escapeHtml(id || '')}" data-zone-index="${candidate.index}" data-source-owner="${escapeHtml(candidate.ownerKey||'')}" data-occurrence-id="${escapeHtml(candidate.occurrenceId||'')}" data-idx="${i}">
-        ${renderSelectionCard(id, playerState(candidate.ownerKey), {context:'zone-selection', occurrenceId:`${candidate.zone}:${candidate.index}`, selectable:true})}
+        ${renderSelectionCard(id, playerState(candidate.ownerKey), {context:'zone-selection', occurrenceId:candidate.occurrenceId||`${candidate.zone}:${candidate.index}`, selectable:true})}
       </div>`;
     }).join('');
     const ineligibleHTML = ineligibleCandidates.map(candidate=>`<div class="sort-choice-item zone-card-ineligible" data-testid="zone-card-ineligible" data-card-id="${escapeHtml(candidate.cardId)}" aria-disabled="true" style="opacity:.45;pointer-events:none">${renderSelectionCard(candidate.cardId,playerState(candidate.ownerKey),{context:'zone-selection',selectable:false})}<span>Non éligible</span></div>`).join('');
@@ -7846,7 +7880,21 @@ function showNotif(txt, dur=2200) {
   notificationMessageTimer = setTimeout(() => {
     if (el.textContent === message && el.classList.contains('show')) el.className = 'notif';
   }, visibleDuration);
-  return new Promise(r => setTimeout(r, dur));
+  const visible = new Promise(r => setTimeout(r, visibleDuration));
+  window.AlphaP6Turns?.trackNotice(visible,message);
+  return visible;
+}
+
+function showSpellResolutionNotif(cardId,player,text,duration) {
+  const q=window.AlphaP6Presentation;
+  const id=cardId||q?.resolutionSpellId;
+  if(q&&id&&!q.shouldNotifySpell(id,player||q.resolutionPlayer||currentPlayer))return Promise.resolve();
+  return showNotif(text,duration);
+}
+
+function showTurnAnnouncement(player,stage,text,duration=2200) {
+  const show=()=>showNotif(text,duration);
+  return window.AlphaP6Turns ? AlphaP6Turns.announce(player,stage,show) : show();
 }
 function showErr(htmlTxt, options={}) {
   const el = qs('#errMsg');
@@ -8714,6 +8762,7 @@ function formatPlayerFacingCardText(rawText) {
 
 function humanDescriptionAccentColor(card, fallbackColor) {
   if (card?.fac === 'hum') return '#002fa7';
+  if (card?.fac === 'edb' && card?.type === 'Serviteur') return '#2a5a10';
   if (card?.fac === 'gob') return '#ffd23f';
   return fallbackColor;
 }
@@ -9351,20 +9400,27 @@ function buildHC(cardId, player, drawAnim=false) {
   const html=buildHCRuntime(cardId,player,drawAnim);
   return (BATCH_15E_CARD_IDS.has(cardId)||BATCH_15F_CARD_IDS.has(cardId)||BATCH_15G_CARD_IDS.has(cardId))?batch15ESpacingInHtml(html):html;
 }
-function buildHCRuntime(cardId, player, drawAnim=false) {
+function buildHCRuntime(cardId, player, drawAnim=false, viewContext={}) {
   player = playerKey(player);
-  const printed = CARDS_DATA[cardId];
+  let printed = CARDS_DATA[cardId];
   if (!printed) return '';
-  printed.id ||= cardId;
-  const handIndexForCost = (typeof buildHC.__handIndex === 'number') ? buildHC.__handIndex : null;
-  const handOccurrenceForCost = batch03HandOccurrenceAt(player, handIndexForCost);
+  if(viewContext.readOnly)printed={...printed,id:cardId};
+  else printed.id ||= cardId;
+  const handIndexForCost = viewContext.readOnly ? null : ((typeof buildHC.__handIndex === 'number') ? buildHC.__handIndex : null);
+  const handOccurrenceForCost = viewContext.handOccurrenceId || viewContext.sourceElement?.dataset?.handOccurrence || viewContext.sourceElement?.dataset?.instance || batch03HandOccurrenceAt(player, handIndexForCost);
   const handData = batch15gCardView(cardId,batch15fColdCardData(cardId,batch08HandCardData(cardId, printed, player, handOccurrenceForCost),player),player);
-  const d = (BATCH_15E_CARD_IDS.has(cardId)||BATCH_15F_CARD_IDS.has(cardId)||BATCH_15G_CARD_IDS.has(cardId)) ? {...handData,cap:batch15EText(handData.cap),detail:batch15EText(handData.detail)} : handData;
+  let d = (BATCH_15E_CARD_IDS.has(cardId)||BATCH_15F_CARD_IDS.has(cardId)||BATCH_15G_CARD_IDS.has(cardId)) ? {...handData,cap:batch15EText(handData.cap),detail:batch15EText(handData.detail)} : handData;
+  const source = viewContext.sourceElement;
+  if (viewContext.readOnly && source) {
+    d = batch10PreviewCardData(cardId, batch08PreviewCardData(cardId, batch03PreviewCardData(cardId, batch02PreviewCardData(cardId,d,viewContext),viewContext),viewContext),viewContext);
+    d = {...d, ...(source.dataset.atk != null ? {atk:Number(source.dataset.atk)} : {}), ...(source.dataset.pdv != null ? {pdv:Number(source.dataset.pdv)} : {})};
+  }
+  if (viewContext.readOnly && !isEmptyCardText(d.detail)) d = {...d, cap:d.detail};
   const col   = facColor(d.fac);
   const folder= d.assetFolder || facFolder(d.fac);
-  const artworkSrc = d.batch08MaraborcCopy ? `../assets/${d.originalAssetFolder || folder}/${cardId}.png` : cardArtworkSrc(cardId, folder);
+  const artworkSrc = viewContext.sourceElement?.dataset?.batch15cPetrifiedVfx === 'VFX000014' ? batch15CPetrificationVfxUrl() : d.batch08MaraborcCopy ? `../assets/${d.originalAssetFolder || folder}/${cardId}.png` : cardArtworkSrc(cardId, folder);
   const facClsHC = {edb:'edb',edn:'edn',edg:'edg',mvs:'mvs',hum:'hum',sort:'sort',appro:'appro',orc:'orc',bet:'bet',div:'div',gob:'gob',nain:'nain',trl:'trl'}[d.fac]||'edn';
-  const costContext = handOccurrenceForCost ? {handOccurrenceId:handOccurrenceForCost} : {};
+  const costContext = {...(handOccurrenceForCost ? {handOccurrenceId:handOccurrenceForCost} : {}), ...(viewContext.sourceElement ? {sourceElement:viewContext.sourceElement} : {})};
   const effC  = effectiveCost(cardId, player, costContext);
   const printedCost = resolveCardCost({player, cardId, context:costContext})?.printedCost?.total ?? Number(d.cost || 0);
   const costCls = effC < printedCost ? 'cost-grn' : effC > printedCost ? 'cost-red' : '';
@@ -9375,7 +9431,7 @@ function buildHCRuntime(cardId, player, drawAnim=false) {
   const badge  = d.badge ? `<div class="hc-badge"><span>${d.badge}</span></div>` : '';
   const iconFile = factionIconFile(d);
   const fico   = iconFile  ? `<img class="hc-fico" src="${GH}/icones/${iconFile}" alt="">` : '';
-  const handBuff = cardId === 'H000027' ? (playerState(player)?.batch03HandBuffs || {}).H000027 : null;
+  const handBuff = !source && cardId === 'H000027' ? (playerState(player)?.batch03HandBuffs || {}).H000027 : null;
   const displayAtk = d.atk != null ? Number(d.atk) + Number(handBuff?.atk || 0) : null;
   const displayPdv = d.pdv != null ? Number(d.pdv) + Number(handBuff?.pdv || 0) : null;
   const buffClass = handBuff ? ' class="grn"' : '';
@@ -9391,7 +9447,8 @@ function buildHCRuntime(cardId, player, drawAnim=false) {
   const runeHandAttr = runeHand ? ' data-batch07-rune-servant="1"' + (runeHandEntry.batch14cNiethalfRune ? ' data-batch14c-niethalf-rune="1"' : '') : '';
 
   // Zone ressource : chiffre superposé à l'icône, compléments à côté.
-  const res_h = renderCostHTML(cardId, player, costContext);
+  const botanicalView = viewContext.readOnly && batch15fBotanicalView(source);
+  const res_h = botanicalView ? renderResourceVectorTokens(botanicalView.vector,{context:'hand',baseVector:botanicalView.printed}) : renderCostHTML(cardId, player, costContext);
 
   // Description : pour un appro à simple production, afficher SEULEMENT le lore.
   // Pour les autres cartes : capacité (formatée) + lore en italique.
@@ -9422,7 +9479,7 @@ function buildHCRuntime(cardId, player, drawAnim=false) {
         <img class="hc-art" src="${artworkSrc}" alt="" onerror="this.style.background='#1a1a2e';this.src=''">
         ${fico}${badge}${atk_h}${pdv_h}
       </div>
-      <div class="hc-name-b"><span class="hc-name">${d.name}</span></div>
+      <div class="hc-name-b"><span class="hc-name">${escapeHtml(d.name)}</span></div>
       <div class="hc-desc-z"><div class="hc-desc-inner"><p class="hc-desc-text">${descContent}</p></div></div>
       <div class="hc-cost-z">${res_h}</div>
     </div>
@@ -12404,7 +12461,7 @@ function createMinimizableDecisionModal({
       ${bodyHtml}
       ${canCancel ? `<button type="button" class="sort-choice-cancel-button">ANNULER</button>` : ''}
     </div>`;
-    if(polishedSelection){const footer=document.createElement('div');footer.className='batch15e2-choice-actions';footer.append(...[overlay.querySelector('.sort-choice-cancel-button'),overlay.querySelector('.sort-choice-confirm')].filter(Boolean));overlay.querySelector('.sort-choice-panel').appendChild(footer);}
+    if(polishedSelection||(overlay.querySelector('.native-choice')&&overlay.querySelector('.sort-choice-confirm')&&canCancel)){overlay.querySelector('.sort-choice-panel').classList.add('batch15e2-selection');const footer=document.createElement('div');footer.className='batch15e2-choice-actions';footer.append(...[overlay.querySelector('.sort-choice-cancel-button'),overlay.querySelector('.sort-choice-confirm')].filter(Boolean));overlay.querySelector('.sort-choice-panel').appendChild(footer);}
     overlay.querySelector('.decision-modal-minimize').addEventListener('click', minimize);
     if (canCancel) {
       overlay.querySelector('.sort-choice-cancel-button')?.addEventListener('click', () => {
@@ -12412,7 +12469,7 @@ function createMinimizableDecisionModal({
         if (onCancel) onCancel();
       });
     }
-    document.body.appendChild(overlay);
+    document.body.appendChild(overlay);prepareNativeChoiceKeyboard(overlay);
     state.overlay = overlay;
     if (typeof state.onRender === 'function') state.onRender(state);
   }
@@ -14661,6 +14718,7 @@ async function commitCardPlay(transaction, {resolveSpell=null}={}) {
     applyBatch08MaraborcBoardOccurrence(placedFC, p, cardId, transaction.removedHandOccurrenceId || transaction.handOccurrenceId || null);
   }
   traceCardPlay(traceId, 'afterBoardPlacement', p, cardId, sourceInstanceId);
+  window.AlphaP6Novice?.noteVisible(cardId,placedFC,'board');
   applyBatch03OnBoardPlacement(placedFC, p, cardId);
   if (placedFC && cardId === 'MV000019') markBatch12aForgeronEntry(placedFC, p);
   if (placedFC && d.type === 'Serviteur') {applyBatch05IceWallToSummon(p, placedFC);batch15gOnSummon(p,placedFC);}
@@ -15050,7 +15108,7 @@ async function resolvePacteMillenaireCostEffects(player) {
     if (invocation?.success) {
       const result = {success:true, cardId:'S000023', mode:'hand-invocation', invocation, before, after:zoneInventorySnapshot(p)};
       recordCollectionBatch05Event('pacte-millenaire-hand', result);
-      showNotif(COLLECTION_BATCH_15D2_MESSAGES.S000023_HAND, 2200);
+      showSpellResolutionNotif('S000023',null,COLLECTION_BATCH_15D2_MESSAGES.S000023_HAND, 2200);
       return result;
     } else {
       const result = {success:false, cardId:'S000023', mode:'hand-invocation', reason:invocation?.reason || 'no-servant-slot', before, after:zoneInventorySnapshot(p)};
@@ -15081,7 +15139,7 @@ async function resolvePacteMillenaireCostEffects(player) {
     renderAllHands();
     const result = {success:drawn.length > 0, cardId:'S000023', mode:'deck-draw-reduction', drawn, count:drawn.length, before, after:zoneInventorySnapshot(p)};
     recordCollectionBatch05Event('pacte-millenaire-deck', result);
-    showNotif(COLLECTION_BATCH_15D2_MESSAGES.S000023_DECK, 2200);
+    showSpellResolutionNotif('S000023',null,COLLECTION_BATCH_15D2_MESSAGES.S000023_DECK, 2200);
     return result;
   }
 
@@ -15472,7 +15530,7 @@ async function triggerSort(cardId, player, context={}) {
         -4,
         {cardTypes:['Serviteur']}
       );
-      showNotif(BATCH_15F_FEEDBACK_MESSAGES.S000016,1800);
+      showSpellResolutionNotif('S000016',null,BATCH_15F_FEEDBACK_MESSAGES.S000016,1800);
       break;
     case 'S000023':
       return await resolvePacteMillenaireCostEffects(player);
@@ -15495,7 +15553,7 @@ async function triggerSort(cardId, player, context={}) {
       qs(sId)?.querySelectorAll('.fc:not([data-type="appro"]):not([data-dead])').forEach(fc => {
         applyHeal(fc, (parseInt(fc.dataset.atk)||0) * mult3);
       });
-      showNotif('La médecine elfique accomplit des miracles et revigore même les plus affectés.', 1400);
+      showSpellResolutionNotif(null,null,'La médecine elfique accomplit des miracles et revigore même les plus affectés.', 1400);
       break; }
     case 'S000004': // Commerce avec les légendes : choix
       showSortChoice(cardId, player, [
@@ -15605,7 +15663,7 @@ async function triggerSort(cardId, player, context={}) {
       });
       break; }
     default:
-      showNotif(`Sort joué : ${d.name}`, 1400);
+      showSpellResolutionNotif(null,null,`Sort joué : ${d.name}`, 1400);
   }
   return {success:true, reason:'resolved'};
 }
@@ -15623,16 +15681,14 @@ function showSortChoice(cardId, player, options, onCancel=null) {
       <div class="sort-choice-cards">
         ${options.map((opt,i) => `
           <div class="sort-choice-item" data-idx="${i}">
-            <div class="sort-choice-card-wrap">
-              <img src="${cardArtworkSrc(cardId, folder)}" alt="">
-            </div>
+            ${renderSelectionCard(cardId,player,{context:"spell-mode"})}
             <div class="sort-choice-label">Option ${i+1}<br><span>${opt.label}</span></div>
           </div>
         `).join('')}
       </div>
       <div class="sort-choice-cancel">Annuler (clic droit)</div>
     </div>`;
-  document.body.appendChild(overlay);
+  document.body.appendChild(overlay);prepareNativeChoiceKeyboard(overlay);
   overlay.querySelectorAll('.sort-choice-item').forEach((el, i) => {
     el.addEventListener('click', () => {
       overlay.remove();
@@ -15646,41 +15702,45 @@ function showSortChoice(cardId, player, options, onCancel=null) {
   });
 }
 
-function renderDecisionCard(cardId, {occurrenceId=null, context='selection', selectable=false,sourceElement=null}={}) {
-  const d = sourceElement ? {...batch03PreviewCardData(cardId,CARDS_DATA[cardId],{sourceElement}),atk:CARDS_DATA[cardId]?.atk==null?null:Number(sourceElement.dataset.atk),pdv:CARDS_DATA[cardId]?.pdv==null?null:Number(sourceElement.dataset.pdv)} : CARDS_DATA[cardId];
-  if (!d) {
-    return `<div class="selection-card is-missing" data-selection-context="${escapeHtml(context)}"${occurrenceId ? ` data-occurrence-id="${escapeHtml(occurrenceId)}"` : ''}>
-      <div class="selection-card-name">Carte inconnue</div>
-      <div class="selection-card-meta">Donnée statique manquante</div>
-    </div>`;
+
+function prepareNativeChoiceKeyboard(overlay) {
+  const supplyCancel=overlay.querySelector('#supply-select-cancel'),supplyConfirm=overlay.querySelector('#supply-select-confirm');
+  if(supplyCancel&&supplyConfirm){const footer=document.createElement('div');footer.className='batch15e2-choice-actions';supplyCancel.classList.add('sort-choice-cancel-button');supplyConfirm.classList.add('sort-choice-confirm');footer.append(supplyCancel,supplyConfirm);overlay.querySelector('.sort-choice-panel').append(footer);}
+  for(const item of overlay.querySelectorAll('.sort-choice-item:has(>.native-choice)')){
+    item.tabIndex=0;item.setAttribute('role','button');
+    item.setAttribute('aria-label',item.querySelector('.hc-name')?.textContent||'Choisir cette carte');
   }
-  const folder = d.assetFolder || facFolder(d.fac);
-  const col = facColor(d.fac);
-  const iconFile = factionIconFile(d);
-  const stats = d.atk != null || d.pdv != null
-    ? `<div class="selection-card-stats">
-        <div class="selection-card-stat"><img src="${GH}/icones/IC00000ATK.png" alt=""><span>${d.atk ?? '-'}</span></div>
-        <div class="selection-card-stat"><img src="${GH}/icones/IC00000PDV.png" alt=""><span>${d.pdv ?? '-'}</span></div>
-      </div>`
-    : '';
-  const text = d.cap || d.detail || d.lore || '';
-  const rawFormattedText = formatPlayerFacingCardText(text, getCanonicalCardDisplayModel(cardId));
-  const formattedText=sourceElement?.dataset?.batch06DeplacementInstantane==='1'?batch15ESpacingInHtml(rawFormattedText):rawFormattedText;
-  return `<div class="selection-card${selectable ? ' is-selectable' : ''}${' '+facCls(d.fac)}" style="--card-faction-color:${humanDescriptionAccentColor(d,col)};--card-kw:${humanDescriptionAccentColor(d,col)}" data-selection-context="${escapeHtml(context)}"${occurrenceId ? ` data-occurrence-id="${escapeHtml(occurrenceId)}"` : ''}>
-    <div class="selection-card-art">
-      <img class="selection-card-illustration" src="${cardArtworkSrc(cardId, folder)}" alt="" onerror="this.style.opacity='0.12';this.removeAttribute('src')">
-      ${iconFile ? `<img class="selection-card-faction" src="${GH}/icones/${iconFile}" alt="">` : ''}
-      ${stats}
-    </div>
-    <div class="selection-card-name">${escapeHtml(d.name || 'Carte inconnue')}</div>
-    <div class="selection-card-meta">${d.type || ''}</div>
-    <div class="selection-card-cost">${renderCostHTML(cardId,sourceElement?.dataset.player||currentPlayer,{sourceElement,handOccurrenceId:sourceElement?.dataset.handOccurrence})}</div>
-    <div class="selection-card-text">${formattedText}</div>
-  </div>`;
+  if(prepareNativeChoiceKeyboard.bound)return;prepareNativeChoiceKeyboard.bound=true;
+  document.addEventListener('keydown',event=>{
+    if(event.defaultPrevented||!['Enter',' '].includes(event.key))return;
+    const item=event.target.closest?.('.sort-choice-overlay .sort-choice-item:has(>.native-choice)');
+    if(item&&event.target===item){event.preventDefault();item.click();}
+  });
 }
 
+function renderDecisionCard(cardId, {occurrenceId=null,context='selection',selectable=false,sourceElement=null,player=null}={}) {
+  if (!CARDS_DATA[cardId]) return '<div class="selection-card is-missing">Carte inconnue</div>';
+  const owner=sourceElement?.dataset?.player || player || currentPlayer;
+  // Same renderer as the hand; this view carries no engine identity or play events.
+  const template=document.createElement('template');
+  template.innerHTML=buildHCRuntime(cardId,owner,false,{readOnly:true,sourceElement,player:owner,handOccurrenceId:sourceElement?.dataset?.handOccurrence || occurrenceId});
+  const card=template.content.firstElementChild;
+  for (const n of [card,...card.querySelectorAll('*')]) {
+    n.removeAttribute('id');n.removeAttribute('draggable');
+    for (const attribute of [...n.attributes]) if (attribute.name.startsWith('on')) n.removeAttribute(attribute.name);
+  }
+  card.removeAttribute('data-id');card.removeAttribute('data-player');
+  card.removeAttribute('data-blocked-source');card.removeAttribute('aria-disabled');card.removeAttribute('title');
+  card.classList.add('selection-card','native-choice',facCls(CARDS_DATA[cardId].fac));
+  if(selectable)card.classList.add('is-selectable');
+  if(sourceElement)for(const [native,choice]of [['.fc-atk-val','.hc-atk span'],['.fc-pdv-val','.hc-pdv span']]){const value=sourceElement.querySelector(native),target=card.querySelector(choice);if(value&&target)target.style.color=getComputedStyle(value).color;}
+  card.dataset.visualCardId=cardId;card.dataset.selectionContext=context;
+  if(occurrenceId)card.dataset.occurrenceId=occurrenceId;
+  for(const [native,semantic] of [['.hc-name','selection-card-name'],['.hc-desc-text','selection-card-text'],['.hc-cost-z','selection-card-cost']])card.querySelector(native)?.classList.add(semantic);
+  return card.outerHTML;
+}
 function renderSelectionCard(cardId, player=null, options={}) {
-  return renderDecisionCard(cardId, options);
+  return renderDecisionCard(cardId, {...options,player});
 }
 
 function showEyesInDarkSelection(player, {onSelect, onCancel=null}={}) {
@@ -15707,7 +15767,7 @@ function showEyesInDarkSelection(player, {onSelect, onCancel=null}={}) {
       background:rgba(20,10,5,0.9);border:1px solid rgba(200,168,75,0.3);border-radius:8px;
       padding:8px 20px;cursor:pointer;margin-top:12px;">Annuler</button>
   </div>`;
-  document.body.appendChild(overlay);
+  document.body.appendChild(overlay);prepareNativeChoiceKeyboard(overlay);
   let resolved = false;
   const cancel = () => {
     if (resolved) return;
@@ -15736,7 +15796,7 @@ function healAll(player) {
     const atk = parseInt(fc.dataset.atk)||0;
     applyHeal(fc, atk);
   });
-  showNotif('Guérison miraculeuse !', 1400);
+  showSpellResolutionNotif(null,null,'Guérison miraculeuse !', 1400);
 }
 
 function healAllDouble(player) {
@@ -15747,7 +15807,7 @@ function healAllDouble(player) {
     const atk = parseInt(fc.dataset.atk)||0;
     applyHeal(fc, atk * mult);
   });
-  showNotif(`Guérison miraculeuse ${mult===2?'(×2) ':''} !`, 1400);
+  showSpellResolutionNotif(null,null,`Guérison miraculeuse ${mult===2?'(×2) ':''} !`, 1400);
 }
 
 function drawMultiple(player, n, {notify=true, sourceCardId=null, sourceInstanceId=null}={}) {
@@ -15762,7 +15822,7 @@ function drawMultiple(player, n, {notify=true, sourceCardId=null, sourceInstance
     added++;
   }
   refreshHand(p);
-  if (notify) showNotif(added ? `${added} carte(s) piochée(s) !` : `Aucune carte piochée.`, 1400);
+  if (notify) showSpellResolutionNotif(null,null,added ? `${added} carte(s) piochée(s) !` : `Aucune carte piochée.`, 1400);
   return {
     success: added > 0,
     count: added,
@@ -15787,7 +15847,7 @@ function drawApproFromDeck(player, n, {notify=true, sourceCardId=null, sourceIns
     added++;
   }
   refreshHand(p);
-  if (notify) showNotif(added ? `${added} carte(s) Approvisionnement piochée(s) !` : `Aucun Approvisionnement pioché.`, 1400);
+  if (notify) showSpellResolutionNotif(null,null,added ? `${added} carte(s) Approvisionnement piochée(s) !` : `Aucun Approvisionnement pioché.`, 1400);
   return {
     success: added > 0,
     count: added,
@@ -15845,7 +15905,7 @@ function drawApproFromDeckOrCemetery(player, n, {notify=true, sourceCardId=null,
   }
   updateDeckCount(p); refreshHand(p);
   const diagnostic = {success:added > 0, code:added > 0 ? 'appro-deck-cemetery-resolved' : 'no-eligible-card', reason:added > 0 ? null : (results[0]?.reason || 'no-eligible-card'), cardId:sourceCardId || 'S000004', count:added, results, priority:'deck-then-graveyard', before, after:zoneInventorySnapshot(p)};
-  recordZoneEffectDiagnostic(sourceCardId || 'S000004', diagnostic); if (notify) showNotif(added ? `${added} carte(s) Approvisionnement tirée(s).` : `Aucun Approvisionnement disponible.`, 1400); return diagnostic;
+  recordZoneEffectDiagnostic(sourceCardId || 'S000004', diagnostic); if (notify) showSpellResolutionNotif(null,null,added ? `${added} carte(s) Approvisionnement tirée(s).` : `Aucun Approvisionnement disponible.`, 1400); return diagnostic;
 }
 function batch15ARegisterHandGlow(player, cardId, handIndex=null, reason='batch15a-draw', durationMs=1800) {
   const p = playerState(player);
@@ -15961,7 +16021,7 @@ function resolveDesYeuxDansLeNoir(player, payload={}) {
   opponent.batch03BlockedHandOccurrences ||= []; opponent.batch03BlockedHandOccurrences = opponent.batch03BlockedHandOccurrences.filter(block => !(block.cardId === cardId && block.occurrenceId === occurrenceId && block.sourceCardId === 'S000002'));
   const block = {cardId, occurrenceId, sourceName:'Des yeux dans le noir', sourceCardId:'S000002', armed:false, ownerKey:opponent.key, createdTurnSequence:turnSequence}; opponent.batch03BlockedHandOccurrences.push(block); refreshHand(opponent);
   const diagnostic = {success:true, code:'des-yeux-dans-le-noir-resolved', reason:null, cardId:'S000002', selectedCardId:cardId, selectedOccurrenceId:occurrenceId, revealed:revealed.map(item => ({cardId:item.cardId, occurrenceId:item.occurrenceId || null})), block:{...block}, before:null, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}};
-  recordCollectionBatch15AEvent('hand-card-blocked', {viewerKey:p.key, ownerKey:opponent.key, selectedCardId:cardId, selectedOccurrenceId:occurrenceId, revealed:diagnostic.revealed}); recordZoneEffectDiagnostic('S000002', diagnostic); showNotif(COLLECTION_BATCH_15A_MESSAGES.S000002, 2200); return diagnostic;
+  recordCollectionBatch15AEvent('hand-card-blocked', {viewerKey:p.key, ownerKey:opponent.key, selectedCardId:cardId, selectedOccurrenceId:occurrenceId, revealed:diagnostic.revealed}); recordZoneEffectDiagnostic('S000002', diagnostic); showSpellResolutionNotif('S000002',null,COLLECTION_BATCH_15A_MESSAGES.S000002, 2200); return diagnostic;
 }
 async function resolveQueteMagique(player, {sourceCardId='S000017',notify=true}={}) {
   const p = playerState(player); if (!p) return {success:false, code:'invalid-player', reason:'invalid-player', cardId:sourceCardId}; const pile = playerDrawPile(p); const before = zoneInventorySnapshot(p);
@@ -15972,12 +16032,12 @@ async function resolveQueteMagique(player, {sourceCardId='S000017',notify=true}=
   for (let i = 0; i < orderedTargets.length; i++) { const target = orderedTargets[i]; const result = drawCardFromRuntimeDeck(p, {predicate:(_id, index) => index === target.index, refresh:false, sourceCardId:sourceCardId}); const enriched = {...result, targetCost:target.cost, targetIndex:target.index, sourceZone:'deck'}; results.push(enriched); if (enriched.success) await batch15AFinalizeDrawArrival(p, enriched, sourceCardId, {sourceZone:'deck', remainingSteps:orderedTargets.length - i}); }
   refreshHand(p); updateDeckCount(p); const drawn = results.filter(result => result.success).map(result => result.cardId);
   const diagnostic = {success:drawn.length > 0, code:drawn.length > 0 ? 'quete-magique-resolved' : 'no-card-drawn', reason:drawn.length > 0 ? null : 'no-card-drawn', cardId:sourceCardId, drawn, selected:selected.map(item => ({cardId:item.cardId, cost:item.cost, index:item.index})), candidatesBefore:candidates.map(item => ({cardId:item.cardId, cost:item.cost, index:item.index})), tieBreak:'topmost-deck-order', nonNumericCostTreatment:'excluded', before, after:zoneInventorySnapshot(p)};
-  recordZoneEffectDiagnostic(sourceCardId, diagnostic); if(notify)showNotif(drawn.length ? COLLECTION_BATCH_15A_MESSAGES.S000017 : 'Quête magique ne trouve aucun sort à piocher.', drawn.length ? 2600 : 1600); return diagnostic;
+  recordZoneEffectDiagnostic(sourceCardId, diagnostic); if(notify)showSpellResolutionNotif(null,null,drawn.length ? COLLECTION_BATCH_15A_MESSAGES.S000017 : 'Quête magique ne trouve aucun sort à piocher.', drawn.length ? 2600 : 1600); return diagnostic;
 }
 function resolvePierresDeCommunication(player) {
   const p = playerState(player); if (!p) return {success:false, code:'invalid-player', reason:'invalid-player', cardId:'S000019'}; p.batch15aPierresCommunication ||= [];
   const effect = {sourceCardId:'S000019', ownerKey:p.key, createdTurnSequence:turnSequence, startsAfterLaunch:0, consumed:false}; p.batch15aPierresCommunication.push(effect);
-  const diagnostic = {success:true, code:'pierres-de-communication-armed', reason:null, cardId:'S000019', effect:{...effect}, before:null, after:zoneInventorySnapshot(p)}; recordCollectionBatch15AEvent('pierres-armed', {playerKey:p.key, effect:{...effect}}); recordZoneEffectDiagnostic('S000019', diagnostic); showNotif('Pierres de communication : effet armé pour le 3ème début de tour.', 1700); return diagnostic;
+  const diagnostic = {success:true, code:'pierres-de-communication-armed', reason:null, cardId:'S000019', effect:{...effect}, before:null, after:zoneInventorySnapshot(p)}; recordCollectionBatch15AEvent('pierres-armed', {playerKey:p.key, effect:{...effect}}); recordZoneEffectDiagnostic('S000019', diagnostic); showSpellResolutionNotif(null,null,'Pierres de communication : effet armé pour le 3ème début de tour.', 1700); return diagnostic;
 }
 async function resolveBatch15APierresCommunicationStartTurn(player) {
   const p = playerState(player); if (!p?.batch15aPierresCommunication?.length) return null; const before = zoneInventorySnapshot(p); const effects = p.batch15aPierresCommunication.filter(effect => effect && !effect.consumed); const due = [];
@@ -15990,12 +16050,12 @@ async function resolveBassinDeDivination(player) {
   const p = playerState(player); const opponent = opponentOf(p); if (!p || !opponent) return {success:false, code:'invalid-player', reason:'invalid-player', cardId:'S000020'}; const before = {self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)};
   const drawResult = drawCardFromRuntimeDeck(p, {predicate:() => true, refresh:false, sourceCardId:'S000020'}); p.batch15aPermanentHandReveals ||= []; if (!p.batch15aPermanentHandReveals.some(entry => entry.ownerKey === opponent.key)) p.batch15aPermanentHandReveals.push({ownerKey:opponent.key, sourceCardId:'S000020', createdTurnSequence:turnSequence});
   const animation = drawResult.success ? await batch15AFinalizeDrawArrival(p, {...drawResult, sourceZone:'deck'}, 'S000020', {sourceZone:'deck', remainingSteps:1, glowDurationMs:1100}) : null;
-  refreshHand(p); refreshHand(opponent); const message = `${upperFr(playerName(p))} A TROUVÉ LE CHEMIN DU LÉGENDAIRE BASSIN DE DIVINATION ! SON ADVERSAIRE NE POURRA PLUS LUI CACHER SES INTENTIONS.`; const diagnostic = {success:true, code:'bassin-de-divination-resolved', reason:null, cardId:'S000020', drawResult, animation, revealedOwnerKey:opponent.key, permanent:true, message, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}}; recordCollectionBatch15AEvent('permanent-hand-reveal', {viewerKey:p.key, ownerKey:opponent.key, draw:drawResult.success ? drawResult.cardId : null, message}); recordZoneEffectDiagnostic('S000020', diagnostic); showNotif(message, 3000); return diagnostic;
+  refreshHand(p); refreshHand(opponent); const message = `${upperFr(playerName(p))} A TROUVÉ LE CHEMIN DU LÉGENDAIRE BASSIN DE DIVINATION ! SON ADVERSAIRE NE POURRA PLUS LUI CACHER SES INTENTIONS.`; const diagnostic = {success:true, code:'bassin-de-divination-resolved', reason:null, cardId:'S000020', drawResult, animation, revealedOwnerKey:opponent.key, permanent:true, message, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}}; recordCollectionBatch15AEvent('permanent-hand-reveal', {viewerKey:p.key, ownerKey:opponent.key, draw:drawResult.success ? drawResult.cardId : null, message}); recordZoneEffectDiagnostic('S000020', diagnostic); showSpellResolutionNotif(null,null,message, 3000); return diagnostic;
 }
 function resolveSombreAffaire(player) {
   const p = playerState(player); const opponent = opponentOf(p); if (!p || !opponent) return {success:false, code:'invalid-player', reason:'invalid-player', cardId:'S000030'}; if (p.batch15aSombreAffaire?.active) return {success:false, code:'already-active', reason:'already-active', cardId:'S000030'};
   ensureBatch03HandOccurrences(p); ensureBatch03HandOccurrences(opponent); const before = {self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}; AlphaP6ProtectedExchange.exchange(p,opponent);
-  p.batch15aSombreAffaire = {active:true, opponentKey:opponent.key, createdTurnSequence:turnSequence, sourceCardId:'S000030'}; opponent.batch15aSombreAffaireCounterpart = {active:true, opponentKey:p.key, createdTurnSequence:turnSequence, sourceCardId:'S000030'}; renderAllHands(); const flashCount = batch15AFlashHands(p, opponent, 'sombre-affaire-exchange'); const diagnostic = {success:true, code:'sombre-affaire-exchanged', reason:null, cardId:'S000030', untilTurnSequence:turnSequence, flashCount, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}}; recordCollectionBatch15AEvent('hands-exchanged', {playerKey:p.key, opponentKey:opponent.key, untilTurnSequence:turnSequence}); recordZoneEffectDiagnostic('S000030', diagnostic); showNotif(COLLECTION_BATCH_15A_MESSAGES.S000030, 2600); return diagnostic;
+  p.batch15aSombreAffaire = {active:true, opponentKey:opponent.key, createdTurnSequence:turnSequence, sourceCardId:'S000030'}; opponent.batch15aSombreAffaireCounterpart = {active:true, opponentKey:p.key, createdTurnSequence:turnSequence, sourceCardId:'S000030'}; renderAllHands(); const flashCount = batch15AFlashHands(p, opponent, 'sombre-affaire-exchange'); const diagnostic = {success:true, code:'sombre-affaire-exchanged', reason:null, cardId:'S000030', untilTurnSequence:turnSequence, flashCount, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}}; recordCollectionBatch15AEvent('hands-exchanged', {playerKey:p.key, opponentKey:opponent.key, untilTurnSequence:turnSequence}); recordZoneEffectDiagnostic('S000030', diagnostic); showSpellResolutionNotif('S000030',null,COLLECTION_BATCH_15A_MESSAGES.S000030, 2600); return diagnostic;
 }
 function resolveBatch15ASombreAffaireEndTurn(player) {
   const p = playerState(player); const state = p?.batch15aSombreAffaire; const opponent = state ? playerState(state.opponentKey) : null; if (!p || !state?.active || !opponent) return null; const before = {self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)};
@@ -16026,7 +16086,7 @@ function chooseMurmuresDivinsReturnCard(player, revealed) {
       </div>
       <button id="murmures-confirm" disabled style="font-family:'Cinzel',serif;font-size:10px;color:#f5d99a;background:rgba(20,10,5,0.95);border:1px solid rgba(200,168,75,0.55);border-radius:8px;padding:8px 18px;cursor:pointer;margin-top:12px;">PLACER CETTE CARTE SOUS LE DECK</button>
     </div>`;
-    document.body.appendChild(overlay);
+    document.body.appendChild(overlay);prepareNativeChoiceKeyboard(overlay);
     const confirm = overlay.querySelector('#murmures-confirm');
     overlay.querySelectorAll('.sort-choice-item').forEach(el => {
       el.addEventListener('click', () => {
@@ -16083,7 +16143,7 @@ async function resolveMurmuresDivins(player, context={}) {
   }
   updateDeckCount(p);
   refreshHand(p);
-  showNotif(`Murmures divins : ${added} carte(s) gardée(s), 1 carte replacée sous le deck.`, 1800);
+  showSpellResolutionNotif(null,null,`Murmures divins : ${added} carte(s) gardée(s), 1 carte replacée sous le deck.`, 1800);
   return {
     success: added > 0,
     reason: added > 0 ? null : 'hand-full',
@@ -16104,9 +16164,7 @@ function showSortChoice(cardId, player, options, onCancel=null) {
     <div class="sort-choice-cards">
       ${options.map((opt,i) => `
         <div class="sort-choice-item" data-idx="${i}">
-          <div class="sort-choice-card-wrap">
-            <img src="${cardArtworkSrc(cardId, folder)}" alt="">
-          </div>
+          ${renderSelectionCard(cardId,player,{context:"spell-mode"})}
           <div class="sort-choice-label">Option ${i+1}<br><span>${escapeHtml(opt.label)}</span></div>
         </div>
       `).join('')}
@@ -16161,7 +16219,7 @@ function showEyesInDarkSelection(player, {onSelect, onCancel=null}={}) {
     </div>
     <div class="sort-choice-cards">
       ${revealed.map((item, index) => `<div class="sort-choice-item" data-index="${index}" data-id="${escapeHtml(item.cardId)}" data-occurrence-id="${escapeHtml(item.occurrenceId || '')}">
-        ${renderDecisionCard(item.cardId, {occurrenceId:item.occurrenceId, context:'opponent-hand-reveal', selectable:true})}
+        ${renderDecisionCard(item.cardId, {player:opponent,occurrenceId:item.occurrenceId, context:'opponent-hand-reveal', selectable:true})}
       </div>`).join('')}
     </div>`;
   const modal = createMinimizableDecisionModal({
@@ -16217,7 +16275,7 @@ function chooseMurmuresDivinsReturnCard(player, revealed) {
         ${revealed.map((occurrence, i) => {
           const id = occurrence.cardId;
           return `<div class="sort-choice-item" data-index="${i}" data-occurrence-id="${escapeHtml(occurrence.revealOccurrenceId)}">
-            ${renderDecisionCard(id, {occurrenceId:occurrence.revealOccurrenceId, context:'murmures-divins', selectable:true})}
+            ${renderDecisionCard(id, {player,occurrenceId:occurrence.revealOccurrenceId, context:'murmures-divins', selectable:true})}
           </div>`;
         }).join('')}
       </div>
@@ -16332,7 +16390,7 @@ async function resolveMurmuresDivins(player, context={}) {
     after:zoneInventorySnapshot(p)
   };
   recordZoneEffectDiagnostic('S000006', diagnostic);
-  showNotif(COLLECTION_BATCH_15A_MESSAGES.S000006, 2600);
+  showSpellResolutionNotif('S000006',null,COLLECTION_BATCH_15A_MESSAGES.S000006, 2600);
   return diagnostic;
 }
 
@@ -16499,7 +16557,7 @@ async function drawMatchingCardsForSpell(player, {cardId, predicate, maxCount=1,
   const after = zoneInventorySnapshot(p);
   const diagnostic = {success:true, code:'controlled-draw-resolved', reason:null, cardId, drawn, count:drawn.length, results, candidatesBefore, handSizeBeforeDraw, handSizeAfterDraw:playerHand(p).length, panelNote, before, after};
   recordZoneEffectDiagnostic(cardId, diagnostic);
-  showNotif(`${messageLabel} : ${drawn.length} carte(s) piochée(s).`, 1600);
+  showSpellResolutionNotif(null,null,`${messageLabel} : ${drawn.length} carte(s) piochée(s).`, 1600);
   return diagnostic;
 }
 
@@ -16512,7 +16570,7 @@ function resolveChuteDeNeige(player) {
   renderAllHands();
   const result = {success:true, cardId:'S000027', playerId:p.key, bonus:p.batch05SnowfallBonus, effectiveBonus:1, alreadyActive};
   recordCollectionBatch05Event('snowfall', result);
-  showNotif(BATCH_15F_FEEDBACK_MESSAGES.S000027,2000);
+  showSpellResolutionNotif('S000027',null,BATCH_15F_FEEDBACK_MESSAGES.S000027,2000);
   return result;
 }
 
@@ -16531,7 +16589,7 @@ function resolveSecoursMagique(player) {
   p.batch05RescueShield = Number(p.batch05RescueShield || 0) + 1;
   const result = {success:true, cardId:'S000034', playerId:p.key, shields:p.batch05RescueShield};
   recordCollectionBatch05Event('rescue-shield', result);
-  showNotif('Une équipe de guérisseurs se tient prête à intervenir en urgence.', 1600);
+  showSpellResolutionNotif(null,null,'Une équipe de guérisseurs se tient prête à intervenir en urgence.', 1600);
   return result;
 }
 
@@ -16591,7 +16649,7 @@ function resolvePetrification(player, context={}) {
   pulseBatch03Ability(target, 'batch15c-petrification', {move:true});
   const result = {success:true, cardId:'S000021', target:targetSummary(target), before};
   recordCollectionBatch03Event('spell', {...result, code:'petrification-resolved'});
-  showNotif('Une créature est magiquement pétrifiée ! Elle est complètement immobilisée... mais dure comme la pierre.', 1600);
+  showSpellResolutionNotif(null,null,'Une créature est magiquement pétrifiée ! Elle est complètement immobilisée... mais dure comme la pierre.', 1600);
   return result;
 }
 
@@ -16756,7 +16814,7 @@ function resolveBatch07FruitsEntrainement(player) {
   targets.forEach(fc=>pulseBatch03Ability(fc,'fruits-entrainement',{move:false}));
   const result = {success:targets.length > 0, cardId:'S000012', targets:targets.map(targetSummary), before, after:zoneInventorySnapshot(p)};
   recordCollectionBatch07Event('fruits-entrainement', result);
-  showNotif(BATCH_15F_FEEDBACK_MESSAGES.S000012,2000);
+  showSpellResolutionNotif('S000012',null,BATCH_15F_FEEDBACK_MESSAGES.S000012,2000);
   return result;
 }
 
@@ -16826,7 +16884,7 @@ function resolveBatch07ExperienceCombat(player) {
   const total = zones.deck + zones.hand + zones.graveyard + zones.board.length;
   const result = {success:total > 0, cardId:'S000013', replaced:zones, total, before, after:zoneInventorySnapshot(p)};
   recordCollectionBatch07Event('experience-combat', result);
-  showNotif(COLLECTION_BATCH_15D2_MESSAGES.S000013, 2200);
+  showSpellResolutionNotif('S000013',null,COLLECTION_BATCH_15D2_MESSAGES.S000013, 2200);
   return result;
 }
 
@@ -16850,7 +16908,7 @@ function resolveBatch07SecretsForge(player) {
   syncBatch05Passives();
   const result = {success:true, cardId:'S000024', playerId:p.key, alreadyActive, secretsForge:p.batch07SecretsForge};
   recordCollectionBatch07Event('secrets-forge', result);
-  showNotif(BATCH_15F_FEEDBACK_MESSAGES.S000024,2000);
+  showSpellResolutionNotif('S000024',null,BATCH_15F_FEEDBACK_MESSAGES.S000024,2000);
   return result;
 }
 
@@ -17595,7 +17653,7 @@ async function resolvePillageEnRegle(player) {
   }
   const result = {success:true, cardId:'S000014', playerId:p.key, summons};
   recordCollectionBatch08Event('pillage-en-regle', result);
-  showNotif(COLLECTION_BATCH_15D2_MESSAGES.S000014, 2200);
+  showSpellResolutionNotif('S000014',null,COLLECTION_BATCH_15D2_MESSAGES.S000014, 2200);
   return result;
 }
 
@@ -17624,7 +17682,7 @@ async function resolveEmbuscadeElfique(player, context={}) {
   const steal = await batch15BStealOpponentSupply(p, opponentOf(p), 'S000001');
   const result = {success:true, cardId:'S000001', playerId:p.key, target:destroyedTarget, steal};
   recordCollectionBatch15BEvent('embuscade-elfique', result);
-  showNotif(COLLECTION_BATCH_15B_MESSAGES.S000001, 2200);
+  showSpellResolutionNotif('S000001',null,COLLECTION_BATCH_15B_MESSAGES.S000001, 2200);
   return result;
 }
 
@@ -17655,7 +17713,7 @@ async function resolveAssassinat(player, context={}) {
   await sendToCemetery(target, {sourceCardId:'S000005'});
   const result = {success:true, cancelled:false, reason:'target-destroyed', cardId:'S000005', playerId:p.key, target:targetBefore};
   recordCollectionBatch15BEvent('assassinat', result);
-  showNotif(COLLECTION_BATCH_15B_MESSAGES.S000005_KILL, 2000);
+  showSpellResolutionNotif('S000005',null,COLLECTION_BATCH_15B_MESSAGES.S000005_KILL, 2000);
   return result;
 }
 
@@ -17686,7 +17744,7 @@ async function resolveDuel(player, context={}) {
     destinationCemetery:p.key
   };
   recordCollectionBatch15BEvent('duel', result);
-  showNotif('Duel : les deux serviteurs s’affrontent.', 1600);
+  showSpellResolutionNotif(null,null,'Duel : les deux serviteurs s’affrontent.', 1600);
   return result;
 }
 
@@ -17718,7 +17776,7 @@ async function resolveFeuEternelDechaine(player, context={}) {
   const p = playerState(player);
   if (!p) return {success:false, reason:'invalid-player', cardId:'S000025'};
   const prelude = await showBatch15BEternalFirePrelude();
-  showNotif(COLLECTION_BATCH_15B_MESSAGES.S000025, 3600);
+  showSpellResolutionNotif('S000025',null,COLLECTION_BATCH_15B_MESSAGES.S000025, 3600);
   await batch05VisualDelay(260);
   const players = [p, opponentOf(p)].filter(Boolean);
   const destroyedServants = [];
@@ -17807,7 +17865,7 @@ async function resolveSavoirTribal(player, context={}) {
   }
   const result = {success:true, cardId:'S000032', playerId:p.key, hits, overflow};
   recordCollectionBatch08Event('savoir-tribal', result);
-  showNotif(COLLECTION_BATCH_15B_MESSAGES.S000032, 2200);
+  showSpellResolutionNotif('S000032',null,COLLECTION_BATCH_15B_MESSAGES.S000032, 2200);
   return result;
 }
 
@@ -17922,7 +17980,7 @@ function resolveVivaciteElfique(player) {
   });
   const result = {success:true, cardId:'S000039', playerId:p.key, affected:servants.map(targetSummary)};
   recordCollectionBatch06Event('vivacite-elfique', result);
-  showNotif(BATCH_15F_FEEDBACK_MESSAGES.S000039,2000);
+  showSpellResolutionNotif('S000039',null,BATCH_15F_FEEDBACK_MESSAGES.S000039,2000);
   return result;
 }
 
@@ -17932,7 +17990,7 @@ function resolveMachiavelisme(player) {
   p.batch06MachiavelismeTurnSequence = String(turnSequence);
   const result = {success:true, cardId:'S000049', playerId:p.key, activeUntilTurnSequence:String(turnSequence)};
   recordCollectionBatch06Event('machiavelisme', result);
-  showNotif("MACHIAVÉLISME RENFORCE VOS VENGEANCES JUSQU'À LA FIN DU TOUR", 1800);
+  showSpellResolutionNotif(null,null,"MACHIAVÉLISME RENFORCE VOS VENGEANCES JUSQU'À LA FIN DU TOUR", 1800);
   return result;
 }
 
@@ -17991,7 +18049,7 @@ function resolveDeplacementInstantane(player, context={}) {
   pulseBatch03Ability(target, 'deplacement-instantane', {passive:false, move:false});
   const result = {success:true, cardId:'S000056', playerId:p.key, target:targetSummary(target)};
   recordCollectionBatch06Event('deplacement-instantane', result);
-  showNotif('Déplacement instantané protège ce serviteur de sa prochaine destruction.', 1700);
+  showSpellResolutionNotif(null,null,'Déplacement instantané protège ce serviteur de sa prochaine destruction.', 1700);
   return result;
 }
 
@@ -18144,7 +18202,7 @@ async function resolveCheminsDeLey(player) {
   const drawn = results.filter(result => result.success).map(result => result.cardId);
   const diagnostic = {success:true, code:'ley-paths-resolved', reason:null, cardId:'S000037', drawn, count:drawn.length, results, candidatesBefore, handSizeBeforeDraw:handSizeAfterSpellLeaves, handSizeAfterDraw:playerHand(p).length, panelNote:{targetHandSize, handSizeAfterSpellLeaves, spellCountsTowardTarget:false}, before, after:zoneInventorySnapshot(p)};
   recordZoneEffectDiagnostic('S000037', diagnostic);
-  showNotif(drawn.length > 0 ? 'LES CHEMINS DE LEY PERMETTENT AUX GOBELINS DE VOYAGER À TOUTE VITESSE\u00a0!' : 'QUELQUE CHOSE DOIT BLOQUER LES CHEMINS DE LEY, AUCUN GOBELIN NE SE MANIFESTE.', 7000);
+  showSpellResolutionNotif(null,null,drawn.length > 0 ? 'LES CHEMINS DE LEY PERMETTENT AUX GOBELINS DE VOYAGER À TOUTE VITESSE\u00a0!' : 'QUELQUE CHOSE DOIT BLOQUER LES CHEMINS DE LEY, AUCUN GOBELIN NE SE MANIFESTE.', 7000);
   return diagnostic;
 }
 
@@ -19206,7 +19264,7 @@ async function resolveBatch11eEclipseSolaire(player) {
   }
   const result = {success:true, cardId:'S000042', affected};
   recordCollectionBatch11eEvent('eclipse-solaire', result);
-  showNotif("UNE ÉCLIPSE ! LES SERVITEURS DES TÉNÈBRES SONT RENFORCÉS PAR SA NOIRCEUR.", 1900);
+  showSpellResolutionNotif(null,null,"UNE ÉCLIPSE ! LES SERVITEURS DES TÉNÈBRES SONT RENFORCÉS PAR SA NOIRCEUR.", 1900);
   return result;
 }
 function expireBatch11eEclipseSolaire() {
@@ -19230,7 +19288,7 @@ function resolveBatch11eRecyclage(player) {
   p.batch11eRecyclageShufflePending = true;
   const result = {success:true, cardId:'S000044', playerId:p.key, turnSequence};
   recordCollectionBatch11eEvent('recyclage-active', result);
-  showNotif("LA SEULE CHOSE QUE L'ON NE PUISSE REPROCHER AUX NÉCROMANCIENS, C'EST BIEN DE LAISSER DES RESTES !", 2200);
+  showSpellResolutionNotif(null,null,"LA SEULE CHOSE QUE L'ON NE PUISSE REPROCHER AUX NÉCROMANCIENS, C'EST BIEN DE LAISSER DES RESTES !", 2200);
   return result;
 }
 function resolveBatch11eRecyclageOnSummon(player, sourceCardId=null, sourceInstanceId=null) {
@@ -19468,8 +19526,8 @@ async function resolveRetourDesRevenants(player) {
   if (!operation.summoned.length && !batch11cEligibleZoneEntries(p, 'deck').length && !batch11cEligibleZoneEntries(p, 'graveyard').length) fallbackEcho = addSoulToAppro(p, 5);
   const result = {success:true, code:'retour-des-revenants-resolved', before, sourceZone, operation, fallbackEcho, after:batch11cZoneSummary(p)};
   recordCollectionBatch11cEvent('retour-des-revenants', result);
-  if (operation.summoned.length) showNotif(COLLECTION_BATCH_15D2_MESSAGES.S000052_SUMMON, 2200);
-  else if (fallbackEcho) showNotif(COLLECTION_BATCH_15D2_MESSAGES.S000052_FALLBACK, 2200);
+  if (operation.summoned.length) showSpellResolutionNotif('S000052',null,COLLECTION_BATCH_15D2_MESSAGES.S000052_SUMMON, 2200);
+  else if (fallbackEcho) showSpellResolutionNotif('S000052',null,COLLECTION_BATCH_15D2_MESSAGES.S000052_FALLBACK, 2200);
   else showErr('Aucun emplacement de serviteur libre pour rappeler les revenants.');
   return result;
 }
@@ -20112,13 +20170,32 @@ function applyHeal(fc, amount) {
   if (gained > 0) clearBatch06Disease(fc, 'healed');
   // Lueur verte douce et progressive
   fc.style.position = 'relative';
-  const glow = document.createElement('div');
-  glow.className = 'heal-glow';
-  fc.appendChild(glow);
-  setTimeout(() => glow.remove(), 2200);
+  showNativeHealingGlow(fc);
   return {success:true, before:cur, after:nv, max, requested:amount, effectiveRequested:effectiveAmount, healModifier:adjustedHeal, gained};
 }
 
+
+
+const NATIVE_HEALING_GLOWS=new Set();
+function clearNativeHealingGlows(){for(const glow of NATIVE_HEALING_GLOWS){clearTimeout(glow.healingTimer);glow.remove();}NATIVE_HEALING_GLOWS.clear();}
+const NATIVE_HEALING_VISUAL=Object.freeze({duration:2200,easing:'ease-in-out',animation:'healGlow'});
+function showNativeHealingGlow(support) {
+  if(!support)return null;
+  const glow=document.createElement('div'),started=performance.now();
+  glow.className='heal-glow';glow.dataset.started=String(started);
+  glow.dataset.duration=String(NATIVE_HEALING_VISUAL.duration);
+  glow.style.animationDuration=NATIVE_HEALING_VISUAL.duration+'ms';
+  glow.style.animationTimingFunction=NATIVE_HEALING_VISUAL.easing;
+  support.appendChild(glow);NATIVE_HEALING_GLOWS.add(glow);
+  const detail={instance:support.dataset.instance||null,circular:support.classList.contains('av-portrait'),duration:NATIVE_HEALING_VISUAL.duration,easing:NATIVE_HEALING_VISUAL.easing};
+  window.AlphaP6Presentation?.trace.push({phase:'heal-start',time:started,...detail});
+  glow.healingTimer=setTimeout(()=>{
+    window.AlphaP6Presentation?.trace.push({phase:'heal-end',time:performance.now(),...detail});
+    glow.remove();NATIVE_HEALING_GLOWS.delete(glow);
+  },NATIVE_HEALING_VISUAL.duration);
+  window.AlphaP6Presentation?.queue.enqueue('healing',ctx=>ctx.wait(Math.max(0,NATIVE_HEALING_VISUAL.duration-(performance.now()-started))),detail);
+  return glow;
+}
 
 function showDmgPopup(fc, text) {
   const pop = document.createElement('div');
@@ -20837,7 +20914,7 @@ function showEndScreen(winner) {
     <div style="font-size:48px;font-weight:900;color:${color};text-shadow:0 0 30px ${color}88;margin-bottom:20px;">${msg}</div>
     <div style="font-size:16px;color:#c8b898;">Cliquez n'importe o\u00f9 pour quitter.</div>
   </div>`;
-  document.body.appendChild(overlay);
+  document.body.appendChild(overlay);prepareNativeChoiceKeyboard(overlay);
   overlay.addEventListener('click', () => overlay.remove());
 }
 
@@ -21811,7 +21888,7 @@ async function showBatch15BEternalFirePrelude() {
   overlay.className = 'batch15b-eternal-fire-prelude';
   overlay.dataset.testid = 'batch15b-eternal-fire-prelude';
   overlay.innerHTML = `<div class="batch15b-eternal-fire-card" data-testid="batch15b-eternal-fire-card" aria-label="${escapeHtml(card.name || 'Feu éternel déchaîné')}" style="background-image:url('${cardArtworkSrc('S000025', folder)}')"></div>`;
-  document.body.appendChild(overlay);
+  document.body.appendChild(overlay);prepareNativeChoiceKeyboard(overlay);
   recordCollectionBatch15BEvent('feu-eternel-prelude-card', {cardId:'S000025', visible:true});
   await batch05VisualDelay(920);
   const explosion = document.createElement('div');
@@ -22012,7 +22089,7 @@ De quoi avez-vous le plus besoin aujourd'hui ?</div>
         </div>
         ${allowCancel ? '<div class="sort-choice-cancel">Annuler (clic droit)</div>' : ''}
       </div>`;
-      document.body.appendChild(overlay);
+      document.body.appendChild(overlay);prepareNativeChoiceKeyboard(overlay);
       overlay.querySelectorAll('.sort-choice-item').forEach(el => {
         el.addEventListener('click', () => finish(el.dataset.resource || null));
       });
@@ -22097,13 +22174,13 @@ function chooseGraveyardSupply(player, entries) {
         ${entries.map((entry, i) => {
           const folder = entry.card.assetFolder || facFolder(entry.card.fac || 'appro');
           return `<div class="sort-choice-item" data-idx="${i}">
-            <div class="sort-choice-card-wrap"><img src="${GH}/${folder}/${entry.cardId}.png" alt=""></div>
+            ${renderSelectionCard(entry.cardId,p,{context:"supply-zone",occurrenceId:entry.occurrenceId})}
             <div class="sort-choice-label">Recuperer<br><span>${entry.card.name || entry.cardId}</span></div>
           </div>`;
         }).join('')}
       </div>
     </div>`;
-    document.body.appendChild(overlay);
+    document.body.appendChild(overlay);prepareNativeChoiceKeyboard(overlay);
     overlay.querySelectorAll('.sort-choice-item').forEach(el => {
       el.addEventListener('click', () => {
         const entry = entries[Number(el.dataset.idx)];
@@ -22138,7 +22215,7 @@ function chooseSupplyInstances(player, count, {title='Choisissez des Approvision
         ${entries.map((entry, i) => {
           const folder = entry.card.assetFolder || facFolder(entry.card.fac || 'appro');
           return `<div class="sort-choice-item" data-idx="${i}">
-            <div class="sort-choice-card-wrap"><img src="${GH}/${folder}/${entry.instance.cardId}.png" alt=""></div>
+            ${renderSelectionCard(entry.instance.cardId,player,{context:"supply-instance",sourceElement:findSupplyInstanceElement(player,entry.instance)})}
             <div class="sort-choice-label">${entry.card.name || 'Approvisionnement'}</div>
           </div>`;
         }).join('')}
@@ -22146,7 +22223,7 @@ function chooseSupplyInstances(player, count, {title='Choisissez des Approvision
       <button id="supply-select-confirm" style="font-family:'Cinzel',serif;font-size:10px;color:#f4d58a;background:rgba(20,10,5,0.9);border:1px solid rgba(200,168,75,0.4);border-radius:8px;padding:8px 20px;cursor:pointer;margin-top:12px;" disabled>Confirmer</button>
       <button id="supply-select-cancel" style="font-family:'Cinzel',serif;font-size:10px;color:#c8b898;background:rgba(20,10,5,0.9);border:1px solid rgba(200,168,75,0.25);border-radius:8px;padding:8px 20px;cursor:pointer;margin-top:12px;margin-left:8px;">Annuler</button>
     </div>`;
-    document.body.appendChild(overlay);
+    document.body.appendChild(overlay);prepareNativeChoiceKeyboard(overlay);
     const confirm = overlay.querySelector('#supply-select-confirm');
     overlay.querySelectorAll('.sort-choice-item').forEach(el => {
       el.addEventListener('click', () => {
@@ -22249,7 +22326,7 @@ function chooseAssassinationDecision(player, targetFC) {
                 const folder = entry.card.assetFolder || facFolder(entry.card.fac || 'appro');
                 const selectedClass = selected.has(entry.occurrenceId) ? ' is-selected' : '';
                 return `<div class="sort-choice-item${selectedClass}" data-idx="${i}">
-                  <div class="sort-choice-card-wrap"><img src="${GH}/${folder}/${entry.cardId}.png" alt=""></div>
+                  ${renderSelectionCard(entry.cardId,p,{context:"supply-zone",occurrenceId:entry.occurrenceId})}
                   <div class="sort-choice-label"><span>${entry.card.name || entry.cardId}</span></div>
                 </div>`;
               }).join('')}
@@ -22261,7 +22338,7 @@ function chooseAssassinationDecision(player, targetFC) {
           <button id="assassination-abandon" class="assassination-button danger">ABANDONNER MON SERVITEUR</button>
         </div>
       </div>`;
-      document.body.appendChild(overlay);
+      document.body.appendChild(overlay);prepareNativeChoiceKeyboard(overlay);
       const updateConfirm = () => {
         const confirm = overlay.querySelector('#assassination-sacrifice');
         if (confirm) confirm.disabled = selected.size !== 2;
@@ -22333,7 +22410,7 @@ async function resolveBotanicalGardens(player) {
   let added=0;for(const cardId of ['R000004','R000003','R000003']){const before=p.hand.length;if(!addCardToHand(p,cardId,{refresh:false}))continue;added++;await batch15fAnimateHandArrival(p,{success:true,cardId,handSizeBefore:before,handSizeAfter:p.hand.length},{origin:'center',reason:'gardens'});}
   await batch15fFinishHandArrivalGroup(p,added);
   updateVoluntarySupplyDiscardAvailability();
-  showNotif(BATCH_15F_FEEDBACK_MESSAGES.S000045,2000);
+  showSpellResolutionNotif('S000045',null,BATCH_15F_FEEDBACK_MESSAGES.S000045,2000);
   return {success:true,stacks:botanicalStacks(p).length, added};
 }
 
@@ -22648,17 +22725,18 @@ async function endTurnRuntime() {
       currentPlayer = activePlayer.key;
       cardsPlayedThisTurn = 0;
       beginTurnState(activePlayer);
-      await showNotif(`C’est encore le tour de ${playerName(activePlayer)} !`);
+      await showTurnAnnouncement(activePlayer,'turn',`C’est encore le tour de ${playerName(activePlayer)} !`);
     } else if (batch14eExtraTurn) {
       beginTurnState(activePlayer);
-      await showNotif(`${playerName(activePlayer).toUpperCase()} OBTIENT UN TOUR SUPPLÉMENTAIRE, PAR LA GRÂCE DE KERONA.`);
+      await showTurnAnnouncement(activePlayer,'turn',`${playerName(activePlayer).toUpperCase()} OBTIENT UN TOUR SUPPLÉMENTAIRE, PAR LA GRÂCE DE KERONA.`);
     } else {
-      await showNotif(`C’est le tour de ${playerName(activePlayer)} !`);
+      await showTurnAnnouncement(activePlayer,'turn',`C’est le tour de ${playerName(activePlayer)} !`);
     }
     const drawn = await startTurn(activePlayer);
     if (!isBatch15DGabarEvolutionSpell(drawn)) renderAllHands(drawn ? activePlayer.key : null);
-    if (drawn && !isBatch15DGabarEvolutionSpell(drawn)) await showNotif(`${playerName(activePlayer)} pioche !`, hasPendingDoorKeyDrawVisuals(activePlayer) ? 2300 : 1200);
+    if (drawn && !isBatch15DGabarEvolutionSpell(drawn)) await showTurnAnnouncement(activePlayer,'draw',`${playerName(activePlayer)} pioche !`, hasPendingDoorKeyDrawVisuals(activePlayer) ? 2300 : 1200);
     await flushPendingDoorKeyDrawVisuals(activePlayer);
+    await window.AlphaP6Turns?.complete(activePlayer,getLastStartTurnTrace()?.drawResult?.reason||'no-effective-normal-draw');
     updateCamouflageVFX();
     if (batch03ArmBlockedHandOccurrences(activePlayer) || window._blockedCardPlayer === currentPlayer) {
       if (!window._blockedCardArmed) window._blockedCardArmed = true;
@@ -22712,7 +22790,7 @@ async function apresLaCatastropheUI(player) {
     const d = CARDS_DATA[id];
     const folder = d.assetFolder || {edb:'elfes-des-bois',edn:'elfes-noirs',edg:'elfes-de-glace',mvs:'morts-vivants',hum:'humains'}[d.fac]||'morts-vivants';
     return `<div class="sort-choice-item apres-item" data-id="${id}" style="opacity:0.6">
-      <div class="sort-choice-card-wrap"><img src="../assets/${folder}/${id}.png" alt=""></div>
+      ${renderSelectionCard(id,player,{context:"after-catastrophe"})}
       <div class="sort-choice-label">Option ${i+1}<br><span>${d.name}</span></div>
     </div>`;
   }).join('');
@@ -22733,7 +22811,7 @@ async function apresLaCatastropheUI(player) {
         padding:10px 28px;cursor:pointer;">Annuler</button>
     </div>
   </div>`;
-  document.body.appendChild(overlay);
+  document.body.appendChild(overlay);prepareNativeChoiceKeyboard(overlay);
   overlay.querySelector('#apresMinimize')?.addEventListener('click', () => {
     overlay.style.display = 'none';
     const bar = document.createElement('div');
@@ -22786,6 +22864,7 @@ function addHistEntry(cardId, fac) {
   div.innerHTML=`<img src="${cardArtworkSrc(cardId, folder)}" alt="">`;
   const first=hist.querySelector('.hist-thumb');
   hist.insertBefore(div, first||null);
+  window.AlphaP6Novice?.noteVisible(cardId,div,'history');
   const thumbs=hist.querySelectorAll('.hist-thumb');
   if(thumbs.length>10) thumbs[thumbs.length-1].remove();
   setTimeout(()=>div.classList.remove('new'),400);
@@ -26673,7 +26752,7 @@ async function activateBatch09GrandeHorde(player) {
   }
   await batch15fFinishHandArrivalGroup(p,handArrivals);
   recordCollectionBatch09Event('grande-horde-activated', {playerId:p.key, drawn});
-  showNotif('Vos serviteurs trolls, orcs et gobelins se battent sous la bannière de la horde !', 1700);
+  showSpellResolutionNotif(null,null,'Vos serviteurs trolls, orcs et gobelins se battent sous la bannière de la horde !', 1700);
   return {success:true, playerId:p.key, drawn};
 }
 
@@ -26974,7 +27053,7 @@ function applyBatch09IceShield(targetFC, sourcePlayer, sourceCardId='S000061') {
   createBatch03StatusCounter(targetFC, 'bouclier-glace', 3, 'Bouclier de glace');
   const result = {success:true, sourceCardId, playerId:playerKey(sourcePlayer), target:targetSummary(targetFC), charges:3};
   recordBatch09SpellEvent('ice-shield-applied', result);
-  showNotif("Le pouvoir de l'Hiver protège ce serviteur contre les attaques.", 1800);
+  showSpellResolutionNotif(null,null,"Le pouvoir de l'Hiver protège ce serviteur contre les attaques.", 1800);
   return result;
 }
 function consumeBatch09IceShield(targetFC, attackerFC, damage) {
@@ -27023,7 +27102,7 @@ async function resolveBatch09DeferlanteDeFlammes(player, context={}) {
     }
   }
   recordBatch09SpellEvent('deferlante-flammes', {caster:playerKey(player), directTarget:targetSummary(target), adjacent:adjacent.map(targetSummary), results});
-  showNotif("DES GERBES DE FEU CONJURÉES IMMOLENT DE PAUVRES SERVITEURS !",1800);
+  showSpellResolutionNotif(null,null,"DES GERBES DE FEU CONJURÉES IMMOLENT DE PAUVRES SERVITEURS !",1800);
   return {success:true, reason:'deferlante-resolved', target:targetSummary(target), adjacent:adjacent.map(targetSummary), results};
 }
 async function resolveBatch09ChocMental(player, context={}) {
@@ -27035,7 +27114,7 @@ async function resolveBatch09ChocMental(player, context={}) {
   const died = await tryApplyAbilityDamage({sourcePlayer:player, sourceCardId:'S000063', targetFC:target, amount, bypassInsensitive:true, directSpellDamage:true});
   const result = {success:true, reason:'choc-mental-resolved', amount, before, after:targetSummary(target), died};
   recordBatch09SpellEvent('choc-mental', {caster:playerKey(player), ...result});
-  showNotif("Choc mental brise l'esprit d'un serviteur adverse !", 1800);
+  showSpellResolutionNotif("S000063",player,"Choc mental brise l'esprit d'un serviteur adverse !", 1800);
   return result;
 }
 async function triggerBatch09DamageReceivedHooks(fc, context={}) {
@@ -27652,7 +27731,7 @@ async function resolveBatch10CodeCouleurs(player) {
       await batch05VisualDelay(500);
     }
   }
-  showNotif(COLLECTION_BATCH_15D2_MESSAGES.S000038, 2200);
+  showSpellResolutionNotif('S000038',null,COLLECTION_BATCH_15D2_MESSAGES.S000038, 2200);
   const result = {success:true, cardId:'S000038', unique, added};
   recordCollectionBatch10Event('code-couleurs', result);
   return result;
@@ -27678,7 +27757,7 @@ async function resolveBatch10ReunionAuSommet(player) {
     await batch05VisualDelay(220);
   }
   const successCount = summoned.filter(s => s?.success).length;
-  showNotif(successCount <= 0 ? COLLECTION_BATCH_15D2_MESSAGES.S000009_NONE : (successCount === 1 ? COLLECTION_BATCH_15D2_MESSAGES.S000009_ONE : COLLECTION_BATCH_15D2_MESSAGES.S000009_MANY), 2200);
+  showSpellResolutionNotif(null,null,successCount <= 0 ? COLLECTION_BATCH_15D2_MESSAGES.S000009_NONE : (successCount === 1 ? COLLECTION_BATCH_15D2_MESSAGES.S000009_ONE : COLLECTION_BATCH_15D2_MESSAGES.S000009_MANY), 2200);
   const result = {success:true, cardId:'S000009', scanned, summoned};
   recordCollectionBatch10Event('reunion-au-sommet', result);
   return result;
@@ -27692,7 +27771,7 @@ async function resolveBatch10VoleeDeGobelins(player) {
     if (summon?.success) await batch10PulseSummoned(summon, 'volee-arrival');
     await batch05VisualDelay(220);
   }
-  showNotif(summoned.filter(s => s?.success).length ? COLLECTION_BATCH_15D2_MESSAGES.S000047_MANY : COLLECTION_BATCH_15D2_MESSAGES.S000047_NONE, 2200);
+  showSpellResolutionNotif(null,null,summoned.filter(s => s?.success).length ? COLLECTION_BATCH_15D2_MESSAGES.S000047_MANY : COLLECTION_BATCH_15D2_MESSAGES.S000047_NONE, 2200);
   const result = {success:true, cardId:'S000047', summoned};
   recordCollectionBatch10Event('volee-de-gobelins', result);
   return result;
@@ -27948,7 +28027,7 @@ function syncBatch05Passives() {
 function batch05ShouldShowPassiveGlow(fc) {
   if (!fc || fc.dataset.dead) return false;
   const kws = CARDS_DATA[fc.dataset.id]?.kws || [];
-  if (kws.includes('Vigilance')) return true;
+  if (kws.includes('Vigilance') || fc.dataset.p6ShadowRing === '1') return true;
   return ['EDB000009','EDB000014','EDG000008','N000003','N000005','ORC000012','ORC000014','ORC000016','ORC000017','TRL000010','GOB000009','GOB000013','GOB000016'].includes(fc.dataset.id) && canResolveServantAbility(fc, {triggerType:'passive'});
 }
 function batch05EnemyServants(player, effectKind='damage') {
@@ -28283,7 +28362,7 @@ function resolveMurDeGlace(player) {
   const p=playerState(player),target=opponentOf(p);
   target.batch05IceWallCharges=Number(target.batch05IceWallCharges||0)+3;target.batch05IceWallSourcePlayer=p.key;target.batch15gIceWallSourceGeneration=Number(p.batch15fGeneration||0);
   batch15gSyncCounters();const result={success:true,cardId:'S000011',targetPlayerId:target.key,remainingCharges:target.batch05IceWallCharges};recordCollectionBatch05Event('ice-wall-armed',result);
-  showNotif("UN PIÈGE GLACIAL N'ATTEND QUE QUELQUES SERVITEURS IMPRUDENTS POUR SE DÉCLENCHER...",1800);return result;
+  showSpellResolutionNotif(null,null,"UN PIÈGE GLACIAL N'ATTEND QUE QUELQUES SERVITEURS IMPRUDENTS POUR SE DÉCLENCHER...",1800);return result;
 }
 
 function applyBatch05IceWallToSummon(player,fc) {
@@ -28299,7 +28378,7 @@ function resolveArtisanatElfique(player) {
   syncBatch05Passives();
   const result = {success:true, cardId:'S000018', playerId:p.key, affected:batch05LivingServants(p).filter(isBatch05WoodElf).map(targetSummary)};
   recordCollectionBatch05Event('woodcraft', result);
-  showNotif('Artisanat elfique renforce vos Elfes des bois.', 1600);
+  showSpellResolutionNotif(null,null,'Artisanat elfique renforce vos Elfes des bois.', 1600);
   return result;
 }
 function handleBatch05PacteFallback(player) {
@@ -28318,7 +28397,7 @@ function handleBatch05PacteFallback(player) {
     syncBatch05Passives();
     const result = {success:true, cardId:'S000023', mode:'graveyard-atk-buff', amount:1, startingDragonCount:hasStartingDeckAudit ? startingDragonCount : null, graveyardDragonCount, boardDragonCount};
     recordCollectionBatch05Event('pacte-millenaire-fallback', result);
-    showNotif(COLLECTION_BATCH_15D2_MESSAGES.S000023_FALLBACK, 2200);
+    showSpellResolutionNotif('S000023',null,COLLECTION_BATCH_15D2_MESSAGES.S000023_FALLBACK, 2200);
     return result;
   }
   return null;
@@ -28756,7 +28835,7 @@ async function showBatch02GabarCenteredSpell(player, spellId) {
   overlay.dataset.cardId = spellId;
   overlay.dataset.playerId = p?.key || '';
   overlay.innerHTML = buildCanonicalCardPreview(spellId, {sourceType:'batch15d-gabar-evolution', playerId:p?.key || currentPlayer});
-  document.body.appendChild(overlay);
+  document.body.appendChild(overlay);prepareNativeChoiceKeyboard(overlay);
   const revealedAt = performance.now();
   const ownedAnimations = [];
   try {
@@ -28939,7 +29018,7 @@ async function resolveGabarEvolutionSequence(context={}) {
   markBatch02GabarVisualStage('new-form-arrived', {playerId:p.key, spellId, newCardId:newGabarId, destination, sourceInstanceId});
   const result = {handled:true, success:true, spellId, removedCardId:oldGabarId, removedCount:removed.length, createdCardId:newGabarId, destination, summoned:null, autoSummoned:false, animated:true, sourceInstanceId};
   recordCollectionBatch02Event('evolution', {...result, playerId:p.key});
-  showNotif(COLLECTION_BATCH_15D2_MESSAGES[spellId] || `« ${CARDS_DATA[spellId].name} » fait évoluer Gabar.`, 2200);
+  showSpellResolutionNotif(spellId,p,COLLECTION_BATCH_15D2_MESSAGES[spellId] || `« ${CARDS_DATA[spellId].name} » fait évoluer Gabar.`, 2200);
   markBatch02GabarVisualStage('resolution-message-shown', {playerId:p.key, spellId});
   markBatch02GabarVisualStage('complete', {playerId:p.key, spellId});
   if (isCollectionBatch15DGabarCycleScenario() && p.key === currentPlayer) {
@@ -29041,7 +29120,7 @@ async function resolveBatch02EvolutionDraw(player, spellId) {
   await waitBatch02VisualStep();
   const result = {handled:true, success:true, spellId, removedCardId:rule.remove, removedCount:removed.length, createdCardId:rule.create, destination, summoned:null, autoSummoned:false};
   recordCollectionBatch02Event('evolution', {...result, playerId:p.key});
-  showNotif(COLLECTION_BATCH_15D2_MESSAGES[spellId] || `« ${CARDS_DATA[spellId].name} » fait évoluer Gabar.`, 2200);
+  showSpellResolutionNotif(spellId,p,COLLECTION_BATCH_15D2_MESSAGES[spellId] || `« ${CARDS_DATA[spellId].name} » fait évoluer Gabar.`, 2200);
   return result;
 }
 
@@ -29064,7 +29143,7 @@ function resolveBatch02EvolutionDrawImmediate(player, spellId) {
   refreshRuntimeZone(p, 'hand'); refreshRuntimeZone(p, 'deck'); refreshRuntimeZone(p, 'graveyard');
   const result = {handled:true, success:true, spellId, removedCardId:rule.remove, removedCount:removed.length, createdCardId:rule.create, destination, summoned:null, autoSummoned:false, immediate:true};
   recordCollectionBatch02Event('evolution', {...result, playerId:p.key});
-  showNotif(COLLECTION_BATCH_15D2_MESSAGES[spellId] || `« ${CARDS_DATA[spellId].name} » fait évoluer Gabar.`, 2200);
+  showSpellResolutionNotif(spellId,p,COLLECTION_BATCH_15D2_MESSAGES[spellId] || `« ${CARDS_DATA[spellId].name} » fait évoluer Gabar.`, 2200);
   return result;
 }
 
@@ -29439,7 +29518,7 @@ function syncBatch04PlayerPassivePulses(player) {
   const p = playerState(player);
   if (!p) return;
   for (const fc of livingServantCardsForPlayer(p)) {
-    if (isBatch04PermanentPassiveAbility(fc) && canResolveServantAbility(fc, {triggerType:'passive'})) {
+    if ((isBatch04PermanentPassiveAbility(fc) || batch05ShouldShowPassiveGlow(fc)) && canResolveServantAbility(fc, {triggerType:'passive'})) {
       pulseBatch03Ability(fc, 'passive:' + fc.dataset.id, {passive:true, move:false});
     } else if (fc.dataset.batch03PassivePulse === '1') {
       clearBatch04PassivePulse(fc);
@@ -30424,7 +30503,7 @@ function resolveBatch03HealingHand(player, context={}) {
   }
   const diagnostic = {success:true, code:'main-guerisseuse-resolved', cardId:'S000010', healed};
   recordCollectionBatch03Event('spell', diagnostic);
-  showNotif("Par la grâce de la Lumière, l'imposition des mains guérit de nombreuses blessures.", 1500);
+  showSpellResolutionNotif(null,null,"Par la grâce de la Lumière, l'imposition des mains guérit de nombreuses blessures.", 1500);
   return diagnostic;
 }
 
@@ -30442,7 +30521,7 @@ function resolveBatch03AuraProtection(player, context={}) {
   collectionBatch03State.protectedAuras.push({instanceId:target.dataset.instance, sourceCardId:'S000028', turnSequence});
   const diagnostic = {success:true, code:'aura-protection-resolved', cardId:'S000028', target:targetSummary(target)};
   recordCollectionBatch03Event('spell', diagnostic);
-  showNotif('Un puissant enchantement protège et renforce un serviteur méritant.', 1600);
+  showSpellResolutionNotif(null,null,'Un puissant enchantement protège et renforce un serviteur méritant.', 1600);
   return diagnostic;
 }
 
@@ -30452,7 +30531,7 @@ function resolveBatch03BlessedSwords(player, context={}) {
   applyBatch03BlessedSwordsMarkers(p);
   const diagnostic = {success:true, code:'epees-benies-resolved', cardId:'S000033', playerId:p.key, expiresTurnSequence:turnSequence, beneficiaries:livingServantCardsForPlayer(p).map(targetSummary)};
   recordCollectionBatch03Event('spell', diagnostic);
-  showNotif('LES GARDIENS BÉNISSENT VOS TROUPES : JUSQU\'À LA FIN DU TOUR, VOS SERVITEURS INFLIGENT COLÈRE DIVINE À TOUS LES MORTS-VIVANTS QU\'ILS AFFRONTENT !', 2400);
+  showSpellResolutionNotif(null,null,'LES GARDIENS BÉNISSENT VOS TROUPES : JUSQU\'À LA FIN DU TOUR, VOS SERVITEURS INFLIGENT COLÈRE DIVINE À TOUS LES MORTS-VIVANTS QU\'ILS AFFRONTENT !', 2400);
   return diagnostic;
 }
 
@@ -30850,7 +30929,8 @@ async function playIntroRuntime() {
   renderAllHands();
 
   await new Promise(r=>setTimeout(r,2200));
-  await showNotif(`${player1.name} commence la partie.`);
+  await showTurnAnnouncement(player1,'turn',`${player1.name} commence la partie.`);
+  await window.AlphaP6Turns?.complete(player1,'initial-deal-no-normal-draw');
   const btn=qs('#btnEndTurn');btn.classList.add('vis','pulse');
   setupDragDrop();
   setTimeout(() => { resizeCardNames(); adaptAllDescriptions(); }, 500);

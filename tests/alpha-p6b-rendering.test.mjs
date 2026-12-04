@@ -27,3 +27,8 @@ test('Relations are explicit, ordered and non-transitive, preserving former vali
 test('All catalogue descriptions normalize idempotently and stay free of broken whitespace entities',()=>{
  for(const c of catalogue.cards)for(const text of [c.render?.text,c.render?.detailed])if(text){const html=core.formatPlayerFacingCardText(text,c.model);assert(!/&nbsp[ \u00a0\u202f]+;|&#<strong/.test(html),c.id);assert.equal(core.formatPlayerFacingCardText(html,c.model),html,c.id);}
 });
+
+test('native full views retain mechanical keywords and remove complete bracketed implementation instructions',()=>{
+ const text=core.formatPlayerFacingCardText('Inflige [Gel] pendant 2 tours. [ID = S000064] [Remplace les sorts du propriétaire ID = S000063 par S000065.]');
+ assert(text.includes('Gel'));assert(text.includes('2'));assert(!/Remplace|S0000|ID\s*=/u.test(text));
+});

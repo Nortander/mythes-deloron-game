@@ -218,7 +218,7 @@
 
   function stripTechnicalIdsForDisplay(text) {
     return String(text == null ? "" : text)
-      .replace(/\[\s*(?:\d+\s*x\s*)?ID(?:\s+carte)?\s*=\s*[^\]]+\]/gi, "")
+      .replace(/\[[^\]]*\bID(?:\s+carte)?\s*=[^\]]*\]/giu, "")
       .replace(/[ \t\u00a0\u202f]{2,}/g, " ")
       .trim();
   }

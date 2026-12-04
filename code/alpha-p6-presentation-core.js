@@ -41,5 +41,26 @@
   }
   return{enqueue,drain,reset,get epoch(){return epoch;},get busy(){return pending>0;},get pending(){return pending;},get error(){return error;}};
  }
- root.AlphaP6PresentationCore={createQueue,delay,cancelled};
+
+ function createTurnGate(identity,onEvent=()=>{}){
+  const stages={turnAnnounced:false,draw:false,automatic:false},waiters=new Set();let cancelled=false;
+  const snapshot=()=>({...identity,...stages,ready:Object.values(stages).every(Boolean),cancelled});
+  function mark(stage,detail={}){if(cancelled)return;const field=stage==='turn'?'turnAnnounced':stage;if(!(field in stages))throw Error('Unknown turn stage');stages[field]=true;onEvent({phase:'turn-stage-end',stage,...identity,...detail});if(snapshot().ready){for(const w of waiters){w.cleanup();w.resolve(snapshot());}waiters.clear();}}
+  function wait(signal){if(cancelled||signal?.aborted)return Promise.reject(root.AlphaP6PresentationCore.cancelled());if(snapshot().ready)return Promise.resolve(snapshot());return new Promise((resolve,reject)=>{const entry={resolve,reject,cleanup:()=>signal?.removeEventListener('abort',abort)},abort=()=>{waiters.delete(entry);entry.cleanup();reject(root.AlphaP6PresentationCore.cancelled());};waiters.add(entry);signal?.addEventListener('abort',abort,{once:true});});}
+  function cancel(){cancelled=true;for(const w of waiters){w.cleanup();w.reject(root.AlphaP6PresentationCore.cancelled());}waiters.clear();}
+  return{mark,wait,cancel,snapshot};
+ }
+ function createCadence({random=Math.random,now=()=>performance.now(),sleep=delay,onEvent=()=>{}}={}){
+  let randomSource=random,sleeper=sleep;
+  async function wait(signal,metadata={},scale=1){
+   const sample=randomSource();if(!Number.isFinite(sample)||sample<0||sample>1)throw Error('Invalid cadence random value');
+   const milliseconds=1000+Math.floor(sample*1500),started=now();
+   onEvent({phase:'cadence-start',time:started,milliseconds,sample,...metadata});
+   await sleeper(milliseconds*scale,signal);
+   onEvent({phase:'cadence-end',time:now(),milliseconds,elapsed:now()-started,...metadata});return milliseconds;
+  }
+  return{wait,setTestControls({random,sleep}={}){randomSource=random||randomSource;sleeper=sleep||sleeper;}};
+ }
+
+ root.AlphaP6PresentationCore={createQueue,delay,cancelled,createTurnGate,createCadence};
 })(typeof window==='undefined'?globalThis:window);

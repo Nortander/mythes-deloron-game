@@ -28,4 +28,4 @@ body.collection-page{margin:0;background:#08060c;color:#d9cda9;font-family:Georg
 .collection-page .large-card .ccard-desc-inner{padding:0;background:transparent;overflow:auto;isolation:isolate}
 .collection-page .large-card .ccard-desc-inner::before{content:none}
 .collection-page .large-card .ccard-desc-inner>p{min-height:100%;padding:4px 5px;border:1px solid rgba(140,90,30,.3);border-radius:5px;background:var(--card-description-background);position:relative}
-.collection-page .ccard[data-card-id="S000064"] .ccard-art{object-position:center center}
+.collection-page .ccard[data-card-id="S000064"] .ccard-art{object-position:center 35%}
