@@ -31,8 +31,9 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
  if(smallCase)SCENARIOS['alpha-p6-ai-rohen'].testSetup=smallCase;
  const isolatedCase=spellCadenceCase||!!smallCase;
  const initialHands=setupInitialHands;setupInitialHands=function(...args){const result=initialHands(...args);if(selectedScenarioId()==='alpha-p6-ai-rohen'&&!isolatedCase){for(let i=0;i<5;i++)drawCardFromRuntimeDeck(player1,{refresh:false});}return result;};
- const timeline=[];let ai=null,scope=null,generation=0,actionSequence=0,pointerIdentity=null;
- const pointer=createNovicePointer({onEvent:e=>timeline.push({...e,...pointerIdentity})});
+ const timeline=[];let ai=null,scope=null,generation=0,actionSequence=0,pointerIdentity=null,pointerOwner=null;
+ const pointer=createNovicePointer({level:()=>Number(document.documentElement.dataset.gameCursorSize)||5,onEvent:e=>timeline.push({...e,...pointerIdentity})});
+ const clearPointerFor=identity=>{if(pointerOwner===identity){pointer.cancel();pointerOwner=null;}};
  const cadence=AlphaP6PresentationCore.createCadence({random:seededRandom(crypto.getRandomValues(new Uint32Array(1))[0]),onEvent:e=>timeline.push(e)});
  const visibleNodes=new Set(),pendingVisible=new Set();
  function noteVisible(id,node,kind){
@@ -71,7 +72,13 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
   const byInstance=id=>()=>document.querySelector('.fc[data-instance="'+CSS.escape(id)+'"],.fc[data-supply-instance="'+CSS.escape(id)+'"]');
   if(action.type==='end-turn')return[()=>document.getElementById('btnEndTurn')];
   if(action.type==='play'){
-   const from=()=>qs(playerZoneSelector(own(),'hand'))?.querySelector('[data-hand-occurrence="'+CSS.escape(action.occurrenceId)+'"]');
+   const from=()=>{
+    const p=own(),hand=qs(playerZoneSelector(p,'hand')),i=p.batch03HandOccurrences.indexOf(action.occurrenceId);
+    if(i<0||p.hand[i]!==action.id)return null;
+    // Read the current ordered hand view when its occurrence attribute awaits repaint.
+    const exact=hand?.querySelector('[data-hand-occurrence="'+CSS.escape(action.occurrenceId)+'"]'),view=exact||hand?.querySelectorAll('.hc')[i];
+    return view?.dataset.id===action.id?view:null;
+   };
    const targets=(action.selectedTargetIds||[]).map(byInstance);
    if(targets.length)return[from,...targets.slice(0,1)];
    const card=CARDS_DATA[action.id];return card.type==='Sort'?[from]:[from,()=>qs(playerZoneSelector(own(),card.type==='Serviteur'?'servants':'appro'))?.querySelector(card.type==='Serviteur'?'.slot':'.slot-appro')];
@@ -96,16 +103,16 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
  const adapter={token:()=>({generation,epoch:AlphaP6Presentation.epoch,turn:turnSequence,player:own()}),sameToken:t=>t.generation===generation&&t.epoch===AlphaP6Presentation.epoch&&t.turn===turnSequence&&t.player===own()&&currentPlayer===own()?.key,finished:()=>gameOver,observe,enumerate,execute:async(action,{signal,token})=>{
   if(signal.aborted||!adapter.sameToken(token))return{success:false,reason:'stale-ai-action'};if(!enumerate().some(a=>a.key===action.key))return{success:false,reason:'action-became-illegal'};
   const identity={generation,epoch:AlphaP6Presentation.epoch,turn:turnSequence,player:own().key,actionId:++actionSequence,key:action.key};
-  pointerIdentity=identity;try{
+  pointerIdentity=identity;pointerOwner=identity;try{
    const stops=gestureStops(action),scale=AlphaP6Presentation.scale,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    await cadence.wait(signal,identity,scale,async({duration,signal:gestureSignal})=>{
-    const gestureMs=(reduced?80*stops.length:120+240*Math.max(0,stops.length-1))*scale;
+    const gestureMs=(reduced?80*stops.length:450*stops.length)*scale;
     await AlphaP6PresentationCore.delay(Math.max(0,duration-gestureMs),gestureSignal);
-    await pointer.gesture(stops,{signal:gestureSignal,isCurrent:()=>adapter.sameToken(token)&&!gameOver,scale});
+    await pointer.gesture(stops,{signal:gestureSignal,isCurrent:()=>adapter.sameToken(token)&&!gameOver,scale,retain:true,origin:()=>qs(playerZoneSelector(own(),'avatar'))?.querySelector('.av-portrait')});
    });
-  }catch(error){if(error?.name==='NotFoundError')return{success:false,reason:'action-became-illegal'};throw error;}finally{pointerIdentity=null;}
-  if(signal.aborted||!adapter.sameToken(token))return{success:false,reason:'stale-ai-action'};
-  if(!enumerate().some(a=>a.key===action.key))return{success:false,reason:'action-became-illegal'};
+  }catch(error){if(error?.name==='NotFoundError'||(error?.name==='AbortError'&&gameOver)){clearPointerFor(identity);return{success:false,reason:'action-became-illegal'};}throw error;}finally{if(pointerIdentity===identity)pointerIdentity=null;}
+  if(signal.aborted||!adapter.sameToken(token)){clearPointerFor(identity);return{success:false,reason:'stale-ai-action'};}
+  if(!enumerate().some(a=>a.key===action.key)){clearPointerFor(identity);return{success:false,reason:'action-became-illegal'};}
   timeline.push({phase:'action-start',time:performance.now(),...identity});scope={generation,signal,token,identity,action};try{if(action.type==='end-turn'){await endTurn();return{success:true};}if(action.type==='play'){const p=own(),card=CARDS_DATA[action.id],slot=card.type==='Sort'?null:qs(playerZoneSelector(p,card.type==='Serviteur'?'servants':'appro')).querySelector(card.type==='Serviteur'?'.slot':'.slot-appro');return await playCard(action.id,slot,{handOccurrenceId:action.occurrenceId,selectedTargetIds:action.selectedTargetIds,returnActionValidation:true});}
    const attacker=document.querySelector('.fc[data-instance="'+CSS.escape(action.attacker)+'"]');if(!attacker)return{success:false,reason:'attacker-disappeared'};tryAttack(attacker);if(attackingFC!==attacker)return{success:false,reason:'attack-no-longer-legal'};if(action.type==='avatar')await attackAvatar(attacker,opponentOf(own()));else await resolveCombat(attacker,document.querySelector('.fc[data-instance="'+CSS.escape(action.target)+'"]'));cancelAttack();return{success:true};
   }finally{try{await batch15fDrainDraws();await window.AlphaP6Presentation?.drain();await AlphaP6Turns.notices();await settleVisible(signal);}finally{timeline.push({phase:'presentation-end',time:performance.now(),...identity,status:signal.aborted?'cancelled':'complete'});timeline.push({phase:'action-settled',time:performance.now(),...identity});scope=null;}}
@@ -116,10 +123,11 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
   timeline.push({phase:'presentation-settled',time:performance.now(),...identity});
   // Cadence and its purely visual gesture are awaited together after the legal choice.
  }});
+ const runTurn=ai.runTurn;ai.runTurn=async(...args)=>{try{return await runTurn(...args);}finally{if(!ai.running)pointer.cancel();}};
  window.AlphaP6Novice={ai,adapter,timeline,cadence,pointer,noteVisible,combatView,deckId:deck.deckId,resourceReserve:'Randall: minimum 4 Aria, reachable with the refreshed NOV1 composition; bounded native witness retained in the P6B audit',cancel:()=>{pointer.cancel();ai.cancel();}};
- addEventListener('pagehide',()=>{generation++;ai.cancel();},{once:true});
- const previousApply=applySelectedScenario;applySelectedScenario=function(...args){generation++;ai.cancel();return previousApply(...args);};
- const panel=document.createElement('div');panel.style.cssText='position:fixed;right:15px;bottom:15px;z-index:20000;background:#170e20;color:#ecd78e;border:1px solid #c8a84b;padding:8px;max-width:330px;font:14px Georgia';panel.textContent=spellCadenceCase?'Recette de cadence : serviteurs et sorts, réserves de test. Aucune conclusion sur la viabilité du deck. ':'Recette IA Novice — Rohen NOV1. Composition actualisée : le minimum de 4 Aria de Randall est atteignable. ';
+ addEventListener('pagehide',()=>{generation++;pointer.cancel();ai.cancel();},{once:true});
+ const previousApply=applySelectedScenario;applySelectedScenario=function(...args){generation++;pointer.cancel();ai.cancel();return previousApply(...args);};
+ const panel=document.createElement('div');panel.dataset.aiReviewPanel='true';panel.style.cssText='position:fixed;right:15px;bottom:15px;z-index:20000;background:#170e20;color:#ecd78e;border:1px solid #c8a84b;padding:8px;max-width:330px;font:14px Georgia';panel.textContent=spellCadenceCase?'Recette de cadence : serviteurs et sorts, réserves de test. Aucune conclusion sur la viabilité du deck. ':'Recette IA Novice — Rohen NOV1. Composition actualisée : le minimum de 4 Aria de Randall est atteignable. ';
  const button=document.createElement('button');button.textContent='Jouer le tour de l’IA';button.onclick=async()=>{button.disabled=true;try{const result=await ai.runTurn();panel.dataset.lastResult=result.reason;console.info('P6 AI turn',result);}finally{button.disabled=false;}};const stop=document.createElement('button');stop.textContent='Arrêter l’IA';stop.onclick=()=>window.AlphaP6Novice.cancel();panel.append(button,stop);if(smallCase)panel.firstChild.textContent='Recette P6D — '+reviewCase+' : situation contrôlée, pas une pioche normale. ';document.body.append(panel);
  window.AlphaP6AISetupResolve();
  }catch(error){window.AlphaP6AISetupReject(error);throw error;}

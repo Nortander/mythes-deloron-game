@@ -1,0 +1,17 @@
+/* Match only: same native cursor resource and hotspot as Settings. */
+html.game-interface,html.game-interface body,html.game-interface body *,html.game-interface body *::before,html.game-interface body *::after{cursor:var(--game-cursor,auto)!important}
+html.game-interface input::-moz-range-thumb,html.game-interface input::-moz-range-track{cursor:var(--game-cursor,auto)!important}
+html.game-interface input::-webkit-slider-thumb,html.game-interface input::-webkit-slider-runnable-track{cursor:var(--game-cursor,auto)!important}
+.game-interface body{--settings-scrollbar-enhancement:1}
+.game-interface .settings-scroll-content{scrollbar-width:none!important}
+.game-interface .settings-scrollbar{position:fixed;z-index:100060;width:12px;touch-action:none;user-select:none;border:0;outline-offset:1px}
+.game-interface .settings-scrollbar::before{content:'';position:absolute;top:0;bottom:0;left:5px;width:2px;background:#514323}
+.game-interface .settings-scrollbar-thumb{position:absolute;top:0;left:3px;width:6px;min-height:28px;border-radius:2px;background:#c8a84b;box-shadow:0 0 0 1px #231b0d;pointer-events:auto}
+.game-interface .settings-scrollbar:hover .settings-scrollbar-thumb,.game-interface .settings-scrollbar[data-dragging] .settings-scrollbar-thumb{background:#f0dfa0}
+.game-interface .settings-scrollbar:focus-visible{outline:2px solid #ffe9ad}
+
+.game-interface .game-card-drag-preview{position:fixed;width:72px;height:96px;object-fit:cover;object-position:top;border:1px solid #c8a84b;border-radius:6px;opacity:.8;pointer-events:none;user-select:none;z-index:100070}
+
+/* Keep recipe controls inside Firefox’s native cursor bitmap boundary. */
+.game-interface [data-ai-review-panel]{bottom:var(--game-cursor-clearance,44px)!important}
+.game-interface .test-resource-panel-restore{bottom:var(--game-cursor-clearance,44px)}
