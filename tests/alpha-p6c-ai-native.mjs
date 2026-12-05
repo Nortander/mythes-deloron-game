@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {openP6C} from './alpha-p6c-native.mjs';
-export async function verifyP6CCadenceNative(page,proof,{caseName='',turnCount=6}={}){
+export async function verifyP6CCadenceNative(page,proof,{caseName='',turnCount=6,expectCombat=true}={}){
  await openP6C(page,'ai-rohen'+(caseName?'&case='+caseName:''),1);await page.bringToFront();
  const results=[],frames=[],dir=path.join(proof,'FILM-IA-P6C'+(caseName?'-'+caseName:''));fs.mkdirSync(dir,{recursive:true});
  for(let turn=0;turn<turnCount;turn++){
@@ -24,7 +24,10 @@ export async function verifyP6CCadenceNative(page,proof,{caseName='',turnCount=6
   if(turn<turnCount-1)await page.evaluate(()=>endTurn());
  }
  const last=results.at(-1),plays=last.timeline.filter(e=>e.phase==='card-first-visible'),intervals=[];
- assert(plays.length>=5);assert(last.journal.some(e=>e.action?.type==='attack'||e.action?.type==='avatar'));
+ assert(plays.length>=5);
+ // P6D explicitly permits abstention; historical P6C callers still require a combat witness.
+ if(expectCombat)assert(last.journal.some(e=>e.action?.type==='attack'||e.action?.type==='avatar'));
+ else assert(last.journal.some(e=>e.action?.type==='end-turn'&&e.alternatives?.every(a=>Number(a.score)<=Number(e.action.score))),'abstention competes with the actual current legal candidates');
  for(const card of plays){
   const delay=last.timeline.filter(e=>e.phase==='cadence-end'&&e.turn===card.turn&&e.time<=card.time).at(-1),settled=last.timeline.filter(e=>e.phase==='presentation-settled'&&e.turn===card.turn&&e.time<=delay.time).at(-1);
   assert(delay&&settled);const elapsed=card.time-settled.time;

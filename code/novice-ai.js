@@ -13,7 +13,7 @@ export function createNoviceAI(adapter,{seed=61009,maxActions=24,maxMilliseconds
     if(!actions.length)break;
     const scored=actions.map(action=>({action,score:Number(action.score||0),tie:random()})).sort((a,b)=>b.score-a.score||a.tie-b.tie);
     const selected=scored[0].action;if(!valid())break;
-    const entry={step:steps++,seed,turn:observation.turn,observation,action:selected};journal.push(entry);
+    const entry={step:steps++,seed,turn:observation.turn,observation,action:selected,alternatives:scored.map(({action})=>({key:action.key,type:action.type,score:action.score,reason:action.reason||null}))};journal.push(entry);
     const result=await adapter.execute(selected,{signal,token});entry.result=result??null;
     if(result?.success===false)rejected.add(selected.key);else rejected.clear();
     if(selected.type==='end-turn')return{reason:'turn-ended',steps,journal};

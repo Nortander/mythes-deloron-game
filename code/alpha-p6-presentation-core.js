@@ -52,11 +52,14 @@
  }
  function createCadence({random=Math.random,now=()=>performance.now(),sleep=delay,onEvent=()=>{}}={}){
   let randomSource=random,sleeper=sleep;
-  async function wait(signal,metadata={},scale=1){
+  async function wait(signal,metadata={},scale=1,during=null){
    const sample=randomSource();if(!Number.isFinite(sample)||sample<0||sample>1)throw Error('Invalid cadence random value');
    const milliseconds=1000+Math.floor(sample*1500),started=now();
    onEvent({phase:'cadence-start',time:started,milliseconds,sample,...metadata});
-   await sleeper(milliseconds*scale,signal);
+   const duration=milliseconds*scale,controller=new AbortController(),abort=()=>controller.abort();
+   signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();
+   try{await Promise.all([sleeper(duration,controller.signal),during?.({milliseconds,duration,signal:controller.signal})]);}
+   finally{signal?.removeEventListener('abort',abort);controller.abort();}
    onEvent({phase:'cadence-end',time:now(),milliseconds,elapsed:now()-started,...metadata});return milliseconds;
   }
   return{wait,setTestControls({random,sleep}={}){randomSource=random||randomSource;sleeper=sleep||sleeper;}};
