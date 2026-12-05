@@ -50,4 +50,8 @@
  SCENARIOS['alpha-p6-afflictions']={label:'P6 C — Mage, putréfaction et Boule de feu',participants:['p6Player','p6Enemy'],fixedFirstParticipant:0,showTestResourcePanel:true,testSetup:{player1:setup(['DIV000020','MV000031','S000068']),player2:setup([],[{id:'H000001',atk:1,pdv:4,pdvMax:4,prepared:true},{id:'H000005',atk:1,pdv:12,pdvMax:12,prepared:true},{id:'H000006',atk:1,pdv:12,pdvMax:12,prepared:true}])}};
  SCENARIOS['alpha-p6-sun']={label:'P6 H — Prêtre du soleil et Boules de feu',participants:['p6Player','p6Enemy'],fixedFirstParticipant:0,showTestResourcePanel:true,testSetup:{player1:setup(['EN000013']),player2:setup([],[{id:'H000005',pdv:20,pdvMax:20,prepared:true}])}};
  SCENARIOS['alpha-p6-winds']={label:'P6 F — Prêtresse des vents',participants:['p6Player','p6Enemy'],fixedFirstParticipant:0,showTestResourcePanel:true,testSetup:{player1:setup(['EDB000016']),player2:setup(['H000001','H000018'],[],['H000005','H000006','H000010'])}};
+
+ if(new URLSearchParams(location.search).get('case')==='assassinat'){
+  SCENARIOS['alpha-p6-afflictions']={label:'P6D — Assassinat : contours du sélecteur',participants:['p6Player','p6Enemy'],fixedFirstParticipant:0,showTestResourcePanel:true,testSetup:{player1:setup(['S000005']),player2:setup([],['H000005','H000006','H000018','N000007','EDG000015','H000034'].map(id=>({id,prepared:true})))}};
+ }
 })();

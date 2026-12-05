@@ -729,6 +729,11 @@ body.collection-batch-15d-gabar-active .test-resource-panel{left:18px;right:auto
 .anim-attack-down{animation:attackDown 0.55s cubic-bezier(.23,1,.32,1);}
 @keyframes destroyCard{0%{filter:none;transform:scale(1);}30%{filter:brightness(3) saturate(2);transform:scale(1.12);}60%{filter:brightness(1.5) saturate(0.5);transform:scale(0.95);}100%{filter:brightness(0) saturate(0);transform:scale(0.6);opacity:0;}}
 .anim-destroy{animation:destroyCard 0.65s ease-in forwards;pointer-events:none;z-index:200;}
+/* The original servant node remains its real grid cell; only its face departs. */
+.card-row>.fc.anim-destroy{pointer-events:none!important;animation:none!important;transform:none!important;filter:none!important;box-shadow:none!important;opacity:1!important}
+.card-row>.fc.anim-destroy::before{content:'+';position:absolute;inset:0;box-sizing:border-box;border:2px dashed rgba(200,168,75,.35);border-radius:9px;background:rgba(200,168,75,.04);display:flex;align-items:center;justify-content:center;color:rgba(200,168,75,.22);font-size:24px;font-weight:200;pointer-events:none}
+.card-row>.fc.anim-destroy::after{display:none!important}
+.fc-departure-face{position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:destroyCard .65s ease-in forwards}
 .vfx-resist{
   position:absolute;left:50%;top:50%;width:20px;height:20px;
   transform:translate(-50%,-50%) scale(0.4);
@@ -2083,7 +2088,7 @@ body.dragging-card .hc.dragging {
 .selection-card.native-choice .hc-name-b{flex-basis:36px}
 .selection-card.native-choice .hc-name{height:auto;min-height:0;padding:0 5px;font-size:10px;white-space:normal;overflow:visible}
 .selection-card.native-choice .hc-desc-z{min-height:0;align-items:flex-start;overflow:auto;pointer-events:auto;padding:5px 6px;scrollbar-width:thin}
-.selection-card.native-choice .hc-desc-inner{min-height:100%;box-sizing:border-box}
+.selection-card.native-choice .hc-desc-inner{min-height:100%;height:auto;overflow:visible;flex:none;box-sizing:border-box}
 .selection-card.native-choice .hc-desc-text{font-size:11px;line-height:1.3;text-align:left;padding:0;max-height:none;overflow:visible}
 .selection-card.native-choice .hc-cost-z{flex-basis:36px;height:auto;min-height:36px;padding:1px 3px}
 .selection-card.native-choice .hc-badge span{font-size:8px}
@@ -2094,14 +2099,16 @@ body.dragging-card .hc.dragging {
 .sort-choice-item:is(.is-selected,.selected):has(>.native-choice)>.native-choice,
 .sort-choice-item[style*="outline:"]:not([style*="outline: ;"]):has(>.native-choice)>.native-choice{outline:2px solid #ff9a40;outline-offset:0}
 .sort-choice-item:has(>.native-choice):focus-visible>.native-choice{box-shadow:0 0 0 3px #f4d58a}
-.sort-choice-cards:has(.native-choice){gap:22px;align-items:flex-start;padding:12px 12px 28px;overflow:auto;max-height:min(510px,calc(100dvh - 260px))}
+.sort-choice-cards:has(.native-choice){gap:22px;align-items:flex-start;padding:24px 24px 32px;overflow:auto;max-height:min(510px,calc(100dvh - 260px))}
 .p6-spell-choice-panel{max-width:min(1100px,96vw)}
 .selection-card.native-choice .hc-frame,.selection-card.native-choice .hc-frame:hover{filter:none}
 .selection-card.native-choice{cursor:inherit!important}
 
 @media(prefers-reduced-motion:reduce){.heal-glow{animation:none;box-shadow:inset 0 0 18px 5px rgba(60,230,90,.6)}}
 .sort-choice-cards:has(.native-choice){display:flex!important;flex-wrap:wrap!important;justify-content:center}
-.assassination-supply-grid:has(.native-choice){grid-template-columns:repeat(auto-fit,170px);gap:22px;justify-content:center}
+.assassination-supply-grid:has(.native-choice){grid-template-columns:repeat(auto-fit,170px);gap:22px;justify-content:center;padding:24px 24px 32px}
+/* Artwork identity survives a logical replacement under the opaque transformation mask. */
+img[data-artwork-card-id="S000064"]{object-position:center 35%!important;transition-property:filter,transform,opacity}
 .batch15e2-choice-actions .sort-choice-cancel-button:hover{transform:none}
 </style>
 </head>
@@ -9476,7 +9483,7 @@ function buildHCRuntime(cardId, player, drawAnim=false, viewContext={}) {
   return `<div class="hc ${facClsHC}${animCls}${blockedCls}" data-id="${cardId}" data-player="${player}"${runeHandAttr} data-blocked-card="${blocked ? '1' : '0'}" data-blocked-source="${escapeHtml(blockedSource)}" aria-disabled="${blocked ? 'true' : 'false'}" draggable="true" title="${blocked ? escapeHtml('Carte bloquée par ' + blockedSource + ' pour ce tour.') : ''}" style="--card-faction-color:${col};--card-kw:${col};--card-border:${col}">
     <div class="hc-frame">
       <div class="hc-art-z">
-        <img class="hc-art" src="${artworkSrc}" alt="" onerror="this.style.background='#1a1a2e';this.src=''">
+        <img class="hc-art" data-artwork-card-id="${cardId}" src="${artworkSrc}" alt="" onerror="this.style.background='#1a1a2e';this.src=''">
         ${fico}${badge}${atk_h}${pdv_h}
       </div>
       <div class="hc-name-b"><span class="hc-name">${escapeHtml(d.name)}</span></div>
@@ -9734,7 +9741,7 @@ function buildCanonicalCardPreview(cardId, sourceContext={}) {
   return `<div class="canonical-card-preview fc ${cls}" data-preview-card-id="${cardId}" data-source-context="${sourceContext.sourceType || 'unknown'}" style="--card-faction-color:${col};--card-kw:${col};--card-border:${col}">
     <div class="fc-zoom ${cls}">
       <div class="fc-zoom-art">
-        <img class="fz-img" src="${artworkSrc}" alt="" onerror="this.style.background='#1a1a2e';this.src=''">
+        <img class="fz-img" data-artwork-card-id="${cardId}" src="${artworkSrc}" alt="" onerror="this.style.background='#1a1a2e';this.src=''">
         ${ficoH}${atkH}${pdvH}
       </div>
       <div class="fc-zoom-name-b"><span class="fz-name">${d.name}</span></div>
@@ -19711,7 +19718,7 @@ function getSoulImg(val) {
 
 
 function adaptDescriptions() {
-  document.querySelectorAll('.hc-desc-inner').forEach(inner => {
+  document.querySelectorAll('.hc:not(.native-choice) .hc-desc-inner').forEach(inner => {
     const p = inner.querySelector('.hc-desc-text');
     if (!p) return;
     const parentH = inner.clientHeight || 60;
@@ -20220,6 +20227,8 @@ async function triggerUramGrantedVengeance(player,dyingFC){
 }
 
 function shouldDelayDestroyAnimationForVengeanceFeedback(cardId) {
+  // Keep the real source painted until its Vengeance has finished; then destroy and replace it.
+  if ((CARDS_DATA[cardId]?.kws || []).includes('Vengeance')) return true;
   return cardId === 'AVS000006' || cardId === 'B000003' || cardId === 'B000004' || cardId === 'EDB000011' ||
     cardId === 'EN000002' || cardId === 'EN000005' || cardId === 'EN000010' || cardId === 'EN000012' || cardId === 'N000009' ||
     cardId === 'TRL000013' || cardId === 'TRL000014' || cardId === 'GOB000006' || cardId === 'GOB000012' ||
@@ -20230,6 +20239,10 @@ function shouldDelayDestroyAnimationForVengeanceFeedback(cardId) {
 
 async function playDestroyAnimationBeforeCemetery(fc) {
   if (!fc || !fc.isConnected) return false;
+  if(fc.parentElement?.classList.contains('card-row')&&!fc.querySelector(':scope>.fc-departure-face')){
+    const face=document.createElement('div');face.className='fc-departure-face';
+    while(fc.firstChild)face.append(fc.firstChild);fc.append(face);
+  }
   fc.classList.add('anim-destroy');
   await new Promise(r => setTimeout(r, 550));
   return true;
@@ -31117,7 +31130,7 @@ function resizeCardNames() {
 
 function adaptAllDescriptions() {
   requestAnimationFrame(() => {
-    document.querySelectorAll('.hc').forEach(hc => {
+    document.querySelectorAll('.hc:not(.native-choice)').forEach(hc => {
       const inner = hc.querySelector('.hc-desc-inner');
       const p     = hc.querySelector('.hc-desc-text');
       if (!inner || !p) return;
