@@ -1,3 +1,5 @@
+P6E — accès prioritaire : [Pointeurs](ALPHA_P6E_REVIEW.md). Les six chantiers P6D ci-dessous sont validés par Daddy ; leurs liens restent disponibles.
+
 # Revue P6D — Daddy
 
 Commence par [l’index P6D](http://127.0.0.1:4173/code/alpha-p6-review.html). Le profil de recette est isolé ; recharge un lien pour repartir du début. Cadence normale.
