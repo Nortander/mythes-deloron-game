@@ -1,5 +1,5 @@
 {
-  "revision": "alpha-p6-cards-1",
+  "revision": "alpha-p7-cards-1",
   "source": "Catalogue validé P5B conservé ; ajout de 24 cartes, export Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx SHA-256 02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece.",
   "cards": [
     {
@@ -46366,6 +46366,908 @@
         ],
         "humanValidation": false
       }
+    },
+    {
+      "id": "H000039",
+      "name": "Sartarius, grand-maître de l'Ordre de l'Aube",
+      "type": "Serviteur",
+      "faction": "Humain",
+      "atk": 2,
+      "pdv": 6,
+      "cost": 8,
+      "kw": [
+        "Vigilance"
+      ],
+      "img": "../assets/humains/H000039.png",
+      "fico": "../assets/icones/FCT00000HUM.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> Au début de chacun de vos tours, ajoute <strong class=\"kv\">1</strong> « Chevalier de l'Ordre de l'Aube » et <strong class=\"kv\">1</strong> « Franc-tireur de l'Ordre de l'Aube » à votre main. Si votre main est déjà pleine, invoque directement les serviteurs à la place. Tant que « Sartarius, grand-maître de l'Ordre de l'Aube » est sur le terrain, tous vos autres serviteurs de l'Ordre de l'Aube gagnent <strong class=\"kv\">+1</strong> <strong class=\"kv\">ATK</strong>/ <strong class=\"kv\">+1</strong> <strong class=\"kv\">PDV</strong>.",
+      "maxOwned": 1,
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "searchAliases": [
+        "Sartarius, grand-maître de l'Ordre de l'Aube"
+      ],
+      "model": {
+        "id": "H000039",
+        "publicName": "Sartarius, grand-maître de l'Ordre de l'Aube",
+        "faction": "Humain",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/humains/H000039.png",
+        "description": "[Vigilance] Au début de chacun de vos tours, ajoute 1 « Chevalier de l'Ordre de l'Aube » et 1 « Franc-tireur de l'Ordre de l'Aube » à votre main. Si votre main est déjà pleine, invoque directement les serviteurs à la place. Tant que « Sartarius, grand-maître de l'Ordre de l'Aube » est sur le terrain, tous vos autres serviteurs de l'Ordre de l'Aube gagnent +1 ATK/ +1 PDV.",
+        "detailedEffect": "[Vigilance] Au début de chacun de vos tours, ajoute 1 « Chevalier de l'Ordre de l'Aube » [ID = H000042] et 1 « Franc-tireur de l'Ordre de l'Aube » [H000043] à votre main. Si votre main est déjà pleine, invoque directement les serviteurs à la place. Tant que « Sartarius, grand-maître de l'Ordre de l'Aube » est sur le terrain, tous vos autres serviteurs de l'Ordre de l'Aube [IDs = H000040 à H000045 inclus] gagnent +1 ATK/ +1 PDV.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Vigilance"
+        ],
+        "relatedCardIds": [
+          "H000042",
+          "H000043",
+          "H000040",
+          "H000041",
+          "H000044",
+          "H000045"
+        ],
+        "baseAttack": 2,
+        "baseHealth": 6,
+        "baseCost": {
+          "total": 8,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 4,
+                  "explicit": true
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 8,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "hum-card",
+          "modalClass": "m-hum",
+          "factionColor": "#26c4ec",
+          "borderColor": "#26c4ec"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 06.12.2026.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 162,
+          "sourceSha256": "4ccc1e859ae0cec31869a608975b2d4f8f4e94647cb3d68bf9d96ab04b529d25",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> Au début de chacun de vos tours, ajoute <strong class=\"kv\">1</strong> « Chevalier de l'Ordre de l'Aube » et <strong class=\"kv\">1</strong> « Franc-tireur de l'Ordre de l'Aube » à votre main. Si votre main est déjà pleine, invoque directement les serviteurs à la place. Tant que « Sartarius, grand-maître de l'Ordre de l'Aube » est sur le terrain, tous vos autres serviteurs de l'Ordre de l'Aube gagnent <strong class=\"kv\">+1</strong> <strong class=\"kv\">ATK</strong>/ <strong class=\"kv\">+1</strong> <strong class=\"kv\">PDV</strong>.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> Au début de chacun de vos tours, ajoute <strong class=\"kv\">1</strong> « Chevalier de l'Ordre de l'Aube » et <strong class=\"kv\">1</strong> « Franc-tireur de l'Ordre de l'Aube » à votre main. Si votre main est déjà pleine, invoque directement les serviteurs à la place. Tant que « Sartarius, grand-maître de l'Ordre de l'Aube » est sur le terrain, tous vos autres serviteurs de l'Ordre de l'Aube gagnent <strong class=\"kv\">+1</strong> <strong class=\"kv\">ATK</strong>/ <strong class=\"kv\">+1</strong> <strong class=\"kv\">PDV</strong>.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"><span>4</span></div><span class=\"ccard-res-sep\">&ge;&nbsp;8</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 1,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"><span>4</span></div><span class=\"modal-res-sep\">&ge;&nbsp;8</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 1,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Vigilance</h3><p>Aucun serviteur adverse ne peut utiliser Camouflage tant qu'un serviteur allié avec Vigilance est sur le terrain.</p></div>"
+      },
+      "implementation": {
+        "data": "present",
+        "render": "pending-native-review",
+        "engine": "not-implemented",
+        "automatedTests": [],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "H000040",
+      "name": "Urias, commandant de l'Ordre de l'Aube",
+      "type": "Serviteur",
+      "faction": "Humain",
+      "atk": 3,
+      "pdv": 9,
+      "cost": 8,
+      "kw": [
+        "Rempart"
+      ],
+      "img": "../assets/humains/H000040.png",
+      "fico": "../assets/icones/FCT00000HUM.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> Tous les dégâts infligés à « Urias, commandant de l'Ordre de l'Aube », sont réduis de <strong class=\"kv\">1</strong>. Chaque fois qu'un serviteur de la faction des Morts-vivants attaque Urias, punit le serviteur en lui infligeant <strong class=\"card-named-ability\" data-token=\"Colère divine\">Colère divine</strong>. Chaque fois qu'Urias détruit un serviteur Mort-vivant, il récupère <strong class=\"kv\">2</strong> <strong class=\"kv\">PDV</strong>.",
+      "maxOwned": 1,
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "searchAliases": [
+        "Urias, commandant de l'Ordre de l'Aube"
+      ],
+      "model": {
+        "id": "H000040",
+        "publicName": "Urias, commandant de l'Ordre de l'Aube",
+        "faction": "Humain",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/humains/H000040.png",
+        "description": "[Rempart] Tous les dégâts infligés à « Urias, commandant de l'Ordre de l'Aube », sont réduis de 1. Chaque fois qu'un serviteur de la faction des Morts-vivants attaque Urias, punit le serviteur en lui infligeant [Colère divine]. Chaque fois qu'Urias détruit un serviteur Mort-vivant, il récupère 2 PDV.",
+        "detailedEffect": "[Rempart] Tous les dégâts infligés à « Urias, commandant de l'Ordre de l'Aube », sont réduis de 1. Chaque fois qu'un serviteur de la faction des Morts-vivants attaque Urias, punit le serviteur en lui infligeant [Colère divine]. Chaque fois qu'Urias détruit un serviteur Mort-vivant, il récupère 2 PDV.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Rempart"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": 3,
+        "baseHealth": 9,
+        "baseCost": {
+          "total": 8,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 4,
+                  "explicit": true
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 8,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "hum-card",
+          "modalClass": "m-hum",
+          "factionColor": "#26c4ec",
+          "borderColor": "#26c4ec"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 06.12.2026.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 163,
+          "sourceSha256": "4ccc1e859ae0cec31869a608975b2d4f8f4e94647cb3d68bf9d96ab04b529d25",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> Tous les dégâts infligés à « Urias, commandant de l'Ordre de l'Aube », sont réduis de <strong class=\"kv\">1</strong>. Chaque fois qu'un serviteur de la faction des Morts-vivants attaque Urias, punit le serviteur en lui infligeant <strong class=\"card-named-ability\" data-token=\"Colère divine\">Colère divine</strong>. Chaque fois qu'Urias détruit un serviteur Mort-vivant, il récupère <strong class=\"kv\">2</strong> <strong class=\"kv\">PDV</strong>.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong> Tous les dégâts infligés à « Urias, commandant de l'Ordre de l'Aube », sont réduis de <strong class=\"kv\">1</strong>. Chaque fois qu'un serviteur de la faction des Morts-vivants attaque Urias, punit le serviteur en lui infligeant <strong class=\"card-named-ability\" data-token=\"Colère divine\">Colère divine</strong>. Chaque fois qu'Urias détruit un serviteur Mort-vivant, il récupère <strong class=\"kv\">2</strong> <strong class=\"kv\">PDV</strong>.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"><span>4</span></div><span class=\"ccard-res-sep\">&ge;&nbsp;8</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 1,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"><span>4</span></div><span class=\"modal-res-sep\">&ge;&nbsp;8</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 1,
+          "connectorCount": 1,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Rempart</h3><p>Tant qu'un serviteur avec Rempart est présent, les serviteurs ennemis ne peuvent pas attaquer une autre cible attaquable.</p></div>"
+      },
+      "implementation": {
+        "data": "present",
+        "render": "pending-native-review",
+        "engine": "not-implemented",
+        "automatedTests": [],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "H000041",
+      "name": "Zarim, haut-capitaine de l'Ordre de l'Aube",
+      "type": "Serviteur",
+      "faction": "Humain",
+      "atk": 5,
+      "pdv": 4,
+      "cost": 5,
+      "kw": [
+        "Initiative"
+      ],
+      "img": "../assets/humains/H000041.png",
+      "fico": "../assets/icones/FCT00000HUM.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Vous piochez <strong class=\"kv\">1</strong> carte. Si la carte piochée est de type <strong class=\"kv\">Approvisionnement</strong>, augmente sa production de <strong class=\"kv\">1</strong> ; si la carte est de type Serviteur, ajoute <strong class=\"kv\">+2</strong> <strong class=\"kv\">ATK</strong>/ + <strong class=\"kv\">4</strong> <strong class=\"kv\">PDV</strong> à ses statistiques ; si la carte est un Sort, supprime tout prérequis éventuel de type de ressource. Les bonus accordés par « Zarim, haut-capitaine de l'Ordre de l'Aube » sont permanents.",
+      "maxOwned": 1,
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "searchAliases": [
+        "Zarim, haut-capitaine de l'Ordre de l'Aube"
+      ],
+      "model": {
+        "id": "H000041",
+        "publicName": "Zarim, haut-capitaine de l'Ordre de l'Aube",
+        "faction": "Humain",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/humains/H000041.png",
+        "description": "[Initiative] Vous piochez 1 carte. Si la carte piochée est de type Approvisionnement, augmente sa production de 1 ; si la carte est de type Serviteur, ajoute +2 ATK/ + 4 PDV à ses statistiques ; si la carte est un Sort, supprime tout prérequis éventuel de type de ressource. Les bonus accordés par « Zarim, haut-capitaine de l'Ordre de l'Aube » sont permanents.",
+        "detailedEffect": "[Initiative] Vous piochez 1 carte. Si la carte piochée est de type Approvisionnement, augmente sa production de 1 ; si la carte est de type Serviteur, ajoute +2 ATK/ +4 PDV à ses statistiques ; si la carte est un Sort, supprime tout prérequis éventuel de type de ressource. Les bonus accordés par « Zarim, haut-capitaine de l'Ordre de l'Aube » sont permanents.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Initiative"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": 5,
+        "baseHealth": 4,
+        "baseCost": {
+          "total": 5,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "bois",
+                  "amount": 2,
+                  "explicit": true
+                }
+              ]
+            },
+            {
+              "op": "+",
+              "resources": [
+                {
+                  "key": "fer",
+                  "amount": 2,
+                  "explicit": true
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 5,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "hum-card",
+          "modalClass": "m-hum",
+          "factionColor": "#26c4ec",
+          "borderColor": "#26c4ec"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 06.12.2026.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 164,
+          "sourceSha256": "4ccc1e859ae0cec31869a608975b2d4f8f4e94647cb3d68bf9d96ab04b529d25",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Vous piochez <strong class=\"kv\">1</strong> carte. Si la carte piochée est de type <strong class=\"kv\">Approvisionnement</strong>, augmente sa production de <strong class=\"kv\">1</strong> ; si la carte est de type Serviteur, ajoute <strong class=\"kv\">+2</strong> <strong class=\"kv\">ATK</strong>/ + <strong class=\"kv\">4</strong> <strong class=\"kv\">PDV</strong> à ses statistiques ; si la carte est un Sort, supprime tout prérequis éventuel de type de ressource. Les bonus accordés par « Zarim, haut-capitaine de l'Ordre de l'Aube » sont permanents.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Vous piochez <strong class=\"kv\">1</strong> carte. Si la carte piochée est de type <strong class=\"kv\">Approvisionnement</strong>, augmente sa production de <strong class=\"kv\">1</strong> ; si la carte est de type Serviteur, ajoute <strong class=\"kv\">+2</strong> <strong class=\"kv\">ATK</strong>/ + <strong class=\"kv\">4</strong> <strong class=\"kv\">PDV</strong> à ses statistiques ; si la carte est un Sort, supprime tout prérequis éventuel de type de ressource. Les bonus accordés par « Zarim, haut-capitaine de l'Ordre de l'Aube » sont permanents.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"><span>2</span></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000FER.png\" alt=\"\"><span>2</span></div><span class=\"ccard-res-sep\">&ge;&nbsp;5</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"><span>2</span></div><span class=\"modal-res-sep\">+</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000FER.png\" alt=\"\"><span>2</span></div><span class=\"modal-res-sep\">&ge;&nbsp;5</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Initiative</h3><p>Lorsqu'elle est jouée depuis la main, cette carte produit directement un effet unique.</p></div>"
+      },
+      "implementation": {
+        "data": "present",
+        "render": "pending-native-review",
+        "engine": "not-implemented",
+        "automatedTests": [],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "H000042",
+      "name": "Chevalier de l'Ordre de l'Aube",
+      "type": "Serviteur",
+      "faction": "Humain",
+      "atk": 2,
+      "pdv": 4,
+      "cost": 3,
+      "kw": [
+        "Rempart"
+      ],
+      "img": "../assets/humains/H000042.png",
+      "fico": "../assets/icones/FCT00000HUM.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong>",
+      "maxOwned": 6,
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "searchAliases": [
+        "Chevalier de l'Ordre de l'Aube"
+      ],
+      "model": {
+        "id": "H000042",
+        "publicName": "Chevalier de l'Ordre de l'Aube",
+        "faction": "Humain",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/humains/H000042.png",
+        "description": "[Rempart]",
+        "detailedEffect": "[Rempart]",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Rempart"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": 2,
+        "baseHealth": 4,
+        "baseCost": {
+          "total": 3,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "fer",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "nourriture",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 3,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "hum-card",
+          "modalClass": "m-hum",
+          "factionColor": "#26c4ec",
+          "borderColor": "#26c4ec"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 06.12.2026.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 165,
+          "sourceSha256": "4ccc1e859ae0cec31869a608975b2d4f8f4e94647cb3d68bf9d96ab04b529d25",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong>",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Rempart\">Rempart</strong>",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000FER.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;3</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000FER.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;3</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Rempart</h3><p>Tant qu'un serviteur avec Rempart est présent, les serviteurs ennemis ne peuvent pas attaquer une autre cible attaquable.</p></div>"
+      },
+      "implementation": {
+        "data": "present",
+        "render": "pending-native-review",
+        "engine": "not-implemented",
+        "automatedTests": [],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "H000043",
+      "name": "Franc-tireur de l'Ordre de l'Aube",
+      "type": "Serviteur",
+      "faction": "Humain",
+      "atk": 3,
+      "pdv": 2,
+      "cost": 2,
+      "kw": [
+        "Vigilance"
+      ],
+      "img": "../assets/humains/H000043.png",
+      "fico": "../assets/icones/FCT00000HUM.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong>",
+      "maxOwned": 6,
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "searchAliases": [
+        "Franc-tireur de l'Ordre de l'Aube"
+      ],
+      "model": {
+        "id": "H000043",
+        "publicName": "Franc-tireur de l'Ordre de l'Aube",
+        "faction": "Humain",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/humains/H000043.png",
+        "description": "[Vigilance]",
+        "detailedEffect": "[Vigilance]",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Vigilance"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": 3,
+        "baseHealth": 2,
+        "baseCost": {
+          "total": 2,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "bois",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "fer",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 2,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "hum-card",
+          "modalClass": "m-hum",
+          "factionColor": "#26c4ec",
+          "borderColor": "#26c4ec"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 06.12.2026.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 166,
+          "sourceSha256": "4ccc1e859ae0cec31869a608975b2d4f8f4e94647cb3d68bf9d96ab04b529d25",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong>",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong>",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000FER.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;2</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000FER.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;2</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Vigilance</h3><p>Aucun serviteur adverse ne peut utiliser Camouflage tant qu'un serviteur allié avec Vigilance est sur le terrain.</p></div>"
+      },
+      "implementation": {
+        "data": "present",
+        "render": "pending-native-review",
+        "engine": "not-implemented",
+        "automatedTests": [],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "H000044",
+      "name": "Seigneur-chevalier de l'Ordre de l'Aube",
+      "type": "Serviteur",
+      "faction": "Humain",
+      "atk": 3,
+      "pdv": 6,
+      "cost": 6,
+      "kw": [],
+      "img": "../assets/humains/H000044.png",
+      "fico": "../assets/icones/FCT00000HUM.png",
+      "desc": "Chaque fois qu'un serviteur allié de l'Ordre de l'Aube est envoyé au cimetière alors que le « Seigneur-chevalier de l'Ordre de l'Aube » est sur le terrain, gagne définitivement <strong class=\"kv\">+1</strong> <strong class=\"kv\">ATK</strong>/ <strong class=\"kv\">+1</strong> <strong class=\"kv\">PDV</strong>. Les statistiques du « Seigneur-chevalier de l'Ordre de l'Aube » ne peuvent excéder <strong class=\"kv\">10</strong> <strong class=\"kv\">ATK</strong>/ <strong class=\"kv\">10</strong> <strong class=\"kv\">PDV</strong>.",
+      "maxOwned": 3,
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "searchAliases": [
+        "Seigneur-chevalier de l'Ordre de l'Aube"
+      ],
+      "model": {
+        "id": "H000044",
+        "publicName": "Seigneur-chevalier de l'Ordre de l'Aube",
+        "faction": "Humain",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/humains/H000044.png",
+        "description": "Chaque fois qu'un serviteur allié de l'Ordre de l'Aube est envoyé au cimetière alors que le « Seigneur-chevalier de l'Ordre de l'Aube » est sur le terrain, gagne définitivement +1 ATK/ +1 PDV. Les statistiques du « Seigneur-chevalier de l'Ordre de l'Aube » ne peuvent excéder 10 ATK/ 10 PDV.",
+        "detailedEffect": "Chaque fois qu'un serviteur allié de l'Ordre de l'Aube [IDs = H000039 à H000045 inclus] est envoyé au cimetière alors que le « Seigneur-chevalier de l'Ordre de l'Aube » est sur le terrain, gagne définitivement +1 ATK/ +1 PDV. Les statistiques du « Seigneur-chevalier de l'Ordre de l'Aube » ne peuvent excéder 10 ATK/ 10 PDV.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [],
+        "relatedCardIds": [
+          "H000039",
+          "H000040",
+          "H000041",
+          "H000042",
+          "H000043",
+          "H000045"
+        ],
+        "baseAttack": 3,
+        "baseHealth": 6,
+        "baseCost": {
+          "total": 6,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "fer",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "+",
+              "resources": [
+                {
+                  "key": "nourriture",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 6,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "hum-card",
+          "modalClass": "m-hum",
+          "factionColor": "#26c4ec",
+          "borderColor": "#26c4ec"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 06.12.2026.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 167,
+          "sourceSha256": "4ccc1e859ae0cec31869a608975b2d4f8f4e94647cb3d68bf9d96ab04b529d25",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "Chaque fois qu'un serviteur allié de l'Ordre de l'Aube est envoyé au cimetière alors que le « Seigneur-chevalier de l'Ordre de l'Aube » est sur le terrain, gagne définitivement <strong class=\"kv\">+1</strong> <strong class=\"kv\">ATK</strong>/ <strong class=\"kv\">+1</strong> <strong class=\"kv\">PDV</strong>. Les statistiques du « Seigneur-chevalier de l'Ordre de l'Aube » ne peuvent excéder <strong class=\"kv\">10</strong> <strong class=\"kv\">ATK</strong>/ <strong class=\"kv\">10</strong> <strong class=\"kv\">PDV</strong>.",
+        "detailed": "Chaque fois qu'un serviteur allié de l'Ordre de l'Aube est envoyé au cimetière alors que le « Seigneur-chevalier de l'Ordre de l'Aube » est sur le terrain, gagne définitivement <strong class=\"kv\">+1</strong> <strong class=\"kv\">ATK</strong>/ <strong class=\"kv\">+1</strong> <strong class=\"kv\">PDV</strong>. Les statistiques du « Seigneur-chevalier de l'Ordre de l'Aube » ne peuvent excéder <strong class=\"kv\">10</strong> <strong class=\"kv\">ATK</strong>/ <strong class=\"kv\">10</strong> <strong class=\"kv\">PDV</strong>.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000FER.png\" alt=\"\"></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;6</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000FER.png\" alt=\"\"></div><span class=\"modal-res-sep\">+</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;6</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": ""
+      },
+      "implementation": {
+        "data": "present",
+        "render": "pending-native-review",
+        "engine": "not-implemented",
+        "automatedTests": [],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "H000045",
+      "name": "Enchanteur de l'Ordre de l'Aube",
+      "type": "Serviteur",
+      "faction": "Humain",
+      "atk": 5,
+      "pdv": 5,
+      "cost": 5,
+      "kw": [],
+      "img": "../assets/humains/H000045.png",
+      "fico": "../assets/icones/FCT00000HUM.png",
+      "desc": "À chacun de vos débuts de tours, rend <strong class=\"kv\">2</strong> <strong class=\"kv\">PDV</strong> à <strong class=\"kv\">1</strong> serviteur allié blessé aléatoire. À chacune de vos fins de tours, inflige aléatoirement <strong class=\"kv\">2</strong> à <strong class=\"kv\">4</strong> points de dégâts à un serviteur adverse choisi au hasard.",
+      "maxOwned": 4,
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "searchAliases": [
+        "Enchanteur de l'Ordre de l'Aube"
+      ],
+      "model": {
+        "id": "H000045",
+        "publicName": "Enchanteur de l'Ordre de l'Aube",
+        "faction": "Humain",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/humains/H000045.png",
+        "description": "À chacun de vos débuts de tours, rend 2 PDV à 1 serviteur allié blessé aléatoire. À chacune de vos fins de tours, inflige aléatoirement 2 à 4 points de dégâts à un serviteur adverse choisi au hasard.",
+        "detailedEffect": "À chacun de vos débuts de tours, rend 2 PDV à 1 serviteur allié blessé aléatoire. À chacune de vos fins de tours, inflige aléatoirement 2 à 4 points de dégâts à un serviteur adverse choisi au hasard.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [],
+        "relatedCardIds": [],
+        "baseAttack": 5,
+        "baseHealth": 5,
+        "baseCost": {
+          "total": 5,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "lenya",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 5,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "hum-card",
+          "modalClass": "m-hum",
+          "factionColor": "#26c4ec",
+          "borderColor": "#26c4ec"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 06.12.2026.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 168,
+          "sourceSha256": "4ccc1e859ae0cec31869a608975b2d4f8f4e94647cb3d68bf9d96ab04b529d25",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "À chacun de vos débuts de tours, rend <strong class=\"kv\">2</strong> <strong class=\"kv\">PDV</strong> à <strong class=\"kv\">1</strong> serviteur allié blessé aléatoire. À chacune de vos fins de tours, inflige aléatoirement <strong class=\"kv\">2</strong> à <strong class=\"kv\">4</strong> points de dégâts à un serviteur adverse choisi au hasard.",
+        "detailed": "À chacun de vos débuts de tours, rend <strong class=\"kv\">2</strong> <strong class=\"kv\">PDV</strong> à <strong class=\"kv\">1</strong> serviteur allié blessé aléatoire. À chacune de vos fins de tours, inflige aléatoirement <strong class=\"kv\">2</strong> à <strong class=\"kv\">4</strong> points de dégâts à un serviteur adverse choisi au hasard.",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;5</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;5</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": ""
+      },
+      "implementation": {
+        "data": "present",
+        "render": "pending-native-review",
+        "engine": "not-implemented",
+        "automatedTests": [],
+        "humanValidation": false
+      }
+    },
+    {
+      "id": "R000032",
+      "name": "Réserve naturelle",
+      "type": "Approvisionnement",
+      "faction": "/",
+      "atk": null,
+      "pdv": null,
+      "cost": 0,
+      "kw": [],
+      "img": "../assets/approvisionnement/R000032.png",
+      "fico": null,
+      "desc": "<i>Les espaces naturels aussi abondants en ressources sont rarissimes... Et jalousement gardés par ceux qui les trouvent.</i>",
+      "maxOwned": 2,
+      "catalogKind": "CARD",
+      "obtainability": "NON_OBTAINABLE",
+      "obtainabilityReason": "Réservée à l’ordinateur en Solo Mage du Cercle et aux contextes Campagne autorisés.",
+      "searchAliases": [
+        "Réserve naturelle"
+      ],
+      "model": {
+        "id": "R000032",
+        "publicName": "Réserve naturelle",
+        "faction": "/",
+        "type": "Approvisionnement",
+        "subtype": null,
+        "artwork": "../assets/approvisionnement/R000032.png",
+        "description": "Les espaces naturels aussi abondants en ressources sont rarissimes... Et jalousement gardés par ceux qui les trouvent.",
+        "detailedEffect": "Fournit simultanément 5 Lenya, 5 Aria et 5 Sélène au joueur. Cette carte ne peut être ni volée ni copée.",
+        "invocationConditionText": "Ne peut être jouée que par l'IA (en partie contre l'ordinateur, mode de difficulté « Mage du Cercle », ou en Campagne.).",
+        "lore": "Les espaces naturels aussi abondants en ressources sont rarissimes... Et jalousement gardés par ceux qui les trouvent.",
+        "supplyAbility": "Fournit simultanément 5 Lenya, 5 Aria et 5 Sélène au joueur. Cette carte ne peut être ni volée ni copée.",
+        "keywords": [],
+        "relatedCardIds": [],
+        "baseAttack": null,
+        "baseHealth": null,
+        "baseCost": {
+          "total": 0,
+          "groups": []
+        },
+        "baseProduction": {
+          "lenya": 5,
+          "aria": 5,
+          "selene": 5
+        },
+        "minimumResourceThreshold": 0,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "appro-card",
+          "modalClass": "m-appro",
+          "factionColor": "#8a6820",
+          "borderColor": "#8a6820"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 06.12.2026.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 280,
+          "sourceSha256": "4ccc1e859ae0cec31869a608975b2d4f8f4e94647cb3d68bf9d96ab04b529d25",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false,
+          "arbitrationSource": "ALPHA-P7: production simultanée 5 Lenya + 5 Aria + 5 Sélène"
+        }
+      },
+      "render": {
+        "text": "<i>Les espaces naturels aussi abondants en ressources sont rarissimes... Et jalousement gardés par ceux qui les trouvent.</i>",
+        "detailed": "<i>Les espaces naturels aussi abondants en ressources sont rarissimes... Et jalousement gardés par ceux qui les trouvent.</i>",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"><span>5</span></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"><span>5</span></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"><span>5</span></div>",
+          "kind": "production",
+          "lineCount": 1,
+          "resourceCount": 3,
+          "connectorCount": 2,
+          "expectedCost": false,
+          "expectedProduction": true
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"><span>5</span></div><span class=\"modal-res-sep\">+</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"><span>5</span></div><span class=\"modal-res-sep\">+</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"><span>5</span></div>",
+          "kind": "production",
+          "lineCount": 1,
+          "resourceCount": 3,
+          "connectorCount": 2,
+          "expectedCost": false,
+          "expectedProduction": true
+        },
+        "condition": "Ne peut être jouée que par l'IA (en partie contre l'ordinateur, mode de difficulté « Mage du Cercle », ou en Campagne.).",
+        "infos": "<div class=\"detail-info\"><h3><strong class=\"kv\">APPROVISIONNEMENT</strong></h3><p>Fournit simultanément <strong class=\"kv\">5</strong> Lenya, <strong class=\"kv\">5</strong> Aria et <strong class=\"kv\">5</strong> Sélène au joueur. Cette carte ne peut être ni volée ni copée.</p></div><div class=\"detail-info\"><h3>CONDITION D'INVOCATION</h3><p>Ne peut être jouée que par l'IA (en partie contre l'ordinateur, mode de difficulté « Mage du Cercle », ou en Campagne.).</p></div>"
+      },
+      "implementation": {
+        "data": "present",
+        "render": "pending-native-review",
+        "engine": "not-implemented",
+        "automatedTests": [],
+        "humanValidation": false
+      }
     }
   ],
   "backs": [
@@ -46464,5 +47366,10 @@
       "name": "Porte infernale",
       "img": "../assets/dos-de-carte/DDC000019.png"
     }
-  ]
+  ],
+  "p7Source": {
+    "file": "Jeu de cartes fantasy « Mythes d'Eloron » - export 06.12.2026.xlsx",
+    "sheet": "Cartes et description",
+    "sha256": "4ccc1e859ae0cec31869a608975b2d4f8f4e94647cb3d68bf9d96ab04b529d25"
+  }
 }

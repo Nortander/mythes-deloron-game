@@ -41,9 +41,9 @@ export function importAiDeckSheets({sheets,cards,provenance={},implementedCardId
       if(cachedTotal!==null&&cachedTotal!==total)local.push({code:'STALE_OR_INCORRECT_TOTAL',cachedTotal,recomputed:total});
       const notes=rows.slice(0,headerRow).map(r=>r?.slice(col,end)||[]).find(r=>r.some(v=>normalize(v)==='strategie globale du deck'))||[];
       const valueAfter=label=>{const i=notes.findIndex(v=>normalize(v)===label);return i<0?null:notes.slice(i+1).find(v=>v!==null&&v!==undefined&&v!=='')??null;};
-      const favorsText=normalize(valueAfter('faveurs autorisees'));if(!['oui','non'].includes(favorsText))local.push({code:'UNKNOWN_FAVORS',value:favorsText});
+      const favorsSource=valueAfter('faveurs autorisees'),favorsText=normalize(favorsSource),favorsAllowed=/^oui(?:\s*\(.*\))?$/.test(favorsText);if(favorsText!=='non'&&!favorsAllowed)local.push({code:'UNKNOWN_FAVORS',value:favorsText});
       if(favorsText==='non'&&composition.some(c=>c.id.startsWith('PRST')))local.push({code:'FAVOR_FORBIDDEN_BY_DECK_SETTINGS'});
-      decks.push({deckId,avatarId,difficulty,composition,total,totals,strategy:valueAfter('strategie globale du deck'),notes:valueAfter('informations additionnelles'),favors:favorsText==='oui',provenance:{...provenance,sheet:sheet.title,sheetId:sheet.sheetId??null,headerRow:headerRow+1,column:col+1},issues:local,status:local.length?'pending':'usable'});
+      decks.push({deckId,avatarId,difficulty,composition,total,totals,strategy:valueAfter('strategie globale du deck'),notes:valueAfter('informations additionnelles'),favors:favorsAllowed,favorsSource,provenance:{...provenance,sheet:sheet.title,sheetId:sheet.sheetId??null,headerRow:headerRow+1,column:col+1},issues:local,status:local.length?'pending':'usable'});
     }
   }
   return {schemaVersion:1,decks,placeholders,issues};

@@ -1,0 +1,20 @@
+import fs from 'node:fs';
+import {importAiDeckSheets} from '../code/ai-deck-import.js';
+import {AI_DECK_BONUSES} from '../code/ai-deck-rules.js';
+const source=JSON.parse(fs.readFileSync('code/alpha-p7-rohen-source.v1.json','utf8'));
+const catalogue=JSON.parse(fs.readFileSync('code/collection-catalogue.json','utf8'));
+const old=JSON.parse(fs.readFileSync('code/ai-decks.v1.json','utf8'));
+const runtime=fs.readFileSync('code/partie-test-1.html','utf8');
+const mechanical=JSON.parse(runtime.match(/const SOURCE_MECHANICAL_IDS_20260622 = new Set\((\[[^\n]+\])\);/)[1]);
+const p6=JSON.parse(fs.readFileSync('code/alpha-p6-coverage.v1.json','utf8'));
+// Native P7 effect coverage is added only after its dedicated checks, never by source presence.
+const p7=fs.existsSync('code/alpha-p7-coverage.v1.json')?JSON.parse(fs.readFileSync('code/alpha-p7-coverage.v1.json','utf8')):{cards:{}};
+const implemented=[...mechanical,...Object.entries(p6.cards).filter(([,v])=>v.engine).map(([id])=>id),...Object.entries(p7.cards).filter(([,v])=>v.engine).map(([id])=>id)];
+const exceptions=Object.fromEntries(Object.entries(AI_DECK_BONUSES).map(([id,r])=>[id,r.allowedStartingSpecialCards]));
+const imported=importAiDeckSheets({sheets:source.sheets,cards:catalogue.cards,provenance:source.provenance,implementedCardIds:implemented,implementedAvatarIds:['AV000001'],exceptions});
+const expected={DECK_ROHEN_NOV1:[39,11,10],DECK_ROHEN_NOV2:[40,10,10],DECK_ROHEN_NOV3:[41,9,10],DECK_ROHEN_ADPT1:[40,10,10],DECK_ROHEN_MTR1:[35,15,10],DECK_ROHEN_MGC1:[42,8,10]};
+if(imported.decks.length!==6||imported.decks.some(d=>!expected[d.deckId]||d.total!==60||JSON.stringify(Object.values(d.totals))!==JSON.stringify(expected[d.deckId])))throw Error('ROHEN_SOURCE_COMPOSITION_MISMATCH');
+for(const deck of imported.decks)if(deck.deckId==='DECK_ROHEN_MGC1')deck.authorizedBonuses=AI_DECK_BONUSES[deck.deckId];
+const result={...old,decks:[...imported.decks,...old.decks.filter(d=>d.avatarId!=='AV000001')],placeholders:[...imported.placeholders,...old.placeholders.filter(d=>d.avatarId!=='AV000001')],p7RohenSource:source.provenance};
+fs.writeFileSync('code/ai-decks.v1.json',JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify(imported.decks.map(d=>({deckId:d.deckId,total:d.total,totals:d.totals,status:d.status,issues:d.issues.map(i=>({code:i.code,id:i.id}))})),null,2));

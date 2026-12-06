@@ -261,17 +261,14 @@
       "strategy": "Avalanche de serviteurs principalement humains à faible coût et de petits sorts d'appoints ; coûts encore réduits par le passif de l'avatar. ",
       "notes": "Nombreuses options de pioche, mais peu de ressources et peu de serviteurs vraiment puissants.",
       "favors": false,
+      "favorsSource": "NON",
       "provenance": {
-        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
-        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "title": "Mythes d'Eloron - Decks IA (V0.1)",
-        "consultedAt": "2026-12-02T19:19:36.440Z",
-        "modifiedTime": null,
-        "source": "Google Sheets live, full 14 sheets; read-only",
-        "rawSnapshot": "IA-SNAPSHOT-LIVE.json",
-        "numericConversion": "Digits-only cell values converted to integers for the source importer; all raw strings retained in live snapshot.",
-        "snapshotFile": "IA-SNAPSHOT-IMPORT.json",
-        "snapshotSha256": "308e1aa2bac80da21fe053ba6dd58a5ee1303326ee991bbb7aedc2133dbfdc04",
+        "reference": "Mythes d’Eloron — Decks IA",
+        "file": "Mythes d'Eloron - Decks IA (V0.2.5).xlsx",
+        "sha256": "fe7fd3fe67e5a4f41249f2cc877911218e6e0d66154ce27f0d546a9685226da9",
+        "liveRange": "ROHEN TAHIR!A1:CB76",
+        "liveModifiedTime": "2026-12-06T20:30:06.878Z",
+        "liveParityVerified": true,
         "sheet": "ROHEN TAHIR",
         "sheetId": 0,
         "headerRow": 4,
@@ -289,73 +286,10 @@
         },
         {
           "code": "UNIMPLEMENTED_CARD",
-          "id": "H000003",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 6,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000006",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 7,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000008",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 8,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000010",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 9,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000011",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 10,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000019",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 11,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
           "id": "H000018",
           "where": {
             "sheet": "ROHEN TAHIR",
             "row": 12,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000020",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 13,
             "column": 1
           }
         },
@@ -374,96 +308,6 @@
           "where": {
             "sheet": "ROHEN TAHIR",
             "row": 15,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000001",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 16,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000002",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 17,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000007",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 18,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000006",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 19,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000018",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 20,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000016",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 21,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000020",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 22,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000024",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 23,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000006",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 24,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000017",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 25,
             "column": 1
           }
         },
@@ -511,91 +355,6 @@
             "row": 30,
             "column": 1
           }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000002",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 31,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000004",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 32,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000012",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 33,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000017",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 34,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000027",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 35,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000010",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 36,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "N000004",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 37,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "N000007",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 38,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000011",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 39,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_AVATAR",
-          "id": "AV000001"
         }
       ],
       "status": "pending"
@@ -853,221 +612,20 @@
       "strategy": "Deck basé sur la défense et le contrôle. Objectif : ralentir la progression de l'adversaire en utilisant les nombreux serviteurs possédant la capacité [Rempart] + les effets de [Gel]/ [Coup de glace] de différentes cartes.",
       "notes": "Deck pauvre en ressources. L'Enchanteur de légende et l'Arcaniste sans âge peuvent servir à terminer l'adversaire, en fin de partie.",
       "favors": false,
+      "favorsSource": "NON",
       "provenance": {
-        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
-        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "title": "Mythes d'Eloron - Decks IA (V0.1)",
-        "consultedAt": "2026-12-02T19:19:36.440Z",
-        "modifiedTime": null,
-        "source": "Google Sheets live, full 14 sheets; read-only",
-        "rawSnapshot": "IA-SNAPSHOT-LIVE.json",
-        "numericConversion": "Digits-only cell values converted to integers for the source importer; all raw strings retained in live snapshot.",
-        "snapshotFile": "IA-SNAPSHOT-IMPORT.json",
-        "snapshotSha256": "308e1aa2bac80da21fe053ba6dd58a5ee1303326ee991bbb7aedc2133dbfdc04",
+        "reference": "Mythes d’Eloron — Decks IA",
+        "file": "Mythes d'Eloron - Decks IA (V0.2.5).xlsx",
+        "sha256": "fe7fd3fe67e5a4f41249f2cc877911218e6e0d66154ce27f0d546a9685226da9",
+        "liveRange": "ROHEN TAHIR!A1:CB76",
+        "liveModifiedTime": "2026-12-06T20:30:06.878Z",
+        "liveParityVerified": true,
         "sheet": "ROHEN TAHIR",
         "sheetId": 0,
         "headerRow": 4,
         "column": 9
       },
       "issues": [
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000007",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 5,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000009",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 6,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000006",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 7,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000002",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 8,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000003",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 9,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000010",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 10,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000013",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 11,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000024",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 12,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000027",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 13,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000011",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 14,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000006",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 15,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000002",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 16,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000001",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 17,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000012",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 18,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000016",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 19,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000018",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 20,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000024",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 21,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000005",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 22,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000006",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 23,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000010",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 24,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000028",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 25,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000056",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 26,
-            "column": 9
-          }
-        },
         {
           "code": "UNIMPLEMENTED_CARD",
           "id": "S000061",
@@ -1088,37 +646,10 @@
         },
         {
           "code": "UNIMPLEMENTED_CARD",
-          "id": "DIV000007",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 29,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "DIV000019",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 30,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
           "id": "H000001",
           "where": {
             "sheet": "ROHEN TAHIR",
             "row": 31,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000008",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 32,
             "column": 9
           }
         },
@@ -1130,55 +661,6 @@
             "row": 33,
             "column": 9
           }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000028",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 34,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000019",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 35,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "EDB000006",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 36,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "N000004",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 37,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "N000001",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 38,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_AVATAR",
-          "id": "AV000001"
         }
       ],
       "status": "pending"
@@ -1436,17 +918,14 @@
       "strategy": "Deck orienté milieu de partie. Objectif : tenir avec les serviteurs à bas coût (y compris les nains) le temps de rassembler les ressources nécessaires aux serviteurs de puissance supérieure.",
       "notes": "Ce deck contient quelques cartes intéressantes, entre la dynamique du Paladin gardien et du Chevalier vengeur, les capacités d'Igor le Pyromancien ou encore Gabar et ses évolutions. Tout est question de timing !",
       "favors": false,
+      "favorsSource": "NON",
       "provenance": {
-        "spreadsheetId": "1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU",
-        "url": "https://docs.google.com/spreadsheets/d/1UwjLwDrojfQsLJxcdd4YmbgIy6MMxEqXz_iPtP8roUU/edit",
-        "title": "Mythes d'Eloron - Decks IA (V0.1)",
-        "consultedAt": "2026-12-02T19:19:36.440Z",
-        "modifiedTime": null,
-        "source": "Google Sheets live, full 14 sheets; read-only",
-        "rawSnapshot": "IA-SNAPSHOT-LIVE.json",
-        "numericConversion": "Digits-only cell values converted to integers for the source importer; all raw strings retained in live snapshot.",
-        "snapshotFile": "IA-SNAPSHOT-IMPORT.json",
-        "snapshotSha256": "308e1aa2bac80da21fe053ba6dd58a5ee1303326ee991bbb7aedc2133dbfdc04",
+        "reference": "Mythes d’Eloron — Decks IA",
+        "file": "Mythes d'Eloron - Decks IA (V0.2.5).xlsx",
+        "sha256": "fe7fd3fe67e5a4f41249f2cc877911218e6e0d66154ce27f0d546a9685226da9",
+        "liveRange": "ROHEN TAHIR!A1:CB76",
+        "liveModifiedTime": "2026-12-06T20:30:06.878Z",
+        "liveParityVerified": true,
         "sheet": "ROHEN TAHIR",
         "sheetId": 0,
         "headerRow": 4,
@@ -1455,82 +934,10 @@
       "issues": [
         {
           "code": "UNIMPLEMENTED_CARD",
-          "id": "H000016",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 5,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000015",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 6,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000017",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 7,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
           "id": "H000018",
           "where": {
             "sheet": "ROHEN TAHIR",
             "row": 8,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000019",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 9,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000010",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 10,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000006",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 11,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000014",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 12,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000022",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 13,
             "column": 17
           }
         },
@@ -1545,226 +952,1112 @@
         },
         {
           "code": "UNIMPLEMENTED_CARD",
-          "id": "R000007",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 15,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000011",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 16,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000016",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 17,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000018",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 18,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000020",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 19,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000024",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 20,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000006",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 21,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000001",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 22,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000004",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 23,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000005",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 24,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000006",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 25,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000010",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 26,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000056",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 27,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000068",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 28,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000069",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 29,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "DIV000012",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 30,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "DIV000005",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 31,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000020",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 32,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000031",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 33,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "N000004",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 34,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "N000007",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 35,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "N000008",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 36,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
           "id": "N000013",
           "where": {
             "sheet": "ROHEN TAHIR",
             "row": 37,
             "column": 17
           }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "N000001",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 38,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_AVATAR",
-          "id": "AV000001"
         }
       ],
       "status": "pending"
+    },
+    {
+      "deckId": "DECK_ROHEN_ADPT1",
+      "avatarId": "AV000001",
+      "difficulty": "adept",
+      "composition": [
+        {
+          "id": "B000015",
+          "name": "Minotaure reproducteur",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 5
+        },
+        {
+          "id": "B000016",
+          "name": "Minus minotaure",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 6
+        },
+        {
+          "id": "B000017",
+          "name": "Maginotaure",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 7
+        },
+        {
+          "id": "DIV000012",
+          "name": "Géant des colines",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 8
+        },
+        {
+          "id": "DIV000013",
+          "name": "Embusqué saurien",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 9
+        },
+        {
+          "id": "DIV000017",
+          "name": "Sylvenier",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 10
+        },
+        {
+          "id": "EDB000001",
+          "name": "Druide",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 11
+        },
+        {
+          "id": "EDB000002",
+          "name": "Mage du froid",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 12
+        },
+        {
+          "id": "EDB000003",
+          "name": "Archère du vent",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 13
+        },
+        {
+          "id": "EDB000005",
+          "name": "Guérisseur",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 14
+        },
+        {
+          "id": "EDB000006",
+          "name": "Garde-forestier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 15
+        },
+        {
+          "id": "EDB000007",
+          "name": "Lame sylvestre",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 16
+        },
+        {
+          "id": "EDB000008",
+          "name": "Maître-archer",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 17
+        },
+        {
+          "id": "EDB000010",
+          "name": "Forestier",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 18
+        },
+        {
+          "id": "EDG000005",
+          "name": "Mage de glace",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 19
+        },
+        {
+          "id": "EDG000007",
+          "name": "Grande-soigneuse",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 20
+        },
+        {
+          "id": "EDG000010",
+          "name": "Mère des loups",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 21
+        },
+        {
+          "id": "EDG000014",
+          "name": "Gardienne hivernale",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 22
+        },
+        {
+          "id": "EDG000015",
+          "name": "Veilleuse hivernale",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 23
+        },
+        {
+          "id": "EDG000017",
+          "name": "Commandante Aileen",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 24
+        },
+        {
+          "id": "R000001",
+          "name": "Mine de fer",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 25
+        },
+        {
+          "id": "R000002",
+          "name": "Marché citadin",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "R000004",
+          "name": "Herboristerie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 27
+        },
+        {
+          "id": "R000007",
+          "name": "Ferme céréalière",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 28
+        },
+        {
+          "id": "R000014",
+          "name": "Ailanterie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 29
+        },
+        {
+          "id": "R000015",
+          "name": "Arbre-murerie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "R000017",
+          "name": "Foresterie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 31
+        },
+        {
+          "id": "R000020",
+          "name": "Collecteur des impôts débordé",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 32
+        },
+        {
+          "id": "R000025",
+          "name": "Bazar ambulant",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 33
+        },
+        {
+          "id": "R000018",
+          "name": "Cabanon de pêche",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 34
+        },
+        {
+          "id": "S000003",
+          "name": "Guérison miraculeuse",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 35
+        },
+        {
+          "id": "S000004",
+          "name": "Commerce avec les légendes",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 36
+        },
+        {
+          "id": "S000006",
+          "name": "Murmures divins",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 37
+        },
+        {
+          "id": "S000015",
+          "name": "Après la catastrophe",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 38
+        },
+        {
+          "id": "S000018",
+          "name": "Artisanat elfique",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 39
+        },
+        {
+          "id": "S000034",
+          "name": "Secours magique",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 40
+        },
+        {
+          "id": "S000036",
+          "name": "Crocs de l'Hiver",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 41
+        },
+        {
+          "id": "S000043",
+          "name": "Prendre le taureau par les cornes",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 42
+        },
+        {
+          "id": "H000009",
+          "name": "Léna, magicienne du froid",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 43
+        },
+        {
+          "id": "H000010",
+          "name": "Éclaireur",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 44
+        },
+        {
+          "id": "H000011",
+          "name": "Capitaine des patrouilleurs",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 45
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 40,
+        "Sort": 10,
+        "Approvisionnement": 10
+      },
+      "strategy": "Deck mêlant 4 factions avec énormément de serviteurs à bas coût et partageant tous les mêmes types de prérequis en ressources.",
+      "notes": "Faveurs autorisées ",
+      "favors": false,
+      "favorsSource": "NON",
+      "provenance": {
+        "reference": "Mythes d’Eloron — Decks IA",
+        "file": "Mythes d'Eloron - Decks IA (V0.2.5).xlsx",
+        "sha256": "fe7fd3fe67e5a4f41249f2cc877911218e6e0d66154ce27f0d546a9685226da9",
+        "liveRange": "ROHEN TAHIR!A1:CB76",
+        "liveModifiedTime": "2026-12-06T20:30:06.878Z",
+        "liveParityVerified": true,
+        "sheet": "ROHEN TAHIR",
+        "sheetId": 0,
+        "headerRow": 4,
+        "column": 25
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "B000016",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 6,
+            "column": 25
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000017",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 10,
+            "column": 25
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDG000014",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 22,
+            "column": 25
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDG000015",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 23,
+            "column": 25
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "EDG000017",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 24,
+            "column": 25
+          }
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_ROHEN_MTR1",
+      "avatarId": "AV000001",
+      "difficulty": "master",
+      "composition": [
+        {
+          "id": "H000039",
+          "name": "Sartarius, grand-maître de l'Ordre de l'Aube",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 5
+        },
+        {
+          "id": "H000040",
+          "name": "Urias, commandant de l'Ordre de l'Aube",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 6
+        },
+        {
+          "id": "H000041",
+          "name": "Zarim, haut-capitaine de l'Ordre de l'Aube",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 7
+        },
+        {
+          "id": "H000042",
+          "name": "Chevalier de l'Ordre de l'Aube",
+          "type": "Serviteur",
+          "quantity": 6,
+          "sourceRow": 8
+        },
+        {
+          "id": "H000043",
+          "name": "Franc-tireur de l'Ordre de l'Aube",
+          "type": "Serviteur",
+          "quantity": 6,
+          "sourceRow": 9
+        },
+        {
+          "id": "H000044",
+          "name": "Seigneur-chevalier de l'Ordre de l'Aube",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 10
+        },
+        {
+          "id": "H000045",
+          "name": "Enchanteur de l'Ordre de l'Aube",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 11
+        },
+        {
+          "id": "AVS000001",
+          "name": "Mage du Cercle - Rohen Tahir",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 12
+        },
+        {
+          "id": "H000024",
+          "name": "Enchanteur de légende",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 13
+        },
+        {
+          "id": "H000032",
+          "name": "Gabar, l'apprenti magicien maladroit",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 14
+        },
+        {
+          "id": "H000038",
+          "name": "Shan Muir, la guérisseuse",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 15
+        },
+        {
+          "id": "H000031",
+          "name": "Igor le Pyromancien",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 16
+        },
+        {
+          "id": "R000001",
+          "name": "Mine de fer",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 17
+        },
+        {
+          "id": "R000007",
+          "name": "Ferme céréalière",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "R000011",
+          "name": "Cascades d'aria",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 19
+        },
+        {
+          "id": "R000016",
+          "name": "Scierie",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 20
+        },
+        {
+          "id": "R000020",
+          "name": "Collecteur des impôts débordé",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 21
+        },
+        {
+          "id": "R000025",
+          "name": "Bazar ambulant",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 22
+        },
+        {
+          "id": "R000018",
+          "name": "Cabanon de pêche",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 23
+        },
+        {
+          "id": "S000004",
+          "name": "Commerce avec les légendes",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 24
+        },
+        {
+          "id": "S000006",
+          "name": "Murmures divins",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 25
+        },
+        {
+          "id": "S000010",
+          "name": "Main guérisseuse",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "S000016",
+          "name": "Portail actif",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 27
+        },
+        {
+          "id": "S000019",
+          "name": "Pierres de communication",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 28
+        },
+        {
+          "id": "S000028",
+          "name": "Aura de protection",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 29
+        },
+        {
+          "id": "S000031",
+          "name": "Duel",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "S000033",
+          "name": "Épées bénies",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 31
+        },
+        {
+          "id": "S000053",
+          "name": "Chaud-froid",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 32
+        },
+        {
+          "id": "S000056",
+          "name": "Déplacement instantané",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 33
+        },
+        {
+          "id": "S000070",
+          "name": "Remède de Shan",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 34
+        },
+        {
+          "id": "H000006",
+          "name": "Prêtre de guerre",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 35
+        },
+        {
+          "id": "H000010",
+          "name": "Éclaireur",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 36
+        },
+        {
+          "id": "H000015",
+          "name": "Chevalier vengeur",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 37
+        },
+        {
+          "id": "H000016",
+          "name": "Paladin gardien",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 38
+        },
+        {
+          "id": "R000010",
+          "name": "Autel d'aria",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 39
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 35,
+        "Sort": 15,
+        "Approvisionnement": 10
+      },
+      "strategy": "Deck basé sur l'Ordre de l'Aube, essentiellement défensif, avec de nombreuses options de renforcements et de soins.",
+      "notes": "Deck particulièrement efficace contre un joueur Mort-vivant.",
+      "favors": false,
+      "favorsSource": "NON",
+      "provenance": {
+        "reference": "Mythes d’Eloron — Decks IA",
+        "file": "Mythes d'Eloron - Decks IA (V0.2.5).xlsx",
+        "sha256": "fe7fd3fe67e5a4f41249f2cc877911218e6e0d66154ce27f0d546a9685226da9",
+        "liveRange": "ROHEN TAHIR!A1:CB76",
+        "liveModifiedTime": "2026-12-06T20:30:06.878Z",
+        "liveParityVerified": true,
+        "sheet": "ROHEN TAHIR",
+        "sheetId": 0,
+        "headerRow": 4,
+        "column": 49
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000039",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 5,
+            "column": 49
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000040",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 6,
+            "column": 49
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000041",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 7,
+            "column": 49
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000042",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 8,
+            "column": 49
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000043",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 9,
+            "column": 49
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000044",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 10,
+            "column": 49
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000045",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 11,
+            "column": 49
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000032",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 14,
+            "column": 49
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000053",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 32,
+            "column": 49
+          }
+        }
+      ],
+      "status": "pending"
+    },
+    {
+      "deckId": "DECK_ROHEN_MGC1",
+      "avatarId": "AV000001",
+      "difficulty": "circle",
+      "composition": [
+        {
+          "id": "AVS000001",
+          "name": "Mage du Cercle - Rohen Tahir",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 5
+        },
+        {
+          "id": "PRST000006",
+          "name": "Faveur d'Éréon",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 6
+        },
+        {
+          "id": "S000007",
+          "name": "Porte infranchissable",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 7
+        },
+        {
+          "id": "S000011",
+          "name": "Mur de glace",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 8
+        },
+        {
+          "id": "S000053",
+          "name": "Chaud-froid",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 9
+        },
+        {
+          "id": "S000056",
+          "name": "Déplacement instantané",
+          "type": "Sort",
+          "quantity": 2,
+          "sourceRow": 10
+        },
+        {
+          "id": "S000017",
+          "name": "Quête magique",
+          "type": "Sort",
+          "quantity": 1,
+          "sourceRow": 11
+        },
+        {
+          "id": "R000032",
+          "name": "Réserve naturelle",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 12
+        },
+        {
+          "id": "R000025",
+          "name": "Bazar ambulant",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 13
+        },
+        {
+          "id": "R000024",
+          "name": "Campement de pillards",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 14
+        },
+        {
+          "id": "R000020",
+          "name": "Collecteur des impôts débordé",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 15
+        },
+        {
+          "id": "R000018",
+          "name": "Cabanon de pêche",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 16
+        },
+        {
+          "id": "R000016",
+          "name": "Scierie",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 17
+        },
+        {
+          "id": "R000007",
+          "name": "Ferme céréalière",
+          "type": "Approvisionnement",
+          "quantity": 1,
+          "sourceRow": 18
+        },
+        {
+          "id": "R000001",
+          "name": "Mine de fer",
+          "type": "Approvisionnement",
+          "quantity": 2,
+          "sourceRow": 19
+        },
+        {
+          "id": "B000012",
+          "name": "Guerrier homme-chat",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 20
+        },
+        {
+          "id": "B000013",
+          "name": "Lycantrophe",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 21
+        },
+        {
+          "id": "B000014",
+          "name": "Loup-garou",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 22
+        },
+        {
+          "id": "DIV000012",
+          "name": "Géant des colines",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 23
+        },
+        {
+          "id": "DIV000014",
+          "name": "Petit-ogre",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 24
+        },
+        {
+          "id": "DIV000015",
+          "name": "Ogre",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 25
+        },
+        {
+          "id": "DIV000019",
+          "name": "L'Étranger",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 26
+        },
+        {
+          "id": "H000002",
+          "name": "Mage ermite",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 27
+        },
+        {
+          "id": "H000007",
+          "name": "Mage de guerre",
+          "type": "Serviteur",
+          "quantity": 4,
+          "sourceRow": 28
+        },
+        {
+          "id": "H000010",
+          "name": "Éclaireur",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 29
+        },
+        {
+          "id": "H000014",
+          "name": "Seigneur-chevalier",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 30
+        },
+        {
+          "id": "H000020",
+          "name": "Chevalier-loup",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 31
+        },
+        {
+          "id": "H000024",
+          "name": "Enchanteur de légende",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 32
+        },
+        {
+          "id": "H000027",
+          "name": "Arcaniste sans âge",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 33
+        },
+        {
+          "id": "H000029",
+          "name": "Colosse de bronze",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 34
+        },
+        {
+          "id": "H000030",
+          "name": "Nécrâne, Mage des ténèbres",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 35
+        },
+        {
+          "id": "H000031",
+          "name": "Igor le Pyromancien",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 36
+        },
+        {
+          "id": "H000032",
+          "name": "Gabar, l'apprenti magicien maladroit",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 37
+        },
+        {
+          "id": "N000004",
+          "name": "Naingociant",
+          "type": "Serviteur",
+          "quantity": 2,
+          "sourceRow": 38
+        },
+        {
+          "id": "ORC000007",
+          "name": "Rejeton du chaos",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 39
+        },
+        {
+          "id": "ORC000011",
+          "name": "Dresseur de gobelins",
+          "type": "Serviteur",
+          "quantity": 3,
+          "sourceRow": 40
+        },
+        {
+          "id": "TRL000013",
+          "name": "Rejeton de Mugwa",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 41
+        },
+        {
+          "id": "H000039",
+          "name": "Sartarius, grand-maître de l'Ordre de l'Aube",
+          "type": "Serviteur",
+          "quantity": 1,
+          "sourceRow": 42
+        }
+      ],
+      "total": 60,
+      "totals": {
+        "Serviteur": 42,
+        "Sort": 8,
+        "Approvisionnement": 10
+      },
+      "strategy": "Deck hautement polyvalent contenant nombre de puissantes créatures à bas coût. La difficulté \"Mage du Cercle\" déclenche la triche suivante : DECK_ROHEN_MGC1 commence toujours la partie avec 1 de ses exemplaires (au moins) de \"Réserve naturelle\" [ID = R000032] dans sa main de départ. Si les faveurs sont activées dans les paramètres, alors la \"Faveur d'Éréon\" [ID = PRST000006] doit figurer dans les 20 premières cartes du deck (mais pas dans la main de départ).",
+      "notes": "Si le joueur a désactivé les Faveurs dans les paramètres, remplacer le sort ID = PRST000006 par celui ID = S000050 (Renforts inespérés) dans la composition du deck.",
+      "favors": true,
+      "favorsSource": "OUI (Si le joueur a désactivé les Faveurs dans les paramètres, remplacer le sort ID = PRST000006 par celui ID = S000050 (Renforts inespérés) dans la composition du deck.)",
+      "provenance": {
+        "reference": "Mythes d’Eloron — Decks IA",
+        "file": "Mythes d'Eloron - Decks IA (V0.2.5).xlsx",
+        "sha256": "fe7fd3fe67e5a4f41249f2cc877911218e6e0d66154ce27f0d546a9685226da9",
+        "liveRange": "ROHEN TAHIR!A1:CB76",
+        "liveModifiedTime": "2026-12-06T20:30:06.878Z",
+        "liveParityVerified": true,
+        "sheet": "ROHEN TAHIR",
+        "sheetId": 0,
+        "headerRow": 4,
+        "column": 73
+      },
+      "issues": [
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "S000053",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 9,
+            "column": 73
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "R000032",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 12,
+            "column": 73
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000014",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 24,
+            "column": 73
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "DIV000015",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 25,
+            "column": 73
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000032",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 37,
+            "column": 73
+          }
+        },
+        {
+          "code": "UNIMPLEMENTED_CARD",
+          "id": "H000039",
+          "where": {
+            "sheet": "ROHEN TAHIR",
+            "row": 42,
+            "column": 73
+          }
+        }
+      ],
+      "status": "pending",
+      "authorizedBonuses": {
+        "mode": "solo",
+        "difficulty": "circle",
+        "controller": "computer",
+        "source": "ALPHA-P7, arbitrages Daddy du 6 décembre 2026 ; ROHEN TAHIR BY3/CB3",
+        "allowedStartingSpecialCards": [
+          "R000032"
+        ],
+        "opening": {
+          "reserveId": "R000032",
+          "minimumInHand": 1
+        },
+        "favorsEnabled": {
+          "cardId": "PRST000006",
+          "excludedFromInitialHand": true,
+          "maximumRemainingDrawPosition": 20
+        },
+        "favorsDisabled": {
+          "replaceId": "PRST000006",
+          "replacementId": "S000050",
+          "quantity": 1
+        }
+      }
     },
     {
       "deckId": "DECK_LESOMBRE_NOV1",
@@ -9780,12 +10073,6 @@
   ],
   "placeholders": [
     {
-      "deckId": "DECK_ROHEN_ADPT1",
-      "avatarId": "AV000001",
-      "difficulty": "adept",
-      "sheet": "ROHEN TAHIR"
-    },
-    {
       "deckId": "DECK_ROHEN_ADPT2",
       "avatarId": "AV000001",
       "difficulty": "adept",
@@ -9798,12 +10085,6 @@
       "sheet": "ROHEN TAHIR"
     },
     {
-      "deckId": "DECK_ROHEN_MTR1",
-      "avatarId": "AV000001",
-      "difficulty": "master",
-      "sheet": "ROHEN TAHIR"
-    },
-    {
       "deckId": "DECK_ROHEN_MTR2",
       "avatarId": "AV000001",
       "difficulty": "master",
@@ -9813,12 +10094,6 @@
       "deckId": "DECK_ROHEN_MTR3",
       "avatarId": "AV000001",
       "difficulty": "master",
-      "sheet": "ROHEN TAHIR"
-    },
-    {
-      "deckId": "DECK_ROHEN_MGC1",
-      "avatarId": "AV000001",
-      "difficulty": "circle",
       "sheet": "ROHEN TAHIR"
     },
     {
@@ -10704,5 +10979,13 @@
     "numericConversion": "Digits-only cell values converted to integers for the source importer; all raw strings retained in live snapshot.",
     "snapshotFile": "IA-SNAPSHOT-IMPORT.json",
     "snapshotSha256": "308e1aa2bac80da21fe053ba6dd58a5ee1303326ee991bbb7aedc2133dbfdc04"
+  },
+  "p7RohenSource": {
+    "reference": "Mythes d’Eloron — Decks IA",
+    "file": "Mythes d'Eloron - Decks IA (V0.2.5).xlsx",
+    "sha256": "fe7fd3fe67e5a4f41249f2cc877911218e6e0d66154ce27f0d546a9685226da9",
+    "liveRange": "ROHEN TAHIR!A1:CB76",
+    "liveModifiedTime": "2026-12-06T20:30:06.878Z",
+    "liveParityVerified": true
   }
 }
