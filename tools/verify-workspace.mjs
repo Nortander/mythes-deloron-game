@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import {parseCatalogueExportDate,assertUniqueExportDates} from "./data-export-reference.mjs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { TextDecoder } from "node:util";
@@ -273,10 +274,7 @@ function findGit() {
 }
 
 function parseExportDate(name) {
-  const escapedPrefix = dataExportPrefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const escapedSuffix = dataExportSuffix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = name.match(new RegExp(`^${escapedPrefix}(\\d{4}-\\d{2}-\\d{2})${escapedSuffix}$`));
-  return match ? match[1] : null;
+  return parseCatalogueExportDate(name,{prefix:dataExportPrefix,suffix:dataExportSuffix});
 }
 
 function verifyLatestDataExport() {
@@ -300,6 +298,7 @@ function verifyLatestDataExport() {
       return false;
     }
 
+    assertUniqueExportDates(exports);
     const latest = exports[0];
     fs.accessSync(latest.filePath, fs.constants.R_OK);
     report("OK", "export de donnees le plus recent", latest.name);
