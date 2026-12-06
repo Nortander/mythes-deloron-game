@@ -23,7 +23,7 @@ Decks : ROHEN TAHIR, lecture en ligne en lecture seule sur A1:CB76 ; date de mod
 ## Compléments explicites de Daddy
 
 - Sartarius : avec une place libre en main, tirage aléatoire du Chevalier ou du Franc-tireur destiné à la main, autre création invoquée sur le terrain. Si main pleine et une place sur le terrain, choix aléatoire de la création invoquée ; aucune place : aucune invocation. Créations non plaçables refusées, jamais envoyées au cimetière.
-- Zarim : une seule ressource déjà produite est choisie au hasard et reçoit +1, pas +1 à chaque type. Les cas de production non encore définie sont examinés séparément.
+- Zarim : une seule ressource déjà produite est choisie au hasard et reçoit +1, pas +1 à chaque type. Bazar : le type choisi normalement produit 4 au lieu de 3 à chaque tour, en conservant l’exclusion du type précédent. Récolte hiémale : +1 porte départ et plafond à 4, cycle habituel et plancher druidique 1 conservés ; document P6 original inchangé.
 - Faveur d’Éréon : parmi les vingt premières cartes **restant à piocher après la main initiale**, exclue de cette main.
 - Seigneur-chevalier : le plafond 10/10 concerne ses propres statistiques dues à sa capacité ; bonus extérieurs, dont Sartarius, normaux. Gains permanents conservés, sans soin implicite au rendu.
 
@@ -32,3 +32,7 @@ Decks : ROHEN TAHIR, lecture en ligne en lecture seule sur A1:CB76 ; date de mod
 Matrice avant code et sources brutes bornées conservées dans les preuves locales. Réutiliser validation/paiement/occurrences/transferts, rendu canonique (CARD_RENDERING_CONTRACT.md sections 2–19), phases natives, contrôleur et cadence P6E. Ne pas construire un second moteur. Le niveau de la politique tactique reste celui réellement implémenté ; le choix de composition ne crée pas une IA experte.
 
 Les 56 tests P6–P6E, contrôle projet et smoke HTTP ont été exécutés à la baseline : réussis. Cela ne valide pas les ajouts P7. Le ménage est prévu seulement après utilisation et contrôle des deux nouvelles sources, avec sauvegarde des quatre seuls XLSX visés. Réserve Firefox ouverte, anciens rapports et document Récolte inchangés. Aucun push/fetch/tag/déploiement.
+
+## Présentation du chronomètre — arbitrage de Daddy
+
+Liseré octogonal fin, à environ 4 px du contour de la gemme, halo discret et pulsation douce dans les dix dernières secondes. Choix explicite reçu pendant P7 ; la préférence de mouvement réduit supprime cette pulsation. Aucun avertissement sonore ni icône de pause. Le nombre et la longueur restent liés au budget moteur.

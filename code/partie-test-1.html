@@ -11716,8 +11716,9 @@ function getActiveCostModifiers({player, opponent=null, cardId, card=null, conte
 function resolveCardCost({player, cardId, modifiers=null, context={}}) {
   const card = CARDS_DATA[cardId];
   if (!card) return null;
-  const printedCost = cloneCostDefinition(getCanonicalCostDefinition(cardId)) ||
+  let printedCost = cloneCostDefinition(getCanonicalCostDefinition(cardId)) ||
     createCostDefinition(card.type === 'Approvisionnement' ? 0 : card.cost, COST_RESOURCE_ORDER, [], []);
+  printedCost = window.AlphaP7?.printedCost?.(printedCost,cardId,context) || printedCost;
   const activeModifiers = modifiers == null
     ? getActiveCostModifiers({player, opponent:opponentOf(player), cardId, card, context})
     : modifiers;
@@ -14589,10 +14590,11 @@ function shouldMoveResolvedSpellToGraveyard(cardId) {
   return card?.type === 'Sort' && cardId !== 'S000007' && !isPrstFavorCard(cardId);
 }
 
-function moveResolvedSpellToGraveyard(cardId, player) {
+function moveResolvedSpellToGraveyard(cardId, player, {occurrenceId=null}={}) {
   const p = playerState(player);
   if (!p || !cardId || CARDS_DATA[cardId]?.type !== 'Sort') return false;
   p.graveyard.push(cardId);
+  window.AlphaP7?.onSpellCemetery?.(p,cardId,occurrenceId);
   refreshCemeteryVisual(p);
   return true;
 }
@@ -14675,7 +14677,7 @@ async function commitCardPlay(transaction, {resolveSpell=null}={}) {
       ? moveResolvedSpellToRemovedFromGame(cardId, p)
       : false;
     const spellMovedToGraveyard = shouldMoveResolvedSpellToGraveyard(cardId) && spellResolution?.success !== false
-      ? moveResolvedSpellToGraveyard(cardId, p)
+      ? moveResolvedSpellToGraveyard(cardId, p, {occurrenceId:removeOccurrenceId})
       : false;
     const batch02SpellCopy = handleBatch02OpposingSpellResolved(cardId, p, spellResolution);
     const batch03SpellEcho = await handleBatch03SpellResolved(cardId, p, {spellResolution, selectedTargetIds, zoneSelection});
@@ -14683,7 +14685,8 @@ async function commitCardPlay(transaction, {resolveSpell=null}={}) {
     traceCardPlay(traceId, 'commitResolved', p, cardId);
     return {success:true, cardId, paymentPlan:committedAffordability?.paymentPlan || null, paymentResult, modifiersConsumed, spellResolution, spellMovedToGraveyard, spellRemovedFromGame, batch02SpellCopy, batch03SpellEcho};
   }
-  const specialResolution = d.specialResolution || supplyDefinition(cardId)?.specialResolution;
+  const printedSpecialResolution = d.specialResolution || supplyDefinition(cardId)?.specialResolution;
+  const specialResolution = window.AlphaP7?.supplySpecialResolution?.(printedSpecialResolution,removeOccurrenceId) || printedSpecialResolution;
   if (d.type === 'Approvisionnement' && specialResolution?.type === 'addSouls') {
     const echoGain = addSoulToAppro(p, specialResolution.amount, slot);
     if (cardId === 'R000021') recordCollectionBatch11aEvent('crypte-familiale-echos', {playerId:p.key, cardId, amount:specialResolution.amount, echoGain});
@@ -16062,12 +16065,12 @@ async function resolveBassinDeDivination(player) {
 }
 function resolveSombreAffaire(player) {
   const p = playerState(player); const opponent = opponentOf(p); if (!p || !opponent) return {success:false, code:'invalid-player', reason:'invalid-player', cardId:'S000030'}; if (p.batch15aSombreAffaire?.active) return {success:false, code:'already-active', reason:'already-active', cardId:'S000030'};
-  ensureBatch03HandOccurrences(p); ensureBatch03HandOccurrences(opponent); const before = {self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}; AlphaP6ProtectedExchange.exchange(p,opponent);
+  ensureBatch03HandOccurrences(p); ensureBatch03HandOccurrences(opponent); const before = {self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}; AlphaP6ProtectedExchange.exchange(p,opponent,{protectedIds:window.AlphaP7?.protectedHandExchangeIds});
   p.batch15aSombreAffaire = {active:true, opponentKey:opponent.key, createdTurnSequence:turnSequence, sourceCardId:'S000030'}; opponent.batch15aSombreAffaireCounterpart = {active:true, opponentKey:p.key, createdTurnSequence:turnSequence, sourceCardId:'S000030'}; renderAllHands(); const flashCount = batch15AFlashHands(p, opponent, 'sombre-affaire-exchange'); const diagnostic = {success:true, code:'sombre-affaire-exchanged', reason:null, cardId:'S000030', untilTurnSequence:turnSequence, flashCount, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}}; recordCollectionBatch15AEvent('hands-exchanged', {playerKey:p.key, opponentKey:opponent.key, untilTurnSequence:turnSequence}); recordZoneEffectDiagnostic('S000030', diagnostic); showSpellResolutionNotif('S000030',null,COLLECTION_BATCH_15A_MESSAGES.S000030, 2600); return diagnostic;
 }
 function resolveBatch15ASombreAffaireEndTurn(player) {
   const p = playerState(player); const state = p?.batch15aSombreAffaire; const opponent = state ? playerState(state.opponentKey) : null; if (!p || !state?.active || !opponent) return null; const before = {self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)};
-  ensureBatch03HandOccurrences(p); ensureBatch03HandOccurrences(opponent); AlphaP6ProtectedExchange.exchange(p,opponent); delete p.batch15aSombreAffaire; delete opponent.batch15aSombreAffaireCounterpart; renderAllHands(); const flashCount = batch15AFlashHands(p, opponent, 'sombre-affaire-restore'); const diagnostic = {success:true, code:'sombre-affaire-restored', reason:null, cardId:'S000030', flashCount, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}}; recordCollectionBatch15AEvent('hands-restored', {playerKey:p.key, opponentKey:opponent.key}); recordZoneEffectDiagnostic('S000030', diagnostic); return diagnostic;
+  ensureBatch03HandOccurrences(p); ensureBatch03HandOccurrences(opponent); AlphaP6ProtectedExchange.exchange(p,opponent,{protectedIds:window.AlphaP7?.protectedHandExchangeIds}); delete p.batch15aSombreAffaire; delete opponent.batch15aSombreAffaireCounterpart; renderAllHands(); const flashCount = batch15AFlashHands(p, opponent, 'sombre-affaire-restore'); const diagnostic = {success:true, code:'sombre-affaire-restored', reason:null, cardId:'S000030', flashCount, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)}}; recordCollectionBatch15AEvent('hands-restored', {playerKey:p.key, opponentKey:opponent.key}); recordZoneEffectDiagnostic('S000030', diagnostic); return diagnostic;
 }
 
 
@@ -18431,12 +18434,13 @@ async function resolveBatch11aNecropoleStartTurn(player) {
   const destroyedBonus = Math.min(3, Math.max(0, destroyedRaw));
   const opponentOriginalServants = batch11aOpponentOriginalServantCountInGraveyard(p);
   const graveyardBonus = opponentOriginalServants >= 3 ? 1 : 0;
-  const amount = 2 + destroyedBonus + graveyardBonus;
   const necropoleFC = qs(playerZoneSelector(p, 'appro'))?.querySelector('.fc[data-id="R000027"]');
+  const base = 2 + Number(window.AlphaP7?.echoProductionBonus?.(necropoleFC)||0);
+  const amount = base + destroyedBonus + graveyardBonus;
   if (necropoleFC) pulseBatch03Ability(necropoleFC, 'start-turn', {move:true});
   const gain = addSoulToAppro(p, amount);
   p.batch11aNecropoleDestroyedSinceLastTurn = 0;
-  const result = {success:gain.success, cardId:'R000027', playerId:p.key, amount, base:2, destroyedRaw, destroyedBonus, graveyardBonus, opponentOriginalServants, gain};
+  const result = {success:gain.success, cardId:'R000027', playerId:p.key, amount, base, destroyedRaw, destroyedBonus, graveyardBonus, opponentOriginalServants, gain};
   recordCollectionBatch11aEvent('necropole-start-turn', result);
   if (gain.success) showNotif(`Nécropole : ${amount} Écho(s) rejoignent vos réserves.`, 1600);
   return result;
@@ -19931,6 +19935,7 @@ async function resolveCombat(attacker, targetFC) {
   }
   const mirrorRedirect = maybeRedirectBatch03MirrorTarget(attacker, targetFC);
   if (mirrorRedirect.redirected) targetFC = mirrorRedirect.targetFC;
+  window.AlphaP7?.onAttackCommitted?.(attacker,targetFC);
   updateRageState(attacker);
   updateRageState(targetFC);
   const atkAtk = parseInt(attacker.dataset.atk)  || 0;  // dégâts de l'attaquant
@@ -20408,6 +20413,7 @@ async function sendToCemetery(fc, options={}) {
         graveyardOwner.graveyard.push(maraborcEntry || cardId);
         if(fc.dataset.batch15eOriginalOwner) batch15EAssignZoneIdentity(graveyardOwner,'graveyard',graveyardOwner.graveyard.length-1,{cardId,occurrenceId:fc.dataset.instance,originalOwnerId:fc.dataset.batch15eOriginalOwner});
         fc.dataset.cemeteryRecorded = '1';
+        window.AlphaP7?.onCemeteryTransfer?.(fc,graveyardOwner);
       }
     }
     if (cardId === 'R000027' && player) {
@@ -21996,7 +22002,7 @@ async function batch15BStealOpponentSupply(player, opponent, sourceCardId='S0000
   let entry = null;
   for (let i = deck.length - 1; i >= 0; i--) {
     const cardId = getRuntimeCardId(deck[i]);
-    if (CARDS_DATA[cardId]?.type === 'Approvisionnement' && !String(cardId).startsWith('RAME') && cardId !== 'R000021') {
+    if (CARDS_DATA[cardId]?.type === 'Approvisionnement' && !String(cardId).startsWith('RAME') && cardId !== 'R000021' && cardId !== 'R000032') {
       entry = {zone:'deck', index:i, cardId:deck[i], runtimeCardId:cardId};
       break;
     }
@@ -22005,7 +22011,7 @@ async function batch15BStealOpponentSupply(player, opponent, sourceCardId='S0000
     const graveyard = defender.graveyard || [];
     for (let i = graveyard.length - 1; i >= 0; i--) {
       const cardId = getRuntimeCardId(graveyard[i]);
-      if (CARDS_DATA[cardId]?.type === 'Approvisionnement' && !String(cardId).startsWith('RAME') && cardId !== 'R000021') {
+      if (CARDS_DATA[cardId]?.type === 'Approvisionnement' && !String(cardId).startsWith('RAME') && cardId !== 'R000021' && cardId !== 'R000032') {
         entry = {zone:'cemetery', index:i, cardId:graveyard[i], runtimeCardId:cardId};
         break;
       }
@@ -28007,9 +28013,10 @@ function syncBatch05Passives() {
       const hasVigilance = (CARDS_DATA[fc.dataset.id]?.kws || []).includes('Vigilance') || fc.dataset.p6ShadowRing==='1';
       const hasDwarfAura = batch05LivingServants(p).some(card => card.dataset.id === 'N000003' && canResolveServantAbility(card, {triggerType:'passive'}));
       const hadDwarfAura = String(fc.dataset.batch05PassiveSources || '').split(',').includes('N000003');
-      if (!isWoodOrIce && !hasVigilance && !isDwarf && !isOrcFamily && !isTrollFamily && !isGoblinFamily && !hasBatch09BoneBonus && !hasDwarfAura && !hadDwarfAura && !fc.dataset.batch10FauxJumeauBaseAtk) continue;
+      const usesP7StatLayer = !!window.AlphaP7?.usesStatLayer?.(fc);
+      if (!isWoodOrIce && !hasVigilance && !isDwarf && !isOrcFamily && !isTrollFamily && !isGoblinFamily && !hasBatch09BoneBonus && !hasDwarfAura && !hadDwarfAura && !fc.dataset.batch10FauxJumeauBaseAtk && !usesP7StatLayer) continue;
       const hadBatch05PassiveGlow = fc.dataset.batch03PassivePulse === '1' && fc.dataset.batch03LastPulseReason === 'batch05-passive';
-      if (isWoodOrIce || isDwarf || isOrcFamily || isTrollFamily || isGoblinFamily || hasBatch09BoneBonus || hasDwarfAura || hadDwarfAura || fc.dataset.batch10FauxJumeauBaseAtk) {
+      if (isWoodOrIce || isDwarf || isOrcFamily || isTrollFamily || isGoblinFamily || hasBatch09BoneBonus || hasDwarfAura || hadDwarfAura || fc.dataset.batch10FauxJumeauBaseAtk || usesP7StatLayer) {
         const baseAtk = fc.dataset.batch10FauxJumeauBaseAtk ? Number(fc.dataset.batch10FauxJumeauBaseAtk) : batch05BaseStat(fc, 'atk');
         const baseMax = fc.dataset.batch10FauxJumeauBasePdvMax ? Number(fc.dataset.batch10FauxJumeauBasePdvMax) : batch05BaseStat(fc, 'pdvMax');
         const buff = batch05PassiveBuffFor(fc);
@@ -30230,7 +30237,7 @@ async function resolveBatch03Initiative(cardId, player, context={}) {
     if (target) result.operations.push({type:'hand-size-damage', target:targetSummary(target), died:await tryApplyAbilityDamage({sourcePlayer:p,targetFC:target,sourceCardId:cardId,amount:playerHand(opponentOf(p)).length})});
     const opponent = opponentOf(p);
     const hand = playerHand(opponent);
-    const stealCandidates = hand.map((entry, index) => ({entry, index, cardId:getRuntimeCardId(entry)})).filter(item => item.cardId && !isBatch15DProtectedGabarSpell(item.cardId));
+    const stealCandidates = hand.map((entry, index) => ({entry, index, cardId:getRuntimeCardId(entry)})).filter(item => item.cardId && item.cardId !== 'R000032' && !isBatch15DProtectedGabarSpell(item.cardId));
     if (stealCandidates.length && !getHandCapacityStatus(p).full) {
       const target = stealCandidates[Math.floor(gameRandom() * stealCandidates.length)];
       const stolen = removeHandCardAt(opponent, target.index);
@@ -31661,5 +31668,8 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
 </script>
 <script type="module" src="./alpha-p6-ai-bridge.js"></script>
 <script type="module" src="./profile-game-preferences.js"></script>
+<script src="./alpha-p7-cards.js"></script>
+<script type="module" src="./alpha-p7-runtime.js"></script>
+<script type="module" src="./alpha-p7-scenarios.js"></script>
 </body>
 </html>
