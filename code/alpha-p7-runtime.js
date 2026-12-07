@@ -1,9 +1,12 @@
+import {installP7Dependencies} from './alpha-p7-dependencies.js';
+import {P7_DEPENDENCY_COSTS,structuredDependencyCost} from './alpha-p7-dependency-costs.js';
 import {sartariusCreationPlan,lordKnightOwnBonus,chooseProducedResource,createOccurrenceBonuses} from './alpha-p7-card-rules.js';
 const data=window.AlphaP7Cards;
 const initialProduction=id=>id==='R000021'?{soul:5}:id==='R000027'?{soul:2}:productionInitialVector(supplyDefinition(id)?.production);
 if(!data)throw Error('P7_SOURCE_DATA_MISSING');
 for(const id of Object.keys(data.cards))if(CARDS_DATA[id])throw Error('P7_DUPLICATE_CARD: '+id);
 Object.assign(CARDS_DATA,data.cards);
+for(const id of Object.keys(P7_DEPENDENCY_COSTS)){if(getCanonicalCostDefinition(id))throw Error('P7_DEPENDENCY_ALREADY_STRUCTURED: '+id);const cost=structuredDependencyCost(id,COST_RESOURCE_ORDER);EXTRA_CARD_COST_DEFINITIONS[id]=createCostDefinition(cost.total,cost.allowedForTotal,cost.requirements,cost.conditions);}
 for(const[id,cost]of Object.entries(data.costs))EXTRA_CARD_COST_DEFINITIONS[id]=createCostDefinition(cost.total,cost.allowedForTotal,cost.requirements,cost.conditions);
 const properties=createOccurrenceBonuses(),events=[],auraMembers=new Set(['H000040','H000041','H000042','H000043','H000044','H000045']);
 const rt=window.AlphaP7={properties,events,ready:new Set(),source:data.source};
@@ -70,6 +73,7 @@ applyBatch03EndTurnAbilities=async function(player){const result=await end(playe
 // Project permanent properties before native modifiers and payments, never by card ID.
 const supply=supplyDefinition;
 supplyDefinition=function(id){return data.productions[id]?{production:{kind:'fixed',vector:data.productions[id]}}:supply(id);};
+rt.fallbackCost=(id,context={})=>properties.get(context.handOccurrenceId)?.genericSpellCost&&CARDS_DATA[id]?.type==='Sort'&&Number.isFinite(CARDS_DATA[id].cost)?createCostDefinition(CARDS_DATA[id].cost,COST_RESOURCE_ORDER,[],[]):null;
 rt.printedCost=(printed,id,context={})=>{
  if(!properties.get(context.handOccurrenceId)?.genericSpellCost)return printed;
  return {...printed,allowedForTotal:[...COST_RESOURCE_ORDER],requirements:(printed.requirements||[]).filter(r=>!['minimum','oneOf','groupMinimum','compatiblePool'].includes(r.kind))};
@@ -145,7 +149,7 @@ function vectorFor(id,context={}){const el=context.sourceElement,wrapper=el?.clo
  if(instance&&supplyProperty(instance)){const prop=supplyProperty(instance);return {vector:prop.production.soul?{soul:Number(initialProduction(id).soul||0)+prop.production.soul}:batch14CEffectiveSupplyProduction(owner,instance),property:prop};}
  if(!property)return null;const vector=initialProduction(id);for(const[key,n]of Object.entries(property.production))vector[key]=Number(vector[key]||0)+n;return {vector,property};}
 const cost=renderCostHTML;
-renderCostHTML=function(id,player,context={}){if(CARDS_DATA[id]?.type!=='Approvisionnement')return cost(id,player,context);const found=vectorFor(id,{...(previewContext||{}),...context,player});if(!found||!Object.keys(found.property.production).length)return cost(id,player,context);if(found.vector.soul)return '<div class="fc-appro-res resource-vector-token"><img src="'+GH+'/icones/IC00000AME.png"><span class="'+productionValueClass('positive')+'">'+found.vector.soul+'</span></div>';return renderResourceVectorTokens(found.vector,{context:previewContext?'zoom':'hand',baseVector:initialProduction(id)});};
+renderCostHTML=function(id,player,context={}){if(CARDS_DATA[id]?.type==='Sort'&&properties.get(context.handOccurrenceId)?.genericSpellCost)return renderStructuredCostHTML(id,player,'',context);if(CARDS_DATA[id]?.type!=='Approvisionnement')return cost(id,player,context);const found=vectorFor(id,{...(previewContext||{}),...context,player});if(!found||!Object.keys(found.property.production).length)return cost(id,player,context);if(found.vector.soul)return '<div class="fc-appro-res resource-vector-token"><img src="'+GH+'/icones/IC00000AME.png"><span class="'+productionValueClass('positive')+'">'+found.vector.soul+'</span></div>';return renderResourceVectorTokens(found.vector,{context:previewContext?'zoom':'hand',baseVector:initialProduction(id)});};
 const model=getRuntimeCardDisplayModel;
 getRuntimeCardDisplayModel=function(card,player,context={}){const value=model(card,player,context),el=context.sourceElement||(card?.dataset?card:null),identity=context.handOccurrenceId||context.occurrenceId||el?.dataset?.handOccurrence||el?.dataset?.p7PhysicalOccurrence||el?.closest?.('[data-occurrence-id]')?.dataset.occurrenceId,property=properties.get(identity);return property?{...value,runtime:{...value.runtime,p7PermanentBonus:structuredClone(property)}}:value;};
 const tips=buildCanonicalCardTooltips;
@@ -159,3 +163,5 @@ rt.protectedHandExchangeIds=Object.freeze(['S000069','R000032']);
 
 rt.supplySpecialResolution=(definition,occurrence)=>definition?.type==='addSouls'&&properties.get(occurrence)?.production.soul?{...definition,amount:definition.amount+properties.get(occurrence).production.soul}:definition;
 rt.echoProductionBonus=fc=>Number(propertyOf(fc)?.production.soul||0);
+
+installP7Dependencies(rt);
