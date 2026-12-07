@@ -33,6 +33,7 @@ export function validateState(state) {
     validatePseudo(profile.pseudo); validateSettings(profile.settings);
     validateDeckStorageShape(profile);
     if (Object.hasOwn(profile,'lastNonCampaignAvatarId') && typeof profile.lastNonCampaignAvatarId !== 'string') fail('INVALID_DATA');
+    if (Object.hasOwn(profile,'lastNonCampaignDeckId') && typeof profile.lastNonCampaignDeckId !== 'string') fail('INVALID_DATA');
     if (!record(profile.cards) || !Object.entries(profile.cards).every(([id,n])=>/^[A-Z]{1,5}\d{6}$/.test(id) && Number.isSafeInteger(n) && n >= 0)) fail('INVALID_DATA');
     if (!uniqueStrings(profile.avatars,/^AV\d{6}$/) || !uniqueStrings(profile.backs,/^DDC\d{6}$/)) fail('INVALID_DATA');
     if (!record(profile.initialGrant) || profile.initialGrant.version !== 1 || !/^[a-f0-9]{64}$/.test(profile.initialGrant.sourceSha256 || '')) fail('INVALID_DATA');
@@ -122,6 +123,7 @@ export function createProfilesService(storage, initial) {
         if (!profile || profile.profileId !== profileId) fail('STALE_STATE');
         if (!profile.avatars.includes(avatarId)) fail('INVALID_MATCH_REFERENCE');
         profile.lastNonCampaignAvatarId=avatarId;
+        if(profile.decks?.some(deck=>deck.deckId===deckId&&deck.avatarId===avatarId))profile.lastNonCampaignDeckId=deckId;
         return state;
       }, revision);
     }

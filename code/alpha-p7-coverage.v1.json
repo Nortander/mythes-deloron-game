@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "scope": "P7 Rohen Solo local : six pools raccordés et recettes ciblées natives conservées ; revue humaine en attente, aucun autre avatar certifié",
+  "cards": {
+    "H000001": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue publié : aucun effet propre ; pose, statistiques, paiement et combat natifs.",
+      "nativeAcceptance": "P6 publié ; reprise Solo à vérifier",
+      "humanValidation": false
+    },
+    "H000018": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue publié : aucun effet propre ; pose, statistiques, paiement et combat natifs.",
+      "nativeAcceptance": "P6 publié ; reprise Solo à vérifier",
+      "humanValidation": false
+    },
+    "H000021": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue publié : aucun effet propre ; pose, statistiques, paiement et combat natifs.",
+      "nativeAcceptance": "P6 publié ; reprise Solo à vérifier",
+      "humanValidation": false
+    },
+    "DIV000014": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue publié : aucun effet propre ; pose, statistiques, paiement et combat natifs.",
+      "nativeAcceptance": "P6 publié ; reprise Solo à vérifier",
+      "humanValidation": false
+    },
+    "DIV000015": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue publié : aucun effet propre ; pose, statistiques, paiement et combat natifs.",
+      "nativeAcceptance": "P6 publié ; reprise Solo à vérifier",
+      "humanValidation": false
+    },
+    "N000013": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue publié : aucun effet propre ; pose, statistiques, paiement et combat natifs.",
+      "nativeAcceptance": "P6 publié ; reprise Solo à vérifier",
+      "humanValidation": false
+    },
+    "B000016": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue publié : aucun effet propre ; pose, statistiques, paiement et combat natifs.",
+      "nativeAcceptance": "P6 publié ; reprise Solo à vérifier",
+      "humanValidation": false
+    },
+    "DIV000017": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue publié : aucun effet propre ; pose, statistiques, paiement et combat natifs.",
+      "nativeAcceptance": "P6 publié ; reprise Solo à vérifier",
+      "humanValidation": false
+    },
+    "EDG000014": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue publié : aucun effet propre ; pose, statistiques, paiement et combat natifs.",
+      "nativeAcceptance": "P6 publié ; reprise Solo à vérifier",
+      "humanValidation": false
+    },
+    "H000032": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-native-handler",
+      "source": "resolveBatch02Initiative / Gabar P6D",
+      "nativeAcceptance": "Acquis antérieurs conservés ; adaptateur Solo à vérifier",
+      "humanValidation": false
+    },
+    "S000061": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-native-handler",
+      "source": "resolveBouclierDeGlace natif",
+      "nativeAcceptance": "Acquis antérieurs conservés ; adaptateur Solo à vérifier",
+      "humanValidation": false
+    },
+    "S000062": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-native-handler",
+      "source": "résolution Déferlante P6 / batch15G",
+      "nativeAcceptance": "Acquis antérieurs conservés ; adaptateur Solo à vérifier",
+      "humanValidation": false
+    },
+    "S000063": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-native-handler",
+      "source": "résolution Choc mental native",
+      "nativeAcceptance": "Acquis antérieurs conservés ; adaptateur Solo à vérifier",
+      "humanValidation": false
+    },
+    "S000053": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-native-handler",
+      "source": "resolveBatch15gChaudFroid",
+      "nativeAcceptance": "Acquis antérieurs conservés ; adaptateur Solo à vérifier",
+      "humanValidation": false
+    },
+    "EDG000015": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-native-handler",
+      "source": "resolveBatch05PostAttackEffects / Gel",
+      "nativeAcceptance": "Acquis antérieurs conservés ; adaptateur Solo à vérifier",
+      "humanValidation": false
+    },
+    "EDG000017": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-native-handler",
+      "source": "resolveBatch13aAileenInitiative / résolution combat Aileen",
+      "nativeAcceptance": "Acquis antérieurs conservés ; adaptateur Solo à vérifier",
+      "humanValidation": false
+    },
+    "H000039": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "new-p7-effect",
+      "source": "code/alpha-p7-runtime.js",
+      "nativeEvidence": [
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-SARTARIUS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM-ECHOS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-AUTRES-CARTES.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-BAZAR-COLLECTION.json"
+      ],
+      "nativeAcceptance": "Effets exercés dans les recettes ciblées P7, limites et arbitrages inclus ; revue de Daddy en attente.",
+      "humanValidation": false
+    },
+    "H000040": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "new-p7-effect",
+      "source": "code/alpha-p7-runtime.js",
+      "nativeEvidence": [
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-SARTARIUS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM-ECHOS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-AUTRES-CARTES.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-BAZAR-COLLECTION.json"
+      ],
+      "nativeAcceptance": "Effets exercés dans les recettes ciblées P7, limites et arbitrages inclus ; revue de Daddy en attente.",
+      "humanValidation": false
+    },
+    "H000041": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "new-p7-effect",
+      "source": "code/alpha-p7-runtime.js",
+      "nativeEvidence": [
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-SARTARIUS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM-ECHOS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-AUTRES-CARTES.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-BAZAR-COLLECTION.json"
+      ],
+      "nativeAcceptance": "Effets exercés dans les recettes ciblées P7, limites et arbitrages inclus ; revue de Daddy en attente.",
+      "humanValidation": false
+    },
+    "H000042": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "new-p7-effect",
+      "source": "code/alpha-p7-runtime.js",
+      "nativeEvidence": [
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-SARTARIUS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM-ECHOS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-AUTRES-CARTES.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-BAZAR-COLLECTION.json"
+      ],
+      "nativeAcceptance": "Effets exercés dans les recettes ciblées P7, limites et arbitrages inclus ; revue de Daddy en attente.",
+      "humanValidation": false
+    },
+    "H000043": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "new-p7-effect",
+      "source": "code/alpha-p7-runtime.js",
+      "nativeEvidence": [
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-SARTARIUS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM-ECHOS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-AUTRES-CARTES.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-BAZAR-COLLECTION.json"
+      ],
+      "nativeAcceptance": "Effets exercés dans les recettes ciblées P7, limites et arbitrages inclus ; revue de Daddy en attente.",
+      "humanValidation": false
+    },
+    "H000044": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "new-p7-effect",
+      "source": "code/alpha-p7-runtime.js",
+      "nativeEvidence": [
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-SARTARIUS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM-ECHOS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-AUTRES-CARTES.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-BAZAR-COLLECTION.json"
+      ],
+      "nativeAcceptance": "Effets exercés dans les recettes ciblées P7, limites et arbitrages inclus ; revue de Daddy en attente.",
+      "humanValidation": false
+    },
+    "H000045": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "new-p7-effect",
+      "source": "code/alpha-p7-runtime.js",
+      "nativeEvidence": [
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-SARTARIUS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM-ECHOS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-AUTRES-CARTES.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-BAZAR-COLLECTION.json"
+      ],
+      "nativeAcceptance": "Effets exercés dans les recettes ciblées P7, limites et arbitrages inclus ; revue de Daddy en attente.",
+      "humanValidation": false
+    },
+    "R000032": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "new-p7-effect",
+      "source": "code/alpha-p7-runtime.js",
+      "nativeEvidence": [
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-SARTARIUS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-ZARIM-ECHOS.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-AUTRES-CARTES.json",
+        ".local/ALPHA-P7-SOLO-20261206-215927/NATIF-BAZAR-COLLECTION.json"
+      ],
+      "nativeAcceptance": "Effets exercés dans les recettes ciblées P7, limites et arbitrages inclus ; revue de Daddy en attente.",
+      "humanValidation": false
+    },
+    "B000012": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-required-p7-dependency",
+      "source": "code/alpha-p7-dependencies.js",
+      "nativeAcceptance": "Effet exercé dans les recettes natives ciblées P7 ; aucune certification exhaustive de tous les tirages.",
+      "humanValidation": false
+    },
+    "B000013": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-required-p7-dependency",
+      "source": "code/alpha-p7-dependencies.js",
+      "nativeAcceptance": "Effet exercé dans les recettes natives ciblées P7 ; aucune certification exhaustive de tous les tirages.",
+      "humanValidation": false
+    },
+    "B000014": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-required-p7-dependency",
+      "source": "code/alpha-p7-dependencies.js",
+      "nativeAcceptance": "Effet exercé dans les recettes natives ciblées P7 ; aucune certification exhaustive de tous les tirages.",
+      "humanValidation": false
+    },
+    "DIV000013": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-required-p7-dependency",
+      "source": "code/alpha-p7-dependencies.js",
+      "nativeAcceptance": "Effet exercé dans les recettes natives ciblées P7 ; aucune certification exhaustive de tous les tirages.",
+      "humanValidation": false
+    },
+    "DIV000012": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-required-p7-dependency",
+      "source": "code/alpha-p7-dependencies.js",
+      "nativeAcceptance": "Effet exercé dans les recettes natives ciblées P7 ; aucune certification exhaustive de tous les tirages.",
+      "humanValidation": false
+    },
+    "DIV000005": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-required-p7-dependency",
+      "source": "code/alpha-p7-dependencies.js",
+      "nativeAcceptance": "Copie, blessures et propriétés indépendantes vérifiées ; arbitrage Anneau : original seul porteur, départ copie sans Ombre puis départ original avec une Ombre.",
+      "humanValidation": false,
+      "nativeEvidence": [
+        ".local\\ALPHA-P7-SOLO-20261206-215927\\NATIF-DEPENDANCE-ELEMENTAIRE.json",
+        ".local\\ALPHA-P7-SOLO-20261206-215927\\ELEMENTAIRE-ANNEAU-ARBITRAGE-NATIF.json"
+      ]
+    }
+  },
+  "launchableDeckIds": [
+    "DECK_ROHEN_NOV1",
+    "DECK_ROHEN_NOV2",
+    "DECK_ROHEN_NOV3",
+    "DECK_ROHEN_ADPT1",
+    "DECK_ROHEN_MTR1",
+    "DECK_ROHEN_MGC1"
+  ],
+  "candidateDeckIds": [
+    "DECK_ROHEN_NOV1",
+    "DECK_ROHEN_NOV2",
+    "DECK_ROHEN_NOV3",
+    "DECK_ROHEN_ADPT1",
+    "DECK_ROHEN_MTR1",
+    "DECK_ROHEN_MGC1"
+  ],
+  "nativeAcceptance": false,
+  "humanValidation": false,
+  "pendingDependencies": [],
+  "nativeReview": {
+    "status": "targeted-evidence-not-global-certification",
+    "pools": [
+      "NOV1",
+      "NOV2",
+      "NOV3",
+      "ADPT1",
+      "MTR1",
+      "MGC1 favors on/off"
+    ],
+    "policy": "Existing Novice policy, regardless of composition difficulty",
+    "reviewerAcceptance": false
+  }
+}

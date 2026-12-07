@@ -59,6 +59,8 @@ function pulse(n,tone='sort',extra={}){
  },metadata(n,{tone,...extra}));
 }
 const faceHtml=(id,p,source)=>buildCanonicalCardPreview(id,{player:playerState(p),sourceElement:source,sourceType:'p6-presentation'});
+const privateProjection=p=>!!window.AlphaP7Solo&&playerKey(p)!==window.AlphaP7Solo.localPlayerKey;
+const privateBackHtml=p=>'<div class="p7-private-card-back" style="width:100%;height:100%"><img src="'+escapeHtml(playerState(p).back)+'" alt="" style="width:100%;height:100%;object-fit:contain"></div>';
 function flight({player,cardId,from,to,occurrenceId,hidden=false,onArrival,consumeFrom=false}){
  remember(from);return queue.enqueue('flight',async ctx=>{
   const a=rect(from)||snapshots.get(from)?.box||rect(zone(player,'deckBack')),b=rect(to)||a;
@@ -98,9 +100,9 @@ async function createTears(p,source) {
    const outlines=[];
    for(let i=0;i<5;i++){
     const x=pad+i*step,y=pad+Math.abs(i-2)*5;
-    const item=host(faceHtml('S000064',p,null),{left:left+x,top:top+y,width:w,height:h});
+    const item=host(privateProjection(p)?privateBackHtml(p):faceHtml('S000064',p,null),{left:left+x,top:top+y,width:w,height:h});
     const visual=item.visualContent.firstElementChild;
-    Object.assign(visual.style,{width:'342px',height:'620px',transformOrigin:'top left',transform:'scale('+w/342+')'});
+    if(!privateProjection(p))Object.assign(visual.style,{width:'342px',height:'620px',transformOrigin:'top left',transform:'scale('+w/342+')'});
     item.dataset.tearGroupCard=String(i);item.style.transform='rotate('+angles[i]+'deg)';
     cards.push(item);
     outlines.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(18*w/342)+'" transform="rotate('+angles[i]+' '+(x+w/2)+' '+(y+h/2)+')"/>');
@@ -120,7 +122,7 @@ async function createTears(p,source) {
    }finally{animation?.cancel();remove(svg);}
   },{player:playerKey(p),cardId:'S000064',count:5,tone:'sort'});
   for(let i=0;i<cards.length;i++){
-   await flight({player:p,cardId:'S000064',from:cards[i],to:zone(p,'deckBack'),consumeFrom:true,onArrival:()=>{addEntryToRuntimeZone(p,'deck','S000064');updateDeckCount(p);}});
+   await flight({player:p,cardId:'S000064',from:cards[i],to:zone(p,'deckBack'),hidden:privateProjection(p),consumeFrom:true,onArrival:()=>{addEntryToRuntimeZone(p,'deck','S000064');updateDeckCount(p);}});
    remove(cards[i]);
   }
  }finally{cards.forEach(remove);}
@@ -157,8 +159,8 @@ const close=()=>closeCardPreview('p6-effect-resolution');
  async function createdCard(p,id,source,tone){
   const origin=rect(source)||snapshots.get(source)?.box;if(!origin)return;
   const box={left:origin.left+origin.width/2-60,top:origin.top+origin.height/2-620*60/342,width:120,height:620*120/342};
-  const item=host(faceHtml(id,p,null),box),visual=item.visualContent.firstElementChild;
-  if(visual)Object.assign(visual.style,{width:'342px',height:'620px',transformOrigin:'top left',transform:'scale('+box.width/342+')'});
+  const item=host(privateProjection(p)?privateBackHtml(p):faceHtml(id,p,null),box),visual=item.visualContent.firstElementChild;
+  if(visual&&!privateProjection(p))Object.assign(visual.style,{width:'342px',height:'620px',transformOrigin:'top left',transform:'scale('+box.width/342+')'});
   try{await pulse(item,tone,{event:'card-created',cardId:id});}finally{remove(item);}
  }
 async function draw(p,sourceCardId,tone){
@@ -166,7 +168,7 @@ async function draw(p,sourceCardId,tone){
  if(!result.success)return result;
  if(result.p6AutoPlayResolution?.handled){await queue.drain();return result;}
  const occurrence=batch03HandOccurrenceAt(p,p.hand.length-1);
- await flight({player:p,cardId:result.cardId,from:zone(p,'deckBack'),to:zone(p,'hand'),occurrenceId:occurrence,hidden:p.key!==currentPlayer,onArrival:()=>refreshHand(p)});
+ await flight({player:p,cardId:result.cardId,from:zone(p,'deckBack'),to:zone(p,'hand'),occurrenceId:occurrence,hidden:p.key!==(window.AlphaP7Solo?.localPlayerKey||currentPlayer),onArrival:()=>refreshHand(p)});
  await pulse(hand(p,occurrence),tone,{occurrenceId:occurrence,event:'draw-arrival'});return result;
 }
 async function create(p,id,tone){
@@ -220,7 +222,7 @@ const automatic=rt.resolveAutomaticDraw;rt.resolveAutomaticDraw=function(p,entry
  const occurrence=result.generated?batch03HandOccurrenceAt(p,p.hand.length-1):null;
  if(occurrence)masks.set(occurrence,true);refreshHand(p);close();
  const destination=occurrence?hand(p,occurrence):zone(p,'hand');
- flight({player:p,cardId:'S000064',from:zone(p,'deckBack'),to:destination,occurrenceId:occurrence,hidden:p.key!==currentPlayer});
+ flight({player:p,cardId:'S000064',from:zone(p,'deckBack'),to:destination,occurrenceId:occurrence,hidden:p.key!==(window.AlphaP7Solo?.localPlayerKey||currentPlayer)});
  if(occurrence){pulse(()=>hand(p,occurrence),'sort',{event:'tear-before-transformation',occurrenceId:occurrence});illuminateTear(p,occurrence);}
  return result;
 };
@@ -229,7 +231,7 @@ const finalize=batch15AFinalizeDrawArrival;batch15AFinalizeDrawArrival=async fun
   if(!result?.success)return null;
   if(result.p6AutoPlayResolution?.handled){await queue.drain();return result;}
   const occurrence=batch03HandOccurrenceAt(playerState(p),result.handSizeAfter-1);
-  await flight({player:p,cardId:result.cardId,from:zone(p,'deckBack'),to:zone(p,'hand'),occurrenceId:occurrence,hidden:playerKey(p)!==currentPlayer,onArrival:()=>refreshHand(p)});
+  await flight({player:p,cardId:result.cardId,from:zone(p,'deckBack'),to:zone(p,'hand'),occurrenceId:occurrence,hidden:playerKey(p)!==(window.AlphaP7Solo?.localPlayerKey||currentPlayer),onArrival:()=>refreshHand(p)});
   await pulse(hand(p,occurrence),'sort',{event:'quest-draw',occurrenceId:occurrence});return result;
  };
  const rescue=rt.tryFullRescue;rt.tryFullRescue=function(fc,context){

@@ -274,90 +274,8 @@
         "headerRow": 4,
         "column": 1
       },
-      "issues": [
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000001",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 5,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000018",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 12,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000021",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 14,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000032",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 15,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000061",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 26,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000062",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 27,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000063",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 28,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "DIV000014",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 29,
-            "column": 1
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "DIV000015",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 30,
-            "column": 1
-          }
-        }
-      ],
-      "status": "pending"
+      "issues": [],
+      "status": "usable"
     },
     {
       "deckId": "DECK_ROHEN_NOV2",
@@ -625,45 +543,8 @@
         "headerRow": 4,
         "column": 9
       },
-      "issues": [
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000061",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 27,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000063",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 28,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000001",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 31,
-            "column": 9
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000018",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 33,
-            "column": 9
-          }
-        }
-      ],
-      "status": "pending"
+      "issues": [],
+      "status": "usable"
     },
     {
       "deckId": "DECK_ROHEN_NOV3",
@@ -931,36 +812,8 @@
         "headerRow": 4,
         "column": 17
       },
-      "issues": [
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000018",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 8,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000032",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 14,
-            "column": 17
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "N000013",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 37,
-            "column": 17
-          }
-        }
-      ],
-      "status": "pending"
+      "issues": [],
+      "status": "usable"
     },
     {
       "deckId": "DECK_ROHEN_ADPT1",
@@ -1277,54 +1130,8 @@
         "headerRow": 4,
         "column": 25
       },
-      "issues": [
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "B000016",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 6,
-            "column": 25
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "DIV000017",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 10,
-            "column": 25
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "EDG000014",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 22,
-            "column": 25
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "EDG000015",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 23,
-            "column": 25
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "EDG000017",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 24,
-            "column": 25
-          }
-        }
-      ],
-      "status": "pending"
+      "issues": [],
+      "status": "usable"
     },
     {
       "deckId": "DECK_ROHEN_MTR1",
@@ -1599,90 +1406,8 @@
         "headerRow": 4,
         "column": 49
       },
-      "issues": [
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000039",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 5,
-            "column": 49
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000040",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 6,
-            "column": 49
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000041",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 7,
-            "column": 49
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000042",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 8,
-            "column": 49
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000043",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 9,
-            "column": 49
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000044",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 10,
-            "column": 49
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000045",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 11,
-            "column": 49
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000032",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 14,
-            "column": 49
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000053",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 32,
-            "column": 49
-          }
-        }
-      ],
-      "status": "pending"
+      "issues": [],
+      "status": "usable"
     },
     {
       "deckId": "DECK_ROHEN_MGC1",
@@ -1978,63 +1703,8 @@
         "headerRow": 4,
         "column": 73
       },
-      "issues": [
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "S000053",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 9,
-            "column": 73
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "R000032",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 12,
-            "column": 73
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "DIV000014",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 24,
-            "column": 73
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "DIV000015",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 25,
-            "column": 73
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000032",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 37,
-            "column": 73
-          }
-        },
-        {
-          "code": "UNIMPLEMENTED_CARD",
-          "id": "H000039",
-          "where": {
-            "sheet": "ROHEN TAHIR",
-            "row": 42,
-            "column": 73
-          }
-        }
-      ],
-      "status": "pending",
+      "issues": [],
+      "status": "usable",
       "authorizedBonuses": {
         "mode": "solo",
         "difficulty": "circle",

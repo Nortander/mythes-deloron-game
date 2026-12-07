@@ -5976,6 +5976,7 @@ function batch15fChooseAvatar(p){
   const pool=batch15fAvatarOptions(p);if(pool.length<3)throw new Error('Renforts : moins de trois decks complets disponibles');
   if(pool.some(def=>!def.tip||!/^Pendant toute la partie|^Vous commencez la partie/.test(def.tip)))throw new Error('Renforts : capacité canonique manquante');
   shuffleDeck(pool);const options=pool.slice(0,3);
+  const soloChoice=window.AlphaP7Solo?.chooseRenfortsAvatar;if(soloChoice&&p.key===window.AlphaP7Solo.computerPlayerKey)return soloChoice(p,options);
   return new Promise(resolve=>{
     let selected=null;
     const bodyHtml='<p class="sort-choice-prompt">Choisissez un nouvel avatar et son deck pour vous guider vers la victoire !</p><div class="sort-choice-cards">'+options.map(def=>'<button type="button" class="sort-choice-item" aria-pressed="false" data-testid="batch15f-avatar-choice" data-avatar-id="'+escapeHtml(def.characterId)+'" data-deck-size="60"><div class="batch15f-avatar-option"><div class="av-portrait"><img class="batch15f-avatar-image" src="'+GH+'/avatars-portraits/'+def.portrait+'" alt="'+escapeHtml(def.name)+'"><img class="batch15f-avatar-faction" src="'+GH+'/icones/'+factionIconFile({fac:def.avatarCap})+'" alt=""></div><div class="batch15f-avatar-name">'+escapeHtml(def.name)+'</div><div class="batch15f-avatar-ability">'+batch15ESpacingInHtml(def.tip)+'</div></div></button>').join('')+'</div><button type="button" class="sort-choice-confirm" disabled>CONFIRMER</button>';
@@ -6004,7 +6005,7 @@ async function batch15fAnimateHandArrival(player,result,{origin='deck',reason='e
   const grouped=reason==='gardens'||reason==='horde';
   renderPlayerHand(p,{faceUp:p.key===currentPlayer,preserveLayout:grouped});
   const hand=qs(playerZoneSelector(p,'hand')),node=[...hand.querySelectorAll('.hc,.hc-back')].at(-1);
-  if(node){node.classList.add('batch15f2-arrival');node.dataset.flightReason=reason;node.dataset.ownerId=p.key;node.dataset.cardId=result.cardId;
+  if(node){node.classList.add('batch15f2-arrival');node.dataset.flightReason=reason;node.dataset.ownerId=p.key;node.dataset.cardId=window.AlphaP7Solo&&p.key!==window.AlphaP7Solo.localPlayerKey?'':result.cardId;
     const arrival=node.animate([{boxShadow:'0 0 24px rgba(180,90,255,.9)'},{boxShadow:'0 0 0 rgba(180,90,255,0)'}],{duration:300,easing:'ease-out'});
     await arrival.finished;node.classList.remove('batch15f2-arrival');delete node.dataset.flightReason;delete node.dataset.ownerId;delete node.dataset.cardId;
   }
@@ -7825,7 +7826,7 @@ function setupScenarioSelect(id) {
 }
 
 function applySelectedScenario() {
-  const id = selectedScenarioId();
+  const id = window.AlphaP7Solo ? 'solo' : selectedScenarioId();
   activeScenario = SCENARIOS[id] || SCENARIOS['raith-yria'];
   setupScenarioSelect(id);
   const defs = activeScenario.participants.map(characterId => CHARACTER_DEFS[characterId]);
@@ -11905,7 +11906,8 @@ function buildPaymentPlan(runtimePlayer, cardId, effectiveCostDefinition, applie
 
 function evaluateCardAffordability({player, cardId, costDefinition, modifiers=null, context={}}) {
   const runtimePlayer = typeof player === 'object' && player ? player : playerState(player);
-  const printedCost = cloneCostDefinition(costDefinition || getCanonicalCostDefinition(cardId));
+  let printedCost = cloneCostDefinition(costDefinition || getCanonicalCostDefinition(cardId));
+  printedCost = window.AlphaP7?.printedCost?.(printedCost,cardId,context) || printedCost;
   const activeModifiers = modifiers == null
     ? getActiveCostModifiers({player:runtimePlayer, opponent:opponentOf(runtimePlayer), cardId, card:CARDS_DATA[cardId], context})
     : modifiers;
@@ -12041,7 +12043,7 @@ function checkResourcesLegacy(cardId, player) {
 const LEGACY_COST_WARNINGS = new Set();
 
 function getCardAffordabilityResult(cardId, player, context={}) {
-  const costDefinition = getCanonicalCostDefinition(cardId);
+  const costDefinition = getCanonicalCostDefinition(cardId) || window.AlphaP7?.fallbackCost?.(cardId,context);
   if (!costDefinition) return null;
   return evaluateCardAffordability({player, cardId, costDefinition, context});
 }
@@ -13462,11 +13464,11 @@ function createBatch14DHandFlight(player, cardId, {origin='center', reason='effe
   if (!to) return false;
   const d = CARDS_DATA[cardId] || {};
   const node = document.createElement('div');
-  const showFace = faceUp == null ? p.key === currentPlayer : !!faceUp;
+  const showFace = window.AlphaP7Solo ? p.key===window.AlphaP7Solo.localPlayerKey : (faceUp == null ? p.key === currentPlayer : !!faceUp);
   const from = batch14DHandFlightOrigin(p,origin,{theme});
   node.className = 'batch14d-hand-flight';
   node.dataset.testid = 'batch14d-hand-flight';
-  node.dataset.cardId = cardId || '';
+  node.dataset.cardId = window.AlphaP7Solo&&!showFace?'':cardId || '';
   node.dataset.ownerId = p.key || '';
   node.dataset.flightOrigin = origin;
   node.dataset.flightReason = reason;
@@ -21706,8 +21708,9 @@ function renderPlayerHand(player, {faceUp=null, drawLast=false, preserveLayout=f
   const previous=prior?.player===p&&prior.generation===(p.batch15fGeneration||0)?new Set(prior.occurrences):new Set();
   drawLast=!!drawLast&&projected.length>0&&!previous.has(projected.at(-1));
   handEl.p6ProjectedHand={player:p,generation:p.batch15fGeneration||0,occurrences:[...projected]};
-  const batch15AVisibility = batch15AHandVisibility(p, currentPlayer);
-  const showFace = faceUp === null ? (p.key === currentPlayer || batch15AVisibility.all) : (!!faceUp || batch15AVisibility.all);
+  const viewingPlayer = window.AlphaP7Solo?.localPlayerKey || currentPlayer;
+  const batch15AVisibility = batch15AHandVisibility(p, viewingPlayer);
+  const showFace = window.AlphaP7Solo ? (p.key === viewingPlayer || batch15AVisibility.all) : (faceUp === null ? (p.key === currentPlayer || batch15AVisibility.all) : (!!faceUp || batch15AVisibility.all));
   const occurrences=JSON.stringify(ensureBatch03HandOccurrences(p));
   const stableLayout=preserveLayout||handEl.batch15fSettledOccurrences===occurrences;
   if(!stableLayout)delete handEl.batch15fSettledOccurrences;
@@ -22729,6 +22732,7 @@ async function endTurnRuntime() {
       window._blockedCardSourceName = null;
       refreshHand(activePlayer);
     }
+    if(window.AlphaP7Solo?.onOwnerTurnComplete?.(activePlayer)?.ended)return;
     const previousActivePlayer = activePlayer;
     const batch14eExtraTurn = batch14eEnd?.kerona?.extraTurn === true;
     activePlayer = batch14eExtraTurn ? previousActivePlayer : opponentOf(previousActivePlayer);
@@ -22739,6 +22743,7 @@ async function endTurnRuntime() {
       const skippedPlayer = activePlayer;
       const skipDetail = skippedPlayer.batch03SkipNextTurn;
       delete skippedPlayer.batch03SkipNextTurn;
+      if(window.AlphaP7Solo?.onOwnerTurnComplete?.(skippedPlayer,{skipped:true})?.ended)return;
       recordCollectionBatch03Event('turn-skipped', {playerId:skippedPlayer.key, detail:skipDetail});
       await showNotif(`${playerName(skippedPlayer)} passe son tour.`, 1500);
       activePlayer = opponentOf(skippedPlayer);
@@ -30953,8 +30958,8 @@ async function playIntroRuntime() {
   renderAllHands();
 
   await new Promise(r=>setTimeout(r,2200));
-  await showTurnAnnouncement(player1,'turn',`${player1.name} commence la partie.`);
-  await window.AlphaP6Turns?.complete(player1,'initial-deal-no-normal-draw');
+  await showTurnAnnouncement(activePlayer,'turn',`${activePlayer.name} commence la partie.`);
+  await window.AlphaP6Turns?.complete(activePlayer,'initial-deal-no-normal-draw');
   const btn=qs('#btnEndTurn');btn.classList.add('vis','pulse');
   setupDragDrop();
   setTimeout(() => { resizeCardNames(); adaptAllDescriptions(); }, 500);
@@ -31674,5 +31679,12 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
 <script src="./alpha-p7-cards.js"></script>
 <script type="module" src="./alpha-p7-runtime.js"></script>
 <script type="module" src="./alpha-p7-scenarios.js"></script>
+<script>
+if(new URLSearchParams(location.search).get("mode")==="solo"){
+ window.AlphaP7SoloSetupPromise=new Promise(resolve=>{window.AlphaP7SoloSetupResolve=resolve;});
+ window.AlphaP7SoloIntroRuntime=playIntro;playIntro=async function(){if(await window.AlphaP7SoloSetupPromise)return window.AlphaP7Solo.startIntro();};
+}
+</script>
+<script type="module" src="./solo-match.js"></script>
 </body>
 </html>
