@@ -1,0 +1,96 @@
+{
+  "scope": "Autorisation explicite ALPHA-P7 section 5 ; aucune duplication ni modification des médias historiques",
+  "added": [
+    {
+      "file": "assets/humains/H000039.png",
+      "bytes": 3004717,
+      "width": 1087,
+      "height": 1447,
+      "sha256": "74e3181a4405daa77f6ffbcca2cf1e3e6aef8ff6711ec59511989b6a0f4758d5",
+      "canonical": true,
+      "duplicated": false
+    },
+    {
+      "file": "assets/humains/H000040.png",
+      "bytes": 2546662,
+      "width": 1448,
+      "height": 1086,
+      "sha256": "e7ad8eb1e84855d3544726fa0cb7bcaa4244ca77bf8b8cbf08a2cf8d327ea8cd",
+      "canonical": true,
+      "duplicated": false
+    },
+    {
+      "file": "assets/humains/H000041.png",
+      "bytes": 3413682,
+      "width": 1448,
+      "height": 1086,
+      "sha256": "1e2d7cd51fd208c68dfaf17690c2ad373b78d64505b1582dc7986a9d76b866c7",
+      "canonical": true,
+      "duplicated": false
+    },
+    {
+      "file": "assets/humains/H000042.png",
+      "bytes": 2629328,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "57ca277d5835881f2b9f46e99e79d31249648cc697c4597d0d2e0e47fcce631e",
+      "canonical": true,
+      "duplicated": false
+    },
+    {
+      "file": "assets/humains/H000043.png",
+      "bytes": 2760725,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a37521e5dab8faf4b0d3f763b135b6c016633feb785f9c7c024ed23e4b8b8b96",
+      "canonical": true,
+      "duplicated": false
+    },
+    {
+      "file": "assets/humains/H000044.png",
+      "bytes": 2433926,
+      "width": 1087,
+      "height": 1446,
+      "sha256": "154cc124d189b50ce9d85facc4c00b8b742704caa27fbd411ccccb582227e2cf",
+      "canonical": true,
+      "duplicated": false
+    },
+    {
+      "file": "assets/humains/H000045.png",
+      "bytes": 2766726,
+      "width": 1448,
+      "height": 1086,
+      "sha256": "33717be1254f39df395cb110dd7a5ba2afff09c5828199613a289ed2a7b215f9",
+      "canonical": true,
+      "duplicated": false
+    },
+    {
+      "file": "assets/approvisionnement/R000032.png",
+      "bytes": 3423928,
+      "width": 1672,
+      "height": 941,
+      "sha256": "05662719cbeb56a4f0d771e38a6a1db83c098b5cbc0162e5887be24a589aab24",
+      "canonical": true,
+      "duplicated": false
+    },
+    {
+      "file": "assets/icones/IC00000TOURADVERSE.png",
+      "bytes": 1789244,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c509af87e5724ec57861e96f9210754e0a130d81dc44d4abdf5a568ee5df80b3",
+      "canonical": true,
+      "duplicated": false
+    }
+  ],
+  "unchangedReference": {
+    "file": "assets/icones/IC00000FDT.png",
+    "bytes": 859670,
+    "width": 710,
+    "height": 710,
+    "sha256": "9841b7714a64dd4dfbf54e12dfb53e3e0e2cf0fe234f6c620775a1f0afe37c11",
+    "canonical": true,
+    "duplicated": false
+  },
+  "totalAddedBytes": 24768938
+}

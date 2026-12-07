@@ -143,7 +143,17 @@ const publishableInterfaceAssets = [
   "assets/avatars-profil/AV000012-PROFIL.png",
   "assets/avatars-profil/AV000013-PROFIL.png",
   "assets/avatars-profil/AV000014-PROFIL.png",
-  "assets/icones/IC00000MENU.png"
+  "assets/icones/IC00000MENU.png",
+  // ALPHA-P7: exactly eight supplied illustrations and the opponent turn gem.
+  "assets/humains/H000039.png",
+  "assets/humains/H000040.png",
+  "assets/humains/H000041.png",
+  "assets/humains/H000042.png",
+  "assets/humains/H000043.png",
+  "assets/humains/H000044.png",
+  "assets/humains/H000045.png",
+  "assets/approvisionnement/R000032.png",
+  "assets/icones/IC00000TOURADVERSE.png"
 ];
 
 const results = {
