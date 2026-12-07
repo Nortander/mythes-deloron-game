@@ -21791,6 +21791,7 @@ function renderPlayerHand(player, {faceUp=null, drawLast=false, preserveLayout=f
       } else {
         const el = document.createElement('div');
         el.className = 'hc-back';
+        el.dataset.handOccurrence = batch03HandOccurrenceAt(p, i) || '';
         el.innerHTML = `<img src="${p.back}" alt="">`;
         markCanonicalHandNode(el, p, renderToken, 'back');
         seedArc(el);
@@ -29405,7 +29406,9 @@ function batch03RegisterHandCard(player, index=null, occurrenceId=null) {
 function batch03RemoveHandOccurrenceAt(player, index) {
   const p = playerState(player);
   if (!p) return null;
-  const list = ensureBatch03HandOccurrences(p);
+  // Some native callers remove the card first; retain the still-aligned pre-removal identities.
+  const list = Array.isArray(p.batch03HandOccurrences) && p.batch03HandOccurrences.length === p.hand.length + 1
+    ? p.batch03HandOccurrences : ensureBatch03HandOccurrences(p);
   return list.splice(index, 1)[0] || null;
 }
 
