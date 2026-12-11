@@ -1,3 +1,5 @@
+> Mise à jour P7C du 11 décembre 2026 : [charte humaine à deux bleus](ALPHA_P7C_RULES.md). Le paragraphe graphique ci-dessous décrit la décision P7B historique ; P7C la remplace par description #002FA7 et infobulle/pulsation #26C4EC. Les autres acquis P7B restent validés.
+
 # ALPHA P7B — règles et limites des corrections
 
 11 décembre 2026. Lot local, sans publication. Référence de départ : `6d8cc3bf96427c09399fa4735ca693510540d2e6` (P7A). Les références P7/P7A, le chronomètre et la spécification R000028 restent applicables.
