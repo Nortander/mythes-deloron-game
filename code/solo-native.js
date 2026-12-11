@@ -24,6 +24,7 @@ export function installSoloNative(session,{onStarted=async()=>{},humanBack=BACKS
  function access(){return live()&&started&&currentPlayer===(origin==='computer'?'player2':'player1')&&!turnTransitionInProgress;}
  function canCommand(){return access()&&!lease&&clock.canAct(identity());}
  rt.canCommand=canCommand;rt.isLive=live;
+ let nativeSettlement=Promise.resolve();rt.waitNativeCommand=()=>nativeSettlement;
  const blocked=()=>pendingDecisionModal||pendingBazarChoice||pendingAssassinationDecision||collectionBatch15EState.active;
  async function settle(){await batch15fDrainDraws();await AlphaP6Presentation.drain();await AlphaP6Turns.notices();while(live()&&(blocked()||commits||AlphaP6Presentation.busy)){await new Promise(r=>setTimeout(r,25));await batch15fDrainDraws();await AlphaP6Presentation.drain();await AlphaP6Turns.notices();}}
  rt.settle=settle;
@@ -39,7 +40,9 @@ export function installSoloNative(session,{onStarted=async()=>{},humanBack=BACKS
  resolveCombat=(attacker,...args)=>resolveAttack(combat,attacker,args);attackAvatar=(attacker,...args)=>resolveAttack(avatar,attacker,args);
  // Secondary voluntary commands use the same controller and accepted-action lease.
  const canDiscard=canStartVoluntarySupplyDiscard;canStartVoluntarySupplyDiscard=function(player,...args){if(playerKey(player)!==currentPlayer||!access()||lease&&leaseKind!=='voluntary-supply'||!lease&&!clock.canAct(identity()))return {ok:false,reason:'solo-command-unavailable'};return canDiscard(player,...args);};
- const discard=discardSupplyInstanceToOwnCemetery;discardSupplyInstanceToOwnCemetery=function(player,...args){if(playerKey(player)!==currentPlayer||!acquire('voluntary-supply'))return {success:false,reason:'solo-command-unavailable'};resolving=true;let result;try{result=discard(player,...args);}catch(error){resolving=false;release();throw error;}void settle().then(()=>{resolving=false;release();},error=>{resolving=false;release();rt.fail(error);});return result;};
+ rt.inspectSupplyDiscard=(player,...args)=>playerKey(player)===currentPlayer&&live()&&started&&!lease&&clock.canAct(identity())?canDiscard(player,...args):{ok:false,reason:'solo-command-unavailable'};
+ const returnHand=returnFullHandCardToDeck;returnFullHandCardToDeck=(player,...args)=>playerKey(player)!==currentPlayer?Promise.resolve({success:false,reason:'wrong-controller'}):action('hand-return',player,()=>returnHand(player,...args));
+ const discard=discardSupplyInstanceToOwnCemetery;discardSupplyInstanceToOwnCemetery=function(player,...args){if(playerKey(player)!==currentPlayer||!acquire('voluntary-supply'))return {success:false,reason:'solo-command-unavailable'};resolving=true;let result;try{result=discard(player,...args);}catch(error){resolving=false;release();throw error;}nativeSettlement=settle().then(()=>{resolving=false;release();},error=>{resolving=false;release();rt.fail(error);});return result;};
  const tyran=resolveBatch10TyranDePoche;resolveBatch10TyranDePoche=(player,...args)=>playerKey(player)!==currentPlayer?Promise.resolve({success:false,reason:'wrong-controller'}):action('tyran-ability',player,()=>tyran(player,...args));
  document.addEventListener('dragstart',event=>{const source=event.target.closest('.hc,.fc');if(source&&(source.dataset.player!=='player1'||!canCommand())){event.preventDefault();event.stopImmediatePropagation();}},{capture:true});
  const nativeEnd=endTurn;

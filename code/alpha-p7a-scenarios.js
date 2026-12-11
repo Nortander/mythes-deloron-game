@@ -16,4 +16,4 @@ for(const[key,def]of Object.entries(definitions))SCENARIOS['alpha-p7a-'+key]={la
 const select=document.getElementById('scenarioSelect');for(const id of Object.keys(SCENARIOS).filter(k=>k.startsWith('alpha-p7a-')))if(select&&!select.querySelector('option[value="'+id+'"]'))select.add(new Option(SCENARIOS[id].label,id));
 window.AlphaP7AScenarios=Object.freeze(Object.keys(definitions).map(k=>'alpha-p7a-'+k));
 
-Promise.resolve(window.PartCardPresentationFetch).then(()=>window.PartCardPresentationResolve(true),error=>window.PartCardPresentationReject(error));
+Promise.all([window.PartCardPresentationFetch,window.PartScenarioRegistrationReady]).then(()=>window.PartCardPresentationResolve(true),error=>window.PartCardPresentationReject(error));

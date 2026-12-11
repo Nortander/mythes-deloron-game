@@ -9486,7 +9486,7 @@ function buildHCRuntime(cardId, player, drawAnim=false, viewContext={}) {
   }
 
   const animCls = drawAnim ? ' drawing' : '';
-  return `<div class="hc ${facClsHC}${animCls}${blockedCls}" data-id="${cardId}" data-player="${player}"${runeHandAttr} data-blocked-card="${blocked ? '1' : '0'}" data-blocked-source="${escapeHtml(blockedSource)}" aria-disabled="${blocked ? 'true' : 'false'}" draggable="true" title="${blocked ? escapeHtml('Carte bloquée par ' + blockedSource + ' pour ce tour.') : ''}" style="--card-faction-color:${col};--card-kw:${col};--card-border:${col}">
+  return `<div class="hc ${facClsHC}${animCls}${blockedCls}" data-id="${cardId}" data-card-type="${d.type}" data-player="${player}"${runeHandAttr} data-blocked-card="${blocked ? '1' : '0'}" data-blocked-source="${escapeHtml(blockedSource)}" aria-disabled="${blocked ? 'true' : 'false'}" draggable="true" title="${blocked ? escapeHtml('Carte bloquée par ' + blockedSource + ' pour ce tour.') : ''}" style="--card-faction-color:${col};--card-kw:${col};--card-border:${col}">
     <div class="hc-frame">
       <div class="hc-art-z">
         <img class="hc-art" data-artwork-card-id="${cardId}" src="${artworkSrc}" alt="" onerror="this.style.background='#1a1a2e';this.src=''">
@@ -9746,7 +9746,7 @@ function buildCanonicalCardPreview(cardId, sourceContext={}) {
   const costH = d.type === 'Avatar' ? '' : `<div class="fc-zoom-cost-z">${botanicalView?renderResourceVectorTokens(botanicalView.vector,{context:'zoom',baseVector:botanicalView.printed}):renderCostHTML(cardId, player, costContext)}</div>`;
   const runtimeArtworkSrc = sourceContext.sourceElement?.dataset?.batch15cPetrifiedVfx === 'VFX000014' ? batch15CPetrificationVfxUrl() : null;
   const artworkSrc = botanicalView?.artwork || runtimeArtworkSrc || (d.batch08MaraborcCopy ? `../assets/${d.originalAssetFolder || folder}/${cardId}.png` : cardArtworkSrc(cardId, folder));
-  return `<div class="canonical-card-preview part-effective-stats fc ${cls}" data-preview-card-id="${cardId}" data-source-context="${sourceContext.sourceType || 'unknown'}" style="--card-faction-color:${col};--card-kw:${col};--card-border:${col}">
+  return `<div class="canonical-card-preview part-effective-stats fc ${cls}" data-preview-card-id="${cardId}" data-card-type="${d.type}" data-source-context="${sourceContext.sourceType || 'unknown'}" style="--card-faction-color:${col};--card-kw:${col};--card-border:${col}">
     <div class="fc-zoom ${cls}">
       <div class="fc-zoom-art">
         <img class="fz-img" data-artwork-card-id="${cardId}" src="${artworkSrc}" alt="" onerror="this.style.background='#1a1a2e';this.src=''">
@@ -22469,7 +22469,7 @@ async function startTurn(player) {
   } else if (!p.drawPile.length) {
     showNotif(`Le deck de ${p.name} est vide !`, 1200);
   } else {
-    showErr(`Main de ${p.name} pleine. Défaussez une carte sur votre deck.`);
+    notifyFullHandDrawRefusal(p);
   }
   return drawn;
 }
@@ -22567,7 +22567,7 @@ async function runStartTurnPipeline(player) {
       } else if (!p.drawPile.length) {
         showNotif(`Le deck de ${p.name} est vide !`, 1200);
       } else {
-        showErr(`Main de ${p.name} pleine. Défaussez une carte sur votre deck.`);
+        notifyFullHandDrawRefusal(p);
       }
     }
     state.normalDrawResolved = true;
@@ -22663,7 +22663,7 @@ async function runStartTurnPipeline(player) {
       } else {
         trace.drawResult = {success:false, reason:'hand-full', capacity};
         traceHandFullRefusal(p, {caller:'runStartTurnPipeline', sourceCardId:'normal-start-draw'});
-        showErr(`Main de ${p.name} pleine. Defaussez une carte sur votre deck.`);
+        notifyFullHandDrawRefusal(p);
       }
     }
     if (drawn) trace.ianna = await resolveBatch03IannaDrawSteal(p, drawn, trace.drawResult);
@@ -30952,8 +30952,9 @@ async function playIntroRuntime() {
   })();
 
   renderDeckBacks();
-  playNextTrack(); createMusicToggle();
   setupInitialHands();
+  await window.GamePreferencesReady;
+  void ensureMatchMusic(); createMusicToggle();
 
   setTimeout(()=>qs('#intro').classList.add('out'),600);
   setTimeout(()=>{if(qs('#intro'))qs('#intro').style.display='none';},1900);
@@ -30970,7 +30971,7 @@ async function playIntroRuntime() {
   const btn=qs('#btnEndTurn');btn.classList.add('vis','pulse');
   setupDragDrop();
   setTimeout(() => { resizeCardNames(); adaptAllDescriptions(); }, 500);
-  playNextTrack();
+  void ensureMatchMusic();
 }
 
 async function playIntro() {
@@ -30994,46 +30995,19 @@ const MUSIC_TRACKS = [
   '../assets/musics/MUS000011.mp3',
   '../assets/musics/MUS000012.mp3',
 ];
-let musicAudio = null;
-let musicIdx = -1;
-
-let musicUserMuted = false;   // l'utilisateur a-t-il volontairement coupé la musique ?
-let musicArmed = false;       // un geste utilisateur a-t-il déjà débloqué l'autoplay ?
-
-function playNextTrack() {
-  // Choisir une piste aléatoire différente de la précédente
-  let idx;
-  do { idx = Math.floor(Math.random() * MUSIC_TRACKS.length); }
-  while (MUSIC_TRACKS.length > 1 && idx === musicIdx);
-  musicIdx = idx;
-
-  if (!musicAudio) {
-    musicAudio = new Audio();
-    window.EloronMusicVolume.apply(musicAudio, window.EloronMusicVolume.preferred);
-    // Réenchaînement automatique à la fin de chaque piste (lecture aléatoire continue)
-    musicAudio.addEventListener('ended', () => { if (!musicUserMuted) playNextTrack(); });
-    // En cas d'erreur de chargement d'une piste, passer à la suivante (ne pas rester bloqué)
-    musicAudio.addEventListener('error', () => { if (!musicUserMuted) setTimeout(playNextTrack, 400); });
-  }
-  musicAudio.src = MUSIC_TRACKS[idx];
-  if (musicUserMuted) return;  // ne pas relancer si l'utilisateur a coupé le son
-  const p = musicAudio.play();
-  if (p && p.catch) {
-    p.catch(() => {
-      // Autoplay bloqué : réessayer au tout premier geste utilisateur (clic, touche, toucher)
-      if (musicArmed) return;
-      const resume = () => {
-        musicArmed = true;
-        if (!musicUserMuted) musicAudio.play().catch(()=>{});
-      };
-      ['pointerdown','keydown','touchstart'].forEach(ev =>
-        document.addEventListener(ev, resume, {once:true}));
-    });
-  }
+let musicAudio=null,musicController=null;
+window.EloronMusicTrace=[];
+function ensureMatchMusic(){
+ if(!musicController)musicController=window.EloronMatchMusic=window.createEloronMatchMusic({tracks:MUSIC_TRACKS,enabled:()=>window.EloronMusicVolume.preferred>0,applyVolume:audio=>window.EloronMusicVolume.apply(audio,window.EloronMusicVolume.preferred),onEvent:event=>{window.EloronMusicTrace.push({time:performance.now(),...event});musicAudio=musicController?.audio||null;document.getElementById('musicToggle')?.dispatchEvent(new Event('music-state'));}});
+ const key=window.AlphaP7Solo?.session.sessionId||'partie-test-'+window.AlphaP6Presentation.epoch;
+ const result=musicController.start(key);musicAudio=musicController.audio;return result;
 }
+function playNextTrack(){return musicController?.next();}
+addEventListener('pagehide',()=>musicController?.dispose('pagehide'),{once:true});
 
 // Bouton mute (toggle)
 function createMusicToggle() {
+  if(document.getElementById('musicToggle'))return;
   const wrap = document.createElement('div');
   wrap.style.cssText = `position:fixed;bottom:16px;right:16px;z-index:200;
     display:flex;flex-direction:column;align-items:center;gap:6px;`;
@@ -31074,25 +31048,17 @@ function createMusicToggle() {
 
   // Icône unique cohérente : note = musique active, note barrée = coupée
   const setIcon = () => {
-    const playing = musicAudio && !musicAudio.paused && !musicUserMuted;
+    const playing = musicController?.audio && !musicController.audio.paused && !musicController.muted;
     btn.innerHTML = playing ? '\u266B' : '\u266B\u0338'; // ♫ vs ♫ barré
     btn.style.opacity = playing ? '1' : '0.45';
   };
-  btn.onclick = () => {
-    if (!musicAudio) { musicUserMuted = false; playNextTrack(); setIcon(); return; }
-    if (musicAudio.paused) {
-      musicUserMuted = false;
-      musicAudio.play().catch(()=>{});
-    } else {
-      musicUserMuted = true;
-      musicAudio.pause();
-    }
-    setIcon();
-  };
+  btn.addEventListener('music-state',setIcon);
+  btn.onclick=()=>{void musicController?.toggle().then(()=>{musicAudio=musicController.audio;setIcon();});};
 
   vol.oninput = () => {
     window.EloronMusicVolume.remember(Number(vol.value));
     window.EloronMusicVolume.apply(musicAudio, Number(vol.value));
+    void musicController?.preference();
     lbl.textContent = vol.value + '%';
   };
 
@@ -31106,6 +31072,10 @@ function createMusicToggle() {
   }
 }
 
+
+function canReturnFullHandCardToDeck(player,occurrenceId){const p=playerState(player);if(!p||p.key!==currentPlayer||activePlayer?.key!==p.key)return{ok:false,reason:'not-active-player'};if(gameOver||turnTransitionInProgress||pendingDecisionModal||pendingAssassinationDecision||pendingBazarChoice||p.paymentState?.inProgress||window.AlphaP6Presentation?.busy)return{ok:false,reason:'engine-busy'};if(!getHandCapacityStatus(p).full)return{ok:false,reason:'hand-not-full'};const index=ensureBatch03HandOccurrences(p).indexOf(occurrenceId);return index<0?{ok:false,reason:'stale-hand-occurrence'}:{ok:true,index};}
+function returnFullHandCardToDeck(player,occurrenceId){const p=playerState(player),check=canReturnFullHandCardToDeck(p,occurrenceId);if(!check.ok)return{success:false,reason:check.reason};const origin=batch15EZoneIdentity(p,'hand',check.index),cardId=removeHandCardAt(p,check.index),entry={cardId,occurrenceId,originalOwnerId:origin?.originalOwnerId||p.key};playerDrawPile(p).unshift(entry);batch15EAssignZoneIdentity(p,'deck',0,{...origin,cardId,occurrenceId});shuffleRuntimeDeck(p,{reason:'full-hand-return'});refreshHand(p);syncBatch05Passives();return{success:true,occurrenceId,cardId,ownerId:p.key,destination:'deck',shuffled:true,handSize:p.hand.length,deckSize:p.drawPile.length};}
+function notifyFullHandDrawRefusal(p){if(window.AlphaP7Solo&&p.isAI)showNotif('Main adverse pleine : aucune carte piochée ce tour.',1400);else showErr(`Main de ${p.name} pleine. Défaussez une carte sur votre deck.`);}
 
 // ── Défausse vers deck si main pleine ──
 document.addEventListener('dragover', e => {
@@ -31129,17 +31099,8 @@ document.addEventListener('drop', e => {
   if (getHandCapacityStatus(currentPlayer).full) {
     e.preventDefault(); e.stopPropagation();
     deckEl.style.outline = '';
-    const idx = hand.indexOf(dragId);
-    if (idx !== -1) {
-      const returnedCard = removeHandCardAt(currentPlayer, idx);
-      pile.unshift(returnedCard);
-      shuffleDeck(pile);
-      const cnt = deckCountElement(currentPlayer);
-      if (cnt) cnt.textContent = pile.length + ' cartes';
-      refreshHand(currentPlayer);
-      showNotif('Carte renvoyée dans votre deck !', 1400);
-      dragId = null;
-    }
+    const occurrence=dragContext?.handOccurrenceId||batch03HandOccurrenceAt(currentPlayer,hand.indexOf(dragId));
+    void Promise.resolve(returnFullHandCardToDeck(currentPlayer,occurrence)).then(result=>{if(result.success)showNotif('Carte renvoyée dans votre deck !',1400);else showErr('Le retour de cette carte est refusé : '+result.reason);});dragId=null;
   }
 }, true); // discard-to-deck
 
@@ -31683,12 +31644,14 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
 }
 </script>
 <script type="module" src="./alpha-p6-ai-bridge.js"></script>
+<script>window.GamePreferencesReady=new Promise(resolve=>{window.GamePreferencesResolve=resolve;});</script>
 <script type="module" src="./profile-game-preferences.js"></script>
 <script src="./alpha-p7-cards.js"></script>
-<script>window.PartCardPresentationReady=new Promise((resolve,reject)=>{window.PartCardPresentationResolve=resolve;window.PartCardPresentationReject=reject;});</script>
+<script>window.PartScenarioRegistrationReady=new Promise(resolve=>{window.PartScenarioRegistrationResolve=resolve;});window.PartCardPresentationReady=new Promise((resolve,reject)=>{window.PartCardPresentationResolve=resolve;window.PartCardPresentationReject=reject;});</script>
 <script type="module" src="./alpha-p7-runtime.js"></script>
 <script type="module" src="./alpha-p7-scenarios.js"></script>
 <script type="module" src="./alpha-p7a-scenarios.js"></script>
+<script type="module" src="./alpha-p7b-scenarios.js"></script>
 <script>
 if(new URLSearchParams(location.search).get("mode")==="solo"){
  window.AlphaP7SoloSetupPromise=new Promise(resolve=>{window.AlphaP7SoloSetupResolve=resolve;});

@@ -163,6 +163,31 @@ const close=()=>closeCardPreview('p6-effect-resolution');
   if(visual&&!privateProjection(p))Object.assign(visual.style,{width:'342px',height:'620px',transformOrigin:'top left',transform:'scale('+box.width/342+')'});
   try{await pulse(item,tone,{event:'card-created',cardId:id});}finally{remove(item);}
  }
+// Represent an already resolved draw through the native queue, bound to its physical hand occurrence.
+const arrivalMasks=new Map(),resolvedArrivals=new Set();
+function maskArrivals(p){for(const id of arrivalMasks.keys()){const n=hand(p,id);if(n?.dataset?.handOccurrence===id)n.style.visibility='hidden';}}
+async function resolvedDraw(p,result,{occurrenceId,tone='#26c4ec',reason='resolved-draw'}={}){
+ p=playerState(p);const index=p?.batch03HandOccurrences?.indexOf(occurrenceId),id=p?.hand[index],key=[queue.epoch,p?.key,occurrenceId,reason].join(':');
+ if(!result?.success||index<0||result.handSizeAfter<=result.handSizeBefore||resolvedArrivals.has(key))return false;
+ if(result.p6AutoPlayResolution?.handled||result.evolutionResolution?.handled||result.linkedKeyResolution?.handled||result.prstAutoPlayResolution?.handled)return false;
+ resolvedArrivals.add(key);const token={};arrivalMasks.set(occurrenceId,token);const hidden=p.key!==(window.AlphaP7Solo?.localPlayerKey||currentPlayer);
+ try{
+  await queue.enqueue('resolved-hand-draw',async ctx=>{
+   await new Promise(resolve=>renderPlayerHand(p,{preserveLayout:true,onLayoutReady:resolve}));ctx.check();zone(p,'hand').batch15fSettledOccurrences=JSON.stringify(ensureBatch03HandOccurrences(p));
+   const node=hand(p,occurrenceId),from=rect(zone(p,'deckBack'));if(!node||!from)throw Error('DRAW_PHYSICAL_SUPPORT_MISSING');
+   if(reduced()){ctx.trace('draw-flight-arrival',{hidden,reduced:true,to:rect(node),occurrenceId});if(arrivalMasks.get(occurrenceId)===token){arrivalMasks.delete(occurrenceId);node.style.removeProperty('visibility');}return;}
+   const w=node.offsetWidth,h=node.offsetHeight,b=rect(node),item=host(hidden?privateBackHtml(p):node.outerHTML,{left:b.left+b.width/2-w/2,top:b.top+b.height/2-h/2,width:w,height:h}),visual=item.visualContent.firstElementChild;
+   if(visual)Object.assign(visual.style,{margin:'0',width:w+'px',height:h+'px',transform:'none',visibility:'visible',transition:'none',animation:'none'});
+   let animation,observer;const geometry=()=>{const target=hand(p,occurrenceId);if(!target?.isConnected)throw AlphaP6PresentationCore.cancelled();const r=rect(target),m=new DOMMatrix(getComputedStyle(target).transform),angle=Math.atan2(m.b,m.a)*180/Math.PI,zoom=Math.hypot(m.a,m.b)||1;return{r,angle,zoom};};
+   const frames=()=>{const {r,angle,zoom}=geometry();return[{transform:'translate('+(from.left+from.width/2-(b.left+b.width/2))+'px,'+(from.top+from.height/2-(b.top+b.height/2))+'px) scale('+Math.min(from.width/w,from.height/h)+')',opacity:1},{transform:'translate('+(r.left+r.width/2-(b.left+b.width/2))+'px,'+(r.top+r.height/2-(b.top+b.height/2))+'px) rotate('+angle+'deg) scale('+zoom+')',opacity:1}];};
+   const duration=reduced()?Math.min(120,durations.flight):durations.flight;
+   const retarget=()=>{if(animation)animation.effect.setKeyframes(frames());};
+   try{ctx.trace('draw-flight-start',{hidden,from,to:geometry().r,occurrenceId});animation=item.animate(frames(),{duration:duration*scale,easing:'cubic-bezier(.3,.1,.25,1)',fill:'forwards'});observer=new ResizeObserver(retarget);observer.observe(zone(p,'hand'));addEventListener('resize',retarget);await ctx.wait(duration);ctx.trace('draw-flight-arrival',{hidden,to:geometry().r,occurrenceId});}
+   finally{removeEventListener('resize',retarget);observer?.disconnect();animation?.cancel();remove(item);if(arrivalMasks.get(occurrenceId)===token){arrivalMasks.delete(occurrenceId);hand(p,occurrenceId)?.style.removeProperty('visibility');}}
+  },{player:p.key,cardId:hidden?null:id,occurrenceId,reason,hidden});
+  await pulse(()=>hand(p,occurrenceId),tone,{event:'resolved-draw-arrival',occurrenceId,hidden});return true;
+ }finally{if(arrivalMasks.get(occurrenceId)===token){arrivalMasks.delete(occurrenceId);hand(p,occurrenceId)?.style.removeProperty('visibility');}}
+}
 async function draw(p,sourceCardId,tone){
  p=playerState(p);const result=drawCardFromRuntimeDeck(p,{refresh:false,sourceCardId});
  if(!result.success)return result;
@@ -175,8 +200,8 @@ async function create(p,id,tone){
  p=playerState(p);const added=addCardToHand(p,id,{refresh:false});if(!added)return false;
  refreshHand(p);const occurrence=batch03HandOccurrenceAt(p,p.hand.length-1);await pulse(hand(p,occurrence),tone,{occurrenceId:occurrence,event:'creation'});return true;
 }
-function reset(reason){window.AlphaP6Novice?.cancel();turns.reset();clearNativeHealingGlows();queue.reset(reason);for(const n of ghosts)n.remove();ghosts.clear();masks.clear();spellNotifications.clear();autoScope=null;action=null;}
-window.AlphaP6Presentation={queue,trace,durations,pulse,flight,enlarge,message,spellMessage,shouldNotifySpell,createTears,draw,create,createdCard,zone,hand,physical,remember,close,reset,drain:()=>queue.drain(),
+function reset(reason){window.AlphaP6Novice?.cancel();turns.reset();clearNativeHealingGlows();queue.reset(reason);for(const n of ghosts)n.remove();ghosts.clear();masks.clear();for(const p of [player1,player2].filter(Boolean))for(const id of arrivalMasks.keys()){const node=hand(p,id);if(node?.dataset.handOccurrence===id)node.style.removeProperty('visibility');}arrivalMasks.clear();resolvedArrivals.clear();spellNotifications.clear();autoScope=null;action=null;}
+window.AlphaP6Presentation={queue,trace,durations,pulse,flight,enlarge,message,spellMessage,shouldNotifySpell,createTears,draw,resolvedDraw,create,createdCard,zone,hand,physical,remember,close,reset,drain:()=>queue.drain(),
  get resolutionSpellId(){return resolvingSpell?.id;},
  get resolutionPlayer(){return resolvingSpell?.player;},
  get busy(){return !!action||queue.busy;},get epoch(){return queue.epoch;},get scale(){return scale;},get setupDepth(){return setupDepth;},
@@ -211,7 +236,7 @@ const avatarPulse=pulseBatch09Avatar;pulseBatch09Avatar=function(p,reason){
  if(reason!=='batch09-avatar-heal')return avatarPulse(p,reason);
  return !!showNativeHealingGlow(zone(p,'avatar')?.querySelector('.av-portrait'));
 };
-const render=renderPlayerHand;renderPlayerHand=function(p,options){if(autoScope===playerState(p))return;return render(p,options);};
+const render=renderPlayerHand;renderPlayerHand=function(p,options){if(autoScope===playerState(p))return;const result=render(p,options);maskArrivals(p);return result;};
 const build=buildHC;buildHC=function(id,p,drawAnim){
  const index=buildHC.__handIndex,occurrence=Number.isInteger(index)?batch03HandOccurrenceAt(playerState(p),index):null;
  build.__handIndex=index;try{return build(masks.has(occurrence)?'S000064':id,p,masks.has(occurrence)?false:drawAnim);}finally{delete build.__handIndex;}

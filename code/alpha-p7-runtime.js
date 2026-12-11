@@ -1,3 +1,4 @@
+import './match-music.js';
 import {installPartCardPresentation} from './part-card-presentation.js';
 import {installP7Dependencies} from './alpha-p7-dependencies.js';
 import {P7_DEPENDENCY_COSTS,structuredDependencyCost} from './alpha-p7-dependency-costs.js';
@@ -111,7 +112,7 @@ triggerInitiative=async function(id,player,context={}){
  if(id!=='H000041')return initiative(id,player,context);
  const p=playerState(player),source=context.sourceInstanceId?document.querySelector('.fc[data-instance="'+CSS.escape(context.sourceInstanceId)+'"]'):findBoardCard(p,id);
  if(!canResolveServantAbility(source,{triggerType:'initiative'}))return {success:false,reason:'ability-locked'};
- const before=new Set(ensureBatch03HandOccurrences(p)),draw=drawCardFromRuntimeDeck(p,{sourceCardId:id,sourceInstanceId:source?.dataset.instance});
+ const before=new Set(ensureBatch03HandOccurrences(p)),draw=drawCardFromRuntimeDeck(p,{refresh:false,sourceCardId:id,sourceInstanceId:source?.dataset.instance});
  const index=ensureBatch03HandOccurrences(p).findIndex(occurrence=>!before.has(occurrence));
  if(!draw.success||index<0){record('zarim-no-physical-draw',{draw});return draw;}
  const cardId=p.hand[index],occurrence=batch03HandOccurrenceAt(p,index),card=CARDS_DATA[cardId],property=properties.ensure(occurrence,cardId);
@@ -121,7 +122,7 @@ triggerInitiative=async function(id,player,context={}){
   if(cardId==='R000025')property.bazar++;
   else{const vector=initialProduction(cardId),resource=chooseProducedResource(vector,gameRandom);if(resource)property.production[resource]=Number(property.production[resource]||0)+1;}
  }
- refreshHand(p);await AlphaP6Presentation.pulse(source,'hum',{event:'p7-zarim-draw'});await AlphaP6Presentation.pulse(AlphaP6Presentation.physical(p,occurrence,'hand'),'hum',{event:'p7-zarim-bonus'});
+ if(!await AlphaP6Presentation.resolvedDraw(p,draw,{occurrenceId:occurrence,tone:'#26c4ec',reason:'zarim'}))refreshHand(p);
  record('zarim-improved',{cardId,occurrence,property:structuredClone(property),draw});return {...draw,improved:true,occurrenceId:occurrence};
 };
 

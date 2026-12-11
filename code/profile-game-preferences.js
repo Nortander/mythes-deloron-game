@@ -28,3 +28,5 @@ try {
   // Never repair or replace a damaged/future profile store from the match page.
   console.warn('Préférence de profil indisponible ; volume de session conservé',error);
 }
+
+finally {window.GamePreferencesResolve?.();}
