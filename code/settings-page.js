@@ -77,7 +77,7 @@ function decision(title,copy,actions,alpha=''){
 el('close-decision').addEventListener('click',()=>el('decision-dialog').close('cancel'));
 async function confirmDifficulty(){
   if(draft.difficulty!=='circle'||settingsView(current().settings).difficulty==='circle')return true;
-  return await decision('Vous avez choisi la difficulté « Mage du Cercle »…','Il est encore temps de reconsidérer ;)',[['cancel','Revenir au choix de la difficulté'],['save-circle','Enregistrer et souffrir']],'Ce choix est conservé pour le futur Solo. Cette IA n’est pas encore disponible.')==='save-circle';
+  return await decision('Vous avez choisi la difficulté « Mage du Cercle »…','Il est encore temps de reconsidérer ;)',[['cancel','Revenir au choix de la difficulté'],['save-circle','Enregistrer et souffrir']],'Le lancement dépend de l’adversaire disponible à ce niveau.')==='save-circle';
 }
 async function save(){
   if(busy||stale||!dirty()||!await confirmDifficulty())return false;

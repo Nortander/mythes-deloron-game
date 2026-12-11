@@ -1,3 +1,4 @@
+import {recordSoloLaunchFailure} from './solo-launch-errors.js';
 import {activeProfile} from './profiles-core.js';
 import {openProfileStorage} from './profiles-indexeddb.js';
 import {startupDestination} from './profile-navigation.js';
@@ -43,7 +44,7 @@ el('play-solo').addEventListener('click',async event=>{event.preventDefault();if
  const state=await storage.load(),active=activeProfile(state);if(active?.profileId!==owner)throw Error('STALE_SOLO_PROFILE');
  const session=createSoloSession({profile:active,catalogue,aiDecks:aiData.decks,choice:selection,availableDeckIds:coverage.launchableDeckIds,sessionId:crypto.randomUUID(),seed:crypto.getRandomValues(new Uint32Array(1))[0]});
  sessionStorage.setItem(SOLO_SESSION_KEY,JSON.stringify(session));location.assign('./partie-test-1.html?mode=solo&session='+encodeURIComponent(session.sessionId));
- }catch(error){launching=false;el('deck-explanation').textContent=error.code==='SOLO_OPPONENT_UNAVAILABLE'?'Cet adversaire n’est pas encore disponible à cette difficulté.':'Le lancement est refusé. Vérifiez le profil actif et choisissez à nouveau un deck valide.';updateLaunch();}});
+ }catch(error){launching=false;el('deck-explanation').textContent=recordSoloLaunchFailure(error,'preparation').message;updateLaunch();}});
 addEventListener('focus',()=>storage&&refresh());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&storage)refresh();});addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
 addEventListener('pagehide',()=>{closed=true;dispose?.();storage?.close();},{once:true});
 try{const r=await fetch('./collection-catalogue.json');if(!r.ok)throw Error('Catalogue indisponible');catalogue=await r.json();const [decksResponse,coverageResponse]=await Promise.all([fetch('./ai-decks.v1.json'),fetch('./alpha-p7-coverage.v1.json')]);if(!decksResponse.ok||!coverageResponse.ok)throw Error('Solo dependencies unavailable');aiData=await decksResponse.json();coverage=await coverageResponse.json();storage=await openProfileStorage();storage.subscribe(refresh);await refresh();if(profile){el('solo-version').textContent=await productVersion().catch(()=>'indisponible');dispose=enhanceScrollbars({selector:'#solo-decks',container:el('solo-content'),observationRoot:el('solo-content'),pageLabel:'Préparation Solo',bottomInset:10});}}catch(e){fail(e);}
