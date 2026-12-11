@@ -103,7 +103,7 @@ function openCard(id,preview=false){
   const card=document.createElement('div');card.className='detail-card';card.innerHTML=cardHtml(c,profile,{large:true,preview});card.querySelector('.ccard-desc-inner').id='detail-description';root.append(card);
   if(!preview){
     const close=document.createElement('button');close.className='detail-close image-close';close.setAttribute('aria-label','Fermer les détails');close.innerHTML=closeControlMarkup;close.onclick=closeCard;card.append(close);
-    const infos=document.createElement('div');infos.id='detail-infos';infos.className='detail-infos';infos.style.setProperty('--card-kw',c.model.theme.factionColor);infos.innerHTML=detailInfos(c);if(infos.children.length)root.append(infos);
+    const infos=document.createElement('div');infos.id='detail-infos';infos.className='detail-infos';if(c.type==='Serviteur'&&c.model.theme.factionClass==='hum-card')infos.dataset.tooltipFaction='hum';infos.style.setProperty('--card-kw',c.model.theme.factionColor);infos.innerHTML=detailInfos(c);if(infos.children.length)root.append(infos);
   }
   $('card-layer').classList.toggle('preview',preview);$('card-layer').hidden=false;if(!preview)root.querySelector('.detail-close').focus();
 }

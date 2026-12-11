@@ -8772,7 +8772,7 @@ function formatPlayerFacingCardText(rawText) {
 }
 
 function humanDescriptionAccentColor(card, fallbackColor) {
-  if (card?.fac === 'hum') return '#26c4ec';
+  if (card?.fac === 'hum' && card.type === 'Serviteur') return '#002fa7';
   if (card?.fac === 'edb' && card?.type === 'Serviteur') return '#2a5a10';
   if (card?.fac === 'gob') return '#ffd23f';
   return fallbackColor;
@@ -9799,7 +9799,7 @@ function buildPreviewKeywordTooltips(cardId, sourceContext={}) {
   if (sourceEl?.dataset?.hypno || sourceEl?.dataset?.hypnosisUntilDamage) ensureKeyword('Hypnose', KDEF.Hypnose || 'Ne peut pas attaquer jusqu\'à subir des dégâts.');
   if (!keywords.length) return '';
   const color = facColor(CARDS_DATA[cardId]?.fac);
-  return `<div class="canonical-keyword-tooltips" data-preview-keywords="${cardId}" style="--card-faction-color:${color};--card-kw:${color}">
+  return `<div class="canonical-keyword-tooltips" data-preview-keywords="${cardId}" data-tooltip-faction="${CARDS_DATA[cardId]?.fac || ''}" style="--card-faction-color:${color};--card-kw:${color}">
     ${keywords.map(item => {
       const rawTitle = String(item.title || item.keyword || '').trim();
       const title = (/^\s*(?:\d+|INSENSIBLE|3\s+SERVITEURS\s+ALLI[ÉE]S|10\s+[ÉE]CHOS)\s*$/i.test(rawTitle) ? (item.keyword || item.title || '') : rawTitle).trim();
@@ -19917,6 +19917,30 @@ function tryAttack(fc) {
   highlightTargets();
 }
 
+// P7C: preserve real neighbouring occurrences before the primary target can leave its slot.
+function createHallebardierAttackPlan(source, target) {
+  if (source?.dataset.id !== 'H000019' || !source.isConnected || !target?.isConnected || target.dataset.type === 'appro' || source.dataset.player === target.dataset.player || !canResolveServantAbility(source, {triggerType:'combat'})) return null;
+  const children = Array.from(target.parentElement?.children || []);
+  return {sourceInstance:source.dataset.instance, targetInstance:target.dataset.instance, owner:target.dataset.player, centerPosition:children.indexOf(target), consumed:false,
+    targets:batch03AdjacentServants(target).filter(node => node.dataset.player === target.dataset.player).map(node => ({node, instance:node.dataset.instance, position:children.indexOf(node)}))};
+}
+async function resolveHallebardierAdjacentDamage(source, target, context={}) {
+  const plan=context.hallebardierPlan;
+  if (context.phase !== 'attack' || !plan || plan.consumed || source?.dataset.id !== 'H000019' || source.dataset.instance !== plan.sourceInstance || target?.dataset.instance !== plan.targetInstance) return [];
+  plan.consumed=true;
+  if (!canResolveServantAbility(source,{triggerType:'combat'})) return [];
+  const targets=plan.targets.filter(({node,instance}) => node.isConnected && !node.dataset.dead && node.dataset.instance === instance && node.dataset.player === plan.owner && node.dataset.type !== 'appro'), hits=[];
+  if (targets.length) pulseBatch03Ability(source,'hallebardier-adjacent');
+  for (const {node,instance,position} of targets) {
+    const before=Number(node.dataset.pdv), allowed=canAffectTarget({sourcePlayer:playerState(source.dataset.player),targetFC:node,sourceCardId:'H000019',effectKind:'damage',isAbility:true});
+    const died=await tryApplyAbilityDamage({sourcePlayer:playerState(source.dataset.player),sourceFC:source,targetFC:node,sourceCardId:'H000019',amount:1});
+    hits.push({instance,position,baseDamage:1,before,after:Number(node.dataset.pdv),allowed,died});
+  }
+  const result={type:'hallebardier-adjacent',sourceInstance:plan.sourceInstance,targetInstance:plan.targetInstance,centerPosition:plan.centerPosition,hits};
+  recordCombatEffectDiagnostic('H000019',{success:true,code:'hallebardier-adjacent-resolved',...result});
+  return [result];
+}
+
 async function resolveCombat(attacker, targetFC) {
   syncBatch14DPrstFavorEffects();
   syncBatch14CPrstFavorEffects();
@@ -19944,6 +19968,7 @@ async function resolveCombat(attacker, targetFC) {
   }
   const mirrorRedirect = maybeRedirectBatch03MirrorTarget(attacker, targetFC);
   if (mirrorRedirect.redirected) targetFC = mirrorRedirect.targetFC;
+  const hallebardierPlan = createHallebardierAttackPlan(attacker,targetFC);
   window.AlphaP7?.onAttackCommitted?.(attacker,targetFC);
   updateRageState(attacker);
   updateRageState(targetFC);
@@ -19994,7 +20019,7 @@ async function resolveCombat(attacker, targetFC) {
       damageDealt: finalAtkDmg
     });
   }
-  await triggerBatch03CombatHooks(attacker, targetFC, {damageDealt:finalAtkDmg, targetDied:defDied, phase:'attack'});
+  await triggerBatch03CombatHooks(attacker, targetFC, {damageDealt:finalAtkDmg, targetDied:defDied, phase:'attack', hallebardierPlan});
   await triggerBatch14DCombatHooks(attacker, targetFC, {damageDealt:finalAtkDmg, targetDied:defDied, phase:'attack'});
   await resolveBatch05PostAttackEffects(attacker, targetFC, {damageDealt:finalAtkDmg, targetDied:defDied, phase:'attack'});
   await resolveBatch07CombatDamageDealtEffects(attacker, targetFC, {damageDealt:finalAtkDmg, targetDied:defDied, phase:'attack', adjacentTargets:batch07GlamrigAdjacentTargets});
@@ -30108,8 +30133,8 @@ async function triggerBatch03CombatHooks(attacker, targetFC, context={}) {
   const aid = attacker.dataset.id;
   const player = playerState(attacker.dataset.player);
   const results = [];
-  if ((aid === 'H000017' || aid === 'H000019') && context.phase === 'attack') {
-    const amount = aid === 'H000017' ? (Number(attacker.dataset.atk) || 0) : 1;
+  if (aid === 'H000017' && context.phase === 'attack') {
+    const amount = Number(attacker.dataset.atk) || 0;
     for (const adjacent of batch03AdjacentServants(targetFC)) {
       if (adjacent.dataset.player === targetFC.dataset.player) {
         adjacent._killer = attacker;
@@ -30117,6 +30142,7 @@ async function triggerBatch03CombatHooks(attacker, targetFC, context={}) {
       }
     }
   }
+  if (aid === 'H000019') results.push(...await resolveHallebardierAdjacentDamage(attacker,targetFC,context));
   if (aid === 'H000011' && context.phase === 'attack') {
     results.push({type:'patrol-summon-on-attack', summon:await summonBatch03Servant(player, 'H000008', {sourceCardId:'H000011', sourceInstanceId:attacker.dataset.instance, triggerInitiativeEffect:false, ready:true})});
   }
@@ -31651,7 +31677,7 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
 <script type="module" src="./alpha-p7-runtime.js"></script>
 <script type="module" src="./alpha-p7-scenarios.js"></script>
 <script type="module" src="./alpha-p7a-scenarios.js"></script>
-<script type="module" src="./alpha-p7b-scenarios.js"></script>
+<script type="module" src="./alpha-p7c-scenarios.js"></script>
 <script>
 if(new URLSearchParams(location.search).get("mode")==="solo"){
  window.AlphaP7SoloSetupPromise=new Promise(resolve=>{window.AlphaP7SoloSetupResolve=resolve;});

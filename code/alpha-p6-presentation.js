@@ -21,7 +21,7 @@ const turns={
 };
 window.AlphaP6Turns=turns;
 
-const colors={sort:'#b45aff',edn:'#b45aff',edb:'#52df7e',edg:'#7de8ff',hum:'#27c4ec',div:'#dfcd8c'};
+const colors={sort:'#b45aff',edn:'#b45aff',edb:'#52df7e',edg:'#7de8ff',hum:'#26c4ec',div:'#dfcd8c'};
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rect=n=>{const r=n?.getBoundingClientRect?.();return r&&r.width&&r.height?{left:r.left,top:r.top,width:r.width,height:r.height}:null;};
 function remember(n){if(n){const box=rect(n);if(box)snapshots.set(n,{box,html:n.outerHTML,round:getComputedStyle(n).borderRadius});}return n;}

@@ -1,3 +1,5 @@
+import {P7C_CASES} from './solo-p7c-review.js';
+const p7cRecipe=new URLSearchParams(location.search).get('p7c');
 import {P7B_AI_CASES} from './solo-p7b-review.js';
 const p7bRecipe=new URLSearchParams(location.search).get('p7b');
 import {recordSoloLaunchFailure} from './solo-launch-errors.js';
@@ -45,10 +47,12 @@ el('play-solo').addEventListener('click',async event=>{event.preventDefault();if
  await refresh();if(closed||profile?.profileId!==owner||sequence!==choiceSequence)throw Error('STALE_SOLO_SELECTION');
  const state=await storage.load(),active=activeProfile(state);if(active?.profileId!==owner)throw Error('STALE_SOLO_PROFILE');
  const session=createSoloSession({profile:active,catalogue,aiDecks:aiData.decks,choice:selection,availableDeckIds:coverage.launchableDeckIds,sessionId:crypto.randomUUID(),seed:crypto.getRandomValues(new Uint32Array(1))[0]});
- sessionStorage.setItem(SOLO_SESSION_KEY,JSON.stringify(session));location.assign('./partie-test-1.html?mode=solo&session='+encodeURIComponent(session.sessionId)+(P7B_AI_CASES.includes(p7bRecipe)?'&p7b='+encodeURIComponent(p7bRecipe):''));
+ sessionStorage.setItem(SOLO_SESSION_KEY,JSON.stringify(session));location.assign('./partie-test-1.html?mode=solo&session='+encodeURIComponent(session.sessionId)+(P7B_AI_CASES.includes(p7bRecipe)?'&p7b='+encodeURIComponent(p7bRecipe):'')+(P7C_CASES.includes(p7cRecipe)?'&p7c='+encodeURIComponent(p7cRecipe):''));
  }catch(error){launching=false;el('deck-explanation').textContent=recordSoloLaunchFailure(error,'preparation').message;updateLaunch();}});
 addEventListener('focus',()=>storage&&refresh());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&storage)refresh();});addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
 addEventListener('pagehide',()=>{closed=true;dispose?.();storage?.close();},{once:true});
 try{const r=await fetch('./collection-catalogue.json');if(!r.ok)throw Error('Catalogue indisponible');catalogue=await r.json();const [decksResponse,coverageResponse]=await Promise.all([fetch('./ai-decks.v1.json'),fetch('./alpha-p7-coverage.v1.json')]);if(!decksResponse.ok||!coverageResponse.ok)throw Error('Solo dependencies unavailable');aiData=await decksResponse.json();coverage=await coverageResponse.json();storage=await openProfileStorage();storage.subscribe(refresh);await refresh();if(profile){el('solo-version').textContent=await productVersion().catch(()=>'indisponible');dispose=enhanceScrollbars({selector:'#solo-decks',container:el('solo-content'),observationRoot:el('solo-content'),pageLabel:'Préparation Solo',bottomInset:10});}}catch(e){fail(e);}
 
 if(P7B_AI_CASES.includes(p7bRecipe)){const note=document.createElement('p');note.className='technical';note.style.cssText='position:fixed;bottom:0;left:20%;right:20%;padding:10px;background:#102039;color:#dedfe7;z-index:1000';note.textContent='Recette P7B : '+p7bRecipe+'. Après un lancement validé, seul l’état IA en mémoire sera imposé pour ce témoin. Utilisez le Firefox isolé de recette.';document.body.append(note);}
+
+if(P7C_CASES.includes(p7cRecipe)){const note=document.createElement('p');note.style.cssText='padding:10px;background:#102039;color:#dedfe7';note.textContent='Recette P7C : montage Hallebardier en mémoire après un lancement validé. Aucun inventaire ni deck sauvegardé ne sera modifié.';el('solo-content').append(note);}

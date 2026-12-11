@@ -1,3 +1,4 @@
+import {attachP7CReview} from './solo-p7c-review.js';
 import {attachP7BReview} from './solo-p7b-review.js';
 import {rankHandReturns,supplyReplacementGain} from './solo-ai-unblock.js';
 import {createNoviceAI,seededRandom} from './novice-ai.js';
@@ -142,5 +143,5 @@ export function installSoloAI(rt,session){
  addEventListener('pagehide',()=>{generation++;pointer.cancel();ai.cancel();},{once:true});
  const previousApply=applySelectedScenario;applySelectedScenario=function(...args){generation++;pointer.cancel();ai.cancel();return previousApply(...args);};
 
- rt.ai=ai;attachP7BReview(rt);return window.AlphaP6Novice;
+ rt.ai=ai;attachP7BReview(rt);attachP7CReview(rt);return window.AlphaP6Novice;
 }

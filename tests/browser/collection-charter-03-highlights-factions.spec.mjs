@@ -10,7 +10,7 @@ import {
 } from "./helpers/eloron-ui.mjs";
 
 const CASES = [
-  { id: "H000032", name: "Gabar, l'apprenti magicien maladroit", expectedColor: "rgb(38, 196, 236)", keyword: "Initiative", value: "1" },
+  { id: "H000032", name: "Gabar, l'apprenti magicien maladroit", expectedColor: "rgb(0, 47, 167)", keyword: "Initiative", value: "1" },
   { id: "EDB000008", name: "Maître-archer", expectedColor: "rgb(42, 90, 16)", keyword: "Initiative", value: "5" },
   { id: "EDG000003", name: "Garde hivernale", expectedColor: "rgb(42, 143, 212)", keyword: "Rempart", value: "1" },
   { id: "N000005", name: "Haut-seigneur Alfric Cassebibine", expectedColor: "rgb(128, 144, 168)", keyword: "Rempart", value: "+1" }
