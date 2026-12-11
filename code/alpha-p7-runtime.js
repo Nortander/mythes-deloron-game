@@ -1,3 +1,4 @@
+import {installPartCardPresentation} from './part-card-presentation.js';
 import {installP7Dependencies} from './alpha-p7-dependencies.js';
 import {P7_DEPENDENCY_COSTS,structuredDependencyCost} from './alpha-p7-dependency-costs.js';
 import {sartariusCreationPlan,lordKnightOwnBonus,chooseProducedResource,createOccurrenceBonuses} from './alpha-p7-card-rules.js';
@@ -165,3 +166,5 @@ rt.supplySpecialResolution=(definition,occurrence)=>definition?.type==='addSouls
 rt.echoProductionBonus=fc=>Number(propertyOf(fc)?.production.soul||0);
 
 installP7Dependencies(rt);
+
+window.PartCardPresentationFetch=installPartCardPresentation({isPhysicalBonus:fc=>!!data.cards[fc?.dataset?.id]||!!propertyOf(fc)||rt.usesStatLayer(fc)});

@@ -8708,6 +8708,7 @@ function isLikelySupplyAbilityText(text) {
 
 function supplyLoreText(card) {
   if (!card || card.type !== 'Approvisionnement') return '';
+  const publicLore=window.PartCardPresentation?.supplyLore(card);if(publicLore!=null)return publicLore;
   if (!isEmptyCardText(card.lore)) return card.lore;
   const cap = String(card.cap || '').trim();
   const detail = String(card.detail || '').trim();
@@ -8735,6 +8736,7 @@ const SOURCE_MECHANICAL_IDS_20260622 = new Set(["B000018","AVS000001","AVS000002
 
 function isLoreOnlyCard(card) {
   if (!card) return false;
+  if(typeof card.partLoreOnly==='boolean')return card.partLoreOnly&&!card.batch03DynamicStatusText;
   if (['S000066','S000071'].includes(card.id || card.cardId)) return false;
   let sourceId = card.id || card.cardId || '';
   if (!sourceId && typeof CARDS_DATA !== 'undefined') {
@@ -8770,7 +8772,7 @@ function formatPlayerFacingCardText(rawText) {
 }
 
 function humanDescriptionAccentColor(card, fallbackColor) {
-  if (card?.fac === 'hum') return '#002fa7';
+  if (card?.fac === 'hum') return '#26c4ec';
   if (card?.fac === 'edb' && card?.type === 'Serviteur') return '#2a5a10';
   if (card?.fac === 'gob') return '#ffd23f';
   return fallbackColor;
@@ -9419,6 +9421,7 @@ function buildHCRuntime(cardId, player, drawAnim=false, viewContext={}) {
   const handOccurrenceForCost = viewContext.handOccurrenceId || viewContext.sourceElement?.dataset?.handOccurrence || viewContext.sourceElement?.dataset?.instance || batch03HandOccurrenceAt(player, handIndexForCost);
   const handData = batch15gCardView(cardId,batch15fColdCardData(cardId,batch08HandCardData(cardId, printed, player, handOccurrenceForCost),player),player);
   let d = (BATCH_15E_CARD_IDS.has(cardId)||BATCH_15F_CARD_IDS.has(cardId)||BATCH_15G_CARD_IDS.has(cardId)) ? {...handData,cap:batch15EText(handData.cap),detail:batch15EText(handData.detail)} : handData;
+  d=window.PartCardPresentation?.publicRecord(cardId,d)||d;
   const source = viewContext.sourceElement;
   if (viewContext.readOnly && source) {
     d = batch10PreviewCardData(cardId, batch08PreviewCardData(cardId, batch03PreviewCardData(cardId, batch02PreviewCardData(cardId,d,viewContext),viewContext),viewContext),viewContext);
@@ -9443,9 +9446,10 @@ function buildHCRuntime(cardId, player, drawAnim=false, viewContext={}) {
   const handBuff = !source && cardId === 'H000027' ? (playerState(player)?.batch03HandBuffs || {}).H000027 : null;
   const displayAtk = d.atk != null ? Number(d.atk) + Number(handBuff?.atk || 0) : null;
   const displayPdv = d.pdv != null ? Number(d.pdv) + Number(handBuff?.pdv || 0) : null;
-  const buffClass = handBuff ? ' class="grn"' : '';
-  const atk_h  = displayAtk != null ? `<div class="hc-atk"><div class="hc-sb"><img src="${GH}/icones/IC00000ATK.png"><span${buffClass}>${displayAtk}</span></div></div>` : '';
-  const pdv_h  = displayPdv != null ? `<div class="hc-pdv"><div class="hc-sb"><img src="${GH}/icones/IC00000PDV.png"><span${buffClass}>${displayPdv}</span></div></div>` : '';
+  const statClasses=window.PartCardPresentation?.stats(cardId,{...d,atk:displayAtk,pdv:displayPdv},viewContext).classes;
+  const atkClass=statClasses?.attack||(handBuff?'grn':''),pdvClass=statClasses?.health||(handBuff?'grn':'');
+  const atk_h  = displayAtk != null ? `<div class="hc-atk"><div class="hc-sb"><img src="${GH}/icones/IC00000ATK.png"><span class="${atkClass}">${displayAtk}</span></div></div>` : '';
+  const pdv_h  = displayPdv != null ? `<div class="hc-pdv"><div class="hc-sb"><img src="${GH}/icones/IC00000PDV.png"><span class="${pdvClass}">${displayPdv}</span></div></div>` : '';
   const handIndex = (typeof buildHC.__handIndex === 'number') ? buildHC.__handIndex : null;
   const blockEntry = batch03BlockedHandEntry(cardId, player, handIndex);
   const blocked = !!blockEntry;
@@ -9724,14 +9728,16 @@ function batch10PreviewCardData(cardId, data, sourceContext={}) {
 function buildCanonicalCardPreview(cardId, sourceContext={}) {
   let d = CARDS_DATA[cardId];
   if (!d) return '';
+  d=window.PartCardPresentation?.publicRecord(cardId,d)||d;
   d = batch10PreviewCardData(cardId, batch08PreviewCardData(cardId, batch03PreviewCardData(cardId, batch02PreviewCardData(cardId, d, sourceContext), sourceContext), sourceContext), sourceContext);
+  const statView=window.PartCardPresentation?.stats(cardId,d,sourceContext);if(statView)d=statView.data;
   const col = facColor(d.fac);
   const folder = d.assetFolder || facFolder(d.fac);
   const cls = facCls(d.fac);
   const iconFile = factionIconFile(d);
   const ficoH = iconFile ? `<img class="fc-zoom-fico" src="${GH}/icones/${iconFile}" alt="">` : '';
-  const atkH = d.atk != null ? `<div class="fc-zoom-atk"><div class="fz-sb"><img src="${GH}/icones/IC00000ATK.png" alt=""><span class="fc-atk-val">${d.atk}</span></div></div>` : '';
-  const pdvH = d.pdv != null ? `<div class="fc-zoom-pdv"><div class="fz-sb"><img src="${GH}/icones/IC00000PDV.png" alt=""><span class="fc-pdv-val-z">${d.pdv}</span></div></div>` : '';
+  const atkH = d.atk != null ? `<div class="fc-zoom-atk"><div class="fz-sb"><img src="${GH}/icones/IC00000ATK.png" alt=""><span class="fc-atk-val ${statView?.classes.attack||''}">${d.atk}</span></div></div>` : '';
+  const pdvH = d.pdv != null ? `<div class="fc-zoom-pdv"><div class="fz-sb"><img src="${GH}/icones/IC00000PDV.png" alt=""><span class="fc-pdv-val-z ${statView?.classes.health||''}">${d.pdv}</span></div></div>` : '';
   const typeH = `<p class="fz-desc-text" style="opacity:.78;text-align:center;letter-spacing:.08em">${d.type || ''}</p>`;
   const player = sourceContext.playerId || sourceContext.player || currentPlayer;
   const physicalCostId=sourceContext.sourceElement?.dataset?.handOccurrence||sourceContext.sourceElement?.dataset?.instance;
@@ -9740,7 +9746,7 @@ function buildCanonicalCardPreview(cardId, sourceContext={}) {
   const costH = d.type === 'Avatar' ? '' : `<div class="fc-zoom-cost-z">${botanicalView?renderResourceVectorTokens(botanicalView.vector,{context:'zoom',baseVector:botanicalView.printed}):renderCostHTML(cardId, player, costContext)}</div>`;
   const runtimeArtworkSrc = sourceContext.sourceElement?.dataset?.batch15cPetrifiedVfx === 'VFX000014' ? batch15CPetrificationVfxUrl() : null;
   const artworkSrc = botanicalView?.artwork || runtimeArtworkSrc || (d.batch08MaraborcCopy ? `../assets/${d.originalAssetFolder || folder}/${cardId}.png` : cardArtworkSrc(cardId, folder));
-  return `<div class="canonical-card-preview fc ${cls}" data-preview-card-id="${cardId}" data-source-context="${sourceContext.sourceType || 'unknown'}" style="--card-faction-color:${col};--card-kw:${col};--card-border:${col}">
+  return `<div class="canonical-card-preview part-effective-stats fc ${cls}" data-preview-card-id="${cardId}" data-source-context="${sourceContext.sourceType || 'unknown'}" style="--card-faction-color:${col};--card-kw:${col};--card-border:${col}">
     <div class="fc-zoom ${cls}">
       <div class="fc-zoom-art">
         <img class="fz-img" data-artwork-card-id="${cardId}" src="${artworkSrc}" alt="" onerror="this.style.background='#1a1a2e';this.src=''">
@@ -10800,8 +10806,9 @@ function buildPartCanonicalCardLookup() {
 
 function adaptPartCardRecordToCanonicalInput(cardOrId) {
   const id = typeof cardOrId === 'string' ? cardOrId : cardOrId?.id;
-  const data = typeof cardOrId === 'object' && cardOrId?.name ? cardOrId : CARDS_DATA?.[id];
+  let data = typeof cardOrId === 'object' && cardOrId?.name ? cardOrId : CARDS_DATA?.[id];
   if (!data) return { id, sourceFound:false, sourceOrigin:{ sourceType:'part-embedded', fallbackUsed:true } };
+  data=window.PartCardPresentation?.publicRecord(id,data)||data;
   const rawText = [data.cap, data.detail, data.lore].filter(Boolean).join(' ');
   const keywordCandidates = Array.from(new Set([
     ...(data.kws || []),
@@ -30967,6 +30974,7 @@ async function playIntroRuntime() {
 }
 
 async function playIntro() {
+  await window.PartCardPresentationReady;
   return playIntroRuntime();
 }
 
@@ -31677,8 +31685,10 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
 <script type="module" src="./alpha-p6-ai-bridge.js"></script>
 <script type="module" src="./profile-game-preferences.js"></script>
 <script src="./alpha-p7-cards.js"></script>
+<script>window.PartCardPresentationReady=new Promise((resolve,reject)=>{window.PartCardPresentationResolve=resolve;window.PartCardPresentationReject=reject;});</script>
 <script type="module" src="./alpha-p7-runtime.js"></script>
 <script type="module" src="./alpha-p7-scenarios.js"></script>
+<script type="module" src="./alpha-p7a-scenarios.js"></script>
 <script>
 if(new URLSearchParams(location.search).get("mode")==="solo"){
  window.AlphaP7SoloSetupPromise=new Promise(resolve=>{window.AlphaP7SoloSetupResolve=resolve;});
