@@ -7061,7 +7061,7 @@ async function runDoorKeyCastSequence(lock,opponentKey) {
 }
 async function runDoorKeyDrawSequence(event) {
   return queueDoorKeyAnimation(async()=>{
-    const lock=event?.lock,valid=()=>activeSlotLocks.includes(lock)&&lock.status==='ACTIVE';if(!valid())return {success:false,reason:'inactive-door'};
+    const lock=event?.lock,valid=()=>activeSlotLocks.includes(lock)&&lock.status==='ACTIVE'&&lock.affectedPlayerId===event.playerKey;if(!valid())return {success:false,reason:'inactive-door'};
     const effectInstanceId=lock.effectInstanceId;closeCardPreview('key-found');setDoorKeyPhase('key-found',{effectInstanceId});
     const visual=showDoorKeyVisual('S000008',{mode:'opening',message:'',ownerId:event.playerKey,linkedDoorEffectId:effectInstanceId});
     await waitForDoorKeyVisual(visual,1500);if(!valid())return {success:false,reason:'scenario-reset'};
@@ -7148,11 +7148,14 @@ function releaseDoorSlotLock(lock, {reason='stone-key-drawn', keyEntry=null}={})
 
 function linkedStoneKeyLockForDraw(player,entry) {
   const p=playerState(player);
-  if(!p||getRuntimeCardId(entry)!=='S000008'||!entry||typeof entry!=='object')return null;
-  return activeDoorLocksForPlayer(p).find(lock=>!lock.pendingKeyEntry&&lock.effectInstanceId===entry.linkedDoorEffectId&&lock.linkedKeyOccurrenceId===entry.occurrenceId)||null;
+  if(!p||getRuntimeCardId(entry)!=='S000008')return null;
+  // Pure eligibility check: capacity validation must never consume random choices.
+  return activeDoorLocksForPlayer(p).find(lock=>!lock.pendingKeyEntry)||null;
 }
 function maybeResolveLinkedStoneKeyDraw(player, entry, {sourceCardId=null}={}) {
-  const p=playerState(player),lock=linkedStoneKeyLockForDraw(p,entry);if(!lock)return {handled:false};
+  const p=playerState(player);if(!linkedStoneKeyLockForDraw(p,entry))return {handled:false,noDoor:getRuntimeCardId(entry)==='S000008'};
+  const lock=window.AlphaP8GateRules.chooseDoor(activeDoorLocksForPlayer(p).filter(item=>!item.pendingKeyEntry),gameRandom);
+  if(typeof entry!=='object')entry={cardId:'S000008',...batch15EEntryIdentity(entry,p.key)};
   lock.pendingKeyEntry=entry;
   const diagnostic={success:true,code:'linked-stone-key-drawn',sourceCardId,cardId:'S000008',playerKey:p.key,linkedDoorEffectId:lock.effectInstanceId,linkedKeyOccurrenceId:entry.occurrenceId};
   recordZoneEffectDiagnostic('S000008',diagnostic);
@@ -13205,7 +13208,7 @@ function validateCardActionStart({player, cardId, slot, selectedTargetIds=null, 
   if (requestedHandIndex < 0) return {valid:false, reason:'card-not-in-hand'};
   if (playerKey(p) !== currentPlayer) return {valid:false, reason:'wrong-player'};
   const keyOccurrence=requestedHandOccurrenceId || batch03HandOccurrenceAt(p,requestedHandIndex);
-  if(cardId==='S000008'&&String(keyOccurrence||'').startsWith('stone-key-door-lock-')&&!activeDoorLocksForPlayer(p).some(lock=>lock.linkedKeyOccurrenceId===keyOccurrence))return {valid:false,reason:'zone-play-requirement'};
+  if(cardId==='S000008'&&!activeDoorLocksForPlayer(p).some(lock=>!lock.pendingKeyEntry))return {valid:false,reason:'zone-play-requirement'};
   if (cardsPlayedThisTurn >= MAX_PLAY && cardId !== 'S000008') return {valid:false, reason:'turn-limit'};
   const isBatch09TrollNainAttachment = cardId === 'TRL000015' && Array.isArray(selectedTargetIds) && selectedTargetIds.length > 0;
   if (card.type !== 'Sort' && !isBatch09TrollNainAttachment) {
@@ -16503,8 +16506,10 @@ async function resolvePorteInfranchissable(player, context={}) {
     return diagnostic;
   }
   const keyEntry = createStoneKeyOccurrence(lockResult.lock);
-  addEntryToRuntimeZone(opponent, 'deck', keyEntry, {position:'top'});
-  const diagnostic = {success:true, code:'porte-infranchissable-resolved', reason:null, cardId:'S000007', selectedSlot:{playerKey:target.playerKey, slotIndex:target.slotIndex, slotId:target.slotId}, lock:{...lockResult.lock}, linkedKey:{cardId:'S000008', occurrenceId:keyEntry.occurrenceId, deckOwner:opponent.key}, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent), activeLocks:activeDoorLocks().map(lock => ({...lock}))}};
+  batch15ETrackZone(opponent,'deck');
+  const keyIndex=window.AlphaP8GateRules.insertStoneKey(playerDrawPile(opponent),keyEntry,gameRandom);
+  refreshRuntimeZone(opponent,'deck');
+  const diagnostic = {success:true, code:'porte-infranchissable-resolved', reason:null, cardId:'S000007', selectedSlot:{playerKey:target.playerKey, slotIndex:target.slotIndex, slotId:target.slotId}, lock:{...lockResult.lock}, linkedKey:{cardId:'S000008', occurrenceId:keyEntry.occurrenceId, deckOwner:opponent.key,index:keyIndex}, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent), activeLocks:activeDoorLocks().map(lock => ({...lock}))}};
   recordZoneEffectDiagnostic('S000007', diagnostic);
   window.AlphaP8Game?.gate({owner:p.key,action:'door:'+lockResult.lock.doorOccurrenceId,group:'door-cast',key:'door-cast:'+lockResult.lock.effectInstanceId});
   await runDoorKeyCastSequence(lockResult.lock, opponent.key);
@@ -16513,9 +16518,7 @@ async function resolvePorteInfranchissable(player, context={}) {
 
 async function resolveClefDePierre(player,context={}) {
   const p=playerState(player),locks=activeDoorLocksForPlayer(p).filter(lock=>!lock.pendingKeyEntry);
-  const selected=context.zoneSelection?.linkedDoorEffectId||context.zoneSelection?.effectInstanceId||null;
-  const linked=locks.find(lock=>lock.linkedKeyOccurrenceId===context.handOccurrenceId);
-  const lock=linked||(selected?locks.find(item=>item.effectInstanceId===selected):locks[0]);
+  const lock=window.AlphaP8GateRules.chooseDoor(locks,gameRandom);
   if(!lock){const diagnostic={success:false,code:'stone-key-without-door',reason:'play-condition',cardId:'S000008'};recordZoneEffectDiagnostic('S000008',diagnostic);showErr('Vous ne remplissez pas les conditions pour jouer cette carte.');return diagnostic;}
   const release=await runDoorKeyDrawSequence({playerKey:p.key,lock});
   const diagnostic={success:release?.success===true,code:release?.success?'stone-key-resolved':'door-lock-not-active',cardId:'S000008',release};recordZoneEffectDiagnostic('S000008',diagnostic);return diagnostic;
