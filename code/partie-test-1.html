@@ -7141,6 +7141,7 @@ function releaseDoorSlotLock(lock, {reason='stone-key-drawn', keyEntry=null}={})
   addEntryToRuntimeZone(playerState(lock.casterPlayerId),'graveyard',{cardId:'S000007',occurrenceId:lock.doorOccurrenceId,ownerId:lock.casterPlayerId,controllerId:lock.casterPlayerId},{position:'top'});
   delete lock.pendingKeyEntry;
   replaceDoorMarkerWithSlot(lock);
+  window.AlphaP8Game?.gate({owner:lock.affectedPlayerId,action:'key:'+ (keyEntry?.occurrenceId||lock.effectInstanceId),group:'key-open',key:'key-open:'+lock.effectInstanceId});
   if(cardPreviewState.sourceContext?.sourceType==='door-lock'&&cardPreviewState.sourceElement?.dataset.slotLockId===lock.effectInstanceId)closeCardPreview('door-released');
   return {success:true, code:'door-slot-released', reason, lock:{...lock}};
 }
@@ -7508,7 +7509,7 @@ function tryApplyGel({
     isAbility: true,
     bypassInsensitive
   })) {
-    applyGel(targetFC, batch05ColdDuration(sourcePlayer, turns, targetFC), type);
+    applyGel(targetFC, batch05ColdDuration(sourcePlayer, turns, targetFC), type,{sourceCardId,owner:playerKey(sourcePlayer)});
     return true;
   }
   if (targetFC?.dataset.insensible && !bypassInsensitive) {
@@ -7739,6 +7740,7 @@ async function applyEmbrasement(targetFC, context={}) {
   result.statusApplied = true;
   result.success = true;
   result.reason = wasAlreadyBurning && !refreshDuration ? 'reapplied-without-refresh' : 'applied';
+  window.AlphaP8Game?.status('burn',{sourceCardId,sourceInstanceId:sourceInstanceId||sourceFC?.dataset.instance,owner:sourceKey,target:targetInstanceId});
   return result;
 }
 
@@ -13137,6 +13139,7 @@ function applyAvatarEffectDamage(player, amount, {sourceCardId='', sourceInstanc
   const after = Math.max(0, before - applied);
   setAvatarHitPoints(p, after);
   const batch14fBelial = noteBatch14FBelialAvatarDamageCrossing(p, before, after, {sourceCardId, sourceInstanceId, amount:applied});
+  window.AlphaP8Game?.avatarHit(p,{damage:before-after,hp:after,attack:false,sourceCardId,sourceInstanceId});
   return {targetType:'avatar', targetPlayer:p?.key || '', sourceCardId, sourceInstanceId, amount:applied, reduction:protectedAmount.reduction, before, after, batch14fBelial};
 }
 
@@ -14031,10 +14034,10 @@ async function resolveBatch14ENorSingleSource(player, source, activation=1) {
   else if (id === 'EDB000005') {
     const lenya = getClassicalResourceByType(p, 'lenya') || 1;
     const target = livingServantCardsForPlayer(p).find(card => card !== fc && Number(card.dataset.pdv || 0) < Number(card.dataset.pdvMax || 99));
-    entry.operations.push({type:'heal', target:targetSummary(target), result:target ? applyHeal(target, lenya) : {success:false, reason:'no-injured-ally'}});
+    entry.operations.push({type:'heal', target:targetSummary(target), result:target ? applyHeal(target, lenya,{p8Source:fc}) : {success:false, reason:'no-injured-ally'}});
   }
   else if (id === 'EDB000014') {
-    const heals = livingServantCardsForPlayer(p).filter(card => card !== fc && isBatch05WoodElf(card)).map(card => ({target:targetSummary(card), result:applyHeal(card, 1)}));
+    const heals = livingServantCardsForPlayer(p).filter(card => card !== fc && isBatch05WoodElf(card)).map(card => ({target:targetSummary(card), result:applyHeal(card, 1,{p8Source:fc})}));
     entry.operations.push({type:'dryad-heal', heals});
   }
   else if (id === 'EDG000005') entry.operations.push({type:'summon', result:await summonBatch03Servant(p, 'DIV000007', {sourceCardId:id, sourceInstanceId:fc?.dataset?.instance, triggerInitiativeEffect:false, ready:true})});
@@ -14042,7 +14045,7 @@ async function resolveBatch14ENorSingleSource(player, source, activation=1) {
     const damaged = livingServantCardsForPlayer(p).filter(card => card !== fc).map(card => ({card, missing:Number(card.dataset.pdvMax || 0) - Number(card.dataset.pdv || 0)})).filter(item => item.missing > 0);
     const maxMissing = Math.max(0, ...damaged.map(item => item.missing));
     const targets = damaged.filter(item => item.missing === maxMissing);
-    entry.operations.push({type:'great-heal', heals:targets.map(item => ({target:targetSummary(item.card), result:applyHeal(item.card, targets.length > 1 ? Math.ceil(Number(item.card.dataset.pdvMax || 0) / 2) : item.missing)}))});
+    entry.operations.push({type:'great-heal', heals:targets.map(item => ({target:targetSummary(item.card), result:applyHeal(item.card, targets.length > 1 ? Math.ceil(Number(item.card.dataset.pdvMax || 0) / 2) : item.missing,{p8Source:fc})}))});
   }
   else if (id === 'EDG000012') {
     const affected = [];
@@ -14077,7 +14080,7 @@ async function resolveBatch14ENorSingleSource(player, source, activation=1) {
   else if (id === 'GOB000007') {
     const lenya = Math.max(0, getClassicalResourceByType(p, 'lenya'));
     const injured = livingServantCardsForPlayer(p).filter(card => card !== fc && isBatch10GoblinServant(card) && Number(card.dataset.pdv || 0) < Number(card.dataset.pdvMax || CARDS_DATA[card.dataset.id]?.pdv || 1)).slice(0, 1 + lenya);
-    entry.operations.push({type:'gueribelin-heal', heals:injured.map(target => ({target:targetSummary(target), result:applyHeal(target, 2)}))});
+    entry.operations.push({type:'gueribelin-heal', heals:injured.map(target => ({target:targetSummary(target), result:applyHeal(target, 2,{p8Source:fc})}))});
   }
   else if (id === 'H000020') entry.operations.push({type:'summon', result:await summonBatch03Servant(p, 'H000021', {sourceCardId:id, sourceInstanceId:fc?.dataset?.instance, triggerInitiativeEffect:false, ready:true})});
   else if (id === 'H000027') {
@@ -14120,7 +14123,7 @@ async function resolveBatch14ENorSingleSource(player, source, activation=1) {
   }
   else if (id === 'TRL000007') {
     const targets = [fc, ...batch03AdjacentServants(fc).filter(target => target.dataset.player === p.key)];
-    const healed = targets.map(target => { const amount = target === fc ? 3 : 1; const heal = applyHeal(target, amount); if (!heal.success && heal.reason === 'already-at-maximum') { target.dataset.batch09BonePdvBonus = String(Number(target.dataset.batch09BonePdvBonus || 0) + 1); syncBatch05Passives(); } return {target:targetSummary(target), heal}; });
+    const healed = targets.map(target => { const amount = target === fc ? 3 : 1; const heal = applyHeal(target, amount,{p8Source:fc}); if (!heal.success && heal.reason === 'already-at-maximum') { target.dataset.batch09BonePdvBonus = String(Number(target.dataset.batch09BonePdvBonus || 0) + 1); syncBatch05Passives(); } return {target:targetSummary(target), heal}; });
     entry.operations.push({type:'bone-heal', healed});
   }
   else entry.operations.push({type:'unsupported', success:false});
@@ -14762,6 +14765,7 @@ async function commitCardPlay(transaction, {resolveSpell=null}={}) {
   addHistEntry(cardId, d.fac);
   updateCamouflageVFX();
   if (modifiersConsumed) renderAllHands();
+  window.AlphaP8Game?.played({player:p,cardId,card:d,occurrenceId:removeOccurrenceId},placedFC);
   window.AlphaP6Runtime?.onPlayedFromHand?.({player:p,cardId,card:d,paymentPlan:committedAffordability?.paymentPlan||null,classicalContribution:committedAffordability?.classicalContribution||{},occurrenceId:removeOccurrenceId},placedFC);
   if (shouldTriggerInitiative(cardId, d)) {
     traceCardPlay(traceId, 'beforeInitiative', p, cardId, sourceInstanceId);
@@ -14935,6 +14939,7 @@ function activatePersistentCostReduction(player, sourceId, amount, criteria) {
 async function invokeCardFromHandWithFreeCost(player, cardId, sourceId, options={}) {
   const p = playerState(player);
   const handIndex = p?.hand.indexOf(cardId) ?? -1;
+  const p8FreeOccurrence=handIndex>=0?batch03HandOccurrenceAt(p,handIndex):null;
   const zone = qs(playerZoneSelector(p, 'servants'));
   const slot = zone?.querySelector('.slot');
   if (!p || handIndex === -1 || !slot || !acquirePaymentLock(p, cardId)) return false;
@@ -14982,6 +14987,7 @@ async function invokeCardFromHandWithFreeCost(player, cardId, sourceId, options=
   addHistEntry(cardId, CARDS_DATA[cardId]?.fac);
   updateCamouflageVFX();
   renderAllHands();
+  window.AlphaP8Game?.played({player:p,cardId,card:CARDS_DATA[cardId],occurrenceId:p8FreeOccurrence},placedFC);
   let initiative = null;
   if (placedFC && shouldTriggerInitiative(cardId, CARDS_DATA[cardId])) {
     initiative = await triggerInitiative(cardId, p, {sourceInstanceId:placedFC.dataset.instance});
@@ -16500,6 +16506,7 @@ async function resolvePorteInfranchissable(player, context={}) {
   addEntryToRuntimeZone(opponent, 'deck', keyEntry, {position:'top'});
   const diagnostic = {success:true, code:'porte-infranchissable-resolved', reason:null, cardId:'S000007', selectedSlot:{playerKey:target.playerKey, slotIndex:target.slotIndex, slotId:target.slotId}, lock:{...lockResult.lock}, linkedKey:{cardId:'S000008', occurrenceId:keyEntry.occurrenceId, deckOwner:opponent.key}, before, after:{self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent), activeLocks:activeDoorLocks().map(lock => ({...lock}))}};
   recordZoneEffectDiagnostic('S000007', diagnostic);
+  window.AlphaP8Game?.gate({owner:p.key,action:'door:'+lockResult.lock.doorOccurrenceId,group:'door-cast',key:'door-cast:'+lockResult.lock.effectInstanceId});
   await runDoorKeyCastSequence(lockResult.lock, opponent.key);
   return diagnostic;
 }
@@ -17047,7 +17054,7 @@ async function triggerBatch07DamageReceivedHooks(fc, context={}) {
   await new Promise(resolve => setTimeout(resolve, 520));
   const heals = batch05LivingServants(owner)
     .filter(ally => ally !== fc && Number(ally.dataset.pdv || 0) < Number(ally.dataset.pdvMax || 0))
-    .map(ally => ({target:targetSummary(ally), heal:applyHeal(ally, healAmount)}))
+    .map(ally => ({target:targetSummary(ally), heal:applyHeal(ally, healAmount,{p8Source:fc})}))
     .filter(entry => entry.heal.success);
   if (heals.length) showNotif('Prêtre-combattant soigne ' + heals.length + ' allié(s).', 1500);
   const result = {type:'priest-combatant-heal', source:targetSummary(fc), amount, healAmount, heals};
@@ -20011,7 +20018,8 @@ async function resolveCombat(attacker, targetFC) {
   if (targetFC) targetFC._killer = attacker;
   if (attacker) attacker._killer = targetFC; // pour la riposte
   if (batch05Plan.batch14cShannaCritical) recordCollectionBatch14CEvent('shanna-critical-damage-resolve', {attacker:targetSummary(attacker), target:targetSummary(targetFC), targetPdvBefore:Number(targetFC?.dataset?.pdv || 0), damage:finalAtkDmg});
-  const defDied = await applyDamage(targetFC, finalAtkDmg);
+  const p8Duel={attacker:attacker.dataset.instance,target:targetFC.dataset.instance,attackerDead:false,targetDead:false};
+  const defDied = await applyDamage(targetFC, finalAtkDmg,{onDirectOutcome:value=>{p8Duel.targetDead=value.destroyed;}});
   if (!defDied) {
     await triggerDamageDealtEmbrasementHooks(attacker, targetFC, {
       sourcePlayer: playerState(attacker.dataset.player),
@@ -20037,7 +20045,7 @@ async function resolveCombat(attacker, targetFC) {
     const batch09IceShieldCounter = consumeBatch09IceShield(attacker, targetFC, counterAtk);
     counterAtk = batch09IceShieldCounter.damage;
     counterDamageDealt = counterAtk;
-    const attackerDied = counterAtk > 0 ? await applyDamage(attacker, counterAtk) : false;
+    const attackerDied = counterAtk > 0 ? await applyDamage(attacker, counterAtk,{onDirectOutcome:value=>{p8Duel.attackerDead=value.destroyed;}}) : false;
     counterAttackerDied = !!attackerDied;
     if (!attackerDied) {
       await triggerDamageDealtEmbrasementHooks(targetFC, attacker, {
@@ -20053,6 +20061,7 @@ async function resolveCombat(attacker, targetFC) {
     await resolveBatch09CombatDamageDealtEffects(targetFC, attacker, {damageDealt:counterAtk, targetDied:attackerDied, phase:'counter'});
   }
 
+  window.AlphaP8Game?.combat(p8Duel);
   // Marquer l'attaquant épuisé
   // Zombie nouveau-né : soin du montant de son ATK
   const combatHealingResults = [];
@@ -20165,9 +20174,11 @@ async function applyDamage(fc, amount, options={}) {
   fc.classList.remove('anim-damage');
 
   if (newPdv <= 0 && await tryBatch05RescueDestruction(fc, {amount, sourceFC:fc._killer || null})) {
+    options.onDirectOutcome?.({destroyed:false,instanceId:fc.dataset.instance});
     return false;
   }
 
+  options.onDirectOutcome?.({destroyed:newPdv<=0,instanceId:fc.dataset.instance});
   if (newPdv <= 0) {
     fc.dataset.dead = '1';
     const cemeteryOptions = fc._batch11EchoCaptureContext ? {echoCapture:fc._batch11EchoCaptureContext} : {};
@@ -20830,7 +20841,7 @@ function showResistVfx(fc, label) {
   setTimeout(() => text.remove(), 1080);
 }
 
-function applyGel(fc, tours, type='gel') {
+function applyGel(fc, tours, type='gel', soundContext={}) {
   if (!fc || fc.dataset.dead) return;
   if (hasSangFroid(fc)) {
     showResistVfx(fc, 'Sang-froid');
@@ -20866,6 +20877,7 @@ function applyGel(fc, tours, type='gel') {
   }
   fc.dataset.exhausted = '1';
   fc.classList.add('fc-exhausted');
+  window.AlphaP8Game?.status(type==='cdg'?'ice-blow':'freeze',{...soundContext,target:fc.dataset.instance});
 }
 
 // Badge unique de compteur glace (Gel ou CDG), coin supérieur gauche, superposé à l'icône
@@ -20916,6 +20928,7 @@ async function attackAvatar(attacker, adversePlayer) {
     pdvSpan.textContent = newPdv;
     pdvSpan.className   = newPdv < 50 ? 'red' : '';
     noteBatch14FBelialAvatarDamageCrossing(adversePlayer, cur, newPdv, {sourceCardId:attacker?.dataset?.id || 'avatar-attack', sourceInstanceId:attacker?.dataset?.instance || '', amount:atkVal, reason:'avatar-attack'});
+    window.AlphaP8Game?.avatarHit(adversePlayer,{damage:cur-newPdv,hp:newPdv,attack:true,sourceInstanceId:attacker.dataset.instance});
     // Barre PdV
     const bar = avZone.querySelector('.av-hp-bar');
     if (bar) {
@@ -20959,6 +20972,7 @@ function checkGameOver() {
 
 // ── Écran de fin de partie ──
 function showEndScreen(winner) {
+  window.AlphaP8Game?.finish(winner);
   const overlay = document.createElement('div');
   overlay.style.cssText = 'position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.88);backdrop-filter:blur(6px);';
   let msg, color;
@@ -20983,7 +20997,7 @@ function applyHealerEffect() {
       const lenyaCount = getClassicalResourceByType(player, 'lenya') || 1;
       const allies = Array.from(zone.querySelectorAll('.fc:not([data-type="appro"]):not([data-dead])')).filter(fc=>fc!==healer);
       const blesse = allies.find(a => (parseInt(a.dataset.pdv)||0) < (parseInt(a.dataset.pdvMax)||1));
-      if (blesse) { const heal = applyHeal(blesse, lenyaCount); if (heal.success) pulseBatch03Ability(healer, 'batch05-end-turn'); }
+      if (blesse) { const heal = applyHeal(blesse, lenyaCount,{p8Source:healer}); if (heal.success) pulseBatch03Ability(healer, 'batch05-end-turn'); }
     });
   });
 }
@@ -21345,35 +21359,35 @@ function auditMeteorTimeline() {
 }
 
 // ── Effets de fin de tour ──
-function applyEndOfTurnEffects(player) {
+async function applyEndOfTurnEffects(player) {
   const servId = playerZoneSelector(player, 'servants');
   const zone   = qs(servId);
   if (!zone) return;
 
   // Nécromancien
   const necros = zone.querySelectorAll('[data-id="EN000003"]:not([data-dead])');
-  necros.forEach(necro => {
-    if (!canResolveServantAbility(necro, {triggerType:'end-turn'})) return;
+  for(const necro of necros) {
+    if (!canResolveServantAbility(necro, {triggerType:'end-turn'})) continue;
     const slots = zone.querySelectorAll('.slot');
-    if (!slots.length) return;
-    (async () => {
+    if (!slots.length) continue;
       await waitBatch05BeforeEffect(necro, 'end-turn', {cardId:'EN000003', effect:'summon-osseux'});
       const summon = await summonBatch03Servant(player, 'MV000007', {sourceCardId:'EN000003', sourceInstanceId:necro.dataset.instance, triggerInitiativeEffect:false, ready:true});
       if (summon?.success) showNotif('Le Nécromancien invoque un Serviteur osseux !', 1600);
       recordCollectionBatch06Event('necromancien-end-turn', {source:targetSummary(necro), summon});
-    })();
-  });
+  }
 
   // Mage de glace : invoque 1 Élémentaire de glace
-  zone.querySelectorAll('[data-id="EDG000005"]:not([data-dead])').forEach(mage => {
-    if (!canResolveServantAbility(mage, {triggerType:'end-turn'})) return;
+  for(const mage of zone.querySelectorAll('[data-id="EDG000005"]:not([data-dead])')) {
+    if (!canResolveServantAbility(mage, {triggerType:'end-turn'})) continue;
     const slots = zone.querySelectorAll('.slot');
     if (slots.length) {
+      const parent=slots[0].parentElement,index=[...parent.children].indexOf(slots[0]);
       slots[0].outerHTML = buildFC('DIV000007', player);
+      await window.AlphaP8Game?.summoned(player,parent.children[index],{origin:'effect',sourceCardId:'EDG000005',sourceInstanceId:mage.dataset.instance});
       pulseBatch03Ability(mage, 'end-turn');
       showNotif('Le Mage de glace invoque un Élémentaire de glace\u00a0!', 1500);
     }
-  });
+  }
 
   // Avatar de destruction
   const adverseServId = playerZoneSelector(opponentOf(player), 'servants');
@@ -21419,16 +21433,14 @@ function applyEndOfTurnEffects(player) {
     })();
   });
 
-  zone.querySelectorAll('[data-id="EN000009"]:not([data-dead])').forEach(archonte => {
-    if (!canResolveServantAbility(archonte, {triggerType:'end-turn'})) return;
-    (async () => {
+  for(const archonte of zone.querySelectorAll('[data-id="EN000009"]:not([data-dead])')) {
+    if (!canResolveServantAbility(archonte, {triggerType:'end-turn'})) continue;
       await waitBatch05BeforeEffect(archonte, 'end-turn', {cardId:'EN000009', effect:'summon-and-damage'});
       const summon = await summonBatch03Servant(player, 'MV000002', {sourceCardId:'EN000009', sourceInstanceId:archonte.dataset.instance, triggerInitiativeEffect:false, ready:true});
       const target = collectionBatch06RandomEnemyServant(player, 'EN000009', 'damage');
       const damage = target ? await tryApplyAbilityDamage({sourcePlayer:player, targetFC:target, sourceCardId:'EN000009', amount:2}) : null;
       recordCollectionBatch06Event('archonte-end-turn', {source:targetSummary(archonte), summon, target:targetSummary(target), damage});
-    })();
-  });
+  }
 
   zone.querySelectorAll('[data-id="EN000010"]:not([data-dead])').forEach(prince => {
     if (!canResolveServantAbility(prince, {triggerType:'end-turn'})) return;
@@ -21489,7 +21501,7 @@ function applyEndOfTurnEffects(player) {
       .filter(fc => fc !== healer);
     const blesse = allies.find(a => (parseInt(a.dataset.pdv) || 0) < (parseInt(a.dataset.pdvMax) || 99));
     if (blesse) {
-      const heal = applyHeal(blesse, lenyaCount);
+      const heal = applyHeal(blesse, lenyaCount,{p8Source:healer});
       if (heal.success) pulseBatch03Ability(healer, 'batch05-end-turn');
     }
   });
@@ -21503,7 +21515,7 @@ function applyEndOfTurnEffects(player) {
       .filter(item => item.missing > 0);
     const maxMissing = Math.max(0, ...damaged.map(item => item.missing));
     const targets = damaged.filter(item => item.missing === maxMissing);
-    const healResults = targets.map(item => targets.length > 1 ? applyHeal(item.fc, Math.ceil(item.max / 2)) : applyHeal(item.fc, item.missing)).filter(result => result.success);
+    const healResults = targets.map(item => targets.length > 1 ? applyHeal(item.fc, Math.ceil(item.max / 2),{p8Source:healer}) : applyHeal(item.fc, item.missing,{p8Source:healer})).filter(result => result.success);
     if (healResults.length) pulseBatch03Ability(healer, 'batch05-end-turn');
   });
 
@@ -21512,7 +21524,7 @@ function applyEndOfTurnEffects(player) {
     if (!canResolveServantAbility(dryad, {triggerType:'end-turn'})) return;
     const dryadHealResults = Array.from(zone.querySelectorAll('.fc:not([data-type="appro"]):not([data-dead])'))
       .filter(fc => fc !== dryad && isBatch05WoodElf(fc))
-      .map(fc => applyHeal(fc, 1))
+      .map(fc => applyHeal(fc, 1,{p8Source:dryad}))
       .filter(result => result.success);
     if (dryadHealResults.length) pulseBatch03Ability(dryad, 'batch05-end-turn');
   });
@@ -22737,7 +22749,7 @@ async function endTurnRuntime() {
     btn.disabled = true; btn.classList.remove('pulse');
     const batch14eNorActive = hasActivePrstFavor(activePlayer, 'PRST000003');
     if (!batch14eNorActive) {
-      applyEndOfTurnEffects(activePlayer);
+      await applyEndOfTurnEffects(activePlayer);
       await applyFireMasterEndOfTurn(activePlayer);
       await resolveBatch08EndTurnEffects(activePlayer);
       await resolveBatch09EndTurnEffects(activePlayer);
@@ -26966,7 +26978,7 @@ async function resolveBatch09EndTurnEffects(player) {
     const targets = [fc, ...batch03AdjacentServants(fc).filter(target => target.dataset.player === p.key)];
     for (const target of targets) {
       const amount = target === fc ? 3 : 1;
-      const healed = applyHeal(target, amount);
+      const healed = applyHeal(target, amount,{p8Source:fc});
       if (!healed.success && healed.reason === 'already-at-maximum') {
         target.dataset.batch09BonePdvBonus = String(Number(target.dataset.batch09BonePdvBonus || 0) + 1);
         syncBatch05Passives();
@@ -29149,6 +29161,7 @@ async function summonBatch02Servant(player, cardId, {sourceCardId=null, insensib
   updateBatch02TemporaryInsensibleBadge(fc);
   const result = {success:true, cardId, instanceId:fc.dataset.instance, sourceCardId};
   recordCollectionBatch02Event('summon', {...result, playerId:p.key});
+  await window.AlphaP8Game?.summoned(p,fc,{origin:'effect',sourceCardId});
   if (shouldTriggerInitiative(cardId, CARDS_DATA[cardId])) await triggerInitiative(cardId, p, {sourceInstanceId:fc.dataset.instance});
   return result;
 }
@@ -29762,6 +29775,7 @@ function applyBatch04Hypnosis(target, {turns=null, untilDamage=true, sourceCardI
   syncBatch04HypnosisVisual(target);
   const result = {success:true, sourceCardId, target:targetSummary(target), duration:target.dataset.hypno || 'infinite'};
   recordCollectionBatch03Event('hypnosis-applied', result);
+  window.AlphaP8Game?.status('hypnosis',{sourceCardId,target:target.dataset.instance});
   return result;
 }
 
@@ -30009,6 +30023,7 @@ async function summonBatch03Servant(player, cardId, {sourceCardId=null, sourceIn
   }
   const result = {success:true, cardId, playerId:p.key, instanceId:fc.dataset.instance, sourceCardId, sourceInstanceId};
   recordCollectionBatch03Event('summon', result);
+  await window.AlphaP8Game?.summoned(p,fc,{origin:normalizeRuntimeZoneName(visualSourceZone),sourceCardId,sourceInstanceId});
   batch15gOnSummon(p,fc);
   if (triggerInitiativeEffect && shouldTriggerInitiative(cardId, CARDS_DATA[cardId])) {
     result.initiative = await triggerInitiative(cardId, p, {sourceInstanceId:fc.dataset.instance});
@@ -30394,7 +30409,7 @@ async function applyBatch03StartTurnAbilities(player) {
     const target = batch03Pick(injured);
     if (target) {
       const amount = CARDS_DATA[target.dataset.id]?.fac === 'hum' ? 4 : 2;
-      const heal = applyHeal(target, amount);
+      const heal = applyHeal(target, amount,{p8Source:priest});
       if (heal.success && Number(heal.gained || 0) > 0) pulseBatch03Ability(priest, 'start-turn');
       result.priestHeals.push({source:targetSummary(priest), target:targetSummary(target), heal});
     }
@@ -30537,7 +30552,7 @@ async function applyBatch03EndTurnAbilities(player) {
       .filter(fc => fc !== source && isBatch10GoblinServant(fc) && Number(fc.dataset.pdv || 0) < Number(fc.dataset.pdvMax || CARDS_DATA[fc.dataset.id]?.pdv || 1))
       .slice(0, maxTargets);
     if (injured.length) await batch10FeedbackBefore(source, 'gueribelin-end-turn', {targets:injured.map(targetSummary), maxTargets}, 420);
-    const heals = injured.map(target => ({target:targetSummary(target), heal:applyHeal(target, 2)}));
+    const heals = injured.map(target => ({target:targetSummary(target), heal:applyHeal(target, 2,{p8Source:source})}));
     result.gueribelinHeals.push({source:targetSummary(source), lenya, maxTargets, heals});
   }
   await resolveBatch03NecraneEndTurn(p, result);
@@ -30980,6 +30995,7 @@ async function playIntroRuntime() {
   renderDeckBacks();
   setupInitialHands();
   await window.GamePreferencesReady;
+  await window.AlphaP8Ready;
   void ensureMatchMusic(); createMusicToggle();
 
   setTimeout(()=>qs('#intro').classList.add('out'),600);
@@ -31002,6 +31018,7 @@ async function playIntroRuntime() {
 
 async function playIntro() {
   await window.PartCardPresentationReady;
+  await window.AlphaP8Ready;
   return playIntroRuntime();
 }
 
@@ -31024,7 +31041,7 @@ const MUSIC_TRACKS = [
 let musicAudio=null,musicController=null;
 window.EloronMusicTrace=[];
 function ensureMatchMusic(){
- if(!musicController)musicController=window.EloronMatchMusic=window.createEloronMatchMusic({tracks:MUSIC_TRACKS,enabled:()=>window.EloronMusicVolume.preferred>0,applyVolume:audio=>window.EloronMusicVolume.apply(audio,window.EloronMusicVolume.preferred),onEvent:event=>{window.EloronMusicTrace.push({time:performance.now(),...event});musicAudio=musicController?.audio||null;document.getElementById('musicToggle')?.dispatchEvent(new Event('music-state'));}});
+ if(!musicController)musicController=window.EloronMatchMusic=window.createEloronMatchMusic({tracks:MUSIC_TRACKS,isHidden:()=>document.hidden||!document.hasFocus(),enabled:()=>window.EloronMusicVolume.preferred>0,applyVolume:audio=>window.EloronMusicVolume.apply(audio,window.EloronMusicVolume.preferred),onEvent:event=>{window.EloronMusicTrace.push({time:performance.now(),...event});musicAudio=musicController?.audio||null;document.getElementById('musicToggle')?.dispatchEvent(new Event('music-state'));}});
  const key=window.AlphaP7Solo?.session.sessionId||'partie-test-'+window.AlphaP6Presentation.epoch;
  const result=musicController.start(key);musicAudio=musicController.audio;return result;
 }
@@ -31684,6 +31701,8 @@ if(new URLSearchParams(location.search).get("mode")==="solo"){
  window.AlphaP7SoloIntroRuntime=playIntro;playIntro=async function(){if(await window.AlphaP7SoloSetupPromise)return window.AlphaP7Solo.startIntro();};
 }
 </script>
+<script>window.AlphaP8Ready=new Promise(resolve=>{window.AlphaP8Resolve=resolve;});</script>
+<script type="module" src="./alpha-p8-runtime.js"></script>
 <script type="module" src="./solo-match.js"></script>
 </body>
 </html>

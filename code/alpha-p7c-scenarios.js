@@ -6,4 +6,4 @@ for(const[key,targets]of Object.entries({one:[target(2),target()],two:[target(),
 SCENARIOS['alpha-p7c-blues']={label:'P7C — deux bleus : Sartarius, Enchanteur, Hallebardier',participants:['p7Player','p7Enemy'],fixedFirstParticipant:0,showTestResourcePanel:true,testSetup:{player1:{...base(),resources,initialSupplyCardId:'R000020',initialSupplyMultiplier:12,hand:['H000039','H000045','H000019']},player2:base()}};
 SCENARIOS['alpha-p7c-old-human']={...SCENARIOS['alpha-p7c-blues'],label:'P7C — ancien Humain : Paladin gardien',testSetup:{player1:{...base(),resources,initialSupplyCardId:'R000020',initialSupplyMultiplier:12,hand:['H000010']},player2:base()}};
 const select=document.getElementById('scenarioSelect');for(const id of Object.keys(SCENARIOS).filter(k=>k.startsWith('alpha-p7c-')))if(select&&!select.querySelector('option[value="'+id+'"]'))select.add(new Option(SCENARIOS[id].label,id));
-window.PartScenarioRegistrationResolve?.(true);
+// P8 completes registration after importing this historical set.

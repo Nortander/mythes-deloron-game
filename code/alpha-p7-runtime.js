@@ -60,7 +60,7 @@ applyStartTurnServantAbilities=async function(player){const result=await start(p
   }else{
    const candidates=living(p).filter(fc=>Number(fc.dataset.pdv)<Number(fc.dataset.pdvMax));if(!candidates.length)continue;
    const target=candidates.length===1?candidates[0]:candidates[Math.floor(gameRandom()*candidates.length)];await AlphaP6Presentation.pulse(source,'hum',{event:'p7-order-heal'});
-   const healed=applyHeal(target,2);record('order-start-heal',{source:source.dataset.instance,target:targetSummary(target),healed});
+   const healed=applyHeal(target,2,{p8Source:source});record('order-start-heal',{source:source.dataset.instance,target:targetSummary(target),healed});
   }
  }return result;};
 const end=applyBatch03EndTurnAbilities;

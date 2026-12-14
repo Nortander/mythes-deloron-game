@@ -145,6 +145,6 @@ try{
   if(!state.profiles.length)openWelcome();else{service.subscribe(()=>refresh());busy=false;render();el('loading').hidden=true;el('settings-content').hidden=false;document.body.dataset.ready='true';}
 }catch(error){busy=false;showError(error);controls();el('loading').hidden=true;el('startup-error').textContent=el('error').textContent;el('startup-error').hidden=false;document.body.dataset.ready='error';}
 
-let p8PreviewResume=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){p8PreviewResume=!audio.paused;audio.pause();}else if(p8PreviewResume){p8PreviewResume=false;audio.play().catch(()=>{});}});
+let p8PreviewResume=false;const p8PreviewVisibility=()=>{if(window.EloronSounds.background()){if(!audio.paused)p8PreviewResume=true;audio.pause();}else if(p8PreviewResume){p8PreviewResume=false;audio.play().catch(()=>{});}};document.addEventListener('visibilitychange',p8PreviewVisibility);addEventListener('blur',p8PreviewVisibility);addEventListener('focus',p8PreviewVisibility);
 
 for(const summary of document.querySelectorAll('details > summary'))summary.dataset.uiSound='click';
