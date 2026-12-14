@@ -7,6 +7,9 @@ import { fileURLToPath } from "node:url";
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(SCRIPT_PATH), "..");
+const p8Sounds = JSON.parse(fs.readFileSync(path.join(ROOT,"docs/ALPHA_P8_MEDIA_MANIFEST.json"),"utf8")).files;
+if(p8Sounds.length!==203 || p8Sounds.some((s,i)=>s.id!=="SOUNDS"+String(i+1).padStart(6,"0") || !new RegExp("^assets/sounds/"+s.id+"\\.(mp3|wav)$").test(s.path))) throw Error("P8_AUDIO_ALLOWLIST_INVALID");
+const publishableSoundAssets=p8Sounds.map(s=>s.path);
 const EXPECTED_ORIGIN = "https://github.com/Nortander/mythes-deloron-game.git";
 
 const requiredFiles = [
@@ -352,7 +355,7 @@ function verifyGit() {
       .filter(Boolean);
     const trackedAssets = trackedLocalFiles.filter((line) => line.startsWith("assets/")).sort();
     const trackedDataFiles = trackedLocalFiles.filter((line) => line.startsWith("data/"));
-    const expectedAssets = [...toleratedTrackedLegacyAssets, ...publishableInterfaceAssets].sort();
+    const expectedAssets = [...toleratedTrackedLegacyAssets, ...publishableInterfaceAssets, ...publishableSoundAssets].sort();
 
     const trackedAssetsMatchAllowlist =
       trackedAssets.length === expectedAssets.length &&
@@ -360,7 +363,7 @@ function verifyGit() {
 
     if (trackedAssets.length > 0) {
       if (!trackedAssetsMatchAllowlist) {
-        addError(`Tracked assets differ from the explicit legacy/interface allowlist: ${trackedAssets.join("\n")}`);
+        addError(`Tracked assets differ from the explicit legacy/interface/P8 sound allowlist: ${trackedAssets.join("\n")}`);
       } else {
         const assetStatus = runGit(gitExe, ["status", "--porcelain", "--", ...toleratedTrackedLegacyAssets])
           .split(/\r?\n/)
@@ -369,7 +372,7 @@ function verifyGit() {
         if (assetStatus.length > 0) {
           addError(`Legacy Batch02 assets are tracked but modified: ${assetStatus.join("\n")}`);
         } else {
-          report("OK", "Assets historiques immuables et médias interface explicitement autorisés", `${toleratedTrackedLegacyAssets.length} historiques, ${publishableInterfaceAssets.length} interface`);
+          report("OK", "Assets historiques immuables et médias interface explicitement autorisés", `${toleratedTrackedLegacyAssets.length} historiques, ${publishableInterfaceAssets.length} interface, ${publishableSoundAssets.length} sons P8`);
           console.log("Ce signal est toléré uniquement si la liste correspond exactement à l’allowlist et si aucun de ces assets n’est modifié.");
         }
       }
