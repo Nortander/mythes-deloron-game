@@ -1,3 +1,4 @@
+import {uiSuccess,uiRefusal,uiNavigation,simpleButtons} from './ui-sounds.js';
 import {createProfilesService, graphemeCount, ProfileError} from './profiles-core.js';
 import {openProfileStorage} from './profiles-indexeddb.js';
 import {leaveWelcome} from './profile-navigation.js';
@@ -27,6 +28,7 @@ function concurrentProfile(){
   controls();
 }
 function showError(error){
+  if(!busy)uiRefusal();
   el('error').textContent=messages[error instanceof ProfileError?error.code:'WRITE_FAILED']||messages.WRITE_FAILED;
   el('error').hidden=false;
 }
@@ -45,7 +47,7 @@ el('profile-form').addEventListener('submit',async event=>{
   if(busy||firstAlreadyExists||!service)return;
   busy=true;controls();el('error').hidden=true;el('loading').textContent='Enregistrement de votre profil…';el('loading').hidden=false;
   try{
-    await service.createFirstProfile(el('pseudo').value);
+    await service.createFirstProfile(el('pseudo').value);uiNavigation();
     // Navigation only after the profile, grant and active reference have committed together.
     leaveWelcome();
   }catch(error){
@@ -58,7 +60,7 @@ el('profile-form').addEventListener('submit',async event=>{
 el('pseudo').addEventListener('input',()=>{
   const count=graphemeCount(el('pseudo').value);el('pseudo-count').textContent=count+'/50 caractères';el('pseudo-count').classList.toggle('too-long',count>50);
 });
-el('continue-profile').addEventListener('click',()=>leaveWelcome());
+el('continue-profile').addEventListener('click',()=>{uiNavigation();leaveWelcome();});
 addEventListener('focus',()=>checkProfiles());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkProfiles();});
 addEventListener('pagehide',()=>{el('welcome-content').hidden=true;service?.close();},{once:true});

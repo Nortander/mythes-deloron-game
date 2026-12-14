@@ -1,9 +1,11 @@
+import {uiSuccess,uiRefusal,uiNavigation,simpleButtons} from './ui-sounds.js';
 import {activeProfile, ProfileError} from './profiles-core.js';
 import {openProfileStorage} from './profiles-indexeddb.js';
 import {startupDestination} from './profile-navigation.js';
 import {productVersionLabel} from './product-version.js';
 
 const el = id => document.getElementById(id);
+for(const a of document.querySelectorAll('#menu-content a[href]'))a.dataset.uiSound='menu';
 let storage, reading = false, pending = false, closed = false;
 function fail(error) {
   el('menu-content').hidden = true;

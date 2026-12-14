@@ -1,3 +1,4 @@
+import {uiSuccess,uiRefusal,uiNavigation,simpleButtons} from './ui-sounds.js';
 import {activeProfile,createProfilesService,graphemeCount,ProfileError} from './profiles-core.js';
 import {openProfileStorage} from './profiles-indexeddb.js';
 import {openWelcome} from './profile-navigation.js';
@@ -62,7 +63,7 @@ function render(preserveDraft=false){
 }
 async function run(operation,preserveDraft=false){
   if(busy||stale||!service)return false;busy=true;el('error').hidden=true;el('notice').textContent='';controls();
-  try{state=await operation();render(preserveDraft);return true;}catch(error){showError(error);return false;}
+  try{state=await operation();render(preserveDraft);uiSuccess();return true;}catch(error){showError(error);uiRefusal();return false;}
   finally{busy=false;controls();if(pendingRefresh){pendingRefresh=false;refresh();}}
 }
 function decision(title,copy,actions,alpha=''){
@@ -103,7 +104,7 @@ async function refresh(){
 el('preferences-form').addEventListener('submit',event=>event.preventDefault());
 el('preferences-form').addEventListener('input',event=>{
   const input=event.target;if(!input.matches('[data-pref]')||busy||stale||!current())return;
-  const key=input.dataset.pref,type=typeof DEFAULT_SETTINGS[key];draft[key]=type==='boolean'?input.value==='true':type==='number'?Number(input.value):input.value;preview();controls();
+  const key=input.dataset.pref,type=typeof DEFAULT_SETTINGS[key];draft[key]=type==='boolean'?input.value==='true':type==='number'?Number(input.value):input.value;preview();window.EloronSounds.mixer.preferences(settingsView(draft));controls();
 });
 el('save-settings').addEventListener('click',()=>save());
 el('default-settings').addEventListener('click',async()=>{
@@ -116,7 +117,7 @@ async function leaveSettings(destination){
     const action=await decision('Attention','Vous êtes sur le point de quitter sans avoir enregistré les nouveaux paramètres ?',[['discard','ABANDONNER LES MODIFICATIONS'],['save','ENREGISTRER LES MODIFICATIONS']]);
     if(action==='cancel')return;if(action==='save'){if(!await save())return;}else{draft=settingsView(current().settings);preview();controls();}
   }
-  location.assign(destination);
+  uiNavigation();location.assign(destination);
 }
 el('return-menu').classList.add('gem-button','gem-menu');
 el('return-menu').addEventListener('click',()=>leaveSettings(new URL('./menu-principal.html',import.meta.url).href));
@@ -127,8 +128,8 @@ el('profile-form').addEventListener('submit',event=>{
 });
 el('pseudo').addEventListener('input',()=>{const count=graphemeCount(el('pseudo').value);el('pseudo-count').textContent=count+' / 50 caractères';el('pseudo-count').classList.toggle('too-long',count>50);});
 el('listen-music').addEventListener('click',async()=>{
-  if(audio.paused){try{await audio.play();}catch{el('error').textContent='La musique ne peut pas être lue pour le moment. Vous pouvez réessayer.';el('error').hidden=false;}}
-  else audio.pause();
+  if(audio.paused){try{await audio.play();uiSuccess();}catch{uiRefusal();el('error').textContent='La musique ne peut pas être lue pour le moment. Vous pouvez réessayer.';el('error').hidden=false;}}
+  else {audio.pause();uiSuccess();}
 });
 audio.addEventListener('play',()=>{el('listen-music').textContent='Mettre la musique en pause';});audio.addEventListener('pause',()=>{el('listen-music').textContent='Écouter la musique';});
 el('reload-profiles').addEventListener('click',async()=>{
@@ -143,3 +144,7 @@ try{
   const storage=await openProfileStorage();service=createProfilesService(storage,await response.json());state=await service.load();
   if(!state.profiles.length)openWelcome();else{service.subscribe(()=>refresh());busy=false;render();el('loading').hidden=true;el('settings-content').hidden=false;document.body.dataset.ready='true';}
 }catch(error){busy=false;showError(error);controls();el('loading').hidden=true;el('startup-error').textContent=el('error').textContent;el('startup-error').hidden=false;document.body.dataset.ready='error';}
+
+let p8PreviewResume=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){p8PreviewResume=!audio.paused;audio.pause();}else if(p8PreviewResume){p8PreviewResume=false;audio.play().catch(()=>{});}});
+
+for(const summary of document.querySelectorAll('details > summary'))summary.dataset.uiSound='click';
