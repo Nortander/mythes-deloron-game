@@ -2,7 +2,7 @@
 
 Source locale sélectionnée par empreinte exacte SHA-256 `2047d878fb540ccdc25b81abf68ca2a059a7ce40ac7b1109be31ad88f93a87ec`, lecture le 14 décembre 2026. La consultation Google Drive a retourné 403 Forbidden ; aucune parité en ligne annoncée ni mélange de versions. C26/H000032 : exception explicitement autorisée, conservée dans le manifeste. Aucune réimportation globale des cartes.
 
-Le manifeste `code/sounds-manifest.v1.json` distingue les associations et le raccordement natif. Le statut pending-native ne constitue pas un raccordement. Les 203 originaux (149 MP3, 54 WAV ; 15 828 173 octets) sont conservés sans traitement. Le champ decodedSampleRate désigne le décodage Web Audio, potentiellement rééchantillonné, pas la fréquence de l’original.
+Le manifeste `code/sounds-manifest.v1.json` distingue les associations et le raccordement natif. Le statut implemented désigne un chemin raccordé, pas une écoute ni une observation native de chaque carte ; prepared désigne une fonction future. Les 203 originaux (149 MP3, 54 WAV ; 15 828 173 octets) sont conservés sans traitement. Le champ decodedSampleRate désigne le décodage Web Audio, potentiellement rééchantillonné, pas la fréquence de l’original.
 
 Propositions techniques initiales pour recette : gain individuel 0,8, attente de voix 1 500 ms, démarrage borné à 2 500 ms, fin bornée par durée décodée + 1 200 ms (plafond de sécurité 60 s), atténuation musicale ×0,65. Aucune certification de balance à l’oreille.
 
@@ -293,3 +293,11 @@ Rapport final attendu :
 Conserver la réserve Firefox « Image corrupt or truncated. », cause indéterminée, sans enquête générale hors périmètre ni résolution annoncée faute de nouvelle occurrence. Le traitement d’autoplay relève bien de ce chantier audio : tester les chemins de refus/reprise, mais distinguer simulation contrôlée et refus natif réellement reproduit après correction. La limite native antérieure reste ouverte tant qu’une preuve nouvelle ne la ferme pas. Le comportement préexistant d’Envoûteuse demeure consigné hors périmètre.
 
 La recette visuelle, sonore et ludique finale revient à Daddy. Ne pas annoncer une validation esthétique/sonore totale à sa place. Aucun push ni déploiement autorisé. À la remise, laisser serveur et Firefox isolé accessibles sur index P8, Collection et préparation Solo, avec les PID réellement observés ; aucune partie, IA, horloge ou musique/bruitage en lecture ou en attente.
+
+## Arbitrage complémentaire pendant P8
+
+Une Clef piochée alors qu’aucune Porte ne reste résout son absence d’effet automatiquement et reste en main. Aucun son Gate, aucune action dépensée. La garde native de pioche à main pleine est conservée dans ce cas. Réponse explicite de Daddy pendant le chantier.
+
+## Livraison locale P8
+
+Voir [matrice des 203 IDs](ALPHA_P8_MATRIX.md), [couverture des 14 clauses](ALPHA_P8_COVERAGE.md), [guide de revue](ALPHA_P8_REVIEW_GUIDE.md). Propositions de mixage conservées ci-dessus ; maximum huit lecteurs actifs, une voix à la fois. Les empreintes identiques de SOUNDS000024 et SOUNDS000082 sont signalées ; leurs associations distinctes restent inchangées.
