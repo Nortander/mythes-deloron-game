@@ -30,7 +30,7 @@ async function refresh() {
     const destination = startupDestination(state);
     if (destination !== new URL('./menu-principal.html',import.meta.url).href) {
       el('menu-content').hidden = true;
-      location.replace(destination);
+      window.EloronNavigateReplace(destination);
       return;
     }
     const profile = activeProfile(state);

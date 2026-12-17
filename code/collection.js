@@ -1,3 +1,4 @@
+import {avatarAssetMedia} from './avatar-assets.v1.js';
 import {uiSuccess,uiRefusal,uiNavigation,simpleButtons} from './ui-sounds.js';
 import {activeProfile} from './profiles-core.js';
 import {openProfileStorage} from './profiles-indexeddb.js';
@@ -16,7 +17,7 @@ let catalogue,editorial,storage,service,state,profile,byId,draft=null,original=n
 const filter={possession:'all',avatars:false,types:new Set(['Serviteur','Sort','Approvisionnement']),factions:new Set(),page:1,showAll:false};
 const status=text=>{$('deck-status').textContent=text;};
 const owned=c=>c.type==='Avatar'?profile.avatars.includes(c.id):(profile.cards[c.id]||0)>0;
-const silhouette=id=>`../assets/avatars-silhouettes/${id}-SILHOUETTE.png`;
+const silhouette=id=>avatarAssetMedia[id].silhouette;
 const avatarImage=id=>{const c=byId.get(id);return c&&profile.avatars.includes(id)?avatarMedia[id].portrait:silhouette(id);};
 const errorText=error=>({STALE_STATE:'Les données ou le profil actif ont changé dans une autre fenêtre. Votre édition est conservée, aucune sauvegarde n’a été remplacée.',WRITE_FAILED:'Écriture impossible. Le deck enregistré reste intact ; votre édition est conservée. Réessayez.',STORAGE_UNAVAILABLE:'Le stockage des profils est indisponible. Aucune donnée n’a été effacée.',FUTURE_SCHEMA:'Cette sauvegarde provient d’une version plus récente. Aucune donnée n’a été modifiée.',FUTURE_DECK_SCHEMA:'Les decks proviennent d’une version plus récente. Aucune donnée n’a été modifiée.',INVALID_DATA:'La sauvegarde des profils est illisible. Aucune donnée n’a été effacée.',INVALID_DECK_DATA:'Les données de decks sont illisibles. Elles sont conservées sans modification.',DECK_LIMIT:'Vous pouvez enregistrer au maximum 13 decks par profil.'}[error.code]||'Impossible de terminer cette opération. Les données et votre édition sont conservées.');
 
@@ -152,7 +153,7 @@ function wire(){
   $('toggle-decks').onclick=()=>{const hidden=!$('deck-panel').hidden;$('deck-panel').hidden=hidden;$('collection-content').classList.toggle('decks-hidden',hidden);$('toggle-decks').setAttribute('aria-expanded',String(!hidden));$('toggle-decks').textContent=hidden?'◂ Voir mes decks':'Réduire ▸';closeCard();closeGallery();};
   $('deck-name').oninput=()=>{if(draft){draft.name=$('deck-name').value;renderDeckLabels();}};$('deck-name').onblur=syncName;$('deck-name').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();syncName();e.currentTarget.blur();}};
   $('deck-back').onclick=()=>openGallery('backs');$('deck-avatar').onclick=()=>openGallery('avatars');$('close-gallery').onclick=closeGallery;$('close-edit').onclick=async()=>{if(await abandon()){await finishEdit();status('Édition abandonnée.');}};$('save-deck').onclick=save;
-  const leave=async href=>{if(await abandon()){draft=null;uiNavigation();location.assign(href);}};
+  const leave=async href=>{if(await abandon()){draft=null;uiNavigation();window.EloronNavigate(href);}};
   $('return-menu').classList.add('gem-button','gem-menu');
   $('return-menu').onclick=async e=>{e.preventDefault();await leave(e.currentTarget.href);};
   installSoloReturn({container:document.querySelector('.collection-header'),navigate:leave});
@@ -167,11 +168,11 @@ function wire(){
   addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue='';}});addEventListener('resize',reflowPresentation);
   storage.subscribe(refreshProfile);addEventListener('focus',refreshProfile);addEventListener('pagehide',()=>storage.close(),{once:true});
 }
-async function refreshProfile(){try{const next=await storage.load();if(next.revision===state.revision)return;if(draft){profileConflict=true;status('Les données ont changé dans une autre fenêtre. Votre édition est conservée ; ses droits seront revérifiés à l’enregistrement.');return;}const current=activeProfile(next);if(!current){location.replace(startupDestination(next));return;}state=next;profile=current;applyCursor();renderSlots();renderCollection();}catch(e){status(errorText(e));}}
+async function refreshProfile(){try{const next=await storage.load();if(next.revision===state.revision)return;if(draft){profileConflict=true;status('Les données ont changé dans une autre fenêtre. Votre édition est conservée ; ses droits seront revérifiés à l’enregistrement.');return;}const current=activeProfile(next);if(!current){window.EloronNavigateReplace(startupDestination(next));return;}state=next;profile=current;applyCursor();renderSlots();renderCollection();}catch(e){status(errorText(e));}}
 function applyCursor(){document.body.style.setProperty('--ui-cursor',cursorValue(settingsView(profile.settings).cursorSize));}
 try{
   const response=await fetch('./collection-catalogue.json');if(!response.ok)throw Error('Catalogue indisponible');catalogue=await response.json();const editorialResponse=await fetch('./avatar-editorial.v1.json');if(!editorialResponse.ok)throw Error('Fiches éditoriales indisponibles');editorial=(await editorialResponse.json()).avatars;byId=new Map(catalogue.cards.map(c=>[c.id,c]));storage=await openProfileStorage();state=await storage.load();profile=activeProfile(state);
-  if(!profile)location.replace(startupDestination(state));else{service=createDecksService(storage,catalogue);filter.factions=new Set(catalogue.cards.filter(c=>c.faction&&c.faction!=='/').map(c=>c.faction));applyCursor();buildFilters();wire();renderCollection();renderSlots();$('loading').hidden=true;$('collection-content').hidden=false;reflowPresentation();enhanceScrollbars({selector:'.collection-filters,#card-layer,#main-area,#deck-panel,#deck-list,#gallery,.detail-infos,.detail-related,.ccard-desc-inner,#avatar-tooltips,#message-body',container:$('collection-content'),observationRoot:document.body,pageLabel:'Collection',edgeInset:58,bottomInset:72,includeDialogs:true});document.body.dataset.ready='true';}
+  if(!profile)window.EloronNavigateReplace(startupDestination(state));else{service=createDecksService(storage,catalogue);filter.factions=new Set(catalogue.cards.filter(c=>c.faction&&c.faction!=='/').map(c=>c.faction));applyCursor();buildFilters();wire();renderCollection();renderSlots();$('loading').hidden=true;$('collection-content').hidden=false;reflowPresentation();enhanceScrollbars({selector:'.collection-filters,#card-layer,#main-area,#deck-panel,#deck-list,#gallery,.detail-infos,.detail-related,.ccard-desc-inner,#avatar-tooltips,#message-body',container:$('collection-content'),observationRoot:document.body,pageLabel:'Collection',edgeInset:58,bottomInset:72,includeDialogs:true});document.body.dataset.ready='true';}
 }catch(error){$('loading').hidden=true;$('fatal').hidden=false;$('fatal').textContent=errorText(error);console.error(error);}
 
 simpleButtons(['avatar-mode','reset','deselect'],'menu');simpleButtons(['show-all','toggle-decks','deck-back','deck-avatar','close-gallery']);

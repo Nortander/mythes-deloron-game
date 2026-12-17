@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="fr"><head><script src="./menu-entry.js"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mythes d’Eloron — Paramètres</title><link rel="stylesheet" href="./settings-page.css"><link rel="stylesheet" href="./settings-scrollbars.css">
 <link rel="stylesheet" href="./gem-buttons.css"><script src="./music-volume.js" defer></script><script type="module" src="./settings-page.js"></script><script type="module" src="./settings-scrollbars.js"></script></head>
 <body class="settings-page" aria-busy="true">
@@ -23,7 +23,7 @@
 <fieldset><legend><label for="master-volume">Volume global</label><output data-output="masterVolume"></output></legend><input id="master-volume" class="segment-slider" data-pref="masterVolume" type="range" min="0" max="100" step="1" aria-label="Volume global" data-unit="%"></fieldset>
 <fieldset><legend>Musique</legend><p class="help">Les musiques du jeu sont activées par défaut.</p><div class="choices"><label><input type="radio" name="musicEnabled" data-pref="musicEnabled" value="true"><span>Activer la musique</span></label><label><input type="radio" name="musicEnabled" data-pref="musicEnabled" value="false"><span>Désactiver la musique</span></label></div></fieldset>
 <fieldset><legend><label for="music-volume">Volume de musique</label><output data-output="musicVolume"></output></legend><input id="music-volume" class="segment-slider" data-pref="musicVolume" type="range" min="0" max="100" step="1" aria-label="Volume de musique" data-unit="%"></fieldset><aside class="alpha-note"><p>Écoute locale uniquement sur demande.</p><p id="music-effective"></p>
-<audio id="music-preview" src="../assets/musics/MUS000001.mp3" preload="none" loop></audio><button id="listen-music" type="button">Écouter la musique</button></aside>
+<audio id="music-preview" preload="none" loop></audio><button id="listen-music" type="button">Écouter la musique</button></aside>
 <fieldset><legend>Effets sonores</legend><p class="help">Les bruitages sont activés par défaut.</p><div class="choices"><label><input type="radio" name="effectsEnabled" data-pref="effectsEnabled" value="true"><span>Activer les bruitages</span></label><label><input type="radio" name="effectsEnabled" data-pref="effectsEnabled" value="false"><span>Désactiver les bruitages</span></label></div></fieldset>
 <p class="alpha-note">Préférence préparée : aucun bruitage disponible actuellement.</p>
 <fieldset><legend><label for="effects-volume">Volume des effets sonores</label><output data-output="effectsVolume"></output></legend><input id="effects-volume" class="segment-slider" data-pref="effectsVolume" type="range" min="0" max="100" step="1" aria-label="Volume des effets sonores" data-unit="%"></fieldset>

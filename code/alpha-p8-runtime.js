@@ -16,7 +16,7 @@ async function resolving(cardId,owner,fn){if(setupDepth)return fn();if(scope?.ca
 function played(context,fc){if(setupDepth)return;syncTurn();const owner=playerKey(context.player),occurrence=aliases.get(context.occurrenceId)||context.occurrenceId, key=[turnSequence,owner,occurrence,context.cardId].join(':');if(plays.has(key))return;plays.add(key);if(fc?.dataset.instance)aliases.set(fc.dataset.instance,occurrence);
  void rules.played({...identity(),key:'play:'+key,owner,cardId:context.cardId,type:context.card?.type||CARDS_DATA[context.cardId]?.type,occurrence,rune:!!(fc?.dataset.batch07RuneServant==='1'||isBatch03RuneServant(context.cardId)||context.rune),accepted:true});
 }
-window.AlphaP8Game={played,status:fact,localOwner:()=>bottomPlayer?.key||'player1',gate:e=>{if(!setupDepth){syncTurn();return rules.emit('SOUNDS000001',{...identity(),...e});}},
+window.AlphaP8Game={played,status:fact,pestilence(detail){if(setupDepth||gameOver)return;syncTurn();return rules.pestilence({...identity(),...detail});},localOwner:()=>bottomPlayer?.key||'player1',gate:e=>{if(!setupDepth){syncTurn();return rules.emit('SOUNDS000001',{...identity(),...e});}},
  async summoned(p,fc,context={}){if(setupDepth||gameOver)return;syncTurn();if(context.origin==='graveyard')return;const detail={...identity(),owner:playerKey(p),cardId:fc.dataset.id,occurrence:fc.dataset.instance,origin:'effect',key:'summon:'+fc.dataset.instance};
   // This await is inside the native invocation, before Initiative and before the caller's next summon.
   // It adds no standalone timer/AI authority. Inaudible/cancelled/failed audio settles immediately.
@@ -57,4 +57,5 @@ if(new URLSearchParams(location.search).get('scenario')?.startsWith('alpha-p8-')
  }
 });
 await import('./alpha-p8-scenarios.js');
+await import('./alpha-p8a-scenarios.js');
 window.AlphaP8Resolve?.(true);

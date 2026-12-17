@@ -9,7 +9,7 @@ export function createSoundMixer({sounds,createAudio=()=>new Audio(),now=()=>per
  function pump(){if(voice)return;while(pending.length){const job=pending.shift();if(job.epoch!==epoch||now()-job.created>maxVoicesWait||!audible(job.sound)||terminal){job.finish('filtered','obsolete');continue;}launch(job);break;}}
  function launch(job){
   if(job.done)return;if(job.valid&&!job.valid()){job.finish('filtered','quota-or-context');return;}clearTimer(job.queueTimer);active.add(job);if(job.sound.family==='voice'){voice=job;duck();}
-  let audio;try{audio=createAudio();job.audio=audio;audio.volume=volume(job.sound);audio.playbackRate=1;audio.src='../'+job.sound.file;}catch(e){job.finish('refused',String(e));return;}
+  let audio;try{audio=createAudio();job.audio=audio;audio.volume=volume(job.sound);audio.playbackRate=1;audio.src='../'+job.sound.file+(job.sound.sha256?'?v='+job.sound.sha256.slice(0,16):'');}catch(e){job.finish('refused',String(e));return;}
   const bind=(type,fn)=>{audio.addEventListener(type,fn);job.cleanups.push(()=>audio.removeEventListener(type,fn));};
   bind('playing',()=>{if(job.done||job.epoch!==epoch)return;if(job.started)return;if(!audible(job.sound)||terminal&&!job.result){job.finish('cancelled','inaudible');return;}if(job.valid&&!job.valid()){job.finish('filtered','quota-or-context');return;}job.started=true;job.onStart?.();clearTimer(job.startTimer);emit(job,'started');duck();job.endTimer=setTimer(()=>job.finish('cancelled','end-timeout'),Math.min(60000,(Number(job.sound.duration)||20)*1000+endGrace));});
   bind('ended',()=>job.finish('ended'));bind('error',()=>job.finish('refused',audio.error?.message||'media-error'));bind('abort',()=>job.finish('cancelled','media-abort'));

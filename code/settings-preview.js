@@ -1,7 +1,7 @@
 import {cursorValue} from './interface-cursor.js';
 import {effectiveMusicVolume} from './settings-model.js';
 export function previewSettings(settings,audio){
-  window.EloronMusicVolume.apply(audio,effectiveMusicVolume(settings));
+  if(window.EloronMenuBridge)window.EloronMenuBridge.previewPreferences(settings);else window.EloronMusicVolume.apply(audio,effectiveMusicVolume(settings));
   audio.muted=!settings.musicEnabled;
   const exponent=2**((50-settings.gamma)/25);
   for(const node of document.querySelectorAll('#settings-gamma feFuncR,#settings-gamma feFuncG,#settings-gamma feFuncB'))node.setAttribute('exponent',String(exponent));

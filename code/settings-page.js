@@ -117,7 +117,7 @@ async function leaveSettings(destination){
     const action=await decision('Attention','Vous êtes sur le point de quitter sans avoir enregistré les nouveaux paramètres ?',[['discard','ABANDONNER LES MODIFICATIONS'],['save','ENREGISTRER LES MODIFICATIONS']]);
     if(action==='cancel')return;if(action==='save'){if(!await save())return;}else{draft=settingsView(current().settings);preview();controls();}
   }
-  uiNavigation();location.assign(destination);
+  uiNavigation();window.EloronNavigate(destination);
 }
 el('return-menu').classList.add('gem-button','gem-menu');
 el('return-menu').addEventListener('click',()=>leaveSettings(new URL('./menu-principal.html',import.meta.url).href));
@@ -127,11 +127,9 @@ el('profile-form').addEventListener('submit',event=>{
   run(async()=>{const next=await service.createProfile(pseudo,state.revision);el('pseudo').value='';el('pseudo-count').textContent='0 / 50 caractères';el('pseudo-count').classList.remove('too-long');el('notice').textContent='Profil créé. Sélectionnez-le pour l’utiliser.';return next;},true);
 });
 el('pseudo').addEventListener('input',()=>{const count=graphemeCount(el('pseudo').value);el('pseudo-count').textContent=count+' / 50 caractères';el('pseudo-count').classList.toggle('too-long',count>50);});
-el('listen-music').addEventListener('click',async()=>{
-  if(audio.paused){try{await audio.play();uiSuccess();}catch{uiRefusal();el('error').textContent='La musique ne peut pas être lue pour le moment. Vous pouvez réessayer.';el('error').hidden=false;}}
-  else {audio.pause();uiSuccess();}
-});
-audio.addEventListener('play',()=>{el('listen-music').textContent='Mettre la musique en pause';});audio.addEventListener('pause',()=>{el('listen-music').textContent='Écouter la musique';});
+el('listen-music').addEventListener('click',async()=>{try{await window.EloronMenuBridge.toggle();uiSuccess();updateMusicLabel();}catch{uiRefusal();}});
+function updateMusicLabel(){el('listen-music').textContent=window.EloronMenuBridge?.music.audio&&!window.EloronMenuBridge.music.audio.paused?'Mettre la musique en pause':'Écouter la musique';}
+if(window.EloronMenuBridge){parent.addEventListener('eloron:menu-music',updateMusicLabel);addEventListener('pagehide',()=>parent.removeEventListener('eloron:menu-music',updateMusicLabel),{once:true});updateMusicLabel();}
 el('reload-profiles').addEventListener('click',async()=>{
   if(dirty()&&await decision('Actualiser les profils ?','Abandonner les modifications conservées ici pour relire les paramètres enregistrés ?',[['discard','Abandonner et actualiser'],['cancel','Annuler']])!=='discard')return;
   try{const next=await service.load();if(!next.profiles.length){openWelcome();return;}state=next;stale=false;el('stale-warning').hidden=true;el('error').hidden=true;render();}catch(error){stale=true;showError(error);controls();}
@@ -144,7 +142,3 @@ try{
   const storage=await openProfileStorage();service=createProfilesService(storage,await response.json());state=await service.load();
   if(!state.profiles.length)openWelcome();else{service.subscribe(()=>refresh());busy=false;render();el('loading').hidden=true;el('settings-content').hidden=false;document.body.dataset.ready='true';}
 }catch(error){busy=false;showError(error);controls();el('loading').hidden=true;el('startup-error').textContent=el('error').textContent;el('startup-error').hidden=false;document.body.dataset.ready='error';}
-
-let p8PreviewResume=false;const p8PreviewVisibility=()=>{if(window.EloronSounds.background()){if(!audio.paused)p8PreviewResume=true;audio.pause();}else if(p8PreviewResume){p8PreviewResume=false;audio.play().catch(()=>{});}};document.addEventListener('visibilitychange',p8PreviewVisibility);addEventListener('blur',p8PreviewVisibility);addEventListener('focus',p8PreviewVisibility);
-
-for(const summary of document.querySelectorAll('details > summary'))summary.dataset.uiSound='click';

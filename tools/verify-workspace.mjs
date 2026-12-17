@@ -7,9 +7,13 @@ import { fileURLToPath } from "node:url";
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(SCRIPT_PATH), "..");
-const p8Sounds = JSON.parse(fs.readFileSync(path.join(ROOT,"docs/ALPHA_P8_MEDIA_MANIFEST.json"),"utf8")).files;
-if(p8Sounds.length!==203 || p8Sounds.some((s,i)=>s.id!=="SOUNDS"+String(i+1).padStart(6,"0") || !new RegExp("^assets/sounds/"+s.id+"\\.(mp3|wav)$").test(s.path))) throw Error("P8_AUDIO_ALLOWLIST_INVALID");
-const publishableSoundAssets=p8Sounds.map(s=>s.path);
+const p8aMedia=JSON.parse(fs.readFileSync(path.join(ROOT,"docs/ALPHA_P8A_MEDIA_MANIFEST.json"),"utf8"));
+const p8Sounds=p8aMedia.sounds;
+if(p8Sounds.length!==225 || p8Sounds.some((s,i)=>s.id!=="SOUNDS"+String(i+1).padStart(6,"0") || !new RegExp("^assets/sounds/"+s.id+"\\.(mp3|MP3|wav)$").test(s.file)))throw Error("P8A_AUDIO_ALLOWLIST_INVALID");
+const publishableSoundAssets=p8Sounds.map(s=>s.file);
+const publishableP8AVisuals=p8aMedia.visuals.map(s=>s.file);
+const publishableMenuMusicAssets=p8aMedia.music.tracks.filter(t=>t.id==='MUS000023'&&t.role==='menus').map(t=>t.file);
+if(publishableMenuMusicAssets.length!==1||publishableP8AVisuals.length!==48||new Set(publishableP8AVisuals).size!==48||publishableP8AVisuals.some(f=>!/^assets\/avatars-(profil|silhouettes)\/AV\d{6}-(PROFIL|SILHOUETTE|MINIATURE)(-[12])?\.png$/.test(f)))throw Error('P8A_MEDIA_ALLOWLIST_INVALID');
 const EXPECTED_ORIGIN = "https://github.com/Nortander/mythes-deloron-game.git";
 
 const requiredFiles = [
@@ -96,20 +100,6 @@ const publishableInterfaceAssets = [
   "assets/avatars-collection/AV000012.png",
   "assets/avatars-collection/AV000013.png",
   "assets/avatars-collection/AV000014.png",
-  "assets/avatars-silhouettes/AV000001-SILHOUETTE.png",
-  "assets/avatars-silhouettes/AV000002-SILHOUETTE.png",
-  "assets/avatars-silhouettes/AV000003-SILHOUETTE.png",
-  "assets/avatars-silhouettes/AV000004-SILHOUETTE.png",
-  "assets/avatars-silhouettes/AV000005-SILHOUETTE.png",
-  "assets/avatars-silhouettes/AV000006-SILHOUETTE.png",
-  "assets/avatars-silhouettes/AV000007-SILHOUETTE.png",
-  "assets/avatars-silhouettes/AV000008-SILHOUETTE.png",
-  "assets/avatars-silhouettes/AV000009-SILHOUETTE.png",
-  "assets/avatars-silhouettes/AV000010-SILHOUETTE.png",
-  "assets/avatars-silhouettes/AV000011-SILHOUETTE.png",
-  "assets/avatars-silhouettes/AV000012-SILHOUETTE.png",
-  "assets/avatars-silhouettes/AV000013-SILHOUETTE.png",
-  "assets/avatars-silhouettes/AV000014-SILHOUETTE.png",
   "assets/dos-de-carte/DDC000001.png",
   "assets/dos-de-carte/DDC000002.png",
   "assets/dos-de-carte/DDC000003.png",
@@ -132,20 +122,6 @@ const publishableInterfaceAssets = [
   "assets/menu/menu-alpha-incomplete.png",
   "assets/profiles/AV000001-PROFIL.png",
   "assets/musics/MUS000001.mp3",
-  "assets/avatars-profil/AV000001-PROFIL.png",
-  "assets/avatars-profil/AV000002-PROFIL.png",
-  "assets/avatars-profil/AV000003-PROFIL.png",
-  "assets/avatars-profil/AV000004-PROFIL.png",
-  "assets/avatars-profil/AV000005-PROFIL.png",
-  "assets/avatars-profil/AV000006-PROFIL.png",
-  "assets/avatars-profil/AV000007-PROFIL.png",
-  "assets/avatars-profil/AV000008-PROFIL.png",
-  "assets/avatars-profil/AV000009-PROFIL.png",
-  "assets/avatars-profil/AV000010-PROFIL.png",
-  "assets/avatars-profil/AV000011-PROFIL.png",
-  "assets/avatars-profil/AV000012-PROFIL.png",
-  "assets/avatars-profil/AV000013-PROFIL.png",
-  "assets/avatars-profil/AV000014-PROFIL.png",
   "assets/icones/IC00000MENU.png",
   // ALPHA-P7: exactly eight supplied illustrations and the opponent turn gem.
   "assets/humains/H000039.png",
@@ -355,7 +331,7 @@ function verifyGit() {
       .filter(Boolean);
     const trackedAssets = trackedLocalFiles.filter((line) => line.startsWith("assets/")).sort();
     const trackedDataFiles = trackedLocalFiles.filter((line) => line.startsWith("data/"));
-    const expectedAssets = [...toleratedTrackedLegacyAssets, ...publishableInterfaceAssets, ...publishableSoundAssets].sort();
+    const expectedAssets = [...toleratedTrackedLegacyAssets, ...publishableInterfaceAssets.filter(f=>!/^assets\/avatars-(profil|silhouettes)\//.test(f)), ...publishableP8AVisuals, ...publishableMenuMusicAssets, ...publishableSoundAssets].sort();
 
     const trackedAssetsMatchAllowlist =
       trackedAssets.length === expectedAssets.length &&
@@ -372,7 +348,7 @@ function verifyGit() {
         if (assetStatus.length > 0) {
           addError(`Legacy Batch02 assets are tracked but modified: ${assetStatus.join("\n")}`);
         } else {
-          report("OK", "Assets historiques immuables et médias interface explicitement autorisés", `${toleratedTrackedLegacyAssets.length} historiques, ${publishableInterfaceAssets.length} interface, ${publishableSoundAssets.length} sons P8`);
+          report("OK", "Assets historiques immuables et médias interface explicitement autorisés", `${toleratedTrackedLegacyAssets.length} historiques, ${publishableInterfaceAssets.length} interface, ${publishableSoundAssets.length} sons P8A, ${publishableP8AVisuals.length} visuels P8A, 1 musique de menu`);
           console.log("Ce signal est toléré uniquement si la liste correspond exactement à l’allowlist et si aucun de ces assets n’est modifié.");
         }
       }

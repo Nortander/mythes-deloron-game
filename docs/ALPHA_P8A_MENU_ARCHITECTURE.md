@@ -1,0 +1,13 @@
+# P8A — choix d’architecture de la musique continue
+
+Avant modification : les menus sont des documents HTML distincts ; chaque navigation location.assign/replace détruit ses lecteurs. Une restauration de currentTime ne satisfait pas la continuité demandée.
+
+Choix retenu : un hôte léger dans la même fenêtre, avec un seul lecteur MUS000023 et une seule vue iframe de même origine. Les pages existantes gardent leurs contrôleurs, leur stockage, leurs chemins et leur rendu. Un point d’entrée précoce initialise l’hôte lors d’un lien direct ; l’URL visible retrouve le chemin canonique. Les liens et navigations explicites traversent un petit pont. L’historique de l’hôte change de vue par replace dans l’iframe, sans recharger le lecteur. Un chargement complet/rechargement initialise un nouveau contexte : aucune continuité physique n’est revendiquée dans ce cas.
+
+L’hôte conserve le contexte pendant les menus, Collection/galeries, profils, Paramètres et préparation. La vue de partie utilise son contrôleur musical natif ; l’hôte arrête son morceau avant l’entrée effective dans cette vue. Au retour effectif vers un menu, un nouveau cycle menu commence à zéro. Un refus de lancement resté dans la préparation ne modifie pas le contexte. Un résultat sur le plateau terminé reste silencieux après sa fanfare.
+
+La perte de focus/visibilité est déterminée par la fenêtre hôte, y compris lorsque le focus est dans la vue ; un changement de vue interne ne compte pas comme un passage en arrière-plan. Les sons de la vue utilisent le même état. Les réglages persistés et les brouillons Paramètres ajustent le gain du lecteur existant, sans écriture implicite. Les gestes natifs sont transmis au chemin de reprise autoplay ; aucune permission ni interaction fabriquée. Les événements réels du lecteur (playing/pause/seeking/ended) et son identité permettront de vérifier cette architecture avant remise.
+
+Aucune fenêtre/onglet audio supplémentaire, extension, serveur externe ni page future. Les futures interfaces devront déclarer leur appartenance au contexte menus dans la liste explicite de routes ; elles ne sont pas créées ici. Les tests de liens directs, historique, rechargement et entrée/sortie de partie font partie de la validation de cette adaptation.
+
+La navigation transfère temporairement le focus DOM au corps stable de l’hôte, puis à la nouvelle vue. Les événements focus/blur d’un même changement sont réconciliés dans une microtâche avant de décider l’arrière-plan ; aucune temporisation de confort ne désactive la protection. Les sons UI de navigation transmettent leur jeton existant avant l’interception des liens, pour conserver un seul feedback après réussite.

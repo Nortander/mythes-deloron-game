@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" class="game-interface">
-<head>
+<head><script src="./menu-entry.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Mythes d’Eloron — Partie test 1</title>
@@ -20986,7 +20986,7 @@ function showEndScreen(winner) {
     <div style="font-size:16px;color:#c8b898;">Cliquez n'importe o\u00f9 pour quitter.</div>
   </div>`;
   document.body.appendChild(overlay);prepareNativeChoiceKeyboard(overlay);
-  overlay.addEventListener('click', () => overlay.remove());
+  overlay.addEventListener('click', () => {if(window.AlphaP7Solo&&gameOver)window.EloronNavigate('./preparation-solo.html');else overlay.remove();});
 }
 
 // ── Guérisseur : soin en fin d'action ──
@@ -21427,7 +21427,7 @@ async function applyEndOfTurnEffects(player) {
     (async () => {
       const before = targetSummary(infected);
       let actualDamage=0;
-      const died = await tryApplyAbilityDamage({sourcePlayer, targetFC:infected, sourceCardId:'EN000005', amount, effectKind:'disease',onDamageRendered:(_fc,result)=>{actualDamage+=result.amount;}});
+      const died = await tryApplyAbilityDamage({sourcePlayer, targetFC:infected, sourceCardId:'EN000005', amount, effectKind:'disease',onDamageRendered:(_fc,result)=>{actualDamage+=result.amount;window.AlphaP8Game?.pestilence({damage:result.amount,owner:playerKey(sourcePlayer),occurrence:infected.dataset.instance,group:'pestilence:'+turnSequence});}});
       if (!died && infected.isConnected && !infected.dataset.dead && Number(infected.dataset.batch06Disease || 0) === amount) {
         infected.dataset.batch06Disease = String(amount + 1);
         syncBatch06DiseaseCounter(infected);
@@ -31028,18 +31028,28 @@ async function playIntro() {
 
 // ── Musiques en boucle aléatoire ──
 const MUSIC_TRACKS = [
-  '../assets/musics/MUS000001.mp3',
-  '../assets/musics/MUS000002.mp3',
-  '../assets/musics/MUS000003.mp3',
-  '../assets/musics/MUS000004.mp3',
-  '../assets/musics/MUS000005.mp3',
-  '../assets/musics/MUS000006.mp3',
-  '../assets/musics/MUS000007.mp3',
-  '../assets/musics/MUS000008.mp3',
-  '../assets/musics/MUS000009.mp3',
-  '../assets/musics/MUS000010.mp3',
-  '../assets/musics/MUS000011.mp3',
-  '../assets/musics/MUS000012.mp3',
+  "../assets/musics/MUS000001.mp3?v=114bb02e3651089d",
+  "../assets/musics/MUS000002.mp3?v=1db207d97769a9f7",
+  "../assets/musics/MUS000003.mp3?v=45ed5cf4b171c5f2",
+  "../assets/musics/MUS000004.mp3?v=06c755607a307cba",
+  "../assets/musics/MUS000005.mp3?v=19ae61a81e33c4f4",
+  "../assets/musics/MUS000006.mp3?v=46e78ccb38db6239",
+  "../assets/musics/MUS000007.mp3?v=0e62156996b07352",
+  "../assets/musics/MUS000008.MP3?v=99a54e9aac63f043",
+  "../assets/musics/MUS000009.mp3?v=5af456cb18ee7b94",
+  "../assets/musics/MUS000010.mp3?v=4bee6b1040376367",
+  "../assets/musics/MUS000011.mp3?v=10ea99671dca71f0",
+  "../assets/musics/MUS000012.mp3?v=2b5b2e60356bfb0b",
+  "../assets/musics/MUS000013.mp3?v=504e24d646c163e2",
+  "../assets/musics/MUS000014.mp3?v=2dd2286b3395e360",
+  "../assets/musics/MUS000015.mp3?v=09cffeed8b28a953",
+  "../assets/musics/MUS000016.mp3?v=252976f42e010411",
+  "../assets/musics/MUS000017.mp3?v=2fac2bd78233cfd8",
+  "../assets/musics/MUS000018.mp3?v=7dfa5b930a60354a",
+  "../assets/musics/MUS000019.mp3?v=42ff346eb7f21328",
+  "../assets/musics/MUS000020.mp3?v=150a0f7251990ebd",
+  "../assets/musics/MUS000021.mp3?v=07aee9a35f8ef272",
+  "../assets/musics/MUS000022.mp3?v=21988442408632c8"
 ];
 let musicAudio=null,musicController=null;
 window.EloronMusicTrace=[];

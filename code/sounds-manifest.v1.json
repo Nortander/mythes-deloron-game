@@ -1,70 +1,22 @@
 {
-  "revision": "alpha-p8-1",
+  "revision": "alpha-p8a-1",
   "source": {
-    "path": "G:\\Mythes-d-Eloron-Workspace\\data\\Jeu de cartes fantasy « Mythes d'Eloron » - export 14.12.2026.xlsx",
-    "sha256": "2047d878fb540ccdc25b81abf68ca2a059a7ce40ac7b1109be31ad88f93a87ec",
-    "readAt": "2026-12-14T14:43:33.608780+00:00",
+    "path": "G:\\Mythes-d-Eloron-Workspace\\data\\Jeu de cartes fantasy « Mythes d'Eloron » - export 16.12.2026.xlsx",
+    "sha256": "72ff7ebba96bbd4c15b353a2a5e19add42d4e9c1701e95797a0ddc510bcfa572",
+    "readAt": "2026-12-17T13:40:23.717713+00:00",
     "sheets": [
-      [
-        "Règles du jeu",
-        null,
-        null
-      ],
-      [
-        "Termes et définitions",
-        null,
-        null
-      ],
-      [
-        "Avatars et description",
-        null,
-        null
-      ],
-      [
-        "Cartes et description",
-        null,
-        null
-      ],
-      [
-        "Collection de démarrage",
-        null,
-        null
-      ],
-      [
-        "Plateaux de jeu (arrière-plans)",
-        null,
-        null
-      ],
-      [
-        "Icônes",
-        null,
-        null
-      ],
-      [
-        "Échos - Fonctionnement",
-        null,
-        null
-      ],
-      [
-        "Visuels des effets spéciaux",
-        null,
-        null
-      ],
-      [
-        "Dos de cartes",
-        null,
-        null
-      ],
-      [
-        "Musiques",
-        null,
-        null
-      ],
-      [
-        "Sons",
-        null,
-        null
-      ]
+      "Règles du jeu",
+      "Termes et définitions",
+      "Avatars et description",
+      "Cartes et description",
+      "Collection de démarrage",
+      "Plateaux de jeu (arrière-plans)",
+      "Icônes",
+      "Échos - Fonctionnement",
+      "Visuels des effets spéciaux",
+      "Dos de cartes",
+      "Musiques",
+      "Sons"
     ]
   },
   "technicalProposal": {
@@ -156,16 +108,16 @@
       "priority": 20,
       "gain": 0.8,
       "status": "implemented",
-      "file": "assets/sounds/SOUNDS000003.wav",
-      "bytes": 299598,
-      "sha256": "a5b8afbc92dcd52041f91fd442a8f5d58a3c6b918dd964faa40c1d1eb5b6bca3",
-      "signature": "524946464692040057415645",
-      "duration": 1.6979635416666667,
+      "file": "assets/sounds/SOUNDS000003.MP3",
+      "bytes": 67759,
+      "sha256": "03ec2810a8a371acbb8d91b8df9b566f704fb6cf7c9c05c4c4b27c7d4b5865dd",
+      "signature": "494433030000000000285453",
+      "duration": 2.8212291666666665,
       "channels": 2,
       "decodeFirefox": "decoded",
       "decodedSampleRate": 192000,
       "effectiveRule": "Application ou renouvellement effectif d’Embrasement ; une émission par groupe multicible, sauf remplacement par Chaud-froid.",
-      "fileName": "SOUNDS000003.wav"
+      "fileName": "SOUNDS000003.MP3"
     },
     {
       "id": "SOUNDS000004",
@@ -214,16 +166,16 @@
       "priority": 20,
       "gain": 0.8,
       "status": "implemented",
-      "file": "assets/sounds/SOUNDS000005.wav",
-      "bytes": 299598,
-      "sha256": "0c9f7204ce5a9b950c85c99d3e629bee6e93669ebdb5a55503819d47baf97886",
-      "signature": "524946464692040057415645",
-      "duration": 1.6979635416666667,
+      "file": "assets/sounds/SOUNDS000005.MP3",
+      "bytes": 80925,
+      "sha256": "9ebb6339ccdbb033b16b9f2a8adc57b2955e153c2c022013b036598460c9fd16",
+      "signature": "494433030000000000285453",
+      "duration": 3.369796875,
       "channels": 2,
       "decodeFirefox": "decoded",
       "decodedSampleRate": 192000,
       "effectiveRule": "Application ou renouvellement effectif de Gel ; une émission par groupe multicible, sauf Chaud-froid.",
-      "fileName": "SOUNDS000005.wav"
+      "fileName": "SOUNDS000005.MP3"
     },
     {
       "id": "SOUNDS000006",
@@ -244,11 +196,11 @@
       "gain": 0.8,
       "status": "implemented",
       "file": "assets/sounds/SOUNDS000006.wav",
-      "bytes": 465486,
-      "sha256": "4da3278e24b393f425afa305c5386927c303aa6c0dea5ec1fd7987927ea28352",
-      "signature": "52494646461a070057415645",
-      "duration": 2.638369791666667,
-      "channels": 2,
+      "bytes": 50153,
+      "sha256": "c4d50d2a6546a071b55ab8c6368a678c3fa51771403ce026d7823e20043234d3",
+      "signature": "52494646e1c3000057415645",
+      "duration": 1.1362604166666668,
+      "channels": 1,
       "decodeFirefox": "decoded",
       "decodedSampleRate": 192000,
       "effectiveRule": "Application ou renouvellement effectif d’Hypnose ; une émission par groupe multicible.",
@@ -810,7 +762,7 @@
       "id": "SOUNDS000025",
       "name": "GabarMaladroit",
       "sourceRow": 26,
-      "sourceCards": null,
+      "sourceCards": "H000032",
       "sourceUsage": "Se lance automatiquement 1 fois quand \"Gabar, l'apprenti magicien maladroit\" est joué. Déclenchement maximum une fois par tour.",
       "cards": [
         "H000032"
@@ -819,7 +771,7 @@
         "Gabar, l'apprenti magicien maladroit"
       ],
       "avatar": null,
-      "exception": "Commande P8 : C26 vide, association H000032 explicitement autorisée.",
+      "exception": null,
       "event": "hand-play",
       "visibility": "public",
       "family": "voice",
@@ -2495,16 +2447,14 @@
       "id": "SOUNDS000076",
       "name": "ArchèreElfe",
       "sourceRow": 77,
-      "sourceCards": "EDB000008 et EDG000009 et EDG000013",
+      "sourceCards": "EDB000008 et EDG000013",
       "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
       "cards": [
         "EDB000008",
-        "EDG000009",
         "EDG000013"
       ],
       "cardNames": [
         "Maître-archer",
-        "Perce-neige",
         "Archère millénaire"
       ],
       "avatar": null,
@@ -2525,7 +2475,7 @@
       "channels": 1,
       "decodeFirefox": "decoded",
       "decodedSampleRate": 192000,
-      "effectiveRule": "Carte associée jouée légalement depuis la main. Une lecture maximum par propriétaire/fenêtre de tour. Groupe partagé : une autre carte acceptée, même silencieuse, réarme le son ; refus, inspection et adversaire ne réarment pas. Rune : unicité de première invocation physique. Création directe : 015 ; résurrection : silence.",
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection.",
       "fileName": "SOUNDS000076.mp3"
     },
     {
@@ -3900,17 +3850,15 @@
     },
     {
       "id": "SOUNDS000119",
-      "name": "MortAVif",
+      "name": "Zombie",
       "sourceRow": 120,
-      "sourceCards": "MV000010 et MV000013",
+      "sourceCards": "MV000010",
       "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
       "cards": [
-        "MV000010",
-        "MV000013"
+        "MV000010"
       ],
       "cardNames": [
-        "Zombie nouveau-né",
-        "Mort-à-vif"
+        "Zombie nouveau-né"
       ],
       "avatar": null,
       "exception": null,
@@ -3918,7 +3866,7 @@
       "visibility": "public",
       "family": "voice",
       "quota": "owner-turn-window",
-      "sharedGroup": "SOUNDS000119",
+      "sharedGroup": null,
       "priority": 20,
       "gain": 0.8,
       "status": "implemented",
@@ -3930,7 +3878,7 @@
       "channels": 1,
       "decodeFirefox": "decoded",
       "decodedSampleRate": 192000,
-      "effectiveRule": "Carte associée jouée légalement depuis la main. Une lecture maximum par propriétaire/fenêtre de tour. Groupe partagé : une autre carte acceptée, même silencieuse, réarme le son ; refus, inspection et adversaire ne réarment pas. Rune : unicité de première invocation physique. Création directe : 015 ; résurrection : silence.",
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection.",
       "fileName": "SOUNDS000119.wav"
     },
     {
@@ -4124,8 +4072,10 @@
       "channels": 1,
       "decodeFirefox": "decoded",
       "decodedSampleRate": 192000,
-      "effectiveRule": "Perte réelle de 1 à 3 PDV après réduction, PDV finaux strictement supérieurs à 30 ; quota par propriétaire/fenêtre de tour. Attaque d’Avatar : son d’attaque terminé avant provocation.",
-      "fileName": "SOUNDS000125.mp3"
+      "effectiveRule": "Une seule variante 125 ou 210 équiprobable par événement ; quota commun par propriétaire/fenêtre ; dégâts réels 1–3 et PDV finaux >30 ; après le son d’attaque Avatar.",
+      "fileName": "SOUNDS000125.mp3",
+      "quotaGroup": "provocation-flute",
+      "variantGroup": "provocation-flute"
     },
     {
       "id": "SOUNDS000126",
@@ -4692,15 +4642,13 @@
       "id": "SOUNDS000143",
       "name": "Éclaireur",
       "sourceRow": 144,
-      "sourceCards": "H000010 et H000017",
+      "sourceCards": "H000010",
       "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
       "cards": [
-        "H000010",
-        "H000017"
+        "H000010"
       ],
       "cardNames": [
-        "Éclaireur",
-        "Arbalétrier"
+        "Éclaireur"
       ],
       "avatar": null,
       "exception": null,
@@ -4708,7 +4656,7 @@
       "visibility": "public",
       "family": "voice",
       "quota": "owner-turn-window",
-      "sharedGroup": "SOUNDS000143",
+      "sharedGroup": null,
       "priority": 20,
       "gain": 0.8,
       "status": "implemented",
@@ -4720,21 +4668,19 @@
       "channels": 1,
       "decodeFirefox": "decoded",
       "decodedSampleRate": 192000,
-      "effectiveRule": "Carte associée jouée légalement depuis la main. Une lecture maximum par propriétaire/fenêtre de tour. Groupe partagé : une autre carte acceptée, même silencieuse, réarme le son ; refus, inspection et adversaire ne réarment pas. Rune : unicité de première invocation physique. Création directe : 015 ; résurrection : silence.",
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection.",
       "fileName": "SOUNDS000143.mp3"
     },
     {
       "id": "SOUNDS000144",
       "name": "Fantassin",
       "sourceRow": 145,
-      "sourceCards": "H000005 et H000019",
+      "sourceCards": "H000019",
       "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
       "cards": [
-        "H000005",
         "H000019"
       ],
       "cardNames": [
-        "Fantassin rouge",
         "Hallebardier"
       ],
       "avatar": null,
@@ -4743,7 +4689,7 @@
       "visibility": "public",
       "family": "voice",
       "quota": "owner-turn-window",
-      "sharedGroup": "SOUNDS000144",
+      "sharedGroup": null,
       "priority": 20,
       "gain": 0.8,
       "status": "implemented",
@@ -4755,7 +4701,7 @@
       "channels": 1,
       "decodeFirefox": "decoded",
       "decodedSampleRate": 192000,
-      "effectiveRule": "Carte associée jouée légalement depuis la main. Une lecture maximum par propriétaire/fenêtre de tour. Groupe partagé : une autre carte acceptée, même silencieuse, réarme le son ; refus, inspection et adversaire ne réarment pas. Rune : unicité de première invocation physique. Création directe : 015 ; résurrection : silence.",
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection.",
       "fileName": "SOUNDS000144.mp3"
     },
     {
@@ -4991,17 +4937,15 @@
     },
     {
       "id": "SOUNDS000152",
-      "name": "ElfesBoisGardeOuvrier",
+      "name": "OuvrierElfe",
       "sourceRow": 153,
-      "sourceCards": "EDB000004 et EDB000006",
+      "sourceCards": "EDB000004",
       "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
       "cards": [
-        "EDB000004",
-        "EDB000006"
+        "EDB000004"
       ],
       "cardNames": [
-        "Ouvrier elfe",
-        "Garde-forestier"
+        "Ouvrier elfe"
       ],
       "avatar": null,
       "exception": null,
@@ -5009,7 +4953,7 @@
       "visibility": "public",
       "family": "voice",
       "quota": "owner-turn-window",
-      "sharedGroup": "SOUNDS000152",
+      "sharedGroup": null,
       "priority": 20,
       "gain": 0.8,
       "status": "implemented",
@@ -5021,7 +4965,7 @@
       "channels": 1,
       "decodeFirefox": "decoded",
       "decodedSampleRate": 192000,
-      "effectiveRule": "Carte associée jouée légalement depuis la main. Une lecture maximum par propriétaire/fenêtre de tour. Groupe partagé : une autre carte acceptée, même silencieuse, réarme le son ; refus, inspection et adversaire ne réarment pas. Rune : unicité de première invocation physique. Création directe : 015 ; résurrection : silence.",
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection.",
       "fileName": "SOUNDS000152.mp3"
     },
     {
@@ -5794,10 +5738,10 @@
       "gain": 0.8,
       "status": "implemented",
       "file": "assets/sounds/SOUNDS000176.mp3",
-      "bytes": 18288,
-      "sha256": "02d15fb1c8771d1959b05ae26b45d738676491c25a08db061bd8b79e75d3d020",
-      "signature": "494433030000000007760000",
-      "duration": 1.0710208333333333,
+      "bytes": 36261,
+      "sha256": "a96f3cd4bedf67a449442f16c4fdaf0931c4fa2808c9e747f9708e5321f2b915",
+      "signature": "494433030000000007765458",
+      "duration": 2.1942864583333335,
       "channels": 1,
       "decodeFirefox": "decoded",
       "decodedSampleRate": 192000,
@@ -6688,6 +6632,726 @@
       "decodedSampleRate": 192000,
       "effectiveRule": "Se lance automatiquement 1 fois quand un serviteur attaque un Avatar et lui inflige de plus de 10 points de dégâts en une fois.",
       "fileName": "SOUNDS000203.wav"
+    },
+    {
+      "id": "SOUNDS000204",
+      "name": "GardeForestier",
+      "sourceRow": 205,
+      "sourceCards": "EDB000006",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "EDB000006"
+      ],
+      "cardNames": [
+        "Garde-forestier"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000204.mp3",
+      "fileName": "SOUNDS000204.mp3",
+      "bytes": 11601,
+      "sha256": "caa4ce914875182b38dc6fd3e53c440b627660ab3558387d144833d0f673fb0f",
+      "signature": "494433030000000007760000",
+      "duration": 0.6530625,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000205",
+      "name": "PerceNeige",
+      "sourceRow": 206,
+      "sourceCards": "EDG000009",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "EDG000009"
+      ],
+      "cardNames": [
+        "Perce-neige"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000205.mp3",
+      "fileName": "SOUNDS000205.mp3",
+      "bytes": 17615,
+      "sha256": "c56c13cb8c5e4e477af6e668c068a7921c1129df29ca7a102f1b61dc758e058c",
+      "signature": "494433030000000000345443",
+      "duration": 1.0590260416666666,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000206",
+      "name": "ArchèreHivernale",
+      "sourceRow": 207,
+      "sourceCards": "EDG000002",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "EDG000002"
+      ],
+      "cardNames": [
+        "Archère hivernale"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000206.mp3",
+      "fileName": "SOUNDS000206.mp3",
+      "bytes": 17452,
+      "sha256": "270424043b627f5d0104159048708f29f9922c632af313b95fd009afb3098ae3",
+      "signature": "494433030000000007760000",
+      "duration": 1.0187760416666667,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000207",
+      "name": "FantassinRouge",
+      "sourceRow": 208,
+      "sourceCards": "H000005",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "H000005"
+      ],
+      "cardNames": [
+        "Fantassin rouge"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000207.mp3",
+      "fileName": "SOUNDS000207.mp3",
+      "bytes": 19960,
+      "sha256": "27eccfbfe7a940d6fb9bb55398d7ab6e566c3408753aa131e545483d02bbe285",
+      "signature": "494433030000000007760000",
+      "duration": 1.1755104166666666,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000208",
+      "name": "ProtecteurMurailleDivine",
+      "sourceRow": 209,
+      "sourceCards": "H000023",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "H000023"
+      ],
+      "cardNames": [
+        "Protecteur de la muraille divine"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000208.mp3",
+      "fileName": "SOUNDS000208.mp3",
+      "bytes": 19960,
+      "sha256": "4eaa7a897acdc08a0174294b4a73daea410ed88d5cf3dba1b0ddef10d095d6a4",
+      "signature": "494433030000000007760000",
+      "duration": 1.1755104166666666,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000209",
+      "name": "Arbalétrier",
+      "sourceRow": 210,
+      "sourceCards": "H000017",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "H000017"
+      ],
+      "cardNames": [
+        "Arbalétrier"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000209.mp3",
+      "fileName": "SOUNDS000209.mp3",
+      "bytes": 26648,
+      "sha256": "cafb4ae235714b830129dfa0b612a9865dc2e2c29b34f1e62778aa0294ff7cc7",
+      "signature": "494433030000000007760000",
+      "duration": 1.5934739583333333,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000210",
+      "name": "ProvocationJoueurFlûte",
+      "sourceRow": 211,
+      "sourceCards": "/",
+      "sourceUsage": "Se lance automatiquement 1 fois quand l'Avatar Le Joueur de flûte subit des dégâts (inférieurs ou égaux à 3), déclenchement maximum une fois par tour. Ne se déclenche plus une fois les PDV de l'Avatar inférieurs ou égaux à 30.",
+      "cards": [],
+      "cardNames": [],
+      "avatar": "AV000014",
+      "exception": null,
+      "event": "avatar-provocation",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 40,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000210.mp3",
+      "fileName": "SOUNDS000210.mp3",
+      "bytes": 53397,
+      "sha256": "2a1cb8fd06c862b088023ec54afddd7818a4e296ee7425e10c6f5acfc98888d3",
+      "signature": "494433030000000007760000",
+      "duration": 3.265307291666667,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "quotaGroup": "provocation-flute",
+      "variantGroup": "provocation-flute",
+      "effectiveRule": "Une seule variante 125 ou 210 équiprobable par événement ; quota commun par propriétaire/fenêtre ; dégâts réels 1–3 et PDV finaux >30 ; après le son d’attaque Avatar."
+    },
+    {
+      "id": "SOUNDS000211",
+      "name": "PrêtreImpérialDuSoleil",
+      "sourceRow": 212,
+      "sourceCards": "EN000013",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "EN000013"
+      ],
+      "cardNames": [
+        "Prêtre impérial du soleil"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000211.mp3",
+      "fileName": "SOUNDS000211.mp3",
+      "bytes": 42112,
+      "sha256": "96fe6b8de2d42e37711499d71bcebf6385eb303d7c9f66c01d82b4d15f9f8960",
+      "signature": "494433030000000007760000",
+      "duration": 2.56,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000212",
+      "name": "LancierOrc",
+      "sourceRow": 213,
+      "sourceCards": "ORC000008",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "ORC000008"
+      ],
+      "cardNames": [
+        "Lancier aguerri"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000212.mp3",
+      "fileName": "SOUNDS000212.mp3",
+      "bytes": 29573,
+      "sha256": "3c47a6019fed9ad1ab63cd11cad6ff54c62a7decbe6865e3e7b4d87d8a2f279f",
+      "signature": "494433030000000007760000",
+      "duration": 1.776328125,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000213",
+      "name": "Chapardeur",
+      "sourceRow": 214,
+      "sourceCards": "GOB000005",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "GOB000005"
+      ],
+      "cardNames": [
+        "Chapardeur"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000213.mp3",
+      "fileName": "SOUNDS000213.mp3",
+      "bytes": 20796,
+      "sha256": "7981b30e884235d65cba9f58c9a57fefc4dd610fe4f11b1c950e67c8bd659133",
+      "signature": "494433030000000007760000",
+      "duration": 1.2277552083333334,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000214",
+      "name": "GuerrierOrc",
+      "sourceRow": 215,
+      "sourceCards": "ORC000002",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "ORC000002"
+      ],
+      "cardNames": [
+        "Guerrier"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000214.mp3",
+      "fileName": "SOUNDS000214.mp3",
+      "bytes": 22050,
+      "sha256": "90b362e81aa92128a734993cf43d6e65fecc81fdc5f9f8c407b577034012b286",
+      "signature": "494433030000000007760000",
+      "duration": 1.306125,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000215",
+      "name": "MortÀVif",
+      "sourceRow": 216,
+      "sourceCards": "MV000013",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "MV000013"
+      ],
+      "cardNames": [
+        "Mort-à-vif"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000215.mp3",
+      "fileName": "SOUNDS000215.mp3",
+      "bytes": 48799,
+      "sha256": "bcfb28ac6b49bef19e16121483e1afd34fb9a93149c39fc150b4c8f79d33254b",
+      "signature": "494433030000000007760000",
+      "duration": 2.9779635416666665,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000216",
+      "name": "LanceGobelins",
+      "sourceRow": 217,
+      "sourceCards": "TRL000008",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "TRL000008"
+      ],
+      "cardNames": [
+        "Lance-gobelin"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000216.mp3",
+      "fileName": "SOUNDS000216.mp3",
+      "bytes": 24976,
+      "sha256": "302f6f2942f27469a574dea2158d27b7bacab49469cd1bda210e0016ebc4957f",
+      "signature": "494433030000000007760000",
+      "duration": 1.488984375,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000217",
+      "name": "TrollADeuxTêtes",
+      "sourceRow": 218,
+      "sourceCards": "TRL000012",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "TRL000012"
+      ],
+      "cardNames": [
+        "Troll à deux têtes"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000217.mp3",
+      "fileName": "SOUNDS000217.mp3",
+      "bytes": 27901,
+      "sha256": "099837b92271e581ba2f9c11dd1a8b57c823d5a89e68ef2f8ce415a825c988c0",
+      "signature": "494433030000000007760000",
+      "duration": 1.6718385416666666,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000218",
+      "name": "Envoûteuse",
+      "sourceRow": 219,
+      "sourceCards": "EDB000011",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "EDB000011"
+      ],
+      "cardNames": [
+        "Envoûteuse"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000218.mp3",
+      "fileName": "SOUNDS000218.mp3",
+      "bytes": 13434,
+      "sha256": "85ce3c95aa5d2a6a07421b7eddd21ad7152646498418b362956073a644432857",
+      "signature": "494433030000000000335443",
+      "duration": 0.7793020833333333,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000219",
+      "name": "ChevalierLoup",
+      "sourceRow": 220,
+      "sourceCards": "H000020",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "H000020"
+      ],
+      "cardNames": [
+        "Chevalier-loup"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000219.mp3",
+      "fileName": "SOUNDS000219.mp3",
+      "bytes": 26424,
+      "sha256": "6484096a8b58406a7168963a85a20db8927d8e5061457123e91643f324aabaa3",
+      "signature": "494433030000000000545458",
+      "duration": 1.6075989583333334,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000220",
+      "name": "RenfortsInespérés",
+      "sourceRow": 221,
+      "sourceCards": "S000050",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "S000050"
+      ],
+      "cardNames": [
+        "Renforts inespérés"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000220.mp3",
+      "fileName": "SOUNDS000220.mp3",
+      "bytes": 22886,
+      "sha256": "20c3f9f8fe9825d40bbda0d48aa1cb01ec49a53ffd2f1cdb89432adfd33ebbc3",
+      "signature": "494433030000000007760000",
+      "duration": 1.3583697916666666,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "S000050 est un Sort : son propre à son jeu légal depuis la main, quota par propriétaire/fenêtre ; aucune condition de Serviteur."
+    },
+    {
+      "id": "SOUNDS000221",
+      "name": "Gultark",
+      "sourceRow": 222,
+      "sourceCards": "ORC000020",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "ORC000020"
+      ],
+      "cardNames": [
+        "Gultark"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000221.mp3",
+      "fileName": "SOUNDS000221.mp3",
+      "bytes": 50053,
+      "sha256": "1178a594f9d567c166d76eb6cbdf9115dc62164061340a07cfb01e8559b03521",
+      "signature": "494433030000000007760000",
+      "duration": 3.056328125,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000222",
+      "name": "FaveurMugwa",
+      "sourceRow": 223,
+      "sourceCards": "PRST000005",
+      "sourceUsage": "Se lance automatiquement 1 fois quand le sort concerné est pioché.",
+      "cards": [
+        "PRST000005"
+      ],
+      "cardNames": [
+        "Faveur de Mugwa"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "automatic-favor",
+      "visibility": "public",
+      "family": "effect",
+      "quota": null,
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000222.mp3",
+      "fileName": "SOUNDS000222.mp3",
+      "bytes": 52561,
+      "sha256": "abc0ecea14628d628628c119d0686d0bd6147ff22ed8e2a5d4e2cd3753aa7505",
+      "signature": "494433030000000007760000",
+      "duration": 3.2130625,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Faveur automatiquement résolue à la pioche : son public unique pour les deux camps."
+    },
+    {
+      "id": "SOUNDS000223",
+      "name": "LanceCailloux",
+      "sourceRow": 224,
+      "sourceCards": "GOB000001",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "GOB000001"
+      ],
+      "cardNames": [
+        "Mageobelin lance-cailloux"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000223.MP3",
+      "fileName": "SOUNDS000223.MP3",
+      "bytes": 24500,
+      "sha256": "e5ce7e31ae46f229ad40a9ae6dca7ea0b84d3c7c12de465a361cff3b4135335d",
+      "signature": "494433030000000000285453",
+      "duration": 1.0187760416666667,
+      "channels": 2,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000224",
+      "name": "AmasseurCadavres",
+      "sourceRow": 225,
+      "sourceCards": "TRL000018",
+      "sourceUsage": "Se lance automatiquement 1 fois quand la(les) carte(s) concernée(s) est(sont) jouée(s) depuis la main. Un déclenchement maximum par tour.",
+      "cards": [
+        "TRL000018"
+      ],
+      "cardNames": [
+        "Amasseur de cadavres"
+      ],
+      "avatar": null,
+      "exception": null,
+      "event": "hand-play",
+      "visibility": "public",
+      "family": "voice",
+      "quota": "owner-turn-window",
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000224.mp3",
+      "fileName": "SOUNDS000224.mp3",
+      "bytes": 28482,
+      "sha256": "a2ed231255fc267e113ac6bf97ac06f140bb731e5d2aa42c6e2a7ec7efa4292a",
+      "signature": "494433030000000000345443",
+      "duration": 1.7382135416666666,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Carte exacte jouée légalement depuis la main, une fois par propriétaire/fenêtre. Rune physique et exclusions P8 conservées ; aucune réplique de main pour une création directe ou une résurrection."
+    },
+    {
+      "id": "SOUNDS000225",
+      "name": "Pestilence",
+      "sourceRow": 226,
+      "sourceCards": "/",
+      "sourceUsage": "Se déclenche chaque fois que la capacité [Pestilence] inflige des dégâts. Maximum 1 déclenchement par seconde.",
+      "cards": [],
+      "cardNames": [],
+      "avatar": null,
+      "exception": null,
+      "event": "pestilence-damage",
+      "visibility": "public",
+      "family": "effect",
+      "quota": null,
+      "sharedGroup": null,
+      "priority": 20,
+      "gain": 0.8,
+      "status": "implemented",
+      "file": "assets/sounds/SOUNDS000225.wav",
+      "fileName": "SOUNDS000225.wav",
+      "bytes": 78268,
+      "sha256": "3663fbb0e475c92883fee107d807ab2cb990e525ba5377db15c5de626c220094",
+      "signature": "52494646b431010057415645",
+      "duration": 1.7737916666666667,
+      "channels": 1,
+      "decodeFirefox": "decoded",
+      "decodedSampleRate": 192000,
+      "effectiveRule": "Pestilence : dégâts effectivement infligés uniquement ; au plus une émission par seconde, sans attente ni rattrapage, limite indépendante de l’UI."
     }
   ]
 }

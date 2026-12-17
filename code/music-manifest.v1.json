@@ -1,0 +1,231 @@
+{
+  "revision": "alpha-p8a-1",
+  "source": {
+    "path": "G:\\Mythes-d-Eloron-Workspace\\data\\Jeu de cartes fantasy « Mythes d'Eloron » - export 16.12.2026.xlsx",
+    "sha256": "72ff7ebba96bbd4c15b353a2a5e19add42d4e9c1701e95797a0ddc510bcfa572",
+    "readAt": "2026-12-17T13:40:23.717713+00:00",
+    "sheets": [
+      "Règles du jeu",
+      "Termes et définitions",
+      "Avatars et description",
+      "Cartes et description",
+      "Collection de démarrage",
+      "Plateaux de jeu (arrière-plans)",
+      "Icônes",
+      "Échos - Fonctionnement",
+      "Visuels des effets spéciaux",
+      "Dos de cartes",
+      "Musiques",
+      "Sons"
+    ]
+  },
+  "tracks": [
+    {
+      "id": "MUS000001",
+      "name": "Lúmívanir",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000001.mp3",
+      "sha256": "114bb02e3651089dfaf4493d3b7048ed7b5b17cfc9f9fd018bd1bb4550a18f2b",
+      "bytes": 3915489,
+      "role": "match"
+    },
+    {
+      "id": "MUS000002",
+      "name": "Lúmívanir (reprise)",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000002.mp3",
+      "sha256": "1db207d97769a9f76ba136c781f426309cef68b13cda3006aecd693cecf033a4",
+      "bytes": 1897675,
+      "role": "match"
+    },
+    {
+      "id": "MUS000003",
+      "name": "Fête villageoise",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000003.mp3",
+      "sha256": "45ed5cf4b171c5f221a7689ad9f2fc241656adab289b896c6013536f67dec697",
+      "bytes": 7989970,
+      "role": "match"
+    },
+    {
+      "id": "MUS000004",
+      "name": "Felva'nir, melian (Adieu, mes amours) (coeur)",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000004.mp3",
+      "sha256": "06c755607a307cba10b44c14992cdbd94cba3e71780087525cda28bc3ba83c5c",
+      "bytes": 3542661,
+      "role": "match"
+    },
+    {
+      "id": "MUS000005",
+      "name": "Felva'nir, melian (Adieu, mes amours)",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000005.mp3",
+      "sha256": "19ae61a81e33c4f456ba5f06df7d794b5a310ae5c0affff75111c6aabba07942",
+      "bytes": 3282997,
+      "role": "match"
+    },
+    {
+      "id": "MUS000006",
+      "name": "Le dragon et la reine",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000006.mp3",
+      "sha256": "46e78ccb38db62391bd86ac6d1d36d20389301f35ff4e014894c36636a1fb9da",
+      "bytes": 3159812,
+      "role": "match"
+    },
+    {
+      "id": "MUS000007",
+      "name": "Le dragon et la reine (reprise)",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000007.mp3",
+      "sha256": "0e62156996b07352411580fa0f77131930f8c93a85b80c6d480a293dc87f924d",
+      "bytes": 2888454,
+      "role": "match"
+    },
+    {
+      "id": "MUS000008",
+      "name": "L'appel des héros",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000008.MP3",
+      "sha256": "99a54e9aac63f043889843b8be17c16c71123ff5edc0fe3fb43016846ed6401c",
+      "bytes": 1134646,
+      "role": "match"
+    },
+    {
+      "id": "MUS000009",
+      "name": "Complainte pour un monde perdu",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000009.mp3",
+      "sha256": "5af456cb18ee7b94da1a22f3b444c76639689b8de94f3554addb80ab36b943c3",
+      "bytes": 6957036,
+      "role": "match"
+    },
+    {
+      "id": "MUS000010",
+      "name": "Complainte pour un monde perdu (reprise)",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000010.mp3",
+      "sha256": "4bee6b104037636711ca8e07d907ba8fa4cf67f934ac2e0690720fdf7342b9c0",
+      "bytes": 5865109,
+      "role": "match"
+    },
+    {
+      "id": "MUS000011",
+      "name": "Lamentations",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000011.mp3",
+      "sha256": "10ea99671dca71f0199db986d937b4421995fb9dbdcb3af0b3e6d554d2335b9d",
+      "bytes": 3870513,
+      "role": "match"
+    },
+    {
+      "id": "MUS000012",
+      "name": "Kara'muir Shal’dun",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000012.mp3",
+      "sha256": "2b5b2e60356bfb0b02acc946ad084509d8b3d2bae120cf77564d29f24fbfc6ee",
+      "bytes": 4692395,
+      "role": "match"
+    },
+    {
+      "id": "MUS000013",
+      "name": "Aela rin, aela ra ! (danse)",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000013.mp3",
+      "sha256": "504e24d646c163e22ccf404dc0abe4d715a77d19b86de675ffa54ddae1382f11",
+      "bytes": 5504664,
+      "role": "match"
+    },
+    {
+      "id": "MUS000014",
+      "name": "Aela rin, aela ra !",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000014.mp3",
+      "sha256": "2dd2286b3395e36019e5b698cef11e79fd9e9e956546044f59f3b9a5df829006",
+      "bytes": 6827968,
+      "role": "match"
+    },
+    {
+      "id": "MUS000015",
+      "name": "Le danger se rapproche",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000015.mp3",
+      "sha256": "09cffeed8b28a953079dce3e0399674b41b86c317e996ac9ae7fc61b4b7c0a9d",
+      "bytes": 9690019,
+      "role": "match"
+    },
+    {
+      "id": "MUS000016",
+      "name": "La rumeur prend de l'ampleur",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000016.mp3",
+      "sha256": "252976f42e01041138b6bdf9f2a877f7e6680e8b805f3563bb505078cbaa3314",
+      "bytes": 14123881,
+      "role": "match"
+    },
+    {
+      "id": "MUS000017",
+      "name": "Aryn silmariel",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000017.mp3",
+      "sha256": "2fac2bd78233cfd86f323c88a62a1f70f37ef365b2e167e144204da771a644ec",
+      "bytes": 3512660,
+      "role": "match"
+    },
+    {
+      "id": "MUS000018",
+      "name": "La folie des Treize",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000018.mp3",
+      "sha256": "7dfa5b930a60354ae9fb48fb50f03c556622eaa4f82287baa685c42162cb20aa",
+      "bytes": 9983700,
+      "role": "match"
+    },
+    {
+      "id": "MUS000019",
+      "name": "Lúmívanir (piano)",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000019.mp3",
+      "sha256": "42ff346eb7f21328e47659cf349d4a09c4d6efc7e1065876accfc1d1bddc6050",
+      "bytes": 5728705,
+      "role": "match"
+    },
+    {
+      "id": "MUS000020",
+      "name": "Lúmívanir (instrumentale)",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000020.mp3",
+      "sha256": "150a0f7251990ebd52aac54467289d687e830d207ef6ac43ca8c27c29cca1226",
+      "bytes": 3835091,
+      "role": "match"
+    },
+    {
+      "id": "MUS000021",
+      "name": "Felva'nir, melian (Adieu, mes amours) (Variation instrumentale 1)",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000021.mp3",
+      "sha256": "07aee9a35f8ef27234fa6ade2e119cef58549f4b86533f88dc6572e69e0f5755",
+      "bytes": 4203896,
+      "role": "match"
+    },
+    {
+      "id": "MUS000022",
+      "name": "Felva'nir, melian (Adieu, mes amours) (Variation instrumentale 2)",
+      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "file": "assets/musics/MUS000022.mp3",
+      "sha256": "21988442408632c8efe12186e9334336012f2ee7a23cbb6ad1b179109cf38caa",
+      "bytes": 4659639,
+      "role": "match"
+    },
+    {
+      "id": "MUS000023",
+      "name": "Le calme avant la tempête",
+      "usage": "Menus (navigation, ne s'interrompt pas en changeant de page)",
+      "file": "assets/musics/MUS000023.mp3",
+      "sha256": "401750f2fbb5ce45d42b8483fc795fba9827df66e98db442234244fbfff9a96b",
+      "bytes": 5286020,
+      "role": "menus"
+    }
+  ]
+}

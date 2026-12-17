@@ -3,7 +3,7 @@ import './alpha-p7c-scenarios.js';
 const reserve={classical:{aria:20,lenya:20,selene:20,fer:20,bois:20,pierre:20,nourriture:20},souls:20};
 const side=(extra={})=>({hand:[],drawPile:[],graveyard:[],servants:[],resources:{},avatarHp:40,initialSupplyCardId:null,...extra});
 const recipes={
- voices:{label:'Répliques partagées : Fantassin → Approvisionnement → Hallebardier',a:{hand:['H000005','R000001','H000019']}},
+ voices:{label:'Répliques partagées : Archère sylvestre → Approvisionnement → Chasseresse des neiges',a:{hand:['EDB000008','R000001','EDG000013']}},
  rune:{label:'Rune : Igor et deux créations ; retour puis tour suivant',a:{hand:['H000031']}},
  circle:{label:'Mage du Cercle : une invocation et deux Gorgones',a:{hand:['AVS000004']}},
  special:{label:'Volée de gobelins : trois apparitions successives',a:{hand:['S000047']}},
@@ -31,7 +31,7 @@ SCENARIOS['alpha-p8-avatar-quota']={label:'P8 — Avatar : deux attaquants, une 
 const select=document.getElementById('scenarioSelect');for(const id of Object.keys(SCENARIOS).filter(k=>k.startsWith('alpha-p8-')))if(select&&!select.querySelector('option[value="'+id+'"]'))select.add(new Option(SCENARIOS[id].label,id));
 if(new URLSearchParams(location.search).get('scenario')?.startsWith('alpha-p8-')&&new URLSearchParams(location.search).get('mode')!=='solo'){const note=document.createElement('a');note.href='./alpha-p8-review.html';note.style.cssText='position:fixed;left:20px;bottom:55px;z-index:9000;padding:7px;background:#100b19;color:#ead9ab;border:1px solid #c8a84b;font:12px Georgia';note.textContent='Recette P8 — montage en mémoire, supports selon l’index, sans profil modifié — Index';document.body.append(note);}
 
-window.PartScenarioRegistrationResolve?.(true);
+// P8A completes the shared registration barrier after adding its cases.
 
 if(new URLSearchParams(location.search).get('scenario')?.startsWith('alpha-p8-')&&new URLSearchParams(location.search).get('mode')!=='solo'){
  const panel=document.createElement('details');panel.style.cssText='position:fixed;left:16px;top:68px;z-index:9000;max-width:330px;padding:8px;background:#100b19;color:#ead9ab;border:1px solid #c8a84b;font:12px Georgia';const summary=document.createElement('summary');summary.textContent='Commandes de recette P8 — montages annoncés';panel.append(summary);const note=document.createElement('p');note.textContent='Ces commandes imposent des faits de recette en mémoire. Les résultats imposés ne sont pas une fin obtenue naturellement. Aucun profil modifié.';panel.append(note);
