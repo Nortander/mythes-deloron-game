@@ -7738,7 +7738,7 @@ async function applyEmbrasement(targetFC, context={}) {
   targetFC.dataset.burningSourcePlayer = sourceKey;
   targetFC.dataset.burningSourceCard = sourceCardId || '';
   targetFC.dataset.burningSourceInstance = sourceInstanceId || sourceFC?.dataset?.instance || '';
-  projectBurnState(targetFC);
+  if(window.AlphaP8Game)window.AlphaP8Game.displayBurnCounter(targetFC);else projectBurnState(targetFC);
   rendered(targetFC);
   result.statusApplied = true;
   result.success = true;
@@ -13331,7 +13331,7 @@ function showPrstFavorActivationMessage(cardId, player, stateEntry, context={}) 
   const forced = shouldForcePrstActivationMessage(cardId);
   const suppressed = context.suppressMessage === true && !forced;
   if (!p || !message || suppressed || stateEntry?.activationMessageShown) return {shown:false, message, suppressed};
-  showNotif(message, forced ? 2800 : 2200);
+  if(cardId==='PRST000006'&&context.source==='draw'&&window.AlphaP8B){stateEntry.activationMessageStatus='scheduled';window.AlphaP8B.presentEreon(p,message,stateEntry);}else showNotif(message, forced ? 2800 : 2200);
   stateEntry.activationMessageShown = true;
   stateEntry.activationMessageShownAt = Date.now();
   const result = {shown:true, cardId, playerId:p.key, message, source:context.source || 'manual', forced};
@@ -14681,6 +14681,8 @@ async function commitCardPlay(transaction, {resolveSpell=null}={}) {
   }
 
   if (d.type === 'Sort') {
+    if(cardId==='S000014')window.AlphaP8Game?.played({player:p,cardId,card:d,occurrenceId:removeOccurrenceId});
+    window.AlphaP8B?.record('spell-accepted',{cardId,owner:p.key,occurrence:removeOccurrenceId});
     let spellResolution = null;
     if (resolveSpell) {
       recordCommittedSpell(cardId, p);
@@ -15223,7 +15225,8 @@ async function triggerInitiative(cardId, player, context={}) {
     });
     traceCardPlay(traceId, 'afterDrawHelper', player, cardId, sourceInstanceId, {drawResult:result});
     const messages = DRAW_INITIATIVE_MESSAGES[cardId] || {};
-    if (result.success) showNotif(messages.success || 'Carte piochée\u00a0!', 1400);
+    if (result.success && ['H000010','N000004'].includes(cardId)) await window.AlphaP8B.presentDraw(player,result,{sourceCardId:cardId,tone:cardId==='N000004'?facColor('appro'):null});
+    else if (result.success) showNotif(messages.success || 'Carte piochée\u00a0!', 1400);
     else showNotif(describeDrawInitiativeFailure(cardId, result), 1400);
     if (sourceFC && result.success) {
       pulseBatch03Ability(sourceFC, 'initiative');
@@ -16066,14 +16069,14 @@ async function resolveQueteMagique(player, {sourceCardId='S000017',notify=true}=
 function resolvePierresDeCommunication(player) {
   const p = playerState(player); if (!p) return {success:false, code:'invalid-player', reason:'invalid-player', cardId:'S000019'}; p.batch15aPierresCommunication ||= [];
   const effect = {sourceCardId:'S000019', ownerKey:p.key, createdTurnSequence:turnSequence, startsAfterLaunch:0, consumed:false}; p.batch15aPierresCommunication.push(effect);
-  const diagnostic = {success:true, code:'pierres-de-communication-armed', reason:null, cardId:'S000019', effect:{...effect}, before:null, after:zoneInventorySnapshot(p)}; recordCollectionBatch15AEvent('pierres-armed', {playerKey:p.key, effect:{...effect}}); recordZoneEffectDiagnostic('S000019', diagnostic); showSpellResolutionNotif(null,null,'Pierres de communication : effet armé pour le 3ème début de tour.', 1700); return diagnostic;
+  const diagnostic = {success:true, code:'pierres-de-communication-armed', reason:null, cardId:'S000019', effect:{...effect}, before:null, after:zoneInventorySnapshot(p)}; recordCollectionBatch15AEvent('pierres-armed', {playerKey:p.key, effect:{...effect}}); recordZoneEffectDiagnostic('S000019', diagnostic); showSpellResolutionNotif(null,null,'LA VISION ET LA VOIX DES MAGES PORTENT LOIN : NOMBREUX SONT CEUX QUI RÉPONDRONT À L’APPEL DU POUVOIR.', 1700); return diagnostic;
 }
 async function resolveBatch15APierresCommunicationStartTurn(player) {
   const p = playerState(player); if (!p?.batch15aPierresCommunication?.length) return null; const before = zoneInventorySnapshot(p); const effects = p.batch15aPierresCommunication.filter(effect => effect && !effect.consumed); const due = [];
   effects.forEach(effect => { if (turnSequence > Number(effect.createdTurnSequence || -1)) { effect.startsAfterLaunch = Number(effect.startsAfterLaunch || 0) + 1; if (effect.startsAfterLaunch >= 3) due.push(effect); } });
   if (!due.length) { p.batch15aPierresCommunication = effects; recordCollectionBatch15AEvent('pierres-start-count', {playerKey:p.key, effects:effects.map(effect => ({...effect}))}); return null; }
-  const drawResult = drawMultiple(p, 4, {notify:false, sourceCardId:'S000019'}); due.forEach(effect => { effect.consumed = true; effect.consumedTurnSequence = turnSequence; }); p.batch15aPierresCommunication = effects.filter(effect => !effect.consumed); const drawn = drawResult.results.filter(result => result.success).map(result => result.cardId);
-  const diagnostic = {success:true, code:'pierres-de-communication-resolved', reason:null, cardId:'S000019', replacesNormalDraw:true, count:drawn.length, drawn, effects:due.map(effect => ({...effect})), drawResult, before, after:zoneInventorySnapshot(p)}; recordCollectionBatch15AEvent('pierres-resolved', {playerKey:p.key, drawn, count:drawn.length}); recordZoneEffectDiagnostic('S000019', diagnostic); showNotif(`Pierres de communication : ${drawn.length} carte(s) piochée(s) au lieu d'une.`, 1800); return diagnostic;
+  const results=[];for(let i=0;i<4;i++){const drawn=drawCardFromRuntimeDeck(p,{refresh:false,sourceCardId:'S000019'});results.push(drawn);if(!drawn.success)break;await window.AlphaP8B.presentDraw(p,drawn,{sourceCardId:'S000019',pulse:i>0});}refreshHand(p);const drawResult={success:results.some(r=>r.success),count:results.filter(r=>r.success).length,results}; due.forEach(effect => { effect.consumed = true; effect.consumedTurnSequence = turnSequence; }); p.batch15aPierresCommunication = effects.filter(effect => !effect.consumed); const drawn = drawResult.results.filter(result => result.success).map(result => result.cardId);
+  const diagnostic = {success:true, code:'pierres-de-communication-resolved', reason:null, cardId:'S000019', replacesNormalDraw:true, count:drawn.length, drawn, effects:due.map(effect => ({...effect})), drawResult, before, after:zoneInventorySnapshot(p)}; recordCollectionBatch15AEvent('pierres-resolved', {playerKey:p.key, drawn, count:drawn.length}); recordZoneEffectDiagnostic('S000019', diagnostic); showNotif('LES PIERRES DE VISION FACILITENT GRANDEMENT LA LOGISTIQUE DES ARMÉES !', 1800); return diagnostic;
 }
 async function resolveBassinDeDivination(player) {
   const p = playerState(player); const opponent = opponentOf(p); if (!p || !opponent) return {success:false, code:'invalid-player', reason:'invalid-player', cardId:'S000020'}; const before = {self:zoneInventorySnapshot(p), opponent:zoneInventorySnapshot(opponent)};
@@ -20022,7 +20025,9 @@ async function resolveCombat(attacker, targetFC) {
   if (attacker) attacker._killer = targetFC; // pour la riposte
   if (batch05Plan.batch14cShannaCritical) recordCollectionBatch14CEvent('shanna-critical-damage-resolve', {attacker:targetSummary(attacker), target:targetSummary(targetFC), targetPdvBefore:Number(targetFC?.dataset?.pdv || 0), damage:finalAtkDmg});
   const p8Duel={attacker:attacker.dataset.instance,target:targetFC.dataset.instance,attackerDead:false,targetDead:false};
-  const defDied = await applyDamage(targetFC, finalAtkDmg,{onDirectOutcome:value=>{p8Duel.targetDead=value.destroyed;}});
+  let p8DuelPresented=false;const presentDuel=()=>{if(p8DuelPresented)return;p8DuelPresented=true;window.AlphaP8B?.record('combat-impact',{...p8Duel});void window.AlphaP8Game?.combat({...p8Duel,valid:()=>attacker.classList.contains('anim-damage')||targetFC.classList.contains('anim-damage')});};
+  const noCounterAtStart=defAtk<=0||!canServantCounterAttack(targetFC)||batch05Plan.preventCounter||batch10Plan.preventCounter||defenderHypnotizedAtCombatStart||isBatch14ETiaraEntraved(targetFC);
+  const defDied = await applyDamage(targetFC, finalAtkDmg,{onDirectOutcome:value=>{p8Duel.targetDead=value.destroyed;if(noCounterAtStart)presentDuel();}});
   if (!defDied) {
     await triggerDamageDealtEmbrasementHooks(attacker, targetFC, {
       sourcePlayer: playerState(attacker.dataset.player),
@@ -20048,7 +20053,7 @@ async function resolveCombat(attacker, targetFC) {
     const batch09IceShieldCounter = consumeBatch09IceShield(attacker, targetFC, counterAtk);
     counterAtk = batch09IceShieldCounter.damage;
     counterDamageDealt = counterAtk;
-    const attackerDied = counterAtk > 0 ? await applyDamage(attacker, counterAtk,{onDirectOutcome:value=>{p8Duel.attackerDead=value.destroyed;}}) : false;
+    const attackerDied = counterAtk > 0 ? await applyDamage(attacker, counterAtk,{onDirectOutcome:value=>{p8Duel.attackerDead=value.destroyed;presentDuel();}}) : false;
     counterAttackerDied = !!attackerDied;
     if (!attackerDied) {
       await triggerDamageDealtEmbrasementHooks(targetFC, attacker, {
@@ -20064,7 +20069,9 @@ async function resolveCombat(attacker, targetFC) {
     await resolveBatch09CombatDamageDealtEffects(targetFC, attacker, {damageDealt:counterAtk, targetDied:attackerDied, phase:'counter'});
   }
 
-  window.AlphaP8Game?.combat(p8Duel);
+  // No counter damage (zero, prevention, or a status acquired in the first leg):
+  // present the already resolved duel fact while a dedicated native impact cue is visible.
+  if(!p8DuelPresented){const impact=targetFC.isConnected?targetFC:attacker;impact.classList.add('anim-damage');presentDuel();await new Promise(r=>setTimeout(r,380));impact.classList.remove('anim-damage');window.AlphaP8B?.record('combat-impact-end',{instance:impact.dataset.instance});}
   // Marquer l'attaquant épuisé
   // Zombie nouveau-né : soin du montant de son ATK
   const combatHealingResults = [];
@@ -20173,15 +20180,14 @@ async function applyDamage(fc, amount, options={}) {
   await triggerBatch09DamageReceivedHooks(fc, batch09DamageContext);
   clearBatch04Hypnosis(fc, 'damage-received');
 
-  await new Promise(r => setTimeout(r, 380));
-  fc.classList.remove('anim-damage');
-
   if (newPdv <= 0 && await tryBatch05RescueDestruction(fc, {amount, sourceFC:fc._killer || null})) {
     options.onDirectOutcome?.({destroyed:false,instanceId:fc.dataset.instance});
+    await new Promise(r => setTimeout(r, 380));fc.classList.remove('anim-damage');window.AlphaP8B?.record('direct-impact-end',{instance:fc.dataset.instance});
     return false;
   }
 
   options.onDirectOutcome?.({destroyed:newPdv<=0,instanceId:fc.dataset.instance});
+  await new Promise(r => setTimeout(r, 380));fc.classList.remove('anim-damage');window.AlphaP8B?.record('direct-impact-end',{instance:fc.dataset.instance});
   if (newPdv <= 0) {
     fc.dataset.dead = '1';
     const cemeteryOptions = fc._batch11EchoCaptureContext ? {echoCapture:fc._batch11EchoCaptureContext} : {};
@@ -20525,6 +20531,7 @@ async function triggerVengeance(cardId, player, dyingFC, killer, context={}) {
     if (gain.success) showNotif("LES RÉSIDUS D'UN SPECTRE VAINCU S'AJOUTENT À VOTRE RÉSERVE D'ÉCHOS.", 1800);
     return result;
   }
+  if (cardId === 'DIV000008') return window.AlphaP8B.golemVengeance(player, dyingFC, context);
   const batch11bVengeance = await resolveBatch11bVengeance(cardId, player, dyingFC, killer, context);
   if (batch11bVengeance?.handled) return batch11bVengeance;
   if (cardId !== 'EN000002' && cardId !== 'EN000005' && cardId !== 'EN000010' && cardId !== 'EN000012' && cardId !== 'MV000011' && cardId !== 'MV000015' && cardId !== 'EDB000011' && cardId !== 'DIV000011' && cardId !== 'AVS000006' && cardId !== 'B000003' && cardId !== 'B000004' && cardId !== 'AVS000008' && cardId !== 'H000030' && cardId !== 'H000031' && cardId !== 'N000009' && cardId !== 'TRL000013' && cardId !== 'TRL000014' && cardId !== 'GOB000006' && cardId !== 'GOB000012' && cardId !== 'EDG000016') {
@@ -20914,9 +20921,10 @@ async function attackAvatar(attacker, adversePlayer) {
   const avatarDamageAdjustment = batch09ProtectrollReduction(adversePlayer, rawAtkVal);
   const atkVal = avatarDamageAdjustment.amount;
   attacker.dataset.camoBroken = '1'; // Camouflage rompu en attaquant l'avatar
-  attacker.classList.add(playerState(currentPlayer)?.position === 'bottom' ? 'anim-attack-up' : 'anim-attack-down');
-  await new Promise(r => setTimeout(r, 320));
-  attacker.classList.remove('anim-attack-up','anim-attack-down');
+  const direction=playerState(currentPlayer)?.position === 'bottom' ? -1 : 1;
+  const windup=attacker.animate([{transform:'translateY(0)'},{transform:'translateY('+direction*32+'px)'}],{duration:160,fill:'forwards',easing:'ease-in'});
+  await windup.finished.catch(()=>{});
+  let avatarImpactOpen=true;window.AlphaP8B?.record('avatar-impact',{instance:attacker.dataset.instance});
 
   // Trouver le span PdV de l'avatar adverse
   const avZone = qs(playerZoneSelector(adversePlayer, 'avatar'));
@@ -20931,7 +20939,7 @@ async function attackAvatar(attacker, adversePlayer) {
     pdvSpan.textContent = newPdv;
     pdvSpan.className   = newPdv < 50 ? 'red' : '';
     noteBatch14FBelialAvatarDamageCrossing(adversePlayer, cur, newPdv, {sourceCardId:attacker?.dataset?.id || 'avatar-attack', sourceInstanceId:attacker?.dataset?.instance || '', amount:atkVal, reason:'avatar-attack'});
-    window.AlphaP8Game?.avatarHit(adversePlayer,{damage:cur-newPdv,hp:newPdv,attack:true,sourceInstanceId:attacker.dataset.instance});
+    window.AlphaP8Game?.avatarHit(adversePlayer,{damage:cur-newPdv,hp:newPdv,attack:true,sourceInstanceId:attacker.dataset.instance,impactValid:()=>avatarImpactOpen});
     // Barre PdV
     const bar = avZone.querySelector('.av-hp-bar');
     if (bar) {
@@ -20943,6 +20951,7 @@ async function attackAvatar(attacker, adversePlayer) {
     const portrait = avZone.querySelector('.av-portrait');
     if (portrait) showDmgPopup(portrait, `-${atkVal}`);
   }
+  const recovery=attacker.animate([{transform:'translateY('+direction*32+'px)'},{transform:'translateY(0)'}],{duration:160,easing:'ease-out'});windup.cancel();await recovery.finished.catch(()=>{});recovery.cancel();avatarImpactOpen=false;window.AlphaP8B?.record('avatar-impact-end',{instance:attacker.dataset.instance});
 
   // Vérifier la fin de partie AVANT la riposte
   const adversePdvSpan = avZone.querySelectorAll('.av-stat span')[1];
@@ -22732,7 +22741,7 @@ async function runStartTurnPipeline(player) {
   return drawn;
 }
 
-async function endTurnRuntime() {
+async function endTurnRuntime({humanClick=false}={}) {
   if (turnTransitionInProgress) return;
   if (pendingDecisionModal) {
     showErr(`Une décision est en attente.`);
@@ -22747,6 +22756,7 @@ async function endTurnRuntime() {
     return;
   }
   turnTransitionInProgress = true;
+  if(humanClick)void window.EloronSounds?.ui('click');
   const btn = qs('#btnEndTurn');
   try {
     btn.disabled = true; btn.classList.remove('pulse');
@@ -22821,9 +22831,9 @@ async function endTurnRuntime() {
   }
 }
 
-async function endTurn() {
+async function endTurn(options={}) {
   if(collectionBatch15EState.active) return {success:false,reason:'batch15e-resolution-in-progress'};
-  await batch15fDrainDraws();const result=await endTurnRuntime();await batch15fDrainDraws();return result;
+  await batch15fDrainDraws();const result=await endTurnRuntime(options);await batch15fDrainDraws();return result;
 }
 
 // ════════════════════════════════════════════════════════════
@@ -29246,7 +29256,8 @@ async function resolveBatch02Initiative(cardId, player, context={}) {
   const sourceInstanceId = context.sourceInstanceId || gabarSource?.dataset.instance || null;
   if (gabarSource) pulseBatch02Gabar(gabarSource, 'initiative');
   if (nextSpell) {
-    p.drawPile.push(batch15DGabarGeneratedSpellEntry(p, nextSpell, cardId, evolution.next, sourceInstanceId));
+    const insertionIndex = window.AlphaP8GateRules.insertStoneKey(p.drawPile, batch15DGabarGeneratedSpellEntry(p, nextSpell, cardId, evolution.next, sourceInstanceId), gameRandom);
+    window.AlphaP8B?.record('evolution-inserted',{owner:p.key,cardId,spellId:nextSpell,index:insertionIndex,length:p.drawPile.length});
     markBatch02VisualPhase('next-spell-to-deck', {playerId:p.key, ownerId:p.key, sourceCardId:cardId, spellId:nextSpell, nextGabarId:evolution.next, sourceInstanceId});
     showBatch02DeckAddition(p, nextSpell);
   }
@@ -29273,6 +29284,7 @@ async function resolveBatch02Initiative(cardId, player, context={}) {
       result.affected.push({instanceId:target.dataset.instance,status});
     }
   }
+  window.AlphaP8Game?.presentBurnCounters();
   updateDeckCount(p);
   if (gabarSource) pulseBatch02Gabar(gabarSource, 'initiative');
   recordCollectionBatch02Event('initiative', {...result, playerId:p.key, ownerId:p.key});
@@ -29308,11 +29320,7 @@ async function applyBatch02StartTurnAbilities(player) {
     const cardId = fc.dataset.id === 'H000035' ? 'DIV000005' : 'DIV000008';
     const summon = await summonBatch02Servant(p, cardId, {sourceCardId:fc.dataset.id});
     pulseBatch02Gabar(fc, 'start-turn');
-    if (summon.instanceId) {
-      const summonedFc = document.querySelector(`.fc[data-instance="${summon.instanceId}"]`);
-      summonedFc?.removeAttribute('data-new');
-      summonedFc?.querySelector('.fc-new-badge')?.remove();
-    }
+    // New Elementals/Golems keep the same preparation as every direct invocation.
     summons.push(summon);
   }
   return summons;
@@ -30020,7 +30028,7 @@ async function summonBatch03Servant(player, cardId, {sourceCardId=null, sourceIn
   const fc = parent.children[index];
   fc.dataset.batch03SummonedBy = sourceCardId || '';
   if (sourceInstanceId) fc.dataset.batch03SourceInstance = sourceInstanceId;
-  if (ready) {
+  if (ready && normalizeRuntimeZoneName(visualSourceZone) === 'graveyard') {
     delete fc.dataset.new;
     fc.classList.remove('fc-summoning-sick');
   }
@@ -30835,6 +30843,7 @@ function applyScenarioServantState(fc, entry={}) {
     delete fc.dataset.new;
     delete fc.dataset.exhausted;
     fc.classList.remove('fc-summoning-sick','fc-exhausted');
+    if(selectedScenarioId().startsWith('alpha-p8b-'))fc.querySelectorAll('.fc-new-badge,[data-prepares]').forEach(n=>n.remove());
   }
   const burning = Number(entry.burning || entry.embrasement || 0);
   if (Number.isFinite(burning) && burning > 0) {
@@ -30865,6 +30874,7 @@ function applyScenarioTestSetup() {
     if(variant==='hp16')setup.player1.avatarHp=16;
     player1.firstTurnStarted=true;player2.firstTurnStarted=true;
   }
+  if(selectedScenarioId().startsWith('alpha-p8b-')){player1.firstTurnStarted=true;player2.firstTurnStarted=true;} // Recipe state: normal draw pipeline, no scripted opening draw.
   if (selectedScenarioId() === 'collection-batch-01-door-key') preloadDoorLockAssets();
   lastCostDiagnostic = null;
   lastPlayLegalityDiagnostic = null;
@@ -31045,7 +31055,6 @@ const MUSIC_TRACKS = [
   "../assets/musics/MUS000015.mp3?v=09cffeed8b28a953",
   "../assets/musics/MUS000016.mp3?v=252976f42e010411",
   "../assets/musics/MUS000017.mp3?v=2fac2bd78233cfd8",
-  "../assets/musics/MUS000018.mp3?v=7dfa5b930a60354a",
   "../assets/musics/MUS000019.mp3?v=42ff346eb7f21328",
   "../assets/musics/MUS000020.mp3?v=150a0f7251990ebd",
   "../assets/musics/MUS000021.mp3?v=07aee9a35f8ef272",
@@ -31669,7 +31678,7 @@ for(const[id,patch]of BATCH_15G_CANONICAL)Object.assign(CARDS_DATA[id],patch,{in
 // Batch15H canonical text; Door remains a linked board object until its Key opens it.
 for(const[id,patch]of [["S000007",{"cap":"Place cette carte sur un emplacement de serviteur adverse libre et le bloque : le joueur ne peut plus jouer de serviteur à cet emplacement jusqu'à ce qu'il joue le sort « Clef de pierre ». Ajoute le sort au deck de votre adversaire.","detail":"Place cette carte sur un emplacement de serviteur adverse libre et le bloque : le joueur ne peut plus jouer de serviteur à cet emplacement jusqu'à ce qu'il joue le sort « Clef de pierre ». Ajoute le sort au deck de votre adversaire. Chaque clef n'ouvre qu'une unique « Porte infranchissable ».","related":["S000008"]}],["S000008",{"cap":"Envoie *1* carte « Porte infranchissable » depuis votre terrain jusqu'au cimetière du joueur adverse. Cette carte est jouée dès qu'elle est piochée et ne coûte pas d'action.","detail":"Envoie *1* carte « Porte infranchissable » depuis votre terrain jusqu'au cimetière du joueur adverse. Cette carte est jouée dès qu'elle est piochée et ne coûte pas d'action.","related":["S000007"]}]])Object.assign(CARDS_DATA[id],patch);
 window.addEventListener('load', () => playIntro());
-document.getElementById('btnEndTurn').addEventListener('click', endTurn);
+document.getElementById('btnEndTurn').addEventListener('click', () => endTurn({humanClick:true}));
 </script>
 <script src="./alpha-p6-cards.js"></script>
 <script src="./alpha-p6-runtime.js"></script>

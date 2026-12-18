@@ -13,4 +13,4 @@ if(new URLSearchParams(location.search).get('scenario')?.startsWith('alpha-p8a-'
  if(location.search.includes('pestilence')){const b=document.createElement('button');b.textContent='Imposer Pestilence aux deux cibles (application silencieuse)';b.onclick=()=>livingServantCardsForPlayer(player2).forEach(fc=>{fc.dataset.batch06Disease='1';fc.dataset.batch06DiseaseSourcePlayer='player1';syncBatch06DiseaseCounter(fc);});panel.append(b);}
  const pre=document.createElement('pre');pre.style.cssText='max-height:160px;overflow:auto;white-space:pre-wrap;font:10px monospace';const refresh=()=>pre.textContent=EloronSounds.trace.slice(-25).map(e=>JSON.stringify(e)).join('\n');addEventListener('eloron:sound-trace',refresh);addEventListener('pagehide',()=>removeEventListener('eloron:sound-trace',refresh),{once:true});panel.append(pre);document.body.append(panel);
 }
-window.PartScenarioRegistrationResolve?.(true);
+// The final P8B scenario module resolves the shared registration barrier.

@@ -18,7 +18,7 @@ export function installSoloNative(session,{onStarted=async()=>{},humanBack=BACKS
  rt.asActor=asActor;
  rt.computerCommand=async fn=>{if(origin!=='human'||lease||!live()||currentPlayer!=='player2')return {success:false,reason:'computer-command-unavailable'};origin='computer';try{return await fn();}finally{origin='human';}};
  const clock=createSoloTurnClock({onExpire:id=>{if(!live()||!clock.isCurrent(id))return;record('clock-expired',id);rt.ai?.cancel();void finish({expired:true,source:'timeout'}).catch(error=>rt.fail(error));},onChange:snapshot=>record('clock-state',{phase:snapshot.phase,remainingMs:snapshot.remainingMs,blockers:snapshot.blockers})});rt.clock=clock;
- const view=installSoloTurnView(document.getElementById('btnEndTurn'),{requestEndTurn:()=>void finish({source:'human'}).catch(error=>rt.fail(error))});
+ const view=installSoloTurnView(document.getElementById('btnEndTurn'),{requestEndTurn:()=>void finish({source:'human'}).catch(error=>rt.fail(error)),onRefusal:()=>void window.EloronSounds?.ui('refusal')});
  rt.fail=error=>{record('runtime-error',{error:String(error),code:error?.code||null,stack:error?.stack||null});stop('runtime-error');showErr(recordSoloLaunchFailure(error,started?'match':'introduction').message);if(!document.getElementById('solo-return-preparation')){const link=document.createElement('a');link.id='solo-return-preparation';link.href='./preparation-solo.html';link.textContent='Retour à la préparation';link.style.cssText='position:fixed;left:40%;right:40%;top:60%;z-index:30000;padding:16px;border:1px solid #c8a84b;border-radius:8px;background:#160e20;color:#ead9ab;text-align:center;font:18px Georgia';document.body.append(link);}};
  function stop(reason){if(stopped)return;stopped=true;generation++;clock.stop(reason);rt.ai?.cancel();cancelAnimationFrame(frame);view.update(clock.snapshot(),{human:currentPlayer==='player1',canEnd:false});record('match-stopped',{reason});}rt.stop=stop;
  function access(){return live()&&started&&currentPlayer===(origin==='computer'?'player2':'player1')&&!turnTransitionInProgress;}
@@ -50,7 +50,7 @@ export function installSoloNative(session,{onStarted=async()=>{},humanBack=BACKS
   if(turnTask||!live()||!started||turnTransitionInProgress||blocked()||lease)return {success:false,reason:'solo-turn-end-unavailable'};
   if(source==='human'&&currentPlayer!=='player1'||source==='computer'&&currentPlayer!=='player2')return {success:false,reason:'wrong-controller'};
   if(!clock.finishTurn(identity(),{expired}))return {success:false,reason:'turn-already-ended-or-blocked'};
-  rt.ai?.cancel();phaseReady=false;const p=playerState(currentPlayer);record('turn-end-accepted',{source,expired,actor:p.key});
+  rt.ai?.cancel();phaseReady=false;const p=playerState(currentPlayer);record('turn-end-accepted',{source,expired,actor:p.key});if(source==='human'&&!expired)void window.EloronSounds?.ui('click');
   turnTask=asActor(p,()=>nativeEnd());try{await turnTask;if(gameOver){stop('game-ended');return {success:true};}await openActions();return {success:true};}finally{turnTask=null;queueMicrotask(()=>rt.startComputer());}
  }
  endTurn=()=>finish({source:origin});rt.finish=finish;

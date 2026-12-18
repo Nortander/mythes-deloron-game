@@ -166,7 +166,7 @@ const close=()=>closeCardPreview('p6-effect-resolution');
 // Represent an already resolved draw through the native queue, bound to its physical hand occurrence.
 const arrivalMasks=new Map(),resolvedArrivals=new Set();
 function maskArrivals(p){for(const id of arrivalMasks.keys()){const n=hand(p,id);if(n?.dataset?.handOccurrence===id)n.style.visibility='hidden';}}
-async function resolvedDraw(p,result,{occurrenceId,tone='#26c4ec',reason='resolved-draw'}={}){
+async function resolvedDraw(p,result,{occurrenceId,tone='#26c4ec',reason='resolved-draw',pulseArrival=true}={}){
  p=playerState(p);const index=p?.batch03HandOccurrences?.indexOf(occurrenceId),id=p?.hand[index],key=[queue.epoch,p?.key,occurrenceId,reason].join(':');
  if(!result?.success||index<0||result.handSizeAfter<=result.handSizeBefore||resolvedArrivals.has(key))return false;
  if(result.p6AutoPlayResolution?.handled||result.evolutionResolution?.handled||result.linkedKeyResolution?.handled||result.prstAutoPlayResolution?.handled)return false;
@@ -185,7 +185,7 @@ async function resolvedDraw(p,result,{occurrenceId,tone='#26c4ec',reason='resolv
    try{ctx.trace('draw-flight-start',{hidden,from,to:geometry().r,occurrenceId});animation=item.animate(frames(),{duration:duration*scale,easing:'cubic-bezier(.3,.1,.25,1)',fill:'forwards'});observer=new ResizeObserver(retarget);observer.observe(zone(p,'hand'));addEventListener('resize',retarget);await ctx.wait(duration);ctx.trace('draw-flight-arrival',{hidden,to:geometry().r,occurrenceId});}
    finally{removeEventListener('resize',retarget);observer?.disconnect();animation?.cancel();remove(item);if(arrivalMasks.get(occurrenceId)===token){arrivalMasks.delete(occurrenceId);hand(p,occurrenceId)?.style.removeProperty('visibility');}}
   },{player:p.key,cardId:hidden?null:id,occurrenceId,reason,hidden});
-  await pulse(()=>hand(p,occurrenceId),tone,{event:'resolved-draw-arrival',occurrenceId,hidden});return true;
+  if(pulseArrival)await pulse(()=>hand(p,occurrenceId),tone,{event:'resolved-draw-arrival',occurrenceId,hidden});return true;
  }finally{if(arrivalMasks.get(occurrenceId)===token){arrivalMasks.delete(occurrenceId);hand(p,occurrenceId)?.style.removeProperty('visibility');}}
 }
 async function draw(p,sourceCardId,tone){

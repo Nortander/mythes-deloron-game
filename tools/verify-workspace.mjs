@@ -131,6 +131,7 @@ const publishableInterfaceAssets = [
   "assets/humains/H000043.png",
   "assets/humains/H000044.png",
   "assets/humains/H000045.png",
+  "assets/humains/H000046.png", // P8B: supplied canonical illustration only.
   "assets/approvisionnement/R000032.png",
   "assets/icones/IC00000TOURADVERSE.png"
 ];

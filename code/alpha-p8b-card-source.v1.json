@@ -1,0 +1,25 @@
+{
+  "source": {
+    "file": "Jeu de cartes fantasy « Mythes d'Eloron » - export 18.12.2026.xlsx",
+    "sheet": "Cartes et description",
+    "sha256": "03f585b5de40a986b429eb8214a22513f0f113295ea14370d6304f4942b2d2c4"
+  },
+  "cards": [
+    {
+      "id": "H000046",
+      "name": "Tueur à gages",
+      "type": "Serviteur",
+      "faction": "Humain",
+      "attack": 3,
+      "health": 1,
+      "totalCost": 2,
+      "resourceText": "Sélène ou Fer ou Aria",
+      "condition": "/",
+      "description": "[Camouflage]",
+      "detailedEffect": "[Camouflage]",
+      "keywordText": "Sélène, Aria, Fer, Camouflage",
+      "maxOwned": 4,
+      "sourceRow": 169
+    }
+  ]
+}

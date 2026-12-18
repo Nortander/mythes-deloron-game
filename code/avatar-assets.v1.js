@@ -149,8 +149,8 @@ export const avatarAssetMedia=Object.freeze({
     "name": "Raith le Noir",
     "sourceProfileId": "AV000009-PROFIL",
     "sourceSilhouetteId": "AV000009-SILHOUETTE",
-    "profile": "../assets/avatars-profil/AV000009-PROFIL-1.png?v=7d3d7f83a033130b",
-    "silhouette": "../assets/avatars-silhouettes/AV000009-SILHOUETTE-1.png?v=44430ec7876c2397",
+    "profile": "../assets/avatars-profil/AV000009-PROFIL-2.png?v=eaa904451876ae97",
+    "silhouette": "../assets/avatars-silhouettes/AV000009-SILHOUETTE-2.png?v=d02884d58b874a3c",
     "thumbnail": "../assets/avatars-profil/AV000009-MINIATURE.png?v=c150547210241b76",
     "profileVariants": [
       "../assets/avatars-profil/AV000009-PROFIL-1.png?v=7d3d7f83a033130b",
@@ -223,8 +223,8 @@ export const avatarAssetMedia=Object.freeze({
     "name": "Isgrimm le Forgeron",
     "sourceProfileId": "AV000013-PROFIL",
     "sourceSilhouetteId": "AV000013-SILHOUETTE",
-    "profile": "../assets/avatars-profil/AV000013-PROFIL-1.png?v=abc33e739fbcedbe",
-    "silhouette": "../assets/avatars-silhouettes/AV000013-SILHOUETTE-1.png?v=9065a252b17bc5fc",
+    "profile": "../assets/avatars-profil/AV000013-PROFIL-2.png?v=43172c2be6b553f1",
+    "silhouette": "../assets/avatars-silhouettes/AV000013-SILHOUETTE-2.png?v=0f371dd76c799924",
     "thumbnail": "../assets/avatars-profil/AV000013-MINIATURE.png?v=7e0b5e360d0cf49a",
     "profileVariants": [
       "../assets/avatars-profil/AV000013-PROFIL-1.png?v=abc33e739fbcedbe",
@@ -243,8 +243,8 @@ export const avatarAssetMedia=Object.freeze({
     "name": "Le Joueur de flûte",
     "sourceProfileId": "AV000014-PROFIL",
     "sourceSilhouetteId": "AV000014-SILHOUETTE",
-    "profile": "../assets/avatars-profil/AV000014-PROFIL-1.png?v=5371806cb9f4f195",
-    "silhouette": "../assets/avatars-silhouettes/AV000014-SILHOUETTE-1.png?v=0ea2a39e5ac009e8",
+    "profile": "../assets/avatars-profil/AV000014-PROFIL-2.png?v=9ecc4707c5c54b62",
+    "silhouette": "../assets/avatars-silhouettes/AV000014-SILHOUETTE-2.png?v=45046e16387ab513",
     "thumbnail": "../assets/avatars-profil/AV000014-MINIATURE.png?v=b54fcd4abc18b446",
     "profileVariants": [
       "../assets/avatars-profil/AV000014-PROFIL-1.png?v=5371806cb9f4f195",

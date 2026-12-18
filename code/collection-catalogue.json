@@ -1,5 +1,5 @@
 {
-  "revision": "alpha-p7-cards-1",
+  "revision": "alpha-p8b-cards-1",
   "source": "Catalogue validé P5B conservé ; ajout de 24 cartes, export Jeu de cartes fantasy « Mythes d'Eloron » - export 2026-11-28.xlsx SHA-256 02837f63f2540de688e7524b93476250b8193004aab0a1e41e42fe415dff8ece.",
   "cards": [
     {
@@ -47268,6 +47268,133 @@
         "automatedTests": [],
         "humanValidation": false
       }
+    },
+    {
+      "id": "H000046",
+      "name": "Tueur à gages",
+      "type": "Serviteur",
+      "faction": "Humain",
+      "atk": 3,
+      "pdv": 1,
+      "cost": 2,
+      "kw": [
+        "Camouflage"
+      ],
+      "img": "../assets/humains/H000046.png",
+      "fico": "../assets/icones/FCT00000HUM.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Camouflage\">Camouflage</strong>",
+      "maxOwned": 4,
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "searchAliases": [
+        "Tueur à gages"
+      ],
+      "model": {
+        "id": "H000046",
+        "publicName": "Tueur à gages",
+        "faction": "Humain",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/humains/H000046.png",
+        "description": "[Camouflage]",
+        "detailedEffect": "[Camouflage]",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Camouflage"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": 3,
+        "baseHealth": 1,
+        "baseCost": {
+          "total": 2,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "selene",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "fer",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            },
+            {
+              "op": "ou",
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 1,
+                  "explicit": false
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 2,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "hum-card",
+          "modalClass": "m-hum",
+          "factionColor": "#26c4ec",
+          "borderColor": "#26c4ec"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 18.12.2026.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 169,
+          "sourceSha256": "03f585b5de40a986b429eb8214a22513f0f113295ea14370d6304f4942b2d2c4",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Camouflage\">Camouflage</strong>",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Camouflage\">Camouflage</strong>",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000FER.png\" alt=\"\"></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;2</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 3,
+          "connectorCount": 3,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000SLN.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000FER.png\" alt=\"\"></div><span class=\"modal-res-sep\">OU</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"modal-res-sep\">&ge;&nbsp;2</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 3,
+          "connectorCount": 3,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": "",
+        "infos": "<div class=\"detail-info\"><h3>Camouflage</h3><p>Ce serviteur ne peut pas être ciblé par une attaque tant qu'une règle ne révèle pas sa position.</p></div>"
+      },
+      "implementation": {
+        "data": "present",
+        "render": "pending-native-review",
+        "engine": "native-camouflage",
+        "automatedTests": [],
+        "humanValidation": false
+      }
     }
   ],
   "backs": [
@@ -47371,5 +47498,10 @@
     "file": "Jeu de cartes fantasy « Mythes d'Eloron » - export 06.12.2026.xlsx",
     "sheet": "Cartes et description",
     "sha256": "4ccc1e859ae0cec31869a608975b2d4f8f4e94647cb3d68bf9d96ab04b529d25"
+  },
+  "p8bSource": {
+    "file": "Jeu de cartes fantasy « Mythes d'Eloron » - export 18.12.2026.xlsx",
+    "sheet": "Cartes et description",
+    "sha256": "03f585b5de40a986b429eb8214a22513f0f113295ea14370d6304f4942b2d2c4"
   }
 }

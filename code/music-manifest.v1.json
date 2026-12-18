@@ -1,22 +1,11 @@
 {
-  "revision": "alpha-p8a-1",
+  "revision": "alpha-p8b-1",
   "source": {
-    "path": "G:\\Mythes-d-Eloron-Workspace\\data\\Jeu de cartes fantasy « Mythes d'Eloron » - export 16.12.2026.xlsx",
-    "sha256": "72ff7ebba96bbd4c15b353a2a5e19add42d4e9c1701e95797a0ddc510bcfa572",
-    "readAt": "2026-12-17T13:40:23.717713+00:00",
+    "path": "G:\\Mythes-d-Eloron-Workspace\\data\\Jeu de cartes fantasy « Mythes d'Eloron » - export 18.12.2026.xlsx",
+    "sha256": "03f585b5de40a986b429eb8214a22513f0f113295ea14370d6304f4942b2d2c4",
+    "readAt": "2026-12-18T13:42:09.319122+00:00",
     "sheets": [
-      "Règles du jeu",
-      "Termes et définitions",
-      "Avatars et description",
-      "Cartes et description",
-      "Collection de démarrage",
-      "Plateaux de jeu (arrière-plans)",
-      "Icônes",
-      "Échos - Fonctionnement",
-      "Visuels des effets spéciaux",
-      "Dos de cartes",
-      "Musiques",
-      "Sons"
+      "Musiques"
     ]
   },
   "tracks": [
@@ -176,11 +165,13 @@
     {
       "id": "MUS000018",
       "name": "La folie des Treize",
-      "usage": "Partie (IA ou multijoueur + campagne) ",
+      "usage": "Partie (Campagne \"La guerre de la Convocation\" uniquement) ",
       "file": "assets/musics/MUS000018.mp3",
       "sha256": "7dfa5b930a60354ae9fb48fb50f03c556622eaa4f82287baa685c42162cb20aa",
       "bytes": 9983700,
-      "role": "match"
+      "role": "campaign",
+      "campaignId": "guerre-de-la-convocation",
+      "sourceCell": "Musiques!F19"
     },
     {
       "id": "MUS000019",
