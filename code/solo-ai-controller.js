@@ -1,3 +1,5 @@
+import {attachP8CReview} from './solo-p8c-review.js';
+import {certainAvatarWin,certainCombatWin,protectionValue} from './solo-ai-tactics.js';
 import {attachP7CReview} from './solo-p7c-review.js';
 import {attachP7BReview} from './solo-p7b-review.js';
 import {rankHandReturns,supplyReplacementGain} from './solo-ai-unblock.js';
@@ -32,7 +34,7 @@ export function installSoloAI(rt,session){
  const own=()=>player2,owns=()=>rt.isLive()&&rt.actor()?.key===own()?.key;
  rt.computerPlayerKey='player2';rt.chooseRenfortsAvatar=(player,options)=>{if(!rt.isLive()||playerKey(player)!==own().key)return Promise.resolve(null);const selected=options[Math.floor(gameRandom()*options.length)]||null;ai.journal.push({type:'renforts-avatar-choice',offered:options.map(d=>d.characterId),selected:selected?.characterId});return Promise.resolve(selected);};
  const boardChoice=chooseBoardTargets;chooseBoardTargets=function(config){if(!owns())return boardChoice(config);const available=[...(config.targets||[])].filter(fc=>fc.isConnected&&!fc.dataset.dead),chosen=available.slice(0,Math.min(config.maxCount??1,available.length));ai.journal.push({type:'board-choice',offered:available.map(targetSummary),chosen:chosen.map(targetSummary)});return Promise.resolve(chosen);};
- const zoneChoice=chooseZoneCards;chooseZoneCards=function(config){if(!owns())return zoneChoice(config);const chosen=[...(config.candidates||[])].slice(0,config.maxCount??1);ai.journal.push({type:'legal-zone-choice',count:chosen.length});return Promise.resolve(chosen);};
+ const zoneChoice=chooseZoneCards;chooseZoneCards=function(config){if(!owns()||config.decisionPlayer&&config.decisionPlayer!==own().key)return zoneChoice(config);const chosen=[...(config.candidates||[])].slice(0,config.maxCount??1);ai.journal.push({type:'legal-zone-choice',count:chosen.length});return Promise.resolve(chosen);};
  const murmures=chooseMurmuresDivinsReturnCard;chooseMurmuresDivinsReturnCard=function(player,revealed){if(!owns()||playerKey(player)!==own().key)return murmures(player,revealed);let index=0;for(let i=1;i<revealed.length;i++)if(Number(CARDS_DATA[revealed[i].cardId]?.cost||0)>Number(CARDS_DATA[revealed[index].cardId]?.cost||0))index=i;ai.journal.push({type:'revealed-card-choice',offered:revealed.map(r=>r.cardId),selected:index});return Promise.resolve(index);};
  const bazar=chooseBazarResource;chooseBazarResource=function(player,options={}){if(!owns()||playerKey(player)!==own().key)return bazar(player,options);const offered=resourceChoiceItems(options.exclude),chosen=(scope?.action?.resourceChoice&&offered.find(c=>c.key===scope.action.resourceChoice)?.key)||[...offered].sort((a,b)=>Number(own().resourceState.classical[a.key]||0)-Number(own().resourceState.classical[b.key]||0))[0]?.key||null;ai.journal.push({type:'resource-choice',offered:offered.map(c=>c.key),chosen});return Promise.resolve(chosen);};
  const supplies=chooseSupplyInstances;chooseSupplyInstances=function(player,count,options){if(!owns())return supplies(player,count,options);const offered=supplyDiscardEntries(player),chosen=offered.length>=count?offered.slice(0,count).map(e=>e.instance.instanceId):[];ai.journal.push({type:'public-supply-choice',owner:playerKey(player),offeredCount:offered.length,chosen});return Promise.resolve(chosen);};
@@ -47,6 +49,7 @@ export function installSoloAI(rt,session){
  function gestureStops(action){
   const byInstance=id=>()=>document.querySelector('.fc[data-instance="'+CSS.escape(id)+'"],.fc[data-supply-instance="'+CSS.escape(id)+'"]');
   if(action.type==='end-turn')return[()=>document.getElementById('btnEndTurn')];
+  if(action.type==='avatar-ability')return[()=>qs(playerZoneSelector(own(),'avatar'))?.querySelector('.av-portrait')];
   if(action.type==='return-hand')return[()=>AlphaP6Presentation.physical(own(),action.occurrenceId,'hand'),()=>AlphaP6Presentation.zone(own(),'deckBack')];
   if(action.type==='replace-supply')return[byInstance(action.retire),()=>qs(playerZoneSelector(own(),'cemetery'))];
   if(action.type==='play'){
@@ -91,7 +94,7 @@ export function installSoloAI(rt,session){
   const actions=[],servantSlot=qs(playerZoneSelector(p,'servants'))?.querySelector('.slot'),supplySlot=qs(playerZoneSelector(p,'appro'))?.querySelector('.slot-appro');
   for(let i=0;i<p.hand.length;i++){const id=p.hand[i],card=CARDS_DATA[id],occurrenceId=batch03HandOccurrenceAt(p,i);if(!card||isBatch15DGabarEvolutionSpell(id))continue;const slot=card.type==='Serviteur'?servantSlot:card.type==='Approvisionnement'?supplySlot:null;
    const requirement=cardTargetRequirement(id),possible=requirement?targetCombinations(legalTargetsForRequirement(id,p).map(fc=>fc.dataset.instance||fc.dataset.supplyInstance),requirement.min||1,requirement.max||1):[null];
-   for(const selectedTargetIds of possible){const check=validateCardActionStart({player:p,cardId:id,slot,selectedTargetIds,handOccurrenceId:occurrenceId}),cost=getCardAffordabilityResult(id,p,{handOccurrenceId:occurrenceId});if(!check.valid||!(cost?cost.playable:checkResources(id,p)))continue;const score=card.type==='Approvisionnement'?50:card.type==='Serviteur'?30+Math.min(10,Number(card.atk||0)):20;actions.push({key:'play:'+occurrenceId+':'+(selectedTargetIds||[]).join(','),type:'play',id,occurrenceId,selectedTargetIds,score});}
+   for(const selectedTargetIds of possible){const check=validateCardActionStart({player:p,cardId:id,slot,selectedTargetIds,handOccurrenceId:occurrenceId}),cost=getCardAffordabilityResult(id,p,{handOccurrenceId:occurrenceId});if(!check.valid||!(cost?cost.playable:checkResources(id,p)))continue;let score=card.type==='Approvisionnement'?50:card.type==='Serviteur'?30+Math.min(10,Number(card.atk||0)):20;if(id==='S000056'){const fc=livingServantCardsForPlayer(p).find(n=>selectedTargetIds?.includes(n.dataset.instance)),d=CARDS_DATA[fc?.dataset.id]||{},enemy=opponentOf(p),foes=livingServantCardsForPlayer(enemy);const assessment=protectionValue({...combatView(fc),legal:!!fc,protected:fc?.dataset.batch06DeplacementInstantane==='1',temporary:fc?.dataset.batch15aTemporary==='1',periodicDanger:Number(fc?.dataset.burning||0)>0,cost:d.cost,abilityValue:(d.kws||[]).filter(k=>!['Aria','Lenya','Sélène','Nourriture','Fer','Bois','Pierre','Écho','Approvisionnement','Sort'].includes(k)).length*3+(['H000041','H000042','H000043','H000044','H000045','GOB000013','ORC000010'].includes(fc?.dataset.id)?12:0)},{enemyAttack:foes.filter(n=>!isColdLocked(n)&&!isBatch15CPetrified(n)&&!isBatch04Hypnotized(n)).reduce((max,n)=>Math.max(max,Number(n.dataset.atk||0)),0),handSpace:p.hand.length-1<MAX_HAND});score=assessment.score;}actions.push({key:'play:'+occurrenceId+':'+(selectedTargetIds||[]).join(','),type:'play',id,occurrenceId,selectedTargetIds,score});}
   }
   for(const attacker of livingServantCardsForPlayer(p)){
    const model=attackTargetModel(attacker);
@@ -99,6 +102,18 @@ export function installSoloAI(rt,session){
    for(const target of model.servants){const assessment=scoreNoviceAttack(a,combatView(target),context);actions.push({key:'attack:'+attacker.dataset.instance+':'+target.dataset.instance,type:'attack',attacker:attacker.dataset.instance,target:target.dataset.instance,...assessment});}
    if(model.avatar&&attacker.dataset.id!=='EDG000012'){const enemy=opponentOf(p),reduction=Number(batch09ProtectrollReduction(enemy,a.atk).amount);const assessment=scoreNoviceAttack(a,null,{...context,avatar:true,avatarHp:batch09AvatarHp(enemy),avatarReduction:a.atk-reduction});actions.push({key:'avatar:'+attacker.dataset.instance,type:'avatar',attacker:attacker.dataset.instance,...assessment});}
   }
+  const enemy=opponentOf(p),publicBoard=[...livingServantCardsForPlayer(p),...livingServantCardsForPlayer(enemy)];
+  // Any unresolved public trigger that could alter a later attack invalidates this narrow proof.
+  // Plain attacks which kill the avatar immediately remain available through the normal scorer.
+  const risky=publicBoard.some(fc=>{if(fc.dataset.id==='TRL000010'&&fc.dataset.player===enemy.key)return false;const d=CARDS_DATA[fc.dataset.id]||{},text=String(d.cap||'')+' '+String(d.detail||'');return /Vengeance|mort|cimetière|meurt|détruit|détrui|gagne|tant que|chaque fois|PDV de.*avatar|points de vie.*avatar/i.test(text)||(d.kws||[]).includes('Vengeance');})||p.characterId==='uram'||enemy.characterId==='mainArgent'&&enemy.hand.length>0;
+  const candidates=actions.filter(a=>a.type==='avatar').map(a=>{const fc=livingServantCardsForPlayer(p).find(n=>n.dataset.instance===a.attacker),view=combatView(fc),raw=Math.max(0,Number(fc.dataset.atk||0));return{key:a.key,legal:true,damage:Number(batch09ProtectrollReduction(enemy,raw).amount),continuationCertain:!risky,ownAvatarLoss:0};});
+  const proof=certainAvatarWin({hp:batch09AvatarHp(enemy),ownHp:batch09AvatarHp(p),candidates,uncertainPublicEffects:enemy.characterId==='mainArgent'&&enemy.hand.length>0});
+  if(proof){const first=actions.find(a=>a.key===proof.keys[0]);first.score=10000;first.reason='certain-public-direct-win';first.proof=proof;}
+  if(!proof&&!risky){const view=fc=>({...combatView(fc),instance:fc.dataset.instance,atk:Number(fc.dataset.atk||0),pdv:Number(fc.dataset.pdv||fc.querySelector('.fc-pdv-val')?.textContent||0),simpleCombat:!String(CARDS_DATA[fc.dataset.id]?.cap||'').replace(/\[(Rempart|Vigilance|Rage|Camouflage)\]/g,'').trim(),bypass:['EN000006','N000006','TRL000011'].includes(fc.dataset.id)||fc.dataset.batch14dHirinBypassRempart==='1',rempart:fc.dataset.rempart==='1',disabled:isColdLocked(fc)||isBatch04Hypnotized(fc),visible:!(CARDS_DATA[fc.dataset.id]?.kws||[]).includes('Camouflage')||fc.dataset.camoBroken==='1',continuationCertain:true,avatarDamage:Number(batch09ProtectrollReduction(enemy,Number(fc.dataset.atk||0)).amount)});
+   const plan=certainCombatWin({hp:batch09AvatarHp(enemy),ownHp:batch09AvatarHp(p),attackers:livingServantCardsForPlayer(p).filter(fc=>!attackRefusal(fc)).map(view),enemies:livingServantCardsForPlayer(enemy).map(view)});
+   if(plan){const intent=plan.actions[0],first=actions.find(a=>a.type===intent.type&&a.attacker===intent.attacker&&(intent.type==='avatar'||a.target===intent.target));if(first){first.score=10000;first.reason='certain-public-combat-win';first.proof=plan;}}
+  }
+  if(window.AlphaP8CAvatars?.canIanna(p))actions.push({key:'avatar-ianna',type:'avatar-ability',score:40,reason:'source-avatar-ability'});
   const plans=handPlans();actions.push(...replacementPlans(plans));
   if(getHandCapacityStatus(p).full&&lastReturnedTurn!==turnSequence&&!actions.some(a=>['play','replace-supply'].includes(a.type)&&a.score>0)){
    const annotated=plans.map(c=>{const vectors=c.type==='Approvisionnement'?candidateProductions(c):[];const indispensable=vectors.some(v=>Object.keys(v.vector).some(resource=>v.vector[resource]>0&&plans.some(other=>other!==c&&other.hardGroups.some(group=>group.includes(resource)&&group.every(k=>!(p.resourceState.classical[k]>0)))&&plans.filter(s=>s!==c&&s.type==='Approvisionnement').every(s=>candidateProductions(s).every(v=>!(v.vector[resource]>0))))));return{...c,indispensable};});const chosen=rankHandReturns(annotated)[0];if(chosen&&canReturnFullHandCardToDeck(p,chosen.occurrenceId).ok)actions.push({key:'return:'+chosen.occurrenceId,type:'return-hand',id:chosen.id,occurrenceId:chosen.occurrenceId,score:1,reason:'full-hand-no-useful-card-play',explanation:chosen.explanation,ranking:rankHandReturns(annotated).map(c=>({id:c.id,occurrenceId:c.occurrenceId,score:c.returnScore,explanation:c.explanation}))});
@@ -119,6 +134,7 @@ export function installSoloAI(rt,session){
   if(signal.aborted||!adapter.sameToken(token)){clearPointerFor(identity);return{success:false,reason:'stale-ai-action'};}
   if(!enumerate().some(a=>a.key===action.key)){clearPointerFor(identity);return{success:false,reason:'action-became-illegal'};}
   timeline.push({phase:'action-start',time:performance.now(),...identity});scope={generation,signal,token,identity,action};try{
+   if(action.type==='avatar-ability')return await rt.computerCommand(()=>rt.avatarAbility());
    if(action.type==='return-hand'){const result=await rt.computerCommand(()=>returnFullHandCardToDeck(own(),action.occurrenceId));if(result.success){lastReturnedTurn=turnSequence;for(const[id,turn]of recentReturns)if(turn<turnSequence-4)recentReturns.delete(id);recentReturns.set(action.occurrenceId,turnSequence);ai.journal.push({type:'full-hand-return',result,ranking:action.ranking});}return result;}
    if(action.type==='replace-supply'){
     const planned=replacementPlans(handPlans()).find(p=>p.key===action.key);if(!planned)return{success:false,reason:'replacement-plan-changed'};
@@ -143,5 +159,5 @@ export function installSoloAI(rt,session){
  addEventListener('pagehide',()=>{generation++;pointer.cancel();ai.cancel();},{once:true});
  const previousApply=applySelectedScenario;applySelectedScenario=function(...args){generation++;pointer.cancel();ai.cancel();return previousApply(...args);};
 
- rt.ai=ai;attachP7BReview(rt);attachP7CReview(rt);return window.AlphaP6Novice;
+ rt.ai=ai;attachP8CReview(rt);attachP7BReview(rt);attachP7CReview(rt);return window.AlphaP6Novice;
 }

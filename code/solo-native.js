@@ -31,6 +31,7 @@ export function installSoloNative(session,{onStarted=async()=>{},humanBack=BACKS
  function acquire(kind){if(!canCommand())return false;lease=clock.acquireAction(identity());if(!lease)return false;leaseKind=kind;record('command-accepted',{kind,actor:currentPlayer});return true;}
  function release(){const old=lease;lease=null;leaseKind=null;old?.release();updateVoluntarySupplyDiscardAvailability();}
  async function action(kind,player,fn){if(!acquire(kind))return {success:false,reason:'solo-command-unavailable'};resolving=true;try{return await asActor(player,async()=>{try{return await fn();}finally{await settle();}});}finally{resolving=false;release();if(gameOver)stop('game-ended');}}
+ rt.avatarAbility=(options={})=>action('avatar-ability',currentPlayer,()=>window.AlphaP8CAvatars.useIanna(playerState(currentPlayer),options));
  const commit=commitCardPlay;commitCardPlay=async function(transaction,options){if(!lease||!live()||playerKey(transaction.player)!==currentPlayer||!clock.isCurrent(identity()))return {success:false,reason:'stale-solo-commit'};commits++;try{return await commit(transaction,options);}finally{commits--;}};
  const play=playCard;playCard=function(id,slot,options){return action('play',currentPlayer,()=>play(id,slot,options));};
  const attack=tryAttack;tryAttack=function(fc){if(lease&&leaseKind==='attack-selection'&&attackingFC===fc)return attack(fc);if(!fc||fc.dataset.player!==currentPlayer||!acquire('attack-selection'))return false;const result=attack(fc);if(attackingFC!==fc)release();return result;};

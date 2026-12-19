@@ -1,10 +1,11 @@
+import {avatarFraming} from './avatar-framing.v1.js';
 import {avatarAssetMedia} from './avatar-assets.v1.js';
 import {esc,highlightCardNumbers} from './collection-renderer.js';
 import {avatarMedia} from './collection-media.js';
 
 export function avatarTileImage(card,have){
   let style='';
-  if(!have){const m=avatarMedia[card.id],[x,y,w,h]=m.silhouetteView,[sw,sh]=m.sourceSize,innerW=124,innerH=128*16/9-4,scale=Math.min(innerW/w,innerH/h);style=` style="--silhouette-width:${sw*scale}px;--silhouette-height:${sh*scale}px;--silhouette-left:${(innerW-w*scale)/2-x*scale}px;--silhouette-top:${(innerH-h*scale)/2-y*scale}px"`;}
+  if(!have){const m=avatarFraming[card.id].silhouette,[x,y,w,h]=m.subject,[sw,sh]=m.size,innerW=140,innerH=128*16/9-4,scale=Math.min(innerW/w,196/h);style=` style="--silhouette-width:${sw*scale}px;--silhouette-height:${sh*scale}px;--silhouette-left:${(innerW-w*scale)/2-x*scale}px;--silhouette-top:${innerH-14-h*scale-y*scale}px"`;}
   return `<span${style} class="avatar-artbox ${have?'owned-art':'locked-art'}"><img src="${esc(have?card.img:avatarAssetMedia[card.id].silhouette)}" alt="${esc(card.name)}" draggable="false"></span><span class="avatar-name">${esc(card.name)}</span>`;
 }
 

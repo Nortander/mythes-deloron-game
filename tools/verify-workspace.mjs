@@ -14,6 +14,58 @@ const publishableSoundAssets=p8Sounds.map(s=>s.file);
 const publishableP8AVisuals=p8aMedia.visuals.map(s=>s.file);
 const publishableMenuMusicAssets=p8aMedia.music.tracks.filter(t=>t.id==='MUS000023'&&t.role==='menus').map(t=>t.file);
 if(publishableMenuMusicAssets.length!==1||publishableP8AVisuals.length!==48||new Set(publishableP8AVisuals).size!==48||publishableP8AVisuals.some(f=>!/^assets\/avatars-(profil|silhouettes)\/AV\d{6}-(PROFIL|SILHOUETTE|MINIATURE)(-[12])?\.png$/.test(f)))throw Error('P8A_MEDIA_ALLOWLIST_INVALID');
+// P8C: exact, non-recursive addition; no triage directory or arbitrary asset pattern.
+const publishableCampaignAssets = [
+  "assets/icones/ICONE_GEMME_ROHEN.png",
+  "assets/icones/ICONE_GEMME_ROHEN_REVELEE.png",
+  "assets/icones/ICONE_GEMME_LESOMBRE.png",
+  "assets/icones/ICONE_GEMME_LESOMBRE_REVELEE.png",
+  "assets/icones/ICONE_GEMME_LESOMBRE_VERROUILLEE.png",
+  "assets/icones/ICONE_GEMME_UNDERGAST.png",
+  "assets/icones/ICONE_GEMME_UNDERGAST_REVELEE.png",
+  "assets/icones/ICONE_GEMME_UNDERGAST_VERROUILLEE.png",
+  "assets/icones/ICONE_GEMME_SHARDESILES.png",
+  "assets/icones/ICONE_GEMME_SHARDESILES_REVELEE.png",
+  "assets/icones/ICONE_GEMME_SHARDESILES_VERROUILLEE.png",
+  "assets/icones/ICONE_GEMME_YRIA.png",
+  "assets/icones/ICONE_GEMME_YRIA_REVELEE.png",
+  "assets/icones/ICONE_GEMME_YRIA_VERROUILLEE.png",
+  "assets/icones/ICONE_GEMME_GOR.png",
+  "assets/icones/ICONE_GEMME_GOR_REVELEE.png",
+  "assets/icones/ICONE_GEMME_GOR_VERROUILLEE.png",
+  "assets/icones/ICONE_GEMME_URAM.png",
+  "assets/icones/ICONE_GEMME_URAM_REVELEE.png",
+  "assets/icones/ICONE_GEMME_URAM_VERROUILLEE.png",
+  "assets/icones/ICONE_GEMME_HOKHAN.png",
+  "assets/icones/ICONE_GEMME_HOKHAN_REVELEE.png",
+  "assets/icones/ICONE_GEMME_HOKHAN_VERROUILLEE.png",
+  "assets/icones/ICONE_GEMME_RAITH.png",
+  "assets/icones/ICONE_GEMME_RAITH_REVELEE.png",
+  "assets/icones/ICONE_GEMME_RAITH_VERROUILLEE.png",
+  "assets/icones/ICONE_GEMME_IANNA.png",
+  "assets/icones/ICONE_GEMME_IANNA_REVELEE.png",
+  "assets/icones/ICONE_GEMME_IANNA_VERROUILLEE.png",
+  "assets/icones/ICONE_GEMME_MAINDARGENT.png",
+  "assets/icones/ICONE_GEMME_MAINDARGENT_REVELEE.png",
+  "assets/icones/ICONE_GEMME_MAINDARGENT_VERROUILLEE.png",
+  "assets/icones/ICONE_GEMME_ZAHAAR.png",
+  "assets/icones/ICONE_GEMME_ZAHAAR_REVELEE.png",
+  "assets/icones/ICONE_GEMME_ZAHAAR_VERROUILLEE.png",
+  "assets/icones/ICONE_GEMME_ISGRIMM.png",
+  "assets/icones/ICONE_GEMME_ISGRIMM_REVELEE.png",
+  "assets/icones/ICONE_GEMME_ISGRIMM_VERROUILLEE.png",
+  "assets/icones/ICONE_GEMME_JOUEURDEFLUTE.png",
+  "assets/icones/ICONE_GEMME_JOUEURDEFLUTE_REVELEE.png",
+  "assets/icones/ICONE_GEMME_JOUEURDEFLUTE_VERROUILLEE.png",
+  "assets/avatars-portraits/Narrateur_animé.gif",
+  "assets/menu/Léna-narratice-no-background.png",
+  "assets/menu/CAMP_ARRIEREPLAN_1.png",
+  "assets/icones/IC00000CAMPAGNE.png",
+  "assets/icones/ICONE_PARCHEMIN_CAMPAGNES_P8C.png",
+  "assets/icones/ICONE_CAMPAGNE_1.png",
+  "assets/icones/ICONE_CAMPAGNE_2.png",
+  "assets/icones/ICONE_CAMPAGNE_3.png"
+];
 const EXPECTED_ORIGIN = "https://github.com/Nortander/mythes-deloron-game.git";
 
 const requiredFiles = [
@@ -332,7 +384,7 @@ function verifyGit() {
       .filter(Boolean);
     const trackedAssets = trackedLocalFiles.filter((line) => line.startsWith("assets/")).sort();
     const trackedDataFiles = trackedLocalFiles.filter((line) => line.startsWith("data/"));
-    const expectedAssets = [...toleratedTrackedLegacyAssets, ...publishableInterfaceAssets.filter(f=>!/^assets\/avatars-(profil|silhouettes)\//.test(f)), ...publishableP8AVisuals, ...publishableMenuMusicAssets, ...publishableSoundAssets].sort();
+    const expectedAssets = [...toleratedTrackedLegacyAssets, ...publishableInterfaceAssets.filter(f=>!/^assets\/avatars-(profil|silhouettes)\//.test(f)), ...publishableP8AVisuals, ...publishableMenuMusicAssets, ...publishableSoundAssets, ...publishableCampaignAssets].sort();
 
     const trackedAssetsMatchAllowlist =
       trackedAssets.length === expectedAssets.length &&

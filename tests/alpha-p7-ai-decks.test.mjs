@@ -5,13 +5,16 @@ import {prepareAiOpening,deckBonuses} from '../code/ai-deck-rules.js';
 import {seededRandom} from '../code/novice-ai.js';
 const data=JSON.parse(fs.readFileSync(new URL('../code/ai-decks.v1.json',import.meta.url)));
 const source=JSON.parse(fs.readFileSync(new URL('../code/alpha-p7-rohen-source.v1.json',import.meta.url)));
-const decks=data.decks.filter(d=>d.avatarId==='AV000001');
+const coverage=JSON.parse(fs.readFileSync(new URL('../code/alpha-p7-coverage.v1.json',import.meta.url)));
+// P8C retains new source references pending native review; only the six admitted pools launch.
+const decks=data.decks.filter(d=>d.avatarId==='AV000001'&&coverage.launchableDeckIds.includes(d.deckId));
 const expected={DECK_ROHEN_NOV1:[39,11,10],DECK_ROHEN_NOV2:[40,10,10],DECK_ROHEN_NOV3:[41,9,10],DECK_ROHEN_ADPT1:[40,10,10],DECK_ROHEN_MTR1:[35,15,10],DECK_ROHEN_MGC1:[42,8,10]};
 const count=(cards,id)=>cards.filter(c=>c.id===id).length;
 function make(deck,options={}){return prepareAiOpening({deck,context:{mode:'solo',controller:'computer',difficulty:deck.difficulty},favors:true,first:true,matchId:'isolated-opening',random:seededRandom(17),...options});}
-test('The six filled Rohen blocks contain the exact independently recomputed source quantities; template holes stay out',()=>{
+test('The six admitted Rohen blocks retain exact source quantities; newly filled reference blocks stay pending',()=>{
  assert.equal(decks.length,6);for(const d of decks){assert.deepEqual(Object.values(d.totals),expected[d.deckId]);assert.equal(d.total,60);const col=d.provenance.column-1,rows=source.sheets[0].values;const quantities={};for(const row of rows.slice(4)){const id=row[col],n=[2,3,4].reduce((a,c)=>a+(Number(row[col+c])||0),0);if(typeof id==='string'&&/^[A-Z]+\d{6}$/.test(id)&&n)quantities[id]=n;}assert.deepEqual(Object.fromEntries(d.composition.map(c=>[c.id,c.quantity])),quantities);assert.ok(d.issues.every(i=>i.code==='UNIMPLEMENTED_CARD'),'Unexpected data issue: '+d.deckId);}
  assert.equal(decks.some(d=>/ADPT[23]|MTR[23]|MGC[23]/.test(d.deckId)),false);
+ for(const d of data.decks.filter(d=>d.avatarId==='AV000001'&&!coverage.launchableDeckIds.includes(d.deckId))){assert.equal(d.status,'pending');assert.ok(d.issues.some(i=>i.code==='P8C_SOURCE_ADDITION_PENDING_NATIVE_REVIEW'));}
 });
 test('Corrected Master/Circle anomalies stay removed; annotated CB3 remains readable source, not a rejected boolean',()=>{
  const m=decks.find(d=>d.deckId==='DECK_ROHEN_MTR1'),c=decks.find(d=>d.deckId==='DECK_ROHEN_MGC1'),q=(d,id)=>d.composition.find(x=>x.id===id)?.quantity||0;assert.equal(q(m,'H000033'),0);assert.equal(q(m,'R000011'),2);assert.equal(q(c,'S000017'),1);assert.equal(q(c,'H000027'),1);assert.equal(c.favors,true);assert.match(c.favorsSource,/^OUI \(/);assert.match(c.favorsSource,/PRST000006/);assert.match(c.favorsSource,/S000050/);assert.equal(c.issues.some(i=>i.code==='UNKNOWN_FAVORS'),false);

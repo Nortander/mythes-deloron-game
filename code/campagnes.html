@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="fr"><head><script src="./menu-entry.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campagnes — Mythes d’Eloron</title><link rel="stylesheet" href="./gem-buttons.css"><link rel="stylesheet" href="./campagnes.css"><script type="module" src="./campagnes.js"></script></head>
+<body aria-busy="true"><p id="loading" role="status">Chargement des campagnes…</p><p id="error" role="alert" hidden></p>
+<main id="campaign-stage" hidden><header><h1>Campagnes</h1><p>Mythes d’Eloron</p></header>
+<a id="return-menu" class="gem-button gem-menu" href="./menu-principal.html" aria-label="Menu principal" data-ui-sound="menu"><span class="gem-glow" aria-hidden="true"></span><img src="../assets/icones/IC00000MENU.png" alt=""></a>
+<section id="selector" aria-label="Histoire en cours"><h2>Histoire en cours</h2><button id="expand" type="button" aria-expanded="true">Réduire ↑</button><div id="campaign-list"></div></section>
+<section id="narrative" aria-label="Récit du chapitre"><div id="narrator-frame"><img id="narrator" alt=""></div><h2 id="narrator-name"></h2><div id="story-wrap"><div id="story" tabindex="0"></div><div id="story-rail" aria-hidden="true"><span id="story-thumb"></span></div></div></section>
+<div id="map" role="group" aria-label="Chapitres de la campagne"><img id="emblem" alt="" aria-hidden="true"><div id="chapters"></div></div>
+<button id="play-campaign" type="button" class="gem-button gem-play" aria-label="Jouer le chapitre sélectionné" aria-describedby="launch-note" aria-disabled="true"><span class="gem-glow" aria-hidden="true"></span><img src="../assets/icones/IC00000JOUER.png" alt=""></button>
+<p id="launch-note" class="interface-alpha-note" role="status">Le scénario de ce chapitre reste à fournir.</p><p id="fixture-note" class="interface-alpha-note" hidden></p><footer>Version du jeu : <span id="version"></span></footer></main></body></html>

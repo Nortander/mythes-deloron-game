@@ -176,3 +176,6 @@ body.collection-page:has(#collection-content.decks-hidden){--collection-open-dec
 .collection-page #deck-back>[data-deck-caption],.collection-page #deck-avatar>span:last-child{grid-row:3;align-self:end;max-width:100%;overflow-wrap:anywhere}
 .collection-page #deck-back>[data-deck-caption],.collection-page #deck-name,.collection-page .deck-slot .slot-label{text-transform:uppercase}
 @media(max-width:1250px){.collection-page #deck-controls{grid-template-rows:minmax(98px,max-content) auto auto;column-gap:12px}}
+
+/* P8C selected-asset subject bounds; complete figures share a baseline. */
+.collection-page .avatar-artbox.locked-art{width:144px}.collection-page .avatar-artbox.locked-art>img{pointer-events:none}

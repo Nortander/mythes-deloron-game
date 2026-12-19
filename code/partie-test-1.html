@@ -11499,6 +11499,8 @@ const COST_MODIFIER_OPERATION_ORDER = Object.freeze([
 ]);
 
 const AVATAR_COST_MODIFIERS = Object.freeze({
+  undergast:Object.freeze({id:'avatar-undergast-spells',sourceId:'AV000003',sourceKind:'avatar',priority:100,duration:'permanent',criteria:{cardTypes:['Sort']},operations:[{type:'adjustTotal',amount:-1}]}),
+  isgrimm:Object.freeze({id:'avatar-isgrimm-dwarves',sourceId:'AV000013',sourceKind:'avatar',priority:100,duration:'permanent',criteria:{cardTypes:['Serviteur'],factions:['nain']},operations:[{type:'adjustTotal',amount:-1}]}),
   rohen: Object.freeze({
     id: 'avatar-rohen-human-servants',
     sourceKind: 'avatar',
@@ -20995,7 +20997,7 @@ function showEndScreen(winner) {
     <div style="font-size:16px;color:#c8b898;">Cliquez n'importe o\u00f9 pour quitter.</div>
   </div>`;
   document.body.appendChild(overlay);prepareNativeChoiceKeyboard(overlay);
-  overlay.addEventListener('click', () => {if(window.AlphaP7Solo&&gameOver)window.EloronNavigate('./preparation-solo.html');else overlay.remove();});
+  overlay.addEventListener('click', async () => {if(window.AlphaP8CCampaignMatch&&gameOver){await window.AlphaP8CCampaignMatch.resultSettled;window.EloronNavigate('./campagnes.html'+(window.AlphaP8CCampaignMatch.fixture?'?fixture=return':''));}else if(window.AlphaP7Solo&&gameOver)window.EloronNavigate('./preparation-solo.html');else overlay.remove();});
 }
 
 // ── Guérisseur : soin en fin d'action ──
@@ -31718,7 +31720,7 @@ if(new URLSearchParams(location.search).get('scenario')==='alpha-p6-ai-rohen'){
 <script type="module" src="./alpha-p7a-scenarios.js"></script>
 <script type="module" src="./alpha-p7c-scenarios.js"></script>
 <script>
-if(new URLSearchParams(location.search).get("mode")==="solo"){
+if(["solo","campaign"].includes(new URLSearchParams(location.search).get("mode"))){
  window.AlphaP7SoloSetupPromise=new Promise(resolve=>{window.AlphaP7SoloSetupResolve=resolve;});
  window.AlphaP7SoloIntroRuntime=playIntro;playIntro=async function(){if(await window.AlphaP7SoloSetupPromise)return window.AlphaP7Solo.startIntro();};
 }
@@ -31726,5 +31728,6 @@ if(new URLSearchParams(location.search).get("mode")==="solo"){
 <script>window.AlphaP8Ready=new Promise(resolve=>{window.AlphaP8Resolve=resolve;});</script>
 <script type="module" src="./alpha-p8-runtime.js"></script>
 <script type="module" src="./solo-match.js"></script>
+<script type="module" src="./campaign-match.js"></script>
 </body>
 </html>

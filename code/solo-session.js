@@ -5,7 +5,7 @@ import {seededRandom} from './novice-ai.js';
 export const SOLO_SESSION_KEY='eloron.solo-session.v1';
 const fail=code=>{throw Object.assign(new Error(code),{code});};
 const pick=(length,random)=>{const n=random();if(!length||!Number.isFinite(n)||n<0||n>=1)fail('INVALID_SOLO_RANDOM');return Math.floor(n*length);};
-export function availableSoloPools(aiDecks,difficulty,availableDeckIds){const available=new Set(availableDeckIds);return aiDecks.filter(d=>d.difficulty===difficulty&&available.has(d.deckId)&&d.total===60);}
+export function availableSoloPools(aiDecks,difficulty,availableDeckIds){const available=new Set(availableDeckIds);return aiDecks.filter(d=>d.status==='usable'&&d.difficulty===difficulty&&available.has(d.deckId)&&d.total===60);}
 export function createSoloSession({profile,catalogue,aiDecks,choice,availableDeckIds,sessionId,seed}){
  if(typeof sessionId!=='string'||!sessionId||!Number.isInteger(seed)||seed<0||seed>0xffffffff)fail('INVALID_SOLO_SESSION');
  if(choice?.opponentId&&choice.opponentId!=='random'&&!catalogue.cards.some(c=>c.type==='Avatar'&&c.id===choice.opponentId))fail('SOLO_OPPONENT_UNAVAILABLE');

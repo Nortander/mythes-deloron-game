@@ -1,3 +1,4 @@
+import {frameProfileImage} from './avatar-framing.js';
 import {avatarAssetMedia} from './avatar-assets.v1.js';
 export const PROFILE_AVATARS=Object.freeze(Object.fromEntries(Object.entries(avatarAssetMedia).map(([id,m])=>[id,{name:m.name,src:m.profile}])));
 export function profileAvatar(profile){
@@ -7,7 +8,7 @@ export function profileAvatar(profile){
 export function renderProfileAvatar(profile){
   const avatar=profileAvatar(profile),image=document.getElementById('profile-portrait'),name=document.getElementById('profile-avatar-name'),note=document.getElementById('avatar-alpha');
   const apply=(item,reason)=>{
-    image.alt=item.name;name.textContent=item.name;image.dataset.avatarId=item.avatarId;
+    image.alt=item.name;name.textContent=item.name;image.dataset.avatarId=item.avatarId;frameProfileImage(image,item.avatarId);
     note.hidden=!reason;
     note.textContent=reason==='no-history'?'Aucune partie hors campagne connue pour ce profil. Rohen est le repli provisoire ; le futur lancement de partie alimentera cette référence.':reason?'L’illustration référencée est indisponible. Rohen est affiché provisoirement ; la référence du profil est conservée.':'';
     note.dataset.reason=reason||'';

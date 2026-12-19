@@ -1,3 +1,4 @@
+import {validateCampaignStorage} from './campaign-model.js';
 import {DEFAULT_SETTINGS, validStoredSettings} from './settings-model.js';
 import {validateDeckStorageShape} from './decks-model.js';
 // Product rules, independent of the browser storage implementation.
@@ -32,6 +33,7 @@ export function validateState(state) {
     if (!record(profile) || typeof profile.profileId !== 'string' || !profile.profileId || ids.has(profile.profileId) || names.has(profile.pseudo)) fail('INVALID_DATA');
     validatePseudo(profile.pseudo); validateSettings(profile.settings);
     validateDeckStorageShape(profile);
+    validateCampaignStorage(profile.campaignProgress);
     if (Object.hasOwn(profile,'lastNonCampaignAvatarId') && typeof profile.lastNonCampaignAvatarId !== 'string') fail('INVALID_DATA');
     if (Object.hasOwn(profile,'lastNonCampaignDeckId') && typeof profile.lastNonCampaignDeckId !== 'string') fail('INVALID_DATA');
     if (!record(profile.cards) || !Object.entries(profile.cards).every(([id,n])=>/^[A-Z]{1,5}\d{6}$/.test(id) && Number.isSafeInteger(n) && n >= 0)) fail('INVALID_DATA');

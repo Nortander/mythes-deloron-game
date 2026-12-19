@@ -1,6 +1,6 @@
 // A direct menu URL initializes one persistent host in this same window.
 (()=>{
- const menus=new Set(['menu-principal.html','bienvenue.html','parametres.html','collection.html','preparation-solo.html','alpha-p8-review.html','alpha-p8a-review.html','alpha-p8b-review.html']);
+ const menus=new Set(['menu-principal.html','bienvenue.html','parametres.html','collection.html','preparation-solo.html','alpha-p8-review.html','alpha-p8a-review.html','alpha-p8b-review.html','alpha-p8c-review.html','campagnes.html']);
  const filename=location.pathname.split('/').pop();
  const parentHost=()=>{try{return parent!==window&&parent.EloronMenuHost?.owns(window)?parent.EloronMenuHost:null;}catch{return null;}};
  window.EloronNavigate=(url)=>{const host=parentHost();if(host)return host.navigate(new URL(url,location.href).href);location.assign(url);};

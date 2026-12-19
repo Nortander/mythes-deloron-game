@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "P7 Rohen Solo local : six pools raccordés et recettes ciblées natives conservées ; revue humaine en attente, aucun autre avatar certifié",
+  "scope": "P8C : source en ligne des quatorze avatars Novice ; raccordement natif soumis aux preuves de recette P8C, validation humaine en attente",
   "cards": {
     "H000001": {
       "engine": true,
@@ -331,6 +331,222 @@
         ".local\\ALPHA-P7-SOLO-20261206-215927\\NATIF-DEPENDANCE-ELEMENTAIRE.json",
         ".local\\ALPHA-P7-SOLO-20261206-215927\\ELEMENTAIRE-ANNEAU-ARBITRAGE-NATIF.json"
       ]
+    },
+    "ORC000002": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "ORC000005": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "ORC000006": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "TRL000001": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "B000001": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "EDB000004": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "B000019": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-standard-keyword",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "B000006": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "B000007": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "B000008": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "B000009": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "B000010": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "B000011": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "GOB000004": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "MV000001": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "EDG000002": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-vanilla",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "TRL000003": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-standard-keyword",
+      "source": "Catalogue et CARDS_DATA natif, pose/paiement/statistiques/combat ; aucune capacité propre ajoutée",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "MV000026": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-batch11-or-15",
+      "source": "partie-test-1.html : résolutions Batch11 et Batch15 existantes, audit P8C",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "MV000027": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-batch11-or-15",
+      "source": "partie-test-1.html : résolutions Batch11 et Batch15 existantes, audit P8C",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "MV000028": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-batch11-or-15",
+      "source": "partie-test-1.html : résolutions Batch11 et Batch15 existantes, audit P8C",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "MV000029": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-batch11-or-15",
+      "source": "partie-test-1.html : résolutions Batch11 et Batch15 existantes, audit P8C",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "S000051": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-batch11-or-15",
+      "source": "partie-test-1.html : résolutions Batch11 et Batch15 existantes, audit P8C",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "S000052": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-batch11-or-15",
+      "source": "partie-test-1.html : résolutions Batch11 et Batch15 existantes, audit P8C",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
+    },
+    "S000055": {
+      "engine": true,
+      "data": true,
+      "render": true,
+      "kind": "existing-batch11-or-15",
+      "source": "partie-test-1.html : résolutions Batch11 et Batch15 existantes, audit P8C",
+      "nativeAcceptance": "P8C à vérifier",
+      "humanValidation": false
     }
   },
   "launchableDeckIds": [
@@ -339,7 +555,20 @@
     "DECK_ROHEN_NOV3",
     "DECK_ROHEN_ADPT1",
     "DECK_ROHEN_MTR1",
-    "DECK_ROHEN_MGC1"
+    "DECK_ROHEN_MGC1",
+    "DECK_LESOMBRE_NOV1",
+    "DECK_UNDERGAST_NOV1",
+    "DECK_SHAR-DES-ILES_NOV1",
+    "DECK_YRIA_NOV1",
+    "DECK_GOR_NOV1",
+    "DECK_URAM_NOV1",
+    "DECK_HOKHAN_NOV1",
+    "DECK_RAITH_NOV1",
+    "DECK_IANNA_NOV1",
+    "DECK_MAIN-DARGENT_NOV1",
+    "DECK_ZAHAAR-SERPENT_NOV1",
+    "DECK_ISGRIMM_NOV1",
+    "DECK_JOUEUR-DE-FLUTE_NOV1"
   ],
   "candidateDeckIds": [
     "DECK_ROHEN_NOV1",

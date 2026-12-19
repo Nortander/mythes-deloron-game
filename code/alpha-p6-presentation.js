@@ -77,11 +77,14 @@ function flight({player,cardId,from,to,occurrenceId,hidden=false,onArrival,consu
   finally{animation?.cancel();remove(item);}
  },{player:playerKey(player),cardId:hidden?null:cardId,occurrenceId,hidden,groupTransfer:consumeFrom});
 }
-function enlarge(p,id,source){
+function enlarge(p,id,source,{publicCard=false,holdMs=durations.enlarge}={}){
  remember(source);return queue.enqueue('enlarge',async ctx=>{
   const item=host(faceHtml(id,p,source),{left:innerWidth/2-171,top:Math.max(14,(innerHeight-620)/2),width:342,height:620});
-  try{ctx.trace('effective-cost',{text:item.visualContent.querySelector('.fc-zoom-cost-z')?.textContent});await ctx.wait(durations.enlarge);}finally{remove(item);}
- },metadata(source,{cardId:id}));
+  if(publicCard)document.documentElement.append(item); // outside any transformed board/body containing block
+  let animation;const visual=item.visualContent.firstElementChild;
+  const place=()=>{if(!publicCard)return;const viewport=window.visualViewport,w=viewport?.width||innerWidth,h=viewport?.height||innerHeight,x=viewport?.offsetLeft||0,y=viewport?.offsetTop||0,fit=Math.min(1,(w-48)/342,(h-48)/620);Object.assign(item.style,{left:(x+(w-342*fit)/2)+'px',top:(y+(h-620*fit)/2)+'px',width:342*fit+'px',height:620*fit+'px',zIndex:'27000'});for(const[k,v]of Object.entries({position:'absolute',left:'0',top:'0',width:'342px',height:'620px','max-height':'none',transition:'none',animation:'none',opacity:'1',transform:'scale('+fit+')','transform-origin':'top left'}))visual.style.setProperty(k,v,'important');ctx.trace('public-card-layout',{viewport:{x,y,width:w,height:h},rect:visual.getBoundingClientRect().toJSON()});};
+  try{ctx.trace('effective-cost',{text:item.visualContent.querySelector('.fc-zoom-cost-z')?.textContent});if(!publicCard){await ctx.wait(holdMs);return;}place();addEventListener('resize',place);window.visualViewport?.addEventListener('resize',place);ctx.trace('public-card-entry',{duration:180});animation=item.animate([{opacity:0},{opacity:1}],{duration:180*scale,fill:'both'});await ctx.wait(180);ctx.trace('public-card-hold',{duration:holdMs,rect:visual.getBoundingClientRect().toJSON()});await ctx.wait(holdMs);ctx.trace('public-card-exit',{duration:180});animation.cancel();animation=item.animate([{opacity:1},{opacity:0}],{duration:180*scale,fill:'both'});await ctx.wait(180);}finally{removeEventListener('resize',place);window.visualViewport?.removeEventListener('resize',place);animation?.cancel();remove(item);}
+ },metadata(source,{cardId:id,publicCard,holdMs}));
 }
 function message(text,details={}){
  const ms=Math.min(durations.messageMaximum,Math.max(durations.messageMinimum,1000+text.trim().split(/\s+/).length*durations.word));

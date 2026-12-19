@@ -46,3 +46,8 @@ footer p { margin:0; }
   #menu-stage { width:min(100vw,calc(100svh * 1672 / 941)); }
 }
 @media (prefers-reduced-motion:reduce) { .gem-aura { transition:none; } }
+
+/* Provided ruby covers only the reserved campaign surface, preserving the stone pedestal. */
+#campaign-gem{--x:42.8648%;--y:57.0351%;--w:9.2%;--h:14.5%;--light:255 55 75;mix-blend-mode:normal}
+#campaign-gem #menu-campaign{clip-path:polygon(16% 0,84% 0,100% 18%,100% 82%,84% 100%,16% 100%,0 82%,0 18%);background:linear-gradient(135deg,#fbe28c,#b08523);border:2px solid #d8b14d;overflow:hidden}
+#menu-campaign img{width:100%;height:100%;object-fit:fill;display:block}
