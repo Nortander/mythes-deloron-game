@@ -52,3 +52,7 @@
 @media(max-width:1550px){.settings-page .identity-panel{display:none}}
 @media(max-width:1250px){.settings-page .settings-columns,.settings-page .profiles-panel{height:auto}}
 @media(max-width:760px){.settings-page #return-menu{width:85px;flex-basis:85px}}
+
+/* Center the measured visible subject, rather than its transparent PNG canvas. */
+.settings-page .portrait-halo{display:flex;align-items:center;justify-content:center}
+.settings-page .portrait-halo>.profile-subject-frame{flex:none}

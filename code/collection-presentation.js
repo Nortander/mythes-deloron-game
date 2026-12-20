@@ -1,3 +1,4 @@
+import {avatarUnlockText} from './avatar-unlocks.js';
 import {avatarFraming} from './avatar-framing.v1.js';
 import {avatarAssetMedia} from './avatar-assets.v1.js';
 import {esc,highlightCardNumbers} from './collection-renderer.js';
@@ -13,7 +14,7 @@ export function avatarTooltipHtml(card,entry,have){
   const format=text=>CardRenderingCore.formatPlayerFacingCardText(esc(text),card.model);
   const paragraphs=(values,field)=>values.map(text=>`<p class="avatar-official" data-editorial-field="${field}">${field==='ability'?highlightCardNumbers(format(text)):format(text)}</p>`).join('');
   const box=(title,body,story=false)=>`<section class="avatar-tip${story?' avatar-story':''}"><h3>${title}</h3>${body}</section>`;
-  if(!have)return box('DÉVERROUILLAGE','<p class="editorial-note">Note alpha : condition de déverrouillage à définir.</p>')+box('CAPACITÉ SPÉCIALE','<p>Inconnue</p>')+box('STRATÉGIE RECOMMANDÉE','<p>Inconnue</p>')+box('HISTOIRE','<p>Inconnue</p>',true);
+  if(!have)return box('DÉVERROUILLAGE',`<p class="editorial-note">${esc(avatarUnlockText(card.id)||'Disponible dans la collection initiale.')}</p>`)+box('CAPACITÉ SPÉCIALE','<p>Inconnue</p>')+box('STRATÉGIE RECOMMANDÉE','<p>Inconnue</p>')+box('HISTOIRE','<p>Inconnue</p>',true);
   const note=entry.mechanicStatus?'<p class="editorial-note">Note alpha : ce nouveau passif attend son raccordement au moteur.</p>':'';
   return box('CAPACITÉ SPÉCIALE',paragraphs(entry.ability,'ability')+note)+box('STRATÉGIE RECOMMANDÉE',paragraphs(entry.strategy,'strategy'))+box('HISTOIRE',paragraphs(entry.story,'story'),true);
 }

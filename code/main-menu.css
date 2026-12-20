@@ -51,3 +51,11 @@ footer p { margin:0; }
 #campaign-gem{--x:42.8648%;--y:57.0351%;--w:9.2%;--h:14.5%;--light:255 55 75;mix-blend-mode:normal}
 #campaign-gem #menu-campaign{clip-path:polygon(16% 0,84% 0,100% 18%,100% 82%,84% 100%,16% 100%,0 82%,0 18%);background:linear-gradient(135deg,#fbe28c,#b08523);border:2px solid #d8b14d;overflow:hidden}
 #menu-campaign img{width:100%;height:100%;object-fit:fill;display:block}
+
+/* High-resolution source gems share the pedestal plane; no CSS text or fake engraving. */
+#menu-gem-images{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:top left;pointer-events:none}
+#menu-gem-images :is(img,canvas){position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;pointer-events:none;backface-visibility:hidden}
+#campaign-gem{--w:8.2%;--h:12.6%;--light:220 45 64}
+#campaign-gem #menu-campaign{background:none;border:0;overflow:visible}
+#campaign-gem .gem-aura{opacity:0}
+#campaign-gem:has(a:is(:hover,:focus-visible)) .gem-aura{opacity:.68}

@@ -17,18 +17,20 @@
     <main>
       <nav id="menu-stage" aria-label="Menu principal">
         <img id="menu-image" src="../assets/menu/menu-alpha-incomplete.png" alt="" width="1672" height="941">
+        <div id="menu-gem-images" aria-hidden="true"><img data-gem="solo" src="../assets/icones/IC00000ORDI-P8D.png" alt="" width="1345" height="1169" style="width:1345px;height:1169px;transform:matrix3d(0.108761329305,-0.00906344410876,0,2.94870163574e-20,0.00354295837024,0.1071744907,0,3.48681574293e-19,0,0,1,0,434.764652836,494.920778487,0,1)"><img data-gem="campaign" src="../assets/icones/IC00000CAMPAGNE.png" alt="" width="1073" height="745" style="width:1073px;height:745px;transform:matrix3d(0.127679403541,0,0,0,0,0.158389261745,0,0,0,0,1,0,648,478,0,1)"><img data-gem="collection" src="../assets/icones/IC00000COLLECTION.png" alt="" width="1073" height="745" style="width:1073px;height:745px;transform:matrix3d(0.120014911917,-0.00277214956401,0,-7.76544237571e-06,-0.0014115920188,0.15968296938,0,-8.16373846974e-08,0,0,1,0,850,476,0,1)"><img data-gem="settings" src="../assets/icones/IC00000PARAM.png" alt="" width="1073" height="746" style="width:1073px;height:746px;transform:matrix3d(0.132989641376,0.0192351117656,0,1.12624344315e-06,-0.0277475842965,0.148343228336,0,-9.31453147907e-06,0,0,1,0,1264,509,0,1)"></div>
         <!-- Paths use the source image plane; each gem retains its own perspective. -->
         <svg class="menu-gold-contours" viewBox="0 0 1672 941" aria-hidden="true" focusable="false">
           <defs><linearGradient id="menu-gold" x1="0" y1="0" x2=".65" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff0af"/><stop offset=".28" stop-color="#d9af35"/><stop offset=".53" stop-color="#ffe69a"/><stop offset=".78" stop-color="#ae7e16"/><stop offset="1" stop-color="#e5bd50"/></linearGradient></defs>
           <g fill="none" stroke-linejoin="round">
-            <path class="menu-gold-solo" d="M437 520 L462 494 L550 486 L579 509 L583 574 L558 604 L467 611 L440 588 Z"/>
-            <path class="menu-gold-collection" d="M852 501 L878 477 L962 478 L987 504 L986 571 L960 597 L875 595 L850 570 Z"/>
-            <path class="menu-gold-settings" d="M1261 535 L1287 513 L1378 526 L1403 555 L1395 618 L1366 643 L1276 629 L1253 600 Z"/>
+<path class="menu-gold-solo" d="M460.69 493.94 L458.11 495.02 L454.94 498.29 L438.98 516.92 L437.63 518.86 L436.93 520.75 L439.13 590.74 L439.74 592.52 L440.65 593.84 L449.10 601.84 L462.03 613.77 L463.37 614.52 L465.01 614.81 L558.44 607.02 L560.06 606.57 L561.76 605.35 L580.88 583.12 L582.54 580.51 L583.00 578.00 L580.49 508.68 L579.67 506.92 L577.40 504.42 L561.77 490.03 L557.95 486.80 L555.09 486.08 Z"/>
+<path class="menu-gold-campaign" d="M670.22 478.00 L667.79 479.43 L664.73 483.23 L649.79 502.39 L648.00 505.72 L648.00 567.65 L649.66 571.13 L665.88 592.04 L668.30 594.89 L670.09 595.84 L762.53 595.84 L764.70 594.42 L781.94 572.56 L783.85 570.02 L784.87 567.17 L784.74 505.72 L782.83 502.08 L768.91 484.34 L764.70 479.11 L762.53 478.00 Z"/>
+<path class="menu-gold-collection" d="M871.81 476.16 L869.89 477.26 L868.10 479.33 L852.34 499.50 L849.77 503.79 L849.24 566.73 L850.48 569.46 L864.77 588.67 L868.91 594.01 L870.68 595.16 L963.63 596.51 L965.83 594.94 L974.66 583.96 L984.93 570.89 L986.11 568.16 L986.64 505.35 L985.63 502.76 L970.61 483.00 L966.67 477.98 L964.76 476.84 Z"/>
+<path class="menu-gold-settings" d="M1287.28 512.30 L1285.23 512.79 L1282.17 515.31 L1263.81 532.62 L1262.00 534.54 L1261.15 536.29 L1254.99 596.59 L1255.71 598.73 L1270.05 621.03 L1273.19 625.72 L1275.33 627.13 L1370.35 640.51 L1373.13 639.49 L1393.47 620.20 L1395.54 618.14 L1396.52 616.24 L1402.29 555.97 L1401.35 553.19 L1385.67 529.36 L1383.66 526.75 L1381.76 525.70 Z"/>
           </g>
         </svg>
         <button id="menu-multi" class="menu-zone" type="button" aria-label="Multijoueur — prochainement disponible" disabled></button>
         <span id="solo-gem" class="menu-gem"><span class="gem-aura" aria-hidden="true"></span><a id="menu-solo" class="menu-zone" aria-label="Partie contre l’ordinateur" href="./preparation-solo.html"></a></span>
-        <span id="campaign-gem" class="menu-gem"><span class="gem-aura" aria-hidden="true"></span><a id="menu-campaign" class="menu-zone" href="./campagnes.html" aria-label="Campagne"><img src="../assets/icones/IC00000CAMPAGNE.png" alt=""></a></span>
+        <span id="campaign-gem" class="menu-gem"><span class="gem-aura" aria-hidden="true"></span><a id="menu-campaign" class="menu-zone" href="./campagnes.html" aria-label="Campagne"></a></span>
         <span id="collection-gem" class="menu-gem">
           <span class="gem-aura" aria-hidden="true"></span>
           <a id="menu-collection" class="menu-zone" aria-label="Collection" href="./collection.html?from=menu"></a>
