@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "proposalSha256": "8bb63d434d1ec6b130900a8a3137faff706d8a097aaaab8b42dbcaaf51d5b195",
+  "localOnly": true,
+  "onlineModified": false,
+  "originalsPreserved": 21,
+  "revised": 108,
+  "admittedDeckIds": [
+    "DECK_GOR_ADP3",
+    "DECK_GOR_ADPT1",
+    "DECK_GOR_ADPT2",
+    "DECK_GOR_MTR1",
+    "DECK_GOR_MTR2",
+    "DECK_GOR_MTR3",
+    "DECK_GOR_NOV2",
+    "DECK_GOR_NOV3",
+    "DECK_HOKHAN_ADP3",
+    "DECK_HOKHAN_ADPT1",
+    "DECK_HOKHAN_ADPT2",
+    "DECK_HOKHAN_MTR1",
+    "DECK_HOKHAN_MTR2",
+    "DECK_HOKHAN_MTR3",
+    "DECK_HOKHAN_NOV2",
+    "DECK_HOKHAN_NOV3",
+    "DECK_IANNA_ADP3",
+    "DECK_IANNA_ADPT1",
+    "DECK_IANNA_ADPT2",
+    "DECK_IANNA_MTR1",
+    "DECK_IANNA_MTR2",
+    "DECK_IANNA_MTR3",
+    "DECK_IANNA_NOV2",
+    "DECK_IANNA_NOV3",
+    "DECK_ISGRIMM_ADP3",
+    "DECK_ISGRIMM_ADPT1",
+    "DECK_ISGRIMM_ADPT2",
+    "DECK_ISGRIMM_MTR1",
+    "DECK_ISGRIMM_MTR2",
+    "DECK_ISGRIMM_MTR3",
+    "DECK_ISGRIMM_NOV2",
+    "DECK_ISGRIMM_NOV3",
+    "DECK_JOUEUR-DE-FLUTE_ADP3",
+    "DECK_JOUEUR-DE-FLUTE_ADPT1",
+    "DECK_JOUEUR-DE-FLUTE_ADPT2",
+    "DECK_JOUEUR-DE-FLUTE_MTR1",
+    "DECK_JOUEUR-DE-FLUTE_MTR2",
+    "DECK_JOUEUR-DE-FLUTE_MTR3",
+    "DECK_JOUEUR-DE-FLUTE_NOV2",
+    "DECK_JOUEUR-DE-FLUTE_NOV3",
+    "DECK_LESOMBRE_ADP3",
+    "DECK_LESOMBRE_ADPT1",
+    "DECK_LESOMBRE_ADPT2",
+    "DECK_LESOMBRE_MTR1",
+    "DECK_LESOMBRE_MTR2",
+    "DECK_LESOMBRE_MTR3",
+    "DECK_LESOMBRE_NOV2",
+    "DECK_LESOMBRE_NOV3",
+    "DECK_MAIN-DARGENT_ADP3",
+    "DECK_MAIN-DARGENT_ADPT1",
+    "DECK_MAIN-DARGENT_ADPT2",
+    "DECK_MAIN-DARGENT_MTR1",
+    "DECK_MAIN-DARGENT_MTR2",
+    "DECK_MAIN-DARGENT_MTR3",
+    "DECK_MAIN-DARGENT_NOV2",
+    "DECK_MAIN-DARGENT_NOV3",
+    "DECK_RAITH_ADP3",
+    "DECK_RAITH_ADPT1",
+    "DECK_RAITH_ADPT2",
+    "DECK_RAITH_MTR1",
+    "DECK_RAITH_MTR2",
+    "DECK_RAITH_MTR3",
+    "DECK_RAITH_NOV2",
+    "DECK_RAITH_NOV3",
+    "DECK_ROHEN_ADP3",
+    "DECK_ROHEN_ADPT2",
+    "DECK_ROHEN_MTR2",
+    "DECK_ROHEN_MTR3",
+    "DECK_SHAR-DES-ILES_ADP3",
+    "DECK_SHAR-DES-ILES_ADPT1",
+    "DECK_SHAR-DES-ILES_ADPT2",
+    "DECK_SHAR-DES-ILES_MTR1",
+    "DECK_SHAR-DES-ILES_MTR2",
+    "DECK_SHAR-DES-ILES_MTR3",
+    "DECK_SHAR-DES-ILES_NOV2",
+    "DECK_SHAR-DES-ILES_NOV3",
+    "DECK_UNDERGAST_ADP3",
+    "DECK_UNDERGAST_ADPT1",
+    "DECK_UNDERGAST_ADPT2",
+    "DECK_UNDERGAST_MTR1",
+    "DECK_UNDERGAST_MTR2",
+    "DECK_UNDERGAST_MTR3",
+    "DECK_UNDERGAST_NOV2",
+    "DECK_UNDERGAST_NOV3",
+    "DECK_URAM_ADP3",
+    "DECK_URAM_ADPT1",
+    "DECK_URAM_ADPT2",
+    "DECK_URAM_MTR1",
+    "DECK_URAM_MTR2",
+    "DECK_URAM_MTR3",
+    "DECK_URAM_NOV2",
+    "DECK_URAM_NOV3",
+    "DECK_YRIA_ADP3",
+    "DECK_YRIA_ADPT1",
+    "DECK_YRIA_ADPT2",
+    "DECK_YRIA_MTR1",
+    "DECK_YRIA_MTR2",
+    "DECK_YRIA_MTR3",
+    "DECK_YRIA_NOV2",
+    "DECK_YRIA_NOV3",
+    "DECK_ZAHAAR-SERPENT_ADP3",
+    "DECK_ZAHAAR-SERPENT_ADPT1",
+    "DECK_ZAHAAR-SERPENT_ADPT2",
+    "DECK_ZAHAAR-SERPENT_MTR1",
+    "DECK_ZAHAAR-SERPENT_MTR2",
+    "DECK_ZAHAAR-SERPENT_MTR3",
+    "DECK_ZAHAAR-SERPENT_NOV2",
+    "DECK_ZAHAAR-SERPENT_NOV3"
+  ],
+  "structural": {
+    "passed": 108,
+    "proof": ".local\\ALPHA-P8D-20261219-210241\\STRUCTURE-108.json"
+  },
+  "nativePayment": {
+    "passed": 108,
+    "proof": ".local\\ALPHA-P8D-20261219-210241\\ECONOMIE-108-NATIVE-1797714508276.json"
+  },
+  "nativeInitialStates": {
+    "status": "verified-native-initial-state",
+    "passed": 108,
+    "proof": "G:\\Mythes-d-Eloron-Workspace\\.local\\ALPHA-P8D-20261219-210241\\LANCEMENTS-NATIFS-108.json",
+    "scope": "Preparation / JOUER / introduction / initial action phase; no actions in these 108 checks."
+  },
+  "representativeStartedGames": {
+    "status": "verified-two-native-ai-turns",
+    "proof": "G:\\Mythes-d-Eloron-Workspace\\.local\\ALPHA-P8D-20261219-210241\\SOLO-NORMAL-14-DEUX-TOURS-1797775181273.json",
+    "scope": "14 normal validated Solo starts with explicit recipe deck selection only; no fabricated state after launch. Human passes; two native AI turns per case. Not full matches.",
+    "cases": [
+      {
+        "deckId": "DECK_ROHEN_ADPT2",
+        "avatarId": "AV000001",
+        "difficulty": "adept",
+        "aiTurns": 2
+      },
+      {
+        "deckId": "DECK_LESOMBRE_ADPT2",
+        "avatarId": "AV000002",
+        "difficulty": "adept",
+        "aiTurns": 2
+      },
+      {
+        "deckId": "DECK_UNDERGAST_MTR2",
+        "avatarId": "AV000003",
+        "difficulty": "master",
+        "aiTurns": 2
+      },
+      {
+        "deckId": "DECK_SHAR-DES-ILES_NOV2",
+        "avatarId": "AV000004",
+        "difficulty": "novice",
+        "aiTurns": 2
+      },
+      {
+        "deckId": "DECK_YRIA_ADPT2",
+        "avatarId": "AV000005",
+        "difficulty": "adept",
+        "aiTurns": 2
+      },
+      {
+        "deckId": "DECK_GOR_MTR2",
+        "avatarId": "AV000006",
+        "difficulty": "master",
+        "aiTurns": 2
+      },
+      {
+        "deckId": "DECK_URAM_NOV2",
+        "avatarId": "AV000007",
+        "difficulty": "novice",
+        "aiTurns": 2
+      },
+      {
+        "deckId": "DECK_HOKHAN_ADPT2",
+        "avatarId": "AV000008",
+        "difficulty": "adept",
+        "aiTurns": 2
+      },
+      {
+        "deckId": "DECK_RAITH_MTR2",
+        "avatarId": "AV000009",
+        "difficulty": "master",
+        "aiTurns": 2
+      },
+      {
+        "deckId": "DECK_IANNA_NOV2",
+        "avatarId": "AV000010",
+        "difficulty": "novice",
+        "aiTurns": 2
+      },
+      {
+        "deckId": "DECK_MAIN-DARGENT_ADPT2",
+        "avatarId": "AV000011",
+        "difficulty": "adept",
+        "aiTurns": 2
+      },
+      {
+        "deckId": "DECK_ZAHAAR-SERPENT_MTR2",
+        "avatarId": "AV000012",
+        "difficulty": "master",
+        "aiTurns": 2
+      },
+      {
+        "deckId": "DECK_ISGRIMM_NOV2",
+        "avatarId": "AV000013",
+        "difficulty": "novice",
+        "aiTurns": 2
+      },
+      {
+        "deckId": "DECK_JOUEUR-DE-FLUTE_ADPT2",
+        "avatarId": "AV000014",
+        "difficulty": "adept",
+        "aiTurns": 2
+      }
+    ]
+  },
+  "humanValidation": false,
+  "nativeAiDecisions": {
+    "passed": 11,
+    "proof": "G:\\Mythes-d-Eloron-Workspace\\.local\\ALPHA-P8D-20261219-210241\\IA-DECISIONS-NATIVES-1797774468223.json",
+    "scope": "Explicit memory fixtures after validated Solo launch; native AI at 1x."
+  }
+}
