@@ -6494,4 +6494,3 @@ Pour les Échos : Hokhan fournit son amorçage de 5, la Nécropole fournit un pl
 | R000020 | Collecteur des impôts débordé | Approvisionnement | 1 | 1 |
 | R000023 | Gisement de sélène | Approvisionnement | 0 | 1 |
 | R000024 | Campement de pillards | Approvisionnement | 0 | 1 |
-

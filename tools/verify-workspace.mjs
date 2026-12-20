@@ -66,9 +66,12 @@ const publishableCampaignAssets = [
   "assets/icones/ICONE_CAMPAGNE_2.png",
   "assets/icones/ICONE_CAMPAGNE_3.png"
 ];
+// P8D: the distinct violet gem explicitly authorized by Daddy; no wildcard.
+const publishableP8DAssets = ["assets/icones/IC00000ORDI-P8D.png"];
 const EXPECTED_ORIGIN = "https://github.com/Nortander/mythes-deloron-game.git";
 
 const requiredFiles = [
+  ...publishableP8DAssets,
   "code/card-rendering-core.js",
   "code/collection.html",
   "code/partie-test-1.html",
@@ -384,7 +387,7 @@ function verifyGit() {
       .filter(Boolean);
     const trackedAssets = trackedLocalFiles.filter((line) => line.startsWith("assets/")).sort();
     const trackedDataFiles = trackedLocalFiles.filter((line) => line.startsWith("data/"));
-    const expectedAssets = [...toleratedTrackedLegacyAssets, ...publishableInterfaceAssets.filter(f=>!/^assets\/avatars-(profil|silhouettes)\//.test(f)), ...publishableP8AVisuals, ...publishableMenuMusicAssets, ...publishableSoundAssets, ...publishableCampaignAssets].sort();
+    const expectedAssets = [...toleratedTrackedLegacyAssets, ...publishableInterfaceAssets.filter(f=>!/^assets\/avatars-(profil|silhouettes)\//.test(f)), ...publishableP8AVisuals, ...publishableMenuMusicAssets, ...publishableSoundAssets, ...publishableCampaignAssets, ...publishableP8DAssets].sort();
 
     const trackedAssetsMatchAllowlist =
       trackedAssets.length === expectedAssets.length &&

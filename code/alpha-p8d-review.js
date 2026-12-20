@@ -1,0 +1,9 @@
+import {openProfileStorage} from './profiles-indexeddb.js';
+import {activeProfile} from './profiles-core.js';
+import {activateP8DReviewProfile,revokeP8DReviewAccess} from './alpha-p8d-profile.js';
+const storage=await openProfileStorage(),el=id=>document.getElementById(id);
+async function render(){const profile=activeProfile(await storage.load());el('profile-status').textContent=profile?`${profile.pseudo} — ${profile.avatars.length} avatars. ${profile.p8dReviewAccess?'Profil de recette distinct.':'Profil courant : activation explicite nécessaire.'}`:'Aucun profil actif : créez ou sélectionnez d’abord un profil.';el('revoke-review').disabled=!profile?.p8dReviewAccess?.active;}
+for(const[id,change]of[['activate-review',activateP8DReviewProfile],['revoke-review',revokeP8DReviewAccess]])el(id).onclick=async()=>{try{await storage.update(change);await render();}catch(e){el('profile-status').textContent=e.message;}};
+const data=await fetch('./ai-decks.v1.json').then(r=>r.json()),usable=data.decks.filter(d=>d.status==='usable'&&['novice','adept','master'].includes(d.difficulty));el('ai-deck').replaceChildren();for(const d of usable){const option=document.createElement('option');option.value=d.deckId;option.textContent=`${d.deckId} — ${d.strategy}`;el('ai-deck').append(option);}el('deck-status').textContent=`${usable.length} compositions Novice / Adepte / Maître admises dans le catalogue local.`;
+el('prepare-ai-deck').onclick=async()=>{const p=activeProfile(await storage.load());if(!p?.p8dReviewAccess?.active){el('deck-status').textContent='Activez d’abord le profil de recette P8D.';return;}const id=el('ai-deck').value;window.EloronNavigate('./preparation-solo.html?p8dDeck='+encodeURIComponent(id));};
+await render();storage.subscribe(render);addEventListener('pagehide',()=>storage.close(),{once:true});

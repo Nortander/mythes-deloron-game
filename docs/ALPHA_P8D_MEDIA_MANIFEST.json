@@ -1,0 +1,999 @@
+{
+  "schemaVersion": 1,
+  "observed": "2026-12-20T23:22:44.829283+01:00",
+  "preservedReference": "docs/ALPHA_P8C_MEDIA_MANIFEST.json",
+  "preservedAssets": [
+    {
+      "file": "assets/icones/ICONE_GEMME_ROHEN.png",
+      "bytes": 1505993,
+      "sha256": "f78d8a75f54d3c4ab888b8edc7f967dc0bfb73edd35beaf933f0b5d20741dfab",
+      "size": [
+        1261,
+        1247
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        113,
+        73,
+        1138,
+        1170
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_ROHEN_REVELEE.png",
+      "bytes": 1643341,
+      "sha256": "c4177526d802f6777f92e22f0326ed32e26d2063020af67e91fb3aedfea1679c",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        9,
+        1188,
+        1206
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_LESOMBRE.png",
+      "bytes": 1489181,
+      "sha256": "921086c1ea0a7a5b040398d6fdfe497c48ef01d5dbaed329b26b1ebda2c9e03f",
+      "size": [
+        1261,
+        1247
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        113,
+        73,
+        1138,
+        1170
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_LESOMBRE_REVELEE.png",
+      "bytes": 1456238,
+      "sha256": "04435e244ba557186a33efa1505c7f5d5082c0746e85ac533c407d99b35fdf19",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        49,
+        1240,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_LESOMBRE_VERROUILLEE.png",
+      "bytes": 1244145,
+      "sha256": "fb9a1c882770834e8e7d42be0d8d20b1ddea426eb21776894cdd26d31112f84f",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        29,
+        1200,
+        1150
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_UNDERGAST.png",
+      "bytes": 1390740,
+      "sha256": "24363570ab31d6aec4607ec4c14dbb8aa473eb24fea32409f5c84345175788e0",
+      "size": [
+        1261,
+        1247
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        113,
+        73,
+        1138,
+        1170
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_UNDERGAST_REVELEE.png",
+      "bytes": 1596247,
+      "sha256": "af00d15fe5de844871915604149d617a1fb94bb9ff7c5de903bc552a1af309fb",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        19,
+        1220,
+        1226
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_UNDERGAST_VERROUILLEE.png",
+      "bytes": 1298937,
+      "sha256": "e0c25b9d9fafabc22a5f421ae6b7eac1d7233a8725eb631431608e70aac692ce",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        33,
+        18,
+        1206,
+        1215
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_SHARDESILES.png",
+      "bytes": 1514169,
+      "sha256": "9467e643d05b96fbeb8d218a3094991ead06a127d61b8e20cd454319e06866a1",
+      "size": [
+        1261,
+        1247
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        113,
+        73,
+        1138,
+        1170
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_SHARDESILES_REVELEE.png",
+      "bytes": 1739725,
+      "sha256": "3838297f3ea4241db5a508413136fc6448db0c6e51d4146b0fd1d6edfeeab0c2",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        17,
+        1254,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_SHARDESILES_VERROUILLEE.png",
+      "bytes": 1431611,
+      "sha256": "627d258ed44dde526c81818489528587b2bc6cf1939fef0bcfc7995c495f5fb6",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1242,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_YRIA.png",
+      "bytes": 1412225,
+      "sha256": "d9061849b5ba2c360ed3d7163be267ebc50a7bdd833ee7e512b15d68c3c5b4ab",
+      "size": [
+        1261,
+        1247
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        113,
+        73,
+        1138,
+        1170
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_YRIA_REVELEE.png",
+      "bytes": 1655982,
+      "sha256": "6bbdebe4339bd5cf5524588af27a705b933e58d46af58a6753f8f3637831145c",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        41,
+        39,
+        1187,
+        1222
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_YRIA_VERROUILLEE.png",
+      "bytes": 1505977,
+      "sha256": "f64a735ad6b43e3d3b4aab3dbe001c98fabb97ac33e6570ab3108670745077cf",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        49,
+        5,
+        1238,
+        1234
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_GOR.png",
+      "bytes": 1123871,
+      "sha256": "ee1c8bf96b68326e4eb59f0dab773dee9f5db0762a8f1d03312325f2b2f1ea21",
+      "size": [
+        1261,
+        1247
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        113,
+        73,
+        1138,
+        1170
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_GOR_REVELEE.png",
+      "bytes": 1777727,
+      "sha256": "4ec79dcb4a6c9703831a42f1ecb7ca4dc35f3ae323dc0c65bcb44ce76a7e326d",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        21,
+        1223,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_GOR_VERROUILLEE.png",
+      "bytes": 1367199,
+      "sha256": "f46cd7672a4f913a61b13c101b02890fa5675e00d48a65aa7c85b26a5efd05da",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1234,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_URAM.png",
+      "bytes": 1328725,
+      "sha256": "10e85e8238a388295161c26a84acb408a2530b1331cc8f7951b26f2ef64fb111",
+      "size": [
+        1261,
+        1247
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        113,
+        73,
+        1138,
+        1170
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_URAM_REVELEE.png",
+      "bytes": 1637220,
+      "sha256": "a42f9611bf76adbd4c660e0e221fae13406d274bf4a5d20307a6f25b9d9b1c0d",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        25,
+        1220,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_URAM_VERROUILLEE.png",
+      "bytes": 1316960,
+      "sha256": "df37c1b2edeab8f4b2a4a4aa05be96b5df5705a08a2f84c0f5445276e8483f1f",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        23,
+        1238,
+        1230
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_HOKHAN.png",
+      "bytes": 1481702,
+      "sha256": "7527cf15f895c5e9db8054f1bd654e3e8f46ce16e40f07efcd04aeb15d248c95",
+      "size": [
+        1261,
+        1247
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        113,
+        73,
+        1138,
+        1170
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_HOKHAN_REVELEE.png",
+      "bytes": 1980007,
+      "sha256": "6e5f2c73142501a68718f148bf49fd3af6525c38056791333023dc8bb5a941e5",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        17,
+        1246,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_HOKHAN_VERROUILLEE.png",
+      "bytes": 1535598,
+      "sha256": "91d9496f1290b4bae33d1121509b1f656ae936751b5e631f892cf5548fb5a50d",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        27,
+        1251,
+        1244
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_RAITH.png",
+      "bytes": 1529103,
+      "sha256": "8a05ee31a9a0e74181c84603e2798a5ed9307b20bdff57f5e33cd2b8afd93fae",
+      "size": [
+        1261,
+        1247
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        113,
+        73,
+        1138,
+        1170
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_RAITH_REVELEE.png",
+      "bytes": 1784150,
+      "sha256": "b1bebb6f29d4b9135cba8e21af02d201302df299666a93ff3800b00d69f25523",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        23,
+        1254,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_RAITH_VERROUILLEE.png",
+      "bytes": 1422524,
+      "sha256": "8b04987f645b0529d3c435629356bf3f39b5111b3528f828124723e946f22699",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        9,
+        1251,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_IANNA.png",
+      "bytes": 1480198,
+      "sha256": "52a75365b212f38e000869e74fad131e63a733d9fe854bcf56177ac934abf89c",
+      "size": [
+        1261,
+        1247
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        113,
+        73,
+        1138,
+        1170
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_IANNA_REVELEE.png",
+      "bytes": 2052132,
+      "sha256": "cccf71dac01f3292ab1b84bee5709b004dbb22e0ef99322ed3f31d7ec3e9f5d4",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        38,
+        1226,
+        1230
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_IANNA_VERROUILLEE.png",
+      "bytes": 1599514,
+      "sha256": "5dd6dfd2cda3b283f9930007472a308a22164e54a431917e9a1aa9bf17a2b474",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        32,
+        1239,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_MAINDARGENT.png",
+      "bytes": 1370041,
+      "sha256": "e199f748c67e9726da37a16ffc5d655dd84687dc92f5a9d1acb0cb24ac249796",
+      "size": [
+        1261,
+        1247
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        113,
+        73,
+        1138,
+        1170
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_MAINDARGENT_REVELEE.png",
+      "bytes": 2048201,
+      "sha256": "83ae37ae433c455fb3dc3f17425cacb4a94dfac555bae0e869925da1ca004bf4",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1240,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_MAINDARGENT_VERROUILLEE.png",
+      "bytes": 1657409,
+      "sha256": "77ae5b0f2be0dca40fb48d8287290a7e4f1117cedf5ee193cc01645695108898",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1251,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_ZAHAAR.png",
+      "bytes": 1605740,
+      "sha256": "fc7a0b960571ff2de06e871181885271bbda35c36ebb25841db3fae1dcb2af38",
+      "size": [
+        1261,
+        1247
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        113,
+        73,
+        1138,
+        1170
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_ZAHAAR_REVELEE.png",
+      "bytes": 1834578,
+      "sha256": "c9dd15c504eaaa8b27d3b6d51d70a482bc6b7fa62af23d2b6d562c6e51c10a12",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        9,
+        1224,
+        1218
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_ZAHAAR_VERROUILLEE.png",
+      "bytes": 1523752,
+      "sha256": "3f3d5573026b4f1b4a5608e0e8f5bae0b3b1860929841ab84fe70b0469e50bca",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        8,
+        1220,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_ISGRIMM.png",
+      "bytes": 1499126,
+      "sha256": "ba63afd2d4fbc0dd7473b9fe44d7d879efcb5eefb9bf53e93d9e389c0c6f66ef",
+      "size": [
+        1261,
+        1247
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        113,
+        73,
+        1138,
+        1170
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_ISGRIMM_REVELEE.png",
+      "bytes": 2089603,
+      "sha256": "6184d351768d32ee3ab16e4ca11d1ab35595d5e07235d0a1fd5a6d61aec7f3c2",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        28,
+        1232,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_ISGRIMM_VERROUILLEE.png",
+      "bytes": 1535440,
+      "sha256": "b2b8fe83f73df847560de9748f96ebc5579d4ecd9642cb3b693f264a640abc30",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        27,
+        1206,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_JOUEURDEFLUTE.png",
+      "bytes": 1515839,
+      "sha256": "01d77504bde4c2ad37f5941590085a715757659967a0905c8d04285d6a3da69b",
+      "size": [
+        1261,
+        1247
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        113,
+        73,
+        1138,
+        1170
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_JOUEURDEFLUTE_REVELEE.png",
+      "bytes": 1854683,
+      "sha256": "233d5467753b032d323b31bc6725eaa75d4247b9fd1b824e3afce4a3a35051d7",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1253,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_GEMME_JOUEURDEFLUTE_VERROUILLEE.png",
+      "bytes": 1469925,
+      "sha256": "c9aab9b3a4fb75b3541b3b4845ca318ad67139ee6892e537130f9042cc2f153a",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1222,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/avatars-portraits/Narrateur_animé.gif",
+      "bytes": 8102600,
+      "sha256": "c5ece1e3c3eb35bc95a07eb9d4ef80d98c42aac81046a9ee6012f795ffde74c0",
+      "size": [
+        400,
+        400
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        400,
+        400
+      ],
+      "frames": 171
+    },
+    {
+      "file": "assets/menu/Léna-narratice-no-background.png",
+      "bytes": 224835,
+      "sha256": "1a4c260750df9bd50adf8acf14eb29079f505323b026251d1f84d8f45df97b8e",
+      "size": [
+        636,
+        380
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBounds": [
+        0,
+        13,
+        632,
+        380
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/menu/CAMP_ARRIEREPLAN_1.png",
+      "bytes": 19411532,
+      "sha256": "c51eec60e9e3540b8c3a1622c5073c0cd68bdc69ba410fcf02314b4db775d2b6",
+      "size": [
+        3840,
+        3344
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        3840,
+        3344
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/IC00000CAMPAGNE.png",
+      "bytes": 1167961,
+      "sha256": "91ef468b4fd73251c8743a5a682cc82540df25eff1f2ab8ab14e7de0fb8ee96b",
+      "size": [
+        1073,
+        745
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1073,
+        745
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_PARCHEMIN_CAMPAGNES_P8C.png",
+      "bytes": 2721141,
+      "sha256": "e5522c8e19ce4f6f3351c007e85fa6d10982677c15e5fac72bf2f2ee7a19673b",
+      "size": [
+        1044,
+        1507
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        30,
+        1030,
+        1479
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_CAMPAGNE_1.png",
+      "bytes": 2147538,
+      "sha256": "ef77bb2fc5429ec99194a2e78d7ba702f1e3b1f01831be4b570684eb3f820bef",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        1,
+        1063,
+        1236
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_CAMPAGNE_2.png",
+      "bytes": 2346259,
+      "sha256": "9723517ca28847aebfcbe86a24bbebac3f1d942a2318fe8b23c4632a687ef26e",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        4,
+        1244,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "assets/icones/ICONE_CAMPAGNE_3.png",
+      "bytes": 2129617,
+      "sha256": "374018404d9983654e66674540ae6583205ad5d06f29ed2e7d6dea24c3655770",
+      "size": [
+        1219,
+        1290
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1219,
+        1290
+      ],
+      "frames": 1
+    }
+  ],
+  "newAsset": {
+    "file": "assets/icones/IC00000ORDI-P8D.png",
+    "bytes": 2207940,
+    "sha256": "38b285c6490b9393c3ad188a030cc6d25c088ceee1bb83dc976f97cc074b429a"
+  },
+  "sourceExport": {
+    "file": "data\\Jeu de cartes fantasy « Mythes d'Eloron » - export 18.12.2026.xlsx",
+    "bytes": 186709721,
+    "sha256": "03f585b5de40a986b429eb8214a22513f0f113295ea14370d6304f4942b2d2c4"
+  },
+  "trackedAssetsAndDataUnchangedSince": "96285650eb09d04d223f1f201ca96c556d767e8d",
+  "trackedOriginalPaths": 403
+}

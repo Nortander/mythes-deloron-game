@@ -222,8 +222,20 @@
   },
   "humanValidation": false,
   "nativeAiDecisions": {
-    "passed": 11,
+    "passed": 17,
+    "uniqueCaseKinds": 11,
+    "levels": [
+      "novice",
+      "adept",
+      "master"
+    ],
     "proof": "G:\\Mythes-d-Eloron-Workspace\\.local\\ALPHA-P8D-20261219-210241\\IA-DECISIONS-NATIVES-1797774468223.json",
-    "scope": "Explicit memory fixtures after validated Solo launch; native AI at 1x."
+    "comparisonProof": "G:\\Mythes-d-Eloron-Workspace\\.local\\ALPHA-P8D-20261219-210241\\IA-DECISIONS-NATIVES-1797777751885.json",
+    "scope": "11 Adepte fixtures and 6 repetitions in Novice/Master; explicit memory fixtures after validated Solo launch, native AI at 1x."
+  },
+  "nativeEchoEconomy": {
+    "proof": "G:\\Mythes-d-Eloron-Workspace\\.local\\ALPHA-P8D-20261219-210241\\CAPACITES-COMPLEMENTS-1797777322425.json",
+    "nativeOwnTurnCycles": 8,
+    "scope": "Actual validated Hokhan start, then explicit economic witness: own actual 60-card composition reordered; neutral artificial opponent; native costs, six slots, full turn transitions and renewal. Not an ordinary balance match."
   }
 }
