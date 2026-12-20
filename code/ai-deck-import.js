@@ -35,7 +35,7 @@ export function importAiDeckSheets({sheets,cards,provenance={},implementedCardId
       if(!composition.length&&!local.length){placeholders.push({deckId,avatarId,difficulty,sheet:sheet.title});continue;}
       if(seen.has(deckId)){local.push({code:'DUPLICATE_DECK_ID',deckId});for(const earlier of decks.filter(d=>d.deckId===deckId)){earlier.issues.push({code:'DUPLICATE_DECK_ID',deckId});earlier.status='pending';}}seen.add(deckId);
       if(!avatarId)local.push({code:'UNKNOWN_AVATAR_IDENTITY',deckId});if(!difficulty)local.push({code:'UNKNOWN_DIFFICULTY',value:match[2]});if(!avatars.has(avatarId))local.push({code:'UNIMPLEMENTED_AVATAR',id:avatarId});
-      const total=Object.values(totals).reduce((a,b)=>a+b,0);if(total!==60||totals.Serviteur<20||totals.Serviteur>50||totals.Sort>20||totals.Approvisionnement>10)local.push({code:'INVALID_COMPOSITION_TOTALS',total,totals});
+      const total=Object.values(totals).reduce((a,b)=>a+b,0);if(total!==60||totals.Serviteur<20||totals.Serviteur>50||totals.Sort>20||totals.Approvisionnement<2||totals.Approvisionnement>10)local.push({code:'INVALID_COMPOSITION_TOTALS',total,totals});
       local.push(...deckCompositionConditions(Object.fromEntries(composition.map(c=>[c.id,c.quantity])),cards).map(issue=>({...issue,code:'COMPOSITION_PREREQUISITE',rule:issue.code})));
       for(const[prefix,limit]of [['AVS',1],['PRST',1]]){const count=composition.filter(c=>c.id.startsWith(prefix)).reduce((n,c)=>n+c.quantity,0);if(count>limit)local.push({code:'SPECIAL_CARD_LIMIT',prefix,count,limit});}
       if(cachedTotal!==null&&cachedTotal!==total)local.push({code:'STALE_OR_INCORRECT_TOTAL',cachedTotal,recomputed:total});

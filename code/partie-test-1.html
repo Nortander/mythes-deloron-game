@@ -167,6 +167,7 @@ html,body{width:100%;height:100vh;overflow:hidden;background:#000;font-family:'C
   display:flex;align-items:center;justify-content:center;
   transition:border-color 0.2s,background 0.2s;cursor:default;
 }
+:where(body[data-board-id="PLAT000004"]) :is(.slot,.slot-appro){border-color:rgba(255,255,255,.82);border-width:2px}
 .slot::before,.slot-appro::before{
   content:'+';font-size:24px;font-weight:200;
   color:rgba(200,168,75,0.22);pointer-events:none;
@@ -6490,10 +6491,6 @@ const INITIATIVE_HANDLERS = Object.freeze({
 });
 
 const DRAW_INITIATIVE_MESSAGES = Object.freeze({
-  EDB000010: {
-    success: 'Le Forestier vous fait piocher 1 carte\u00a0!',
-    fail: 'Le Forestier ne pioche aucune carte.'
-  },
   H000010: {
     success: 'L’Éclaireur vous fait piocher 1 carte\u00a0!',
     fail: 'L’Éclaireur ne pioche aucune carte.'
@@ -7669,7 +7666,11 @@ async function applyEmbrasement(targetFC, context={}) {
   // Optional presentation hook: first actual damage render, or the status render if damage was absorbed.
   let effectRendered=false;
   const rendered=fc=>{if(effectRendered||typeof onEffectRendered!=='function')return;effectRendered=true;onEffectRendered(fc);};
-  const visualOptions=typeof onEffectRendered==='function'?{onDamageRendered:rendered}:undefined;
+  let burnSignalled=false;
+  const signalBurn=()=>{if(burnSignalled)return;burnSignalled=true;window.AlphaP8Game?.status('burn',{sourceCardId,sourceInstanceId:sourceInstanceId||sourceFC?.dataset.instance,owner:sourceKey,target:targetInstanceId});};
+  // Signal the first actual burn damage render, even when it kills the target.
+  // Immunity gates run before this callback; the resolution scope groups a whole wave.
+  const visualOptions={onDamageRendered:fc=>{rendered(fc);signalBurn();}};
   const result = {
     success:false,
     reason:null,
@@ -7743,7 +7744,7 @@ async function applyEmbrasement(targetFC, context={}) {
   result.statusApplied = true;
   result.success = true;
   result.reason = wasAlreadyBurning && !refreshDuration ? 'reapplied-without-refresh' : 'applied';
-  window.AlphaP8Game?.status('burn',{sourceCardId,sourceInstanceId:sourceInstanceId||sourceFC?.dataset.instance,owner:sourceKey,target:targetInstanceId});
+  signalBurn();
   return result;
 }
 
@@ -11378,6 +11379,7 @@ function buildFC(cardId, player) {
   player = playerKey(player);
   const d = CARDS_DATA[cardId];
   if (!d) return `<div class="slot" data-player="${player}"></div>`;
+  if (cardId === 'B000018' && (!Number.isFinite(d.atk) || !Number.isFinite(d.pdv))) throw new Error('INVALID_SERVANT_STATS:B000018:expected-canonical-2-4');
   d.id ||= cardId;
   const col    = facColor(d.fac);
   const folder = d.assetFolder || facFolder(d.fac);
@@ -15227,10 +15229,12 @@ async function triggerInitiative(cardId, player, context={}) {
     });
     traceCardPlay(traceId, 'afterDrawHelper', player, cardId, sourceInstanceId, {drawResult:result});
     const messages = DRAW_INITIATIVE_MESSAGES[cardId] || {};
-    if (result.success && ['H000010','N000004'].includes(cardId)) await window.AlphaP8B.presentDraw(player,result,{sourceCardId:cardId,tone:cardId==='N000004'?facColor('appro'):null});
+    if (cardId==='EDB000010') {
+      if(result.success) await window.AlphaP8B.presentDraw(player,result,{sourceCardId:cardId,tone:facColor('edb')});
+    } else if (result.success && ['H000010','N000004'].includes(cardId)) await window.AlphaP8B.presentDraw(player,result,{sourceCardId:cardId,tone:cardId==='N000004'?facColor('appro'):null});
     else if (result.success) showNotif(messages.success || 'Carte piochée\u00a0!', 1400);
     else showNotif(describeDrawInitiativeFailure(cardId, result), 1400);
-    if (sourceFC && result.success) {
+    if (sourceFC && result.success && cardId!=='EDB000010') {
       pulseBatch03Ability(sourceFC, 'initiative');
       sourceFC.classList.add('batch03-initiative-pulse');
       setTimeout(() => sourceFC.classList.remove('batch03-initiative-pulse'), 750);
@@ -15404,11 +15408,10 @@ async function triggerInitiative(cardId, player, context={}) {
         });
       }
       break; }
-    case 'EDB000010': { // Forestier â†’ piochez 1 carte
+    case 'EDB000010': { // Forestier: physical arrival, including hidden opponent projection.
       const result = drawCardFromRuntimeDeck(player, {sourceCardId:cardId, sourceInstanceId});
       traceCardPlay(traceId, 'afterDrawHelper', player, cardId, sourceInstanceId, {drawResult:result});
-      if (result.success && result.deckSizeAfter === result.deckSizeBefore - 1 && result.handSizeAfter === result.handSizeBefore + 1) { batch05InitiativeMutation = true; showNotif('Le Forestier vous fait piocher 1 carte\u00a0!', 1400); }
-      else showNotif('Le Forestier ne pioche aucune carte.', 1200);
+      if(result.success){batch05InitiativeMutation=true;await window.AlphaP8B.presentDraw(player,result,{sourceCardId:cardId,tone:facColor('edb')});}
       break; }
     case 'H000010': {
       const result = drawCardFromRuntimeDeck(player, {sourceCardId:cardId, sourceInstanceId});
@@ -17666,7 +17669,7 @@ async function resolveBatch08StartTurnEffects(player) {
   const results = [];
   for (const gultark of batch08Living(opponent).filter(fc => fc.dataset.id === 'ORC000020' && canResolveServantAbility(fc, {triggerType:'opponent-start-turn'}))) {
     const atk = Number(gultark.dataset.atk || 0);
-    const targets = batch08Living(active).filter(fc => Number(fc.dataset.pdv || 0) <= atk);
+    const targets = batch08Living(active).filter(fc => Number(fc.dataset.pdv || 0) <= atk && canAffectTarget({sourcePlayer:opponent,targetFC:fc,sourceCardId:'ORC000020',effectKind:'destroy',isAbility:true}));
     const destroyed = [];
     if (targets.length) batch08PulseBeforeMutation(gultark, 'gultark-opponent-start', {targets:targets.map(targetSummary)});
     for (const target of targets) { const before = targetSummary(target); await sendToCemetery(target, {suppressVengeance:true, sourceCardId:'ORC000020', sourceInstanceId:gultark.dataset.instance}); destroyed.push(before); }
@@ -17946,6 +17949,25 @@ function syncBatch06DiseaseCounter(fc) {
   return null;
 }
 
+// P8D: the Rampant triggers on damage actually rendered, before a later counter can kill it.
+async function resolveP8DRampantDamageEffect(sourceFC, targetFC, context={}) {
+  if (sourceFC?.dataset.id !== 'B000018' || !targetFC?.isConnected || targetFC.dataset.dead || context.targetDied || !(Number(context.damageDealt) > 0)) return null;
+  if (sourceFC.dataset.player === targetFC.dataset.player || !canResolveServantAbility(sourceFC, {triggerType:'combat'})) return null;
+  const sourcePlayer = playerState(sourceFC.dataset.player);
+  if (!canAffectTarget({sourcePlayer, targetFC, sourceCardId:'B000018', effectKind:'disease', isAbility:true})) return null;
+  const before = Number(targetFC.dataset.batch06Disease || 0);
+  const next = before > 0 ? before + 1 : 1;
+  targetFC.dataset.batch06Disease = String(next);
+  targetFC.dataset.batch06DiseaseSourcePlayer = sourcePlayer.key;
+  targetFC.dataset.batch06DiseaseSourceCardId = 'B000018';
+  syncBatch06DiseaseCounter(targetFC);
+  pulseBatch03Ability(sourceFC, 'pestilence', {move:true});
+  const result = {type:'pestilence-applied', phase:context.phase || 'combat', source:targetSummary(sourceFC), target:targetSummary(targetFC), before, pestilence:next, newlyApplied:before === 0};
+  recordCollectionBatch06Event('pestilence-applied', result);
+  await batch05VisualDelay(180);
+  return result;
+}
+
 async function resolveBatch06CombatDamageDealtEffects(sourceFC, targetFC, context={}) {
   if (!sourceFC || !targetFC || sourceFC.dataset.dead) return [];
   const damageDealt = Math.max(0, Number(context.damageDealt || 0));
@@ -17987,6 +18009,7 @@ function clearBatch06Disease(fc, reason='healed') {
   const before = Number(fc.dataset.batch06Disease || 0);
   delete fc.dataset.batch06Disease;
   delete fc.dataset.batch06DiseaseSourcePlayer;
+  delete fc.dataset.batch06DiseaseSourceCardId;
   syncBatch06DiseaseCounter(fc);
   recordCollectionBatch06Event('pestilence-cleared', {reason, before, target:targetSummary(fc)});
   return true;
@@ -20029,7 +20052,8 @@ async function resolveCombat(attacker, targetFC) {
   const p8Duel={attacker:attacker.dataset.instance,target:targetFC.dataset.instance,attackerDead:false,targetDead:false};
   let p8DuelPresented=false;const presentDuel=()=>{if(p8DuelPresented)return;p8DuelPresented=true;window.AlphaP8B?.record('combat-impact',{...p8Duel});void window.AlphaP8Game?.combat({...p8Duel,valid:()=>attacker.classList.contains('anim-damage')||targetFC.classList.contains('anim-damage')});};
   const noCounterAtStart=defAtk<=0||!canServantCounterAttack(targetFC)||batch05Plan.preventCounter||batch10Plan.preventCounter||defenderHypnotizedAtCombatStart||isBatch14ETiaraEntraved(targetFC);
-  const defDied = await applyDamage(targetFC, finalAtkDmg,{onDirectOutcome:value=>{p8Duel.targetDead=value.destroyed;if(noCounterAtStart)presentDuel();}});
+  let p8dAttackDamage = 0;
+  const defDied = await applyDamage(targetFC, finalAtkDmg,{onDamageRendered:(_fc,result)=>{p8dAttackDamage += result.amount;},onDirectOutcome:value=>{p8Duel.targetDead=value.destroyed;if(noCounterAtStart)presentDuel();}});
   if (!defDied) {
     await triggerDamageDealtEmbrasementHooks(attacker, targetFC, {
       sourcePlayer: playerState(attacker.dataset.player),
@@ -20037,6 +20061,7 @@ async function resolveCombat(attacker, targetFC) {
       damageDealt: finalAtkDmg
     });
   }
+  await resolveP8DRampantDamageEffect(attacker, targetFC, {damageDealt:p8dAttackDamage, targetDied:defDied, phase:'attack'});
   await triggerBatch03CombatHooks(attacker, targetFC, {damageDealt:finalAtkDmg, targetDied:defDied, phase:'attack', hallebardierPlan});
   await triggerBatch14DCombatHooks(attacker, targetFC, {damageDealt:finalAtkDmg, targetDied:defDied, phase:'attack'});
   await resolveBatch05PostAttackEffects(attacker, targetFC, {damageDealt:finalAtkDmg, targetDied:defDied, phase:'attack'});
@@ -20055,7 +20080,8 @@ async function resolveCombat(attacker, targetFC) {
     const batch09IceShieldCounter = consumeBatch09IceShield(attacker, targetFC, counterAtk);
     counterAtk = batch09IceShieldCounter.damage;
     counterDamageDealt = counterAtk;
-    const attackerDied = counterAtk > 0 ? await applyDamage(attacker, counterAtk,{onDirectOutcome:value=>{p8Duel.attackerDead=value.destroyed;presentDuel();}}) : false;
+    let p8dCounterDamage = 0;
+    const attackerDied = counterAtk > 0 ? await applyDamage(attacker, counterAtk,{onDamageRendered:(_fc,result)=>{p8dCounterDamage += result.amount;},onDirectOutcome:value=>{p8Duel.attackerDead=value.destroyed;presentDuel();}}) : false;
     counterAttackerDied = !!attackerDied;
     if (!attackerDied) {
       await triggerDamageDealtEmbrasementHooks(targetFC, attacker, {
@@ -20064,6 +20090,7 @@ async function resolveCombat(attacker, targetFC) {
         damageDealt: counterAtk
       });
     }
+    await resolveP8DRampantDamageEffect(targetFC, attacker, {damageDealt:p8dCounterDamage, targetDied:attackerDied, phase:'counter'});
     await triggerBatch03CombatHooks(targetFC, attacker, {damageDealt:counterAtk, targetDied:attackerDied, phase:'counter'});
     await triggerBatch14DCombatHooks(targetFC, attacker, {damageDealt:counterAtk, targetDied:attackerDied, phase:'counter'});
     await resolveBatch05PostAttackEffects(targetFC, attacker, {damageDealt:counterAtk, targetDied:attackerDied, phase:'counter'});
@@ -21438,7 +21465,7 @@ async function applyEndOfTurnEffects(player) {
     (async () => {
       const before = targetSummary(infected);
       let actualDamage=0;
-      const died = await tryApplyAbilityDamage({sourcePlayer, targetFC:infected, sourceCardId:'EN000005', amount, effectKind:'disease',onDamageRendered:(_fc,result)=>{actualDamage+=result.amount;window.AlphaP8Game?.pestilence({damage:result.amount,owner:playerKey(sourcePlayer),occurrence:infected.dataset.instance,group:'pestilence:'+turnSequence});}});
+      const died = await tryApplyAbilityDamage({sourcePlayer, targetFC:infected, sourceCardId:infected.dataset.batch06DiseaseSourceCardId || 'EN000005', amount, effectKind:'disease',onDamageRendered:(_fc,result)=>{actualDamage+=result.amount;window.AlphaP8Game?.pestilence({damage:result.amount,owner:playerKey(sourcePlayer),occurrence:infected.dataset.instance,group:'pestilence:'+turnSequence});}});
       if (!died && infected.isConnected && !infected.dataset.dead && Number(infected.dataset.batch06Disease || 0) === amount) {
         infected.dataset.batch06Disease = String(amount + 1);
         syncBatch06DiseaseCounter(infected);
@@ -26447,7 +26474,7 @@ Object.assign(CARDS_DATA, {
   EDB000008:{...CARDS_DATA.EDB000008, cap:`[Initiative] Détruit *1* carte aléatoire de la main adverse, inflige *5* dégâts à un serviteur adverse aléatoire et lui inflige [Coup de glace] pendant *1 tour*.`, detail:`[Initiative] Détruit *1* carte aléatoire de la main adverse, inflige *5* dégâts à un serviteur adverse aléatoire et lui inflige [Coup de glace] pendant *1 tour*.`},
   EDB000010:{...CARDS_DATA.EDB000010, cap:`[Initiative] Piochez *1 carte*.`},
   S000018:{...CARDS_DATA.S000018, cap:`Jusqu'à la fin de la partie, tous vos serviteurs de la faction des Elfes de bois gagnent *+1 ATK*/ *+2 PDV*.`, detail:`Jusqu'à la fin de la partie, tous vos serviteurs de la faction des Elfes de bois gagnent *+1 ATK*/ *+2 PDV*.`},
-  EDB000013:{...CARDS_DATA.EDB000013, atk:6, pdv:3, cap:`[Serviteur de la rune] [Sang-froid] Chaque fois que « Kyra » attaque un serviteur adverse, un choix aléatoire est fait entre 4 comportements.`, detail:`[Serviteur de la rune] [Sang-froid] Chaque fois que « Kyra » attaque un serviteur adverse, un choix aléatoire est fait entre 4 comportements.`, extraTooltips:[
+  EDB000013:{...CARDS_DATA.EDB000013, kws:(CARDS_DATA.EDB000013.kws||[]).filter(kw=>kw!=='Insensible'), atk:6, pdv:3, cap:`[Serviteur de la rune] [Sang-froid] Chaque fois que « Kyra » attaque un serviteur adverse, un choix aléatoire est fait entre 4 comportements.`, detail:`[Serviteur de la rune] [Sang-froid] Chaque fois que « Kyra » attaque un serviteur adverse, un choix aléatoire est fait entre 4 comportements.`, extraTooltips:[
     {title:'COMPORTEMENT 1', body:`Inflige également [Coup de glace] à la cible pendant *2 tours*.`},
     {title:'COMPORTEMENT 2', body:`Détruit la cible, quels que soient ses points de vie, à moins qu'elle ne possède [Insensible].`},
     {title:'COMPORTEMENT 3', body:`Inflige *4* points de dégâts à la cible principale et lui inflige [Gel] pendant *1 tour*, ainsi que *4* points de dégâts à chaque serviteur adjacent. Un emplacement vide interrompt l'adjacence.`},
@@ -26630,7 +26657,8 @@ function applyCollectionSync04FinalDecisions(){
     Object.assign(CARDS_DATA[id], values);
   };
   patchCard('AVS000011', { name: "Mage du Cercle - Main d'argent, maître des miroirs" });
-  patchCard('B000018', { id:'B000018', name:'Rampant caustique', type:'Serviteur', faction:'Bête', atk:2, maxHp:4, cost:3, costKind:'Nourriture', keywords:['Nourriture','Pestilence'], asset:'assets/betes/B000018.png', text:"Chaque fois qu'il inflige des dégâts à un serviteur adverse, lui applique également [Pestilence]. Si l'adversaire est déjà sous l'effet de [Pestilence], augmente les dommages actuels de l'effet de +1." });
+  patchCard('B000018', { id:'B000018', name:'Rampant caustique', type:'Serviteur', fac:'bet', faction:'Bête', atk:2, pdv:4, maxHp:4, cost:3, res_ico:'IC00000NRT', res_val:'3', resType:'Nourriture', fico:'FCT00000BET.png', kws:['Nourriture','Pestilence'], assetFolder:'betes', max:3, badge:'', lore:'', cap:"Chaque fois qu'il inflige des dégâts à un serviteur adverse, lui applique également [Pestilence]. Si l'adversaire est déjà sous l'effet de [Pestilence], augmente les dommages actuels de l'effet de +1.", detail:"Chaque fois qu'il inflige des dégâts à un serviteur adverse, lui applique également [Pestilence]. Si l'adversaire est déjà sous l'effet de [Pestilence], augmente les dommages actuels de l'effet de +1." });
+  EXTRA_CARD_COST_DEFINITIONS.B000018 = createCompatiblePoolCostDefinition(3, ['nourriture'], []);
   patchCard('EDB000014', { keywords:['Insensible','Initiative','Lenya','Bois','Pestilence','Embrasement','Gel','Coup de glace','Hypnose'], text:"[Insensible] [Initiative] Soigne entièrement vos autres serviteurs sur le terrain et retire la plupart des effets négatifs (soit [Pestilence], [Embrasement], [Gel], [Coup de glace] et [Hypnose])." });
   patchCard('H000012', { text:"[Initiative] Inflige [Colère divine] à tous les serviteurs morts-vivants adverses présents sur le terrain. Tant que Randall Mainblanche reste sur le terrain, chaque fois qu'un serviteur mort-vivant adverse est envoyé au cimetière sous l'effet de [Colère divine], retire 1 Écho des réserves adverses." });
 }
@@ -30438,7 +30466,8 @@ async function resolveBatch03NecraneEndTurn(player, result) {
   const necranes = livingServantCardsForPlayer(p).filter(fc => fc.dataset.id === 'H000030' && canResolveServantAbility(fc, {triggerType:'end-turn'}));
   for (const necrane of necranes) {
     const existing = new Set(livingServantCardsForPlayer(p).filter(fc => fc.dataset.batch03RuneSource === necrane.dataset.instance).map(fc => fc.dataset.id));
-    const next = options.find(id => !existing.has(id));
+    const eligible = options.filter(id => !existing.has(id));
+    const next = eligible.length ? eligible[Math.floor(gameRandom() * eligible.length)] : null;
     if (next) {
       pulseBatch03Ability(necrane, 'end-turn');
       const summon = await summonBatch03Servant(p, next, {sourceCardId:'H000030', sourceInstanceId:necrane.dataset.instance, triggerInitiativeEffect:false, ready:true});
@@ -30787,6 +30816,8 @@ function setupInitialHands() {
   if (typeof collectionBatch08State !== 'undefined') collectionBatch08State.events.length = 0;
   [player1, player2].forEach(p => {
     resetRuntimeResources(p);
+    // Initial avatar reserve belongs to match setup, never to rendering or a later resource reset.
+    if (p.characterId === 'hokhan') { p.resourceState.souls = 5; p.resourceState.revision = 1; }
     delete p.batch05IceWallCharges;delete p.batch05IceWallSourcePlayer;delete p.batch15gIceWallSourceGeneration;
     p.startingDeckCardIds = [...p.deck];
     p.turnState = {
@@ -31001,8 +31032,10 @@ async function playIntroRuntime() {
     try { last = window.localStorage ? localStorage.getItem('mythes_dernier_plateau') : null; } catch(e) { last = null; }
     let choix = PLATEAUX.filter(p => p !== last);
     if (!choix.length) choix = PLATEAUX.slice();
-    const plateau = choix[Math.floor(Math.random() * choix.length)];
+    const fixtureBoard = selectedScenarioId().startsWith('alpha-p8d-') ? activeScenario?.testBoardId : null;
+    const plateau = PLATEAUX.includes(fixtureBoard) ? fixtureBoard : choix[Math.floor(Math.random() * choix.length)];
     const bg = document.getElementById('boardBg');
+    document.body.dataset.boardId=plateau;
     if (bg) bg.src = `${GH}/arriere-plan-de-plateau/${plateau}.png`;
     try { if (window.localStorage) localStorage.setItem('mythes_dernier_plateau', plateau); } catch(e) {}
   })();

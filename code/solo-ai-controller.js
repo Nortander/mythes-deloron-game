@@ -1,3 +1,5 @@
+import {attachP8DReview} from './solo-p8d-review.js';
+import {usefulSacrifice} from './solo-ai-sacrifice.js';
 import {attachP8CReview} from './solo-p8c-review.js';
 import {certainAvatarWin,certainCombatWin,protectionValue} from './solo-ai-tactics.js';
 import {attachP7CReview} from './solo-p7c-review.js';
@@ -45,6 +47,18 @@ export function installSoloAI(rt,session){
   return{...targetSummary(fc),fac:d.fac,canCounter:canServantCounterAttack(fc)&&!isBatch04Hypnotized(fc)&&!isBatch14ETiaraEntraved(fc),iceShield:Number(fc.dataset.batch09IceShieldCharges||0)>0,boarUsed:!!fc.dataset.batch08BoarFirstAttackUsed,
    reduction:((fc.dataset.id==='H000024'||fc.dataset.id==='H000040')?1:fc.dataset.id==='N000009'?2:0)+(d.fac==='gob'?allies.filter(n=>n.dataset.id==='GOB000013'&&!isColdLocked(n)&&!isBatch15CPetrified(n)).length:0),
    deathBenefit:fc.dataset.id==='EDB000016'&&!cold&&supplyDiscardEntries(opponentOf(p)).length?8:0};
+ }
+ function sacrificeAssessment(base,attacker,{avatar=false}={}){
+  const p=own(),enemy=opponentOf(p),allies=livingServantCardsForPlayer(p),foes=livingServantCardsForPlayer(enemy),id=attacker.dataset.id;
+  const data=CARDS_DATA[id]||{},vengeanceActive=(data.kws||[]).includes('Vengeance')&&canResolveServantAbility(attacker,{triggerType:'vengeance'}),toDeck=vengeanceActive&&id==='AVS000008',expectedHandGain=vengeanceActive?(id==='EN000012'?1:id==='MV000030'?3:0):0;
+  const safeVengeance=!vengeanceActive||['H000030','H000031','ORC000020','EN000012','MV000030','N000009','TRL000013','TRL000014','GOB000006','GOB000012','EN000002','EN000005','EN000010','MV000008','EDB000011'].includes(id),handSpace=p.hand.length+expectedHandGain<MAX_HAND;
+  const expectedSummons=vengeanceActive?({N000009:1,TRL000014:2,DIV000008:6}[id]||0):0,freeAfterDeath=Math.max(0,qs(playerZoneSelector(p,'servants')).querySelectorAll('.slot').length+1-expectedSummons);
+  const rune=safeVengeance&&freeAfterDeath>0&&shouldBatch03RuneReturnToHand(attacker,data,toDeck?{destination:'deck-bottom'}:null),context={handOccurrenceId:attacker.dataset.instance},cost=rune?resolveCardCost({player:p,cardId:id,context})?.effectiveCost:null;
+  const affordable=rune&&evaluateInvocationCondition(id,{player:p}).allowed&&getCardAffordabilityResult(id,p,context)?.playable===true,classical=cost?(cost.allowedForTotal||[]).filter(k=>k!=='soul').reduce((n,k)=>n+Number(p.resourceState.classical[k]||0),0):0;
+  const linked=id==='H000030'?allies.filter(n=>n.dataset.batch03RuneSource===attacker.dataset.instance):[];
+  const linkedValue=linked.reduce((n,fc)=>n+2+1.6*Number(fc.dataset.atk||0)+.6*Number(fc.dataset.pdvMax||0),0);
+  const enemyReady=foes.filter(n=>!isColdLocked(n)&&!isBatch04Hypnotized(n)&&!isBatch15CPetrified(n));
+  return usefulSacrifice(base,{avatar,vacancyAvailable:expectedSummons===0,ownCount:allies.length,development:handPlans().filter(c=>c.type==='Serviteur'&&c.affordable).length,enemyThreat:enemyReady.reduce((n,fc)=>n+Number(fc.dataset.atk||0),0),enemyCount:enemyReady.length,ownHp:batch09AvatarHp(p),linkedValue,vengeanceValue:p.characterId==='uram'&&foes.length?2:0,rune:{returns:rune,handSpace,affordable,consumesEchoes:!!cost&&classical<cost.total}});
  }
  function gestureStops(action){
   const byInstance=id=>()=>document.querySelector('.fc[data-instance="'+CSS.escape(id)+'"],.fc[data-supply-instance="'+CSS.escape(id)+'"]');
@@ -99,8 +113,8 @@ export function installSoloAI(rt,session){
   for(const attacker of livingServantCardsForPlayer(p)){
    const model=attackTargetModel(attacker);
    const allies=livingServantCardsForPlayer(p),a=combatView(attacker),context={ownCount:allies.length,allyAttack:allies.filter(n=>n!==attacker&&!attackRefusal(n)).reduce((sum,n)=>sum+Number(n.dataset.atk||0),0)};
-   for(const target of model.servants){const assessment=scoreNoviceAttack(a,combatView(target),context);actions.push({key:'attack:'+attacker.dataset.instance+':'+target.dataset.instance,type:'attack',attacker:attacker.dataset.instance,target:target.dataset.instance,...assessment});}
-   if(model.avatar&&attacker.dataset.id!=='EDG000012'){const enemy=opponentOf(p),reduction=Number(batch09ProtectrollReduction(enemy,a.atk).amount);const assessment=scoreNoviceAttack(a,null,{...context,avatar:true,avatarHp:batch09AvatarHp(enemy),avatarReduction:a.atk-reduction});actions.push({key:'avatar:'+attacker.dataset.instance,type:'avatar',attacker:attacker.dataset.instance,...assessment});}
+   for(const target of model.servants){const assessment=sacrificeAssessment(scoreNoviceAttack(a,combatView(target),context),attacker);actions.push({key:'attack:'+attacker.dataset.instance+':'+target.dataset.instance,type:'attack',attacker:attacker.dataset.instance,target:target.dataset.instance,...assessment});}
+   if(model.avatar&&attacker.dataset.id!=='EDG000012'){const enemy=opponentOf(p),reduction=Number(batch09ProtectrollReduction(enemy,a.atk).amount);const assessment=sacrificeAssessment(scoreNoviceAttack(a,null,{...context,avatar:true,avatarHp:batch09AvatarHp(enemy),avatarReduction:a.atk-reduction}),attacker,{avatar:true});actions.push({key:'avatar:'+attacker.dataset.instance,type:'avatar',attacker:attacker.dataset.instance,...assessment});}
   }
   const enemy=opponentOf(p),publicBoard=[...livingServantCardsForPlayer(p),...livingServantCardsForPlayer(enemy)];
   // Any unresolved public trigger that could alter a later attack invalidates this narrow proof.
@@ -159,5 +173,5 @@ export function installSoloAI(rt,session){
  addEventListener('pagehide',()=>{generation++;pointer.cancel();ai.cancel();},{once:true});
  const previousApply=applySelectedScenario;applySelectedScenario=function(...args){generation++;pointer.cancel();ai.cancel();return previousApply(...args);};
 
- rt.ai=ai;attachP8CReview(rt);attachP7BReview(rt);attachP7CReview(rt);return window.AlphaP6Novice;
+ rt.ai=ai;attachP8DReview(rt);attachP8CReview(rt);attachP7BReview(rt);attachP7CReview(rt);return window.AlphaP6Novice;
 }

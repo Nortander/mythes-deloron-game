@@ -1,6 +1,6 @@
 import {deckCompositionConditions} from './deck-composition-conditions.js';
 // Deck definitions reference possessions; no copy is reserved or consumed between decks.
-export const DECK_RULES_REVISION='alpha-p4-1';
+export const DECK_RULES_REVISION='alpha-p8d-1';
 export class DeckError extends Error{constructor(code,errors=[]){super(code);this.code=code;this.errors=errors;}}
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 export function validateDeckStorageShape(profile){
@@ -38,6 +38,7 @@ export function validateDeck(deck,profile,cards,backs){
   if(s.total!==60)add('TOTAL','Votre deck doit contenir exactement 60 cartes (hors Avatar).');
   if(s.servants<20||s.servants>50)add('SERVANTS','Votre deck doit contenir entre 20 et 50 serviteurs.');
   if(s.spells>20)add('SPELLS','Votre deck ne peut contenir que jusqu’à 20 cartes de type Sort.');
+  if(s.supplies<2)add('MIN_SUPPLIES','Votre deck doit contenir au moins 2 cartes Approvisionnement (deux exemplaires peuvent avoir le même ID).');
   if(s.supplies>10)add('SUPPLIES','Votre deck ne peut contenir que jusqu’à 10 cartes de type Approvisionnement.');
   if(s.avs>1)add('AVS','Votre deck ne peut pas contenir plus d’un serviteur « Mage du Cercle ».');
   if(s.prst>1)add('PRST','Votre deck ne peut pas contenir plus d’un sort « Faveur ».');
