@@ -1,15 +1,15 @@
 // Certain direct-attack proof, deliberately conservative: at most 12 candidates, 4096 subsets.
 // Inputs are a public native projection. Never calls a resolver or consumes game RNG.
-export function certainAvatarWin({hp,ownHp,candidates,uncertainPublicEffects=false}){
+export function certainAvatarWin({hp,ownHp,candidates,uncertainPublicEffects=false,cancellations=0}){
  if(!(hp>0)||!(ownHp>0)||uncertainPublicEffects)return null;
  const list=candidates.filter(c=>c.legal&&Number.isFinite(c.damage)&&c.damage>0).slice(0,12);
  let visited=0,best=null;
- function walk(at,damage,ownLoss,plan){if(++visited>8191)return;if(damage>=hp){if(ownLoss<ownHp&&(!best||plan.length<best.length))best=[...plan];return;}if(at===list.length||best&&plan.length>=best.length)return;
+ function walk(at,damage,ownLoss,plan,largest=0){if(++visited>8191)return;if(damage-(cancellations?largest:0)>=hp){if(ownLoss<ownHp&&(!best||plan.length<best.length))best=[...plan];return;}if(at===list.length||best&&plan.length>=best.length)return;
   const c=list[at];
   // The native avatar resolver checks terminal victory BEFORE retaliation/death hooks.
-  const terminal=damage+c.damage>=hp;
-  if(terminal||c.continuationCertain){const loss=terminal?0:Math.max(0,c.ownAvatarLoss||0);if(ownLoss+loss<ownHp)walk(at+1,damage+c.damage,ownLoss+loss,[...plan,c.key]);}
-  walk(at+1,damage,ownLoss,plan);
+  const nextLargest=Math.max(largest,c.damage),terminal=damage+c.damage-(cancellations?nextLargest:0)>=hp;
+  if(terminal||c.continuationCertain){const loss=terminal?0:Math.max(0,c.ownAvatarLoss||0);if(ownLoss+loss<ownHp)walk(at+1,damage+c.damage,ownLoss+loss,[...plan,c.key],nextLargest);}
+  walk(at+1,damage,ownLoss,plan,largest);
  }
  walk(0,0,0,[]);return best?{keys:best,visited,limit:8191}:null;
 }

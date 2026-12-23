@@ -56,3 +56,7 @@
 /* Center the measured visible subject, rather than its transparent PNG canvas. */
 .settings-page .portrait-halo{display:flex;align-items:center;justify-content:center}
 .settings-page .portrait-halo>.profile-subject-frame{flex:none}
+
+/* P8E: reserve a caption band; never place the pseudo over the subject. */
+.settings-page .portrait-halo h2{top:auto;bottom:0;left:2%;right:2%;padding:0 6px;font-size:clamp(16px,1.15vw,23px);background:none}
+.settings-page .portrait-halo>.profile-subject-frame{max-width:none!important;height:100%!important}

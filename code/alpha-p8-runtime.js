@@ -61,4 +61,6 @@ await import('./alpha-p8-scenarios.js');
 await import('./alpha-p8a-scenarios.js');
 await import('./alpha-p8b-runtime.js');
 await import('./alpha-p8d-scenarios.js');
+await import('./alpha-p8e-runtime.js');
+await import('./alpha-p8e-scenarios.js');
 window.AlphaP8Resolve?.(true);

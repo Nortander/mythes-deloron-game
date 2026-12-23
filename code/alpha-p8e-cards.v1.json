@@ -1,0 +1,153 @@
+{
+  "source": {
+    "file": "Jeu de cartes fantasy « Mythes d'Eloron » - export 23.12.2026.xlsx",
+    "sha256": "6dce3bee43a090a6ff4c5c7529a4bb496a1c7b5aacb3bcf8e64f1bad71bd0c0f"
+  },
+  "cards": {
+    "EDB000017": {
+      "id": "EDB000017",
+      "name": "Ashawe",
+      "type": "Serviteur",
+      "fac": "edb",
+      "canonicalFaction": "Elfe des bois",
+      "atk": 2,
+      "pdv": 6,
+      "cost": 4,
+      "cap": "[Camouflage] [Vigilance] Ashawe inflige toujours le double de ses dégâts aux serviteurs de la faction des « Bêtes ». Tant qu'Ashawe est sur le terrain, vos autres serviteurs gagnent +1 ATK.",
+      "detail": "[Camouflage] [Vigilance] Ashawe inflige toujours le double de ses dégâts aux serviteurs de la faction des « Bêtes ». Tant qu'Ashawe est sur le terrain, vos autres serviteurs gagnent +1 ATK.",
+      "kws": [
+        "Bois",
+        "Nourriture",
+        "Camouflage",
+        "Vigilance"
+      ],
+      "fico": "FCT00000EDB.png",
+      "img": "../assets/elfes-des-bois/EDB000017-P8E.png",
+      "related": [],
+      "maxOwned": 1
+    },
+    "EN000016": {
+      "id": "EN000016",
+      "name": "Invocateur du feu",
+      "type": "Serviteur",
+      "fac": "edn",
+      "canonicalFaction": "Elfe noir",
+      "atk": 6,
+      "pdv": 3,
+      "cost": 5,
+      "cap": "À la fin de chacun de vos tours, invoque 1 « Élémentaire du feu » de votre côté du terrain.",
+      "detail": "À la fin de chacun de vos tours, invoque 1 « Élémentaire du feu » de votre côté du terrain.",
+      "kws": [
+        "Aria",
+        "Nourriture",
+        "Fer"
+      ],
+      "fico": "FCT00000EDN.png",
+      "img": "../assets/elfes-noirs/EN000016.png",
+      "related": [
+        "DIV000006"
+      ],
+      "maxOwned": 4
+    }
+  },
+  "costs": {
+    "EDB000017": {
+      "total": 4,
+      "allowedForTotal": [
+        "aria",
+        "bois",
+        "fer",
+        "lenya",
+        "nourriture",
+        "pierre",
+        "selene",
+        "soul"
+      ],
+      "requirements": [
+        {
+          "kind": "minimum",
+          "resource": "bois",
+          "amount": 2
+        },
+        {
+          "kind": "minimum",
+          "resource": "nourriture",
+          "amount": 2
+        }
+      ],
+      "conditions": []
+    },
+    "EN000016": {
+      "total": 5,
+      "allowedForTotal": [
+        "aria",
+        "bois",
+        "fer",
+        "lenya",
+        "nourriture",
+        "pierre",
+        "selene",
+        "soul"
+      ],
+      "requirements": [
+        {
+          "kind": "minimum",
+          "resource": "aria",
+          "amount": 3
+        },
+        {
+          "kind": "minimum",
+          "resource": "nourriture",
+          "amount": 1
+        },
+        {
+          "kind": "minimum",
+          "resource": "fer",
+          "amount": 1
+        }
+      ],
+      "conditions": []
+    }
+  },
+  "texts": {
+    "EDB000002": {
+      "cap": "[Initiative] [Gèle] un serviteur adverse non gelé aléatoire jusqu'au prochain tour de l'adversaire. Chaque fois que ce serviteur attaque, la cible subit également [Coup de glace] pendant 2 tours.",
+      "detail": "[Initiative] [Gèle] un serviteur adverse non gelé aléatoire jusqu'au prochain tour de l'adversaire. Chaque fois que ce serviteur attaque, la cible subit également [Coup de glace] pendant 2 tours.",
+      "kws": [
+        "Initiative",
+        "Coup de glace",
+        "Gèle",
+        "Lenya"
+      ]
+    },
+    "H000030": {
+      "cap": "[Serviteur de la rune] À la fin de chacun de vos tours, invoque aléatoirement et gratuitement 1 « Gobelin mort-vivant », 1 « Faucheur d'âmes » ou 1 « Serviteur de la Lame » de votre côté du terrain. [Vengeance] Détruit les serviteurs invoqués par cette carte et ajoute 1 à 3 Échos par serviteur détruit à vos ressources.",
+      "detail": "[Serviteur de la rune] À la fin de chacun de vos tours, invoque aléatoirement et gratuitement 1 « Gobelin mort-vivant », 1 « Faucheur d'âmes » ou 1 « Serviteur de la Lame » de votre côté du terrain. Cette capacité ne peut invoquer qu'un unique exemplaire de chaque serviteur susmentionné, sauf si l'un d'eux est envoyé au cimetière. Alors, le « Mage des ténèbres » peut de nouveau invoquer 1 exemplaire de ce type de serviteur.  [Vengeance] Détruit les serviteurs invoqués par cette carte et ajoute 1 à 3 Échos par serviteur détruit à vos ressources.",
+      "kws": [
+        "Serviteur de la rune",
+        "Vengeance",
+        "Écho",
+        "Approvisionnement"
+      ]
+    },
+    "MV000026": {
+      "cap": "Génère 1 à 3 Échos chaque fois qu'un serviteur est détruit alors que cette carte est sur le terrain. Production limitée à 5 Échos maximum par « Adepte de Bélial » et par tour.",
+      "detail": "Génère 1 à 3 Échos chaque fois qu'un serviteur est détruit alors que cette carte est sur le terrain. Le nombre d'Échos produit dépend du coût imprimé du serviteur détruit. Production limitée à 5 Échos maximum par « Adepte de Bélial » et par tour. ",
+      "kws": [
+        "Aria",
+        "Écho",
+        "Approvisionnement"
+      ]
+    },
+    "TRL000018": {
+      "cap": "<em>Initiative</em> Placez jusqu'à <strong class=\"kv\">3 </strong>cartes de n'importe quel cimetière sous ce serviteur. Il gagne <strong class=\"kv\">+1</strong> ATK/<strong class=\"kv\">+1</strong> PDV par carte. À sa destruction, les cartes retournent dans les decks de leurs propriétaires.",
+      "detail": "<em>Initiative</em> Prenez jusqu'à <strong class=\"kv\">3 </strong>cartes aléatoires de l'un ou l'autre cimetière et placez-les sous cette carte (le cimetière du joueur adverse est privilégié, le vôtre n'étant utilisé que s'il n'y a pas suffisamment de cartes). L’« Amasseur de cadavres » gagne <strong class=\"kv\">+1</strong> ATK et <strong class=\"kv\">+1 </strong>point de vie maximal et actuel pour chaque carte. Quand il quitte le terrain, renvoyez chaque carte placée sous lui dans le deck de son propriétaire, puis mélangez les decks concernés.",
+      "kws": [
+        "Initiative",
+        "Nourriture",
+        "Âme"
+      ]
+    }
+  },
+  "mainArgent": "Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d'envoyer une carte de votre main au cimetière pour annuler l'attaque. Cette capacité ne peut être utilisée qu'une fois par tour."
+}

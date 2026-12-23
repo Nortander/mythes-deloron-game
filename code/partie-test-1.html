@@ -2112,6 +2112,12 @@ body.dragging-card .hc.dragging {
 /* Artwork identity survives a logical replacement under the opaque transformation mask. */
 img[data-artwork-card-id="S000064"]{object-position:center 35%!important;transition-property:filter,transform,opacity}
 .batch15e2-choice-actions .sort-choice-cancel-button:hover{transform:none}
+/* P8E board-specific contrast, preceding interactive state styles in the cascade. */
+:where(body[data-board-id="PLAT000001"]) :is(.slot,.slot-appro){border-color:#168dff;border-width:2px}
+.batch11a-necropole-footprint{position:relative}
+.batch11a-necropole-footprint::before,.batch11a-necropole-footprint::after{content:none!important}
+.p8e-necropole-lock{position:absolute;width:107.19%;height:97.96%;left:-3.18%;top:1.88%;object-fit:fill;pointer-events:none}
+img[data-artwork-card-id="EDB000017"],.fc[data-id="EDB000017"]>img.fi{object-position:center 95%!important}
 </style>
 </head>
 <body>
@@ -6627,6 +6633,7 @@ function drawCardFromRuntimeDeck(player, options={}) {
     return result;
   }
   const prstAutoPlayResolution = isPrstFavorCard(cardId) ? activatePrstFavorCore(cardId, p, {source:'draw', selectedEntry, sourceCardId:options.sourceCardId || null, suppressMessage:options.suppressPrstActivationMessage === true}) : null;
+  if(window.AlphaP8EUI?.resolvedAutomaticFavor(cardId,prstAutoPlayResolution))addHistEntry(cardId,CARDS_DATA[cardId]?.fac,{player:p,occurrenceId:batch15eOrigin?.occurrenceId||selectedEntry?.occurrenceId||null,kind:'automatic-favor'});
   const linkedKeyResolution = prstAutoPlayResolution?.handled ? {handled:false} : maybeResolveLinkedStoneKeyDraw(p, selectedEntry, {sourceCardId:options.sourceCardId || null});
   const evolutionRule = COLLECTION_BATCH_02_EVOLUTION?.[cardId] || null;
   const evolutionCanResolve = evolutionRule ? canResolveBatch02Evolution(p, cardId) : false;
@@ -7318,7 +7325,7 @@ function chooseZoneCards({title, prompt, candidates, maxCount=1, minCount=1, can
       compactLabel:`${title || 'Selection'} en attente`,
       polishedSelection,
       panelClass:isIsgrimmRune ? 'zone-card-choice-panel isgrimm-rune-choice-panel' : (isApresCatastrophe ? 'zone-card-choice-panel apres-catastrophe-choice-panel' : 'zone-card-choice-panel'),
-      bodyHtml:`<div style="font-family:'Crimson Pro',serif;font-size:13px;color:#c8b898;margin-bottom:12px;text-align:center">${escapeHtml(prompt || '')}</div>
+      bodyHtml:`<div style="font-family:'Crimson Pro',serif;font-size:13px;color:#c8b898;margin-bottom:12px;text-align:center">${escapeHtml(window.AlphaP8EUI?.plainChoicePrompt(prompt)||prompt||'')}</div>
         ${zoneLabel && !polishedSelection ? `<p data-testid="batch15e-source-zone">${escapeHtml(zoneLabel)}</p>` : ''}
         <div class="sort-choice-cards" data-testid="zone-card-choice-list"${zoneLabel ? ` aria-label="${escapeHtml(zoneLabel)}"` : ''}>${cardsHTML}${ineligibleHTML}</div>
         <button type="button" class="sort-choice-confirm" data-testid="zone-card-confirm" disabled style="font-family:'Cinzel',serif;font-size:10px;color:#f2d58a;background:rgba(30,18,8,.95);border:1px solid rgba(200,168,75,.55);border-radius:8px;padding:8px 20px;margin-top:12px;cursor:pointer">CONFIRMER</button>`
@@ -9149,6 +9156,7 @@ async function runIntegratedDrawRegressionTests() {
     zone.innerHTML = snapshot.servantsHTML;
     configureVisualSlots();
     p.hand = [cardId];
+    delete p.p8eMirrorTurn;delete p.p8eMirrorPending;
     p.createdByEnchantress = [];
     p.drawPile = [...drawPile];
     p.resourceState.classical = Object.fromEntries(RESOURCE_KEYS.map(key => [key, 12]));
@@ -9244,6 +9252,7 @@ async function testDrawInitiativeForCard(cardId) {
     zone.innerHTML = snapshot.servantsHTML;
     configureVisualSlots();
     p.hand = [cardId];
+    delete p.p8eMirrorTurn;delete p.p8eMirrorPending;
     p.createdByEnchantress = [];
     p.drawPile = [...drawPile];
     p.resourceState.classical = Object.fromEntries(RESOURCE_KEYS.map(key => [key, 12]));
@@ -9746,7 +9755,7 @@ function buildCanonicalCardPreview(cardId, sourceContext={}) {
   const pdvH = d.pdv != null ? `<div class="fc-zoom-pdv"><div class="fz-sb"><img src="${GH}/icones/IC00000PDV.png" alt=""><span class="fc-pdv-val-z ${statView?.classes.health||''}">${d.pdv}</span></div></div>` : '';
   const typeH = `<p class="fz-desc-text" style="opacity:.78;text-align:center;letter-spacing:.08em">${d.type || ''}</p>`;
   const player = sourceContext.playerId || sourceContext.player || currentPlayer;
-  const physicalCostId=sourceContext.sourceElement?.dataset?.handOccurrence||sourceContext.sourceElement?.dataset?.instance;
+  const physicalCostId=sourceContext.handOccurrenceId||sourceContext.sourceElement?.dataset?.handOccurrence||sourceContext.sourceElement?.dataset?.instance;
   const costContext = physicalCostId ? {handOccurrenceId:physicalCostId} : {};
   const botanicalView=batch15fBotanicalView(sourceContext.sourceElement);
   const costH = d.type === 'Avatar' ? '' : `<div class="fc-zoom-cost-z">${botanicalView?renderResourceVectorTokens(botanicalView.vector,{context:'zoom',baseVector:botanicalView.printed}):renderCostHTML(cardId, player, costContext)}</div>`;
@@ -12259,6 +12268,7 @@ function resetBatch15DGabarCycleTestState() {
     p.drawPile = [...(config.drawPile || [])];
     p.graveyard = [...(config.graveyard || [])];
     p.batch03HandOccurrences = [];
+    delete p.p8eMirrorTurn;delete p.p8eMirrorPending;
     p.createdByEnchantress = [];
     clearServantBoardToSlots(p);
     if (config.resources) {
@@ -13012,7 +13022,7 @@ function targetSummary(fc) {
 
 const IMMEDIATE_PLAY_EFFECTS = Object.freeze({
   B000002: {trigger:'initiative', effect:'self-damage', amount:1, updates:['rage']},
-  MV000010: {trigger:'initiative', effect:'enemy-servant-damage', amount:1, requiresEnemyServant:true},
+  MV000010: {trigger:'initiative', effect:'enemy-servant-damage', amount:1, requiresEnemyServant:false},
   MV000017: {trigger:'initiative', effect:'enemy-servant-or-avatar-damage', amount:'sourceAttack', avatarAmount:4},
   MV000021: {trigger:'initiative', effect:'enemy-servant-damage', amount:'sourceAttack', requiresEnemyServant:true, deferred:['echo-generation-on-kill']},
   MV000027: {trigger:'initiative', effect:'self-avatar-damage', amount:3, deferred:['vengeance-echo-generation']}
@@ -13300,10 +13310,10 @@ function cardActionError(reason, detail={}) {
   return `Cette action ne peut pas etre resolue.`;
 }
 
-function recordCommittedSpell(cardId, player) {
+function recordCommittedSpell(cardId, player, context={}) {
   const d = CARDS_DATA[cardId];
   if (!d) return;
-  addHistEntry(cardId, d.fac);
+  addHistEntry(cardId,d.fac,{...context,player});
   updateCamouflageVFX();
 }
 
@@ -14677,7 +14687,7 @@ async function commitCardPlay(transaction, {resolveSpell=null}={}) {
       showErr(cardActionError('invalid-target'));
       return {success:false, reason:attachmentResolution.reason || 'invalid-target', attachmentResolution};
     }
-    addHistEntry(cardId, d.fac);
+    addHistEntry(cardId,d.fac,{player:p});
     updateCamouflageVFX();
     if (modifiersConsumed) renderAllHands();
     traceCardPlay(traceId, 'commitResolved', p, cardId);
@@ -14689,7 +14699,7 @@ async function commitCardPlay(transaction, {resolveSpell=null}={}) {
     window.AlphaP8B?.record('spell-accepted',{cardId,owner:p.key,occurrence:removeOccurrenceId});
     let spellResolution = null;
     if (resolveSpell) {
-      recordCommittedSpell(cardId, p);
+      recordCommittedSpell(cardId,p,{occurrenceId:removeOccurrenceId});
       spellResolution = await (resolveSpell() || {success:true});
     } else {
       spellResolution = await triggerSort(cardId, p, {selectedTargetIds, zoneSelection,handOccurrenceId:removeOccurrenceId,batch15fAvatar:transaction.batch15fAvatar});
@@ -14711,7 +14721,7 @@ async function commitCardPlay(transaction, {resolveSpell=null}={}) {
   if (d.type === 'Approvisionnement' && specialResolution?.type === 'addSouls') {
     const echoGain = addSoulToAppro(p, specialResolution.amount, slot);
     if (cardId === 'R000021') recordCollectionBatch11aEvent('crypte-familiale-echos', {playerId:p.key, cardId, amount:specialResolution.amount, echoGain});
-    addHistEntry(cardId, d.fac);
+    addHistEntry(cardId,d.fac,{player:p});
     if (modifiersConsumed) renderAllHands();
     traceCardPlay(traceId, 'commitResolved', p, cardId);
     return {success:true, cardId, paymentPlan:committedAffordability?.paymentPlan || null, paymentResult, modifiersConsumed, echoGain};
@@ -14726,7 +14736,7 @@ async function commitCardPlay(transaction, {resolveSpell=null}={}) {
     projectBotanicalStack(p, botanicalStack, slot);
     recomputeClassicalResources(p);
     updateVoluntarySupplyDiscardAvailability();
-    addHistEntry(cardId, d.fac);
+    addHistEntry(cardId,d.fac,{player:p});
     updateCamouflageVFX();
     if (modifiersConsumed) renderAllHands();
     traceCardPlay(traceId, 'commitResolved', p, cardId);
@@ -14771,7 +14781,7 @@ async function commitCardPlay(transaction, {resolveSpell=null}={}) {
       applyBatch11aNecropoleFootprint(p, placedFC);
     }
   }
-  addHistEntry(cardId, d.fac);
+  addHistEntry(cardId,d.fac,{player:p});
   updateCamouflageVFX();
   if (modifiersConsumed) renderAllHands();
   window.AlphaP8Game?.played({player:p,cardId,card:d,occurrenceId:removeOccurrenceId},placedFC);
@@ -14993,7 +15003,7 @@ async function invokeCardFromHandWithFreeCost(player, cardId, sourceId, options=
     syncBatch14CPrstFavorEffects();
     syncBatch14EPrstFavorEffects();
   }
-  addHistEntry(cardId, CARDS_DATA[cardId]?.fac);
+  addHistEntry(cardId,CARDS_DATA[cardId]?.fac,{player:p,sourceElement:placedFC});
   updateCamouflageVFX();
   renderAllHands();
   window.AlphaP8Game?.played({player:p,cardId,card:CARDS_DATA[cardId],occurrenceId:p8FreeOccurrence},placedFC);
@@ -15554,7 +15564,7 @@ function refreshAdverseHandBacks(player) {
 async function triggerSort(cardId, player, context={}) {
   const d = CARDS_DATA[cardId];
   if (!d) return {success:false, reason:'missing-data'};
-  addHistEntry(cardId, d.fac);
+  addHistEntry(cardId, d.fac,{player});
   updateCamouflageVFX();
   if (isPrstFavorCard(cardId)) return activatePrstFavorCore(cardId, player, {...context, source:context.source || 'manual'});
   switch(cardId) {
@@ -18512,6 +18522,7 @@ function applyBatch11aNecropoleFootprint(player, fc) {
   blocker.dataset.batch11aNecropoleFootprint = sourceInstanceId;
   blocker.dataset.blockedSupplySlot = 'necropole';
   blocker.setAttribute('aria-label', 'Emplacement bloqué par la Nécropole');
+  const icon=document.createElement('img');icon.src='../assets/icones/ICONE_CADENAS.png';icon.alt='';icon.className='p8e-necropole-lock';blocker.append(icon);
   slot.replaceWith(blocker);
   const result = {success:true, playerId:p.key, sourceInstanceId};
   recordCollectionBatch11aEvent('necropole-footprint-applied', result);
@@ -20077,6 +20088,7 @@ async function resolveCombat(attacker, targetFC) {
     updateRageState(targetFC);
     let counterAtk = parseInt(targetFC.dataset.atk) || defAtk;
     if (targetFC.dataset.id === 'EDB000001' && CARDS_DATA[attacker.dataset.id]?.fac === 'mvs') counterAtk *= 2;
+    if(targetFC.dataset.id==='EDB000017'&&CARDS_DATA[attacker.dataset.id]?.fac==='bet'&&canResolveServantAbility(targetFC,{triggerType:'counter'}))counterAtk*=2;
     const batch09IceShieldCounter = consumeBatch09IceShield(attacker, targetFC, counterAtk);
     counterAtk = batch09IceShieldCounter.damage;
     counterDamageDealt = counterAtk;
@@ -20465,7 +20477,7 @@ async function sendToCemetery(fc, options={}) {
       }
       const handNode = markBatch03HandCardReturned(owner, cardId);
       recordCollectionBatch03Event('rune-return-to-hand', {cardId, playerId:owner.key, sourceInstanceId:fc.dataset.instance, boardAnimation:true, boardEffect:'serviteur-rune-return', flightAnimation:fc.dataset.batch03RuneReturnFlight === '1', handAnimation:!!handNode});
-      if (d.fac) addHistEntry(cardId, d.fac);
+      if (d.fac) addHistEntry(cardId,d.fac,{player,sourceElement:fc});
       return;
     }
   }
@@ -20522,7 +20534,7 @@ async function sendToCemetery(fc, options={}) {
   }
   if (typeof syncBatch08AvatarPassiveLocks === 'function') syncBatch08AvatarPassiveLocks({refresh:true});
   syncBatch05Passives();
-  if (d.fac) addHistEntry(cardId, d.fac);
+  if (d.fac) addHistEntry(cardId,d.fac,{player,sourceElement:fc});
 }
 
 function addToCemetery(cardId, player, fac, cardData=null) {
@@ -21190,7 +21202,7 @@ async function applyStartOfTurnColdStatuses(player) {
   }
 
   for (const fc of Array.from(zone.querySelectorAll('.fc[data-frozen]:not([data-dead])'))) {
-    if (fc.dataset.frozen_cdg) continue;
+    if (fc.dataset.frozen_cdg || (fc.dataset.p8eFrostEnd && fc.dataset.frozen)) continue;
     if (Number(fc.dataset.frozenLastTurn || 0) === Number(turnSequence || 0)) continue;
     fc.dataset.frozenLastTurn = String(turnSequence || 0);
     let turns = parseInt(fc.dataset.frozen) || 0;
@@ -22967,18 +22979,20 @@ async function apresLaCatastropheUI(player) {
   overlay.addEventListener('contextmenu', e => { e.preventDefault(); overlay.remove(); });
 }
 
-function addHistEntry(cardId, fac) {
+function addHistEntry(cardId, fac, context={}) {
   const hist=qs('.history');
   if(!hist) return;
   const folder=CARDS_DATA[cardId]?.assetFolder || facFolder(fac);
   const div=document.createElement('div');
   div.className='hist-thumb new';
+  div.dataset.cardId=cardId;
+  window.AlphaP8EHistory?.created(div,context);
   div.innerHTML=`<img src="${cardArtworkSrc(cardId, folder)}" alt="">`;
   const first=hist.querySelector('.hist-thumb');
   hist.insertBefore(div, first||null);
   window.AlphaP6Novice?.noteVisible(cardId,div,'history');
   const thumbs=hist.querySelectorAll('.hist-thumb');
-  if(thumbs.length>10) thumbs[thumbs.length-1].remove();
+  if(thumbs.length>10){const old=thumbs[thumbs.length-1];if(cardPreviewState.sourceElement===old)closeCardPreview('history-entry-removed');old.remove();}
   setTimeout(()=>div.classList.remove('new'),400);
 }
 
@@ -30758,7 +30772,7 @@ async function triggerBatch03NecraneVengeance(player, dyingFC) {
   const linked = livingServantCardsForPlayer(p).filter(fc => fc.dataset.batch03RuneSource === sourceInstance);
   let echoes = 0;
   for (const fc of linked) {
-    const gain = 1 + Math.floor(gameRandom() * 3);
+    const gain = batch11bEchoAmountFromPrintedCost(fc.dataset.id);
     echoes += gain;
     await sendToCemetery(fc);
   }
@@ -30829,6 +30843,7 @@ function setupInitialHands() {
     shuffleDeck(p.drawPile);
     p.startOui.forEach(id => removeOneFromPile(p.drawPile, id));
     p.hand = [...p.startOui];
+    delete p.p8eMirrorTurn;delete p.p8eMirrorPending;
     p.createdByEnchantress = [];
     p.batch03HandBuffs = {};
     delete p.batch03BlessedSwordsTurn;
@@ -30876,7 +30891,7 @@ function applyScenarioServantState(fc, entry={}) {
     delete fc.dataset.new;
     delete fc.dataset.exhausted;
     fc.classList.remove('fc-summoning-sick','fc-exhausted');
-    if(selectedScenarioId().startsWith('alpha-p8b-'))fc.querySelectorAll('.fc-new-badge,[data-prepares]').forEach(n=>n.remove());
+    if(/^alpha-p8[be]-/.test(selectedScenarioId()))fc.querySelectorAll('.fc-new-badge,[data-prepares]').forEach(n=>n.remove());
   }
   const burning = Number(entry.burning || entry.embrasement || 0);
   if (Number.isFinite(burning) && burning > 0) {
@@ -31032,7 +31047,7 @@ async function playIntroRuntime() {
     try { last = window.localStorage ? localStorage.getItem('mythes_dernier_plateau') : null; } catch(e) { last = null; }
     let choix = PLATEAUX.filter(p => p !== last);
     if (!choix.length) choix = PLATEAUX.slice();
-    const fixtureBoard = selectedScenarioId().startsWith('alpha-p8d-') ? activeScenario?.testBoardId : null;
+    const fixtureBoard = /^alpha-p8[de]-/.test(selectedScenarioId()) ? activeScenario?.testBoardId : null;
     const plateau = PLATEAUX.includes(fixtureBoard) ? fixtureBoard : choix[Math.floor(Math.random() * choix.length)];
     const bg = document.getElementById('boardBg');
     document.body.dataset.boardId=plateau;

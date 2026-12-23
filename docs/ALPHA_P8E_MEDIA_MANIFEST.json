@@ -1,0 +1,165 @@
+{
+  "revision": "alpha-p8e-1",
+  "mode": "built-in image_gen for six menu derivatives; read-only alpha measurements and CSS geometry",
+  "assets": [
+    {
+      "file": "assets/menu/menu-p8e-background.png",
+      "size": [
+        1672,
+        941
+      ],
+      "subject": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "8299a98ee19d1323b32d6e4128191205eccbce318b66c0cc107c468dc3ece026",
+      "bytes": 3136422
+    },
+    {
+      "file": "assets/menu/menu-p8e-campaign.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "subject": [
+        33,
+        50,
+        1221,
+        1182
+      ],
+      "sha256": "1cec8bd8a064173110810870a8e3d14ee1d46a9f6564a9d268b8343d00ed6d52",
+      "bytes": 1850193
+    },
+    {
+      "file": "assets/menu/menu-p8e-collection.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "subject": [
+        37,
+        62,
+        1218,
+        1153
+      ],
+      "sha256": "8b6e6bbedb27d0e3e09fb0a2b74979b5d08fdf6a6049bb15712a516cb4a77282",
+      "bytes": 1801988
+    },
+    {
+      "file": "assets/menu/menu-p8e-pedestal.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "subject": [
+        74,
+        75,
+        1178,
+        1176
+      ],
+      "sha256": "12931eba33a2b9b9cd6ec02f9fa15ed261b2703f8b2d1014148d40304fad8d61",
+      "bytes": 2726940
+    },
+    {
+      "file": "assets/menu/menu-p8e-settings.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "subject": [
+        40,
+        57,
+        1214,
+        1189
+      ],
+      "sha256": "3c511e2b02ca1b8a377462a44c2dc28543206a772bab90000adc0a66cc2ef2d0",
+      "bytes": 1937348
+    },
+    {
+      "file": "assets/menu/menu-p8e-solo.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "subject": [
+        24,
+        32,
+        1229,
+        1221
+      ],
+      "sha256": "8b17ce5f6c0fb673befc0887199e0ad9b655ac1da75c82d303ff377a436cd534",
+      "bytes": 2059506
+    },
+    {
+      "file": "assets/icones/ICONE_CADENAS.png",
+      "size": [
+        1312,
+        1199
+      ],
+      "subject": [
+        302,
+        130,
+        1000,
+        1048
+      ],
+      "sha256": "10a57e7cc3192da3429e9b3c8c7bd3209e160080c01acfd0bd2f6bc692d3abe6",
+      "bytes": 1133134
+    },
+    {
+      "file": "assets/menu/CAMP_ARRIEREPLAN_2.png",
+      "size": [
+        4674,
+        2629
+      ],
+      "subject": [
+        0,
+        0,
+        4674,
+        2629
+      ],
+      "sha256": "ee0021a3eb31d0ed0a4cb76cdd2afdb6b6154699ad0d8b547dc3ba2fafe9355a",
+      "bytes": 17472484
+    },
+    {
+      "file": "assets/elfes-des-bois/EDB000017-P8E.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "subject": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sha256": "1a596c0a95302737668bccf926a896b7aad7d426520bf8d4e497615a6f55df50",
+      "bytes": 2519908
+    },
+    {
+      "file": "assets/elfes-noirs/EN000016.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "subject": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "sha256": "8f62c0433ef934dbbd6d9610fd277554939305cf585bed210a8e1c9f589e9a8e",
+      "bytes": 2354849
+    }
+  ],
+  "originalsPreserved": true,
+  "generated": {
+    "menu-p8e-background.png": "exec-1cf71500-76d5-4dba-8823-0869e18d6e26.png",
+    "menu-p8e-pedestal.png": "exec-dd0200da-da75-4734-a032-cd5bc6a2d159.png",
+    "menu-p8e-solo.png": "exec-5c8e1c06-0763-49b5-8839-eb33207ff8b5.png",
+    "menu-p8e-campaign.png": "exec-6d918d29-39d3-4e82-836b-e0437bf2ebf6.png",
+    "menu-p8e-collection.png": "exec-874e5478-40dd-4c10-a675-d4b656559467.png",
+    "menu-p8e-settings.png": "exec-b8edd58a-e5d8-4fe4-ae95-f79b333f2532.png"
+  }
+}

@@ -20,7 +20,7 @@ export function createSoloSession({profile,catalogue,aiDecks,choice,availableDec
  const context={mode:'solo',controller:'computer',difficulty:model.rules.difficulty};
  const opening=prepareAiOpening({deck:ai,context,favors:model.rules.favors,first:!humanFirst,matchId:sessionId,random});
  let sequence=0;const human=Object.entries(selected.deck.cards).flatMap(([id,n])=>Array.from({length:n},()=>({id,occurrenceId:sessionId+':human:'+String(++sequence)})));
- const cardTypes=new Map(catalogue.cards.map(c=>[c.id,c.type])),humanGuarantee=conditionedSupplyOpening(human,{isSupply:c=>cardTypes.get(c.id)==='Approvisionnement',random});human.splice(0,human.length,...humanGuarantee.cards);
+ const cardTypes=new Map(catalogue.cards.map(c=>[c.id,c.type])),humanGuarantee=conditionedSupplyOpening(human,{isSupply:c=>cardTypes.get(c.id)==='Approvisionnement',handSize:humanFirst?5:6,random});human.splice(0,human.length,...humanGuarantee.cards);
  const count=humanFirst?5:6,deck=structuredClone(selected.deck);
  return{schemaVersion:1,...(reviewDeckId?{recipe:{version:1,deckId:reviewDeckId}}:{}),sessionId,status:'prepared',profileId:profile.profileId,profileName:profile.pseudo,seed,firstActor:humanFirst?'human':'computer',rules:{...model.rules},human:{deck,hand:human.slice(0,count),drawPile:human.slice(count)},computer:{avatarId:ai.avatarId,deckId:ai.deckId,composition:structuredClone(ai.composition),...opening},audit:{rngDraws,humanOpening:humanGuarantee.audit,opening:opening.audit,policy:'Politique Novice native réutilisée ; difficulté du pool distincte du niveau tactique.'}};
 }

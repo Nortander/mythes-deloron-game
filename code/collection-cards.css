@@ -485,3 +485,6 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 /* P7C: description and tooltip roles use distinct human accents. */
 .hum-card,.m-hum{--human-description-accent:#002fa7;--human-tooltip-accent:#26c4ec}
 .detail-infos[data-tooltip-faction="hum"] :is(h3,.modal-kw-name,.modal-cond-title,strong.kv,.card-keyword,.card-named-ability){color:var(--card-kw,#26c4ec)}
+
+/* Daddy P8E: keep the pine-cone staff tip inside Ashawe’s illustration frame. */
+.ccard[data-card-id="EDB000017"] .ccard-art{object-position:center 95%!important}

@@ -55,8 +55,3 @@ try {
   await el('menu-image').decode();
   await refresh();
 } catch(error) { fail(error); }
-
-// A small high-quality browser downsample avoids aliased GPU minification of the original PNGs.
-// This changes only the display surface; the source files and their engraved pixels remain intact.
-const gemPlane=document.getElementById('menu-gem-images'),gemStage=document.getElementById('menu-stage');
-if(gemPlane&&gemStage){const surfaces=[];const paint=()=>{gemPlane.style.transform='scale('+gemStage.clientWidth/1672+')';for(const{source,canvas}of surfaces){const rect=canvas.getBoundingClientRect();if(!(rect.width>0))continue;const width=Math.max(1,Math.min(source.naturalWidth,Math.ceil(rect.width*devicePixelRatio*2))),height=Math.max(1,Math.round(width*source.naturalHeight/source.naturalWidth));if(canvas.width===width&&canvas.height===height)continue;canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(source,0,0,width,height);}};const observer=new ResizeObserver(paint);observer.observe(gemStage);paint();for(const source of gemPlane.querySelectorAll('img')){source.decode().then(()=>{const canvas=document.createElement('canvas');canvas.style.cssText=source.style.cssText;canvas.dataset.gem=source.dataset.gem;canvas.dataset.source=source.getAttribute('src');canvas.setAttribute('aria-hidden','true');source.replaceWith(canvas);surfaces.push({source,canvas});paint();}).catch(error=>console.warn('Gemme du menu non décodée',source.src,error));}addEventListener('pagehide',()=>observer.disconnect(),{once:true});}

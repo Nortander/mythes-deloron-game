@@ -1,6 +1,6 @@
 import {deckCompositionConditions} from './deck-composition-conditions.js';
 // Deck definitions reference possessions; no copy is reserved or consumed between decks.
-export const DECK_RULES_REVISION='alpha-p8d-1';
+export const DECK_RULES_REVISION='alpha-p8e-1';
 export class DeckError extends Error{constructor(code,errors=[]){super(code);this.code=code;this.errors=errors;}}
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 export function validateDeckStorageShape(profile){

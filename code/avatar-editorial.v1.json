@@ -149,7 +149,7 @@
       "sourcePage": 11,
       "name": "Main d’argent, maître des miroirs",
       "ability": [
-        "Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d’envoyer une carte de votre main au cimetière pour annuler l’attaque."
+        "Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d'envoyer une carte de votre main au cimetière pour annuler l'attaque. Cette capacité ne peut être utilisée qu'une fois par tour."
       ],
       "strategy": [
         "Avatar très polyvalent, Main d’argent déploie son plein potentiel dans les stratégies défensives.",

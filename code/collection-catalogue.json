@@ -933,7 +933,7 @@
       "kw": [],
       "img": "../assets/avatars-collection/AV000011.png",
       "fico": "../assets/icones/FCT00000HUM.png",
-      "desc": "Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d'envoyer une carte de votre main au cimetière pour annuler l'attaque.",
+      "desc": "Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d'envoyer une carte de votre main au cimetière pour annuler l'attaque. Cette capacité ne peut être utilisée qu'une fois par tour.",
       "maxOwned": 1,
       "catalogKind": "AVATAR",
       "obtainability": "NOT_APPLICABLE",
@@ -945,8 +945,8 @@
         "type": "Avatar",
         "subtype": null,
         "artwork": "../assets/avatars-collection/AV000011.png",
-        "description": "Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d'envoyer une carte de votre main au cimetière pour annuler l'attaque.",
-        "detailedEffect": "",
+        "description": "Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d'envoyer une carte de votre main au cimetière pour annuler l'attaque. Cette capacité ne peut être utilisée qu'une fois par tour.",
+        "detailedEffect": "Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d'envoyer une carte de votre main au cimetière pour annuler l'attaque. Cette capacité ne peut être utilisée qu'une fois par tour.",
         "lore": "Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d'envoyer une carte de votre main au cimetière pour annuler l'attaque.",
         "supplyAbility": "",
         "keywords": [],
@@ -969,11 +969,12 @@
         },
         "sourceFound": true,
         "sourceOrigin": {
-          "sourceType": "collection-embedded",
-          "sourceFile": "code/collection.html",
-          "sourceSheet": null,
-          "sourceRow": null,
-          "fallbackUsed": true,
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 23.12.2026.xlsx",
+          "sourceSheet": "Avatars et description",
+          "sourceRow": 12,
+          "sourceSha256": "6dce3bee43a090a6ff4c5c7529a4bb496a1c7b5aacb3bcf8e64f1bad71bd0c0f",
+          "fallbackUsed": false,
           "onlineSourceVerified": false,
           "richTextAvailable": false
         },
@@ -988,8 +989,8 @@
         }
       },
       "render": {
-        "text": "<i>Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d'envoyer une carte de votre main au cimetière pour annuler l'attaque.</i>",
-        "detailed": "<i>Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d'envoyer une carte de votre main au cimetière pour annuler l'attaque.</i>",
+        "text": "Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d'envoyer une carte de votre main au cimetière pour annuler l'attaque. Cette capacité ne peut être utilisée qu'une fois par tour.",
+        "detailed": "Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d'envoyer une carte de votre main au cimetière pour annuler l'attaque. Cette capacité ne peut être utilisée qu'une fois par tour.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>0</span></div>",
           "kind": null,
@@ -1012,7 +1013,8 @@
         },
         "condition": "",
         "infos": ""
-      }
+      },
+      "detail": "Pendant toute la partie, chaque fois que votre avatar devrait subir une attaque, vous pouvez choisir d'envoyer une carte de votre main au cimetière pour annuler l'attaque. Cette capacité ne peut être utilisée qu'une fois par tour."
     },
     {
       "id": "AV000012",
@@ -6933,13 +6935,13 @@
       "cost": 3,
       "kw": [
         "Initiative",
-        "Gèle",
         "Coup de glace",
+        "Gèle",
         "Lenya"
       ],
       "img": "../assets/elfes-des-bois/EDB000002.png",
       "fico": "../assets/icones/FCT00000EDB.png",
-      "desc": "<em>Initiative</em> : <em>Gèle</em> un serviteur adverse non gelé aléatoire. Chaque fois que ce serviteur attaque, la cible subit également <em>Coup de glace</em> pendant 2 tours.",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> [Gèle] un serviteur adverse non gelé aléatoire jusqu'au prochain tour de l'adversaire. Chaque fois que ce serviteur attaque, la cible subit également <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> pendant <strong class=\"kv\">2</strong> tours.",
       "maxOwned": 6,
       "res": [
         {
@@ -6947,7 +6949,7 @@
           "n": 3
         }
       ],
-      "detail": "<em>Initiative</em> : <em>Gèle</em> un serviteur adverse non gelé aléatoire. Chaque fois que ce serviteur attaque, la cible subit également <em>Coup de glace</em> pendant 2 tours.",
+      "detail": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> [Gèle] un serviteur adverse non gelé aléatoire jusqu'au prochain tour de l'adversaire. Chaque fois que ce serviteur attaque, la cible subit également <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> pendant <strong class=\"kv\">2</strong> tours.",
       "catalogKind": "CARD",
       "obtainability": "OBTAINABLE",
       "obtainabilityReason": "Carte canonique obtenable avec maximum possédé supérieur à 0.",
@@ -6958,13 +6960,15 @@
         "type": "Serviteur",
         "subtype": null,
         "artwork": "../assets/elfes-des-bois/EDB000002.png",
-        "description": "<em>Initiative</em>: <em>Gèle</em> un serviteur adverse non gelé aléatoire. Chaque fois que ce serviteur attaque, la cible subit également <em>Coup de glace</em> pendant 2 tours.",
-        "detailedEffect": "<em>Initiative</em>: <em>Gèle</em> un serviteur adverse non gelé aléatoire. Chaque fois que ce serviteur attaque, la cible subit également <em>Coup de glace</em> pendant 2 tours.",
+        "description": "[Initiative] [Gèle] un serviteur adverse non gelé aléatoire jusqu'au prochain tour de l'adversaire. Chaque fois que ce serviteur attaque, la cible subit également [Coup de glace] pendant 2 tours.",
+        "detailedEffect": "[Initiative] [Gèle] un serviteur adverse non gelé aléatoire jusqu'au prochain tour de l'adversaire. Chaque fois que ce serviteur attaque, la cible subit également [Coup de glace] pendant 2 tours.",
         "lore": "",
         "supplyAbility": "",
         "keywords": [
           "Initiative",
-          "Coup de glace"
+          "Coup de glace",
+          "Gèle",
+          "Lenya"
         ],
         "relatedCardIds": [],
         "baseAttack": 4,
@@ -7006,11 +7010,12 @@
         },
         "sourceFound": true,
         "sourceOrigin": {
-          "sourceType": "collection-embedded",
-          "sourceFile": "code/collection.html",
-          "sourceSheet": null,
-          "sourceRow": null,
-          "fallbackUsed": true,
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 23.12.2026.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 57,
+          "sourceSha256": "6dce3bee43a090a6ff4c5c7529a4bb496a1c7b5aacb3bcf8e64f1bad71bd0c0f",
+          "fallbackUsed": false,
           "onlineSourceVerified": false,
           "richTextAvailable": false
         },
@@ -7025,8 +7030,8 @@
         }
       },
       "render": {
-        "text": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong>&nbsp;: <em>Gèle</em> un serviteur adverse non gelé aléatoire. Chaque fois que ce serviteur attaque, la cible subit également <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> pendant <strong class=\"kv\">2</strong> tours.",
-        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong>&nbsp;: <em>Gèle</em> un serviteur adverse non gelé aléatoire. Chaque fois que ce serviteur attaque, la cible subit également <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> pendant <strong class=\"kv\">2</strong> tours.",
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> [Gèle] un serviteur adverse non gelé aléatoire jusqu'au prochain tour de l'adversaire. Chaque fois que ce serviteur attaque, la cible subit également <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> pendant <strong class=\"kv\">2</strong> tours.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> [Gèle] un serviteur adverse non gelé aléatoire jusqu'au prochain tour de l'adversaire. Chaque fois que ce serviteur attaque, la cible subit également <strong class=\"card-keyword\" data-keyword=\"Coup de glace\">Coup de glace</strong> pendant <strong class=\"kv\">2</strong> tours.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000LNY.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;3</span>",
           "kind": "cost",
@@ -7048,7 +7053,7 @@
           "expectedProduction": false
         },
         "condition": "",
-        "infos": "<div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Initiative</div><div class=\"modal-kw-def\">Lorsqu'elle est jouée depuis la main, cette carte produit directement un effet unique.</div></div><div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Coup de glace</div><div class=\"modal-kw-def\">Empêche le serviteur ciblé d'attaquer ou d'utiliser ses capacités spéciales pendant X tours. Inflige également <strong class=\"kv\">2</strong> points de dégâts par tour. Le serviteur gelé ne peut riposter.</div></div><div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Gèle</div><div class=\"modal-kw-def\">Empêche le serviteur ciblé d'attaquer ou d'utiliser ses capacités spéciales pendant X tours. Le serviteur gelé ne peut riposter.</div></div>"
+        "infos": "<div class=\"detail-info\"><h3>Initiative</h3><p>Lorsqu'elle est jouée depuis la main, cette carte produit directement un effet unique.</p></div><div class=\"detail-info\"><h3>Coup de glace</h3><p>État froid qui bloque les actions et inflige des dégâts périodiques selon sa durée.</p></div>"
       }
     },
     {
@@ -33751,13 +33756,14 @@
       "kw": [
         "Serviteur de la rune",
         "Vengeance",
-        "Âme"
+        "Écho",
+        "Approvisionnement"
       ],
       "img": "../assets/humains/H000030.png",
       "fico": "../assets/icones/FCT00000HUM.png",
-      "desc": "<em>Serviteur de la rune</em> À chacune de vos fins de tours, invoque aléatoirement et gratuitement <strong class=\"kv\">1 </strong> « Gobelin mort-vivant », <strong class=\"kv\">1 </strong> « Faucheur d'âmes » ou <strong class=\"kv\">1 </strong> « Serviteur de la Lame » de votre côté du terrain. <em>Vengeance</em> Détruit les serviteurs invoqués par cette carte et ajoute <strong class=\"kv\">3 </strong> âmes à vos ressources.",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Serviteur de la rune\">Serviteur de la rune</strong> À la fin de chacun de vos tours, invoque aléatoirement et gratuitement <strong class=\"kv\">1</strong> « Gobelin mort-vivant », <strong class=\"kv\">1</strong> « Faucheur d'âmes » ou <strong class=\"kv\">1</strong> « Serviteur de la Lame » de votre côté du terrain. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Détruit les serviteurs invoqués par cette carte et ajoute <strong class=\"kv\">1</strong> à <strong class=\"kv\">3</strong> Échos par serviteur détruit à vos ressources.",
       "maxOwned": 1,
-      "detail": "<em>Serviteur de la rune</em> À chacune de vos fins de tours, invoque aléatoirement et gratuitement <strong class=\"kv\">1 </strong> « Gobelin mort-vivant » <em>ID = MV000020</em>, <strong class=\"kv\">1 </strong> « Faucheur d'âmes » <em>ID = MV000009</em> ou <strong class=\"kv\">1 </strong> « Serviteur de la Lame » <em>ID = MV000016</em> de votre côté du terrain. Cette capacité ne peut invoquer qu'un unique exemplaire de chaque serviteur susmentionné, sauf si l'un d'eux est envoyé au cimetière. Alors, le « Mage des ténèbres » peut de nouveau invoquer <strong class=\"kv\">1 </strong> exemplaire de ce type de serviteur.  <em>Vengeance</em> Détruit les serviteurs invoqués par cette carte et ajoute <strong class=\"kv\">3 </strong> âmes à vos ressources.",
+      "detail": "<strong class=\"card-keyword\" data-keyword=\"Serviteur de la rune\">Serviteur de la rune</strong> À la fin de chacun de vos tours, invoque aléatoirement et gratuitement <strong class=\"kv\">1</strong> « Gobelin mort-vivant », <strong class=\"kv\">1</strong> « Faucheur d'âmes » ou <strong class=\"kv\">1</strong> « Serviteur de la Lame » de votre côté du terrain. Cette capacité ne peut invoquer qu'un unique exemplaire de chaque serviteur susmentionné, sauf si l'un d'eux est envoyé au cimetière. Alors, le « Mage des ténèbres » peut de nouveau invoquer <strong class=\"kv\">1</strong> exemplaire de ce type de serviteur. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Détruit les serviteurs invoqués par cette carte et ajoute <strong class=\"kv\">1</strong> à <strong class=\"kv\">3</strong> Échos par serviteur détruit à vos ressources.",
       "useDetail": true,
       "catalogKind": "CARD",
       "obtainability": "OBTAINABLE",
@@ -33774,13 +33780,15 @@
         "type": "Serviteur",
         "subtype": null,
         "artwork": "../assets/humains/H000030.png",
-        "description": "<em>Serviteur de la rune</em> À chacune de vos fins de tours, invoque aléatoirement et gratuitement <strong class=\"kv\">1 </strong> « Gobelin mort-vivant », <strong class=\"kv\">1 </strong> « Faucheur d'âmes » ou <strong class=\"kv\">1 </strong> « Serviteur de la Lame » de votre côté du terrain. <em>Vengeance</em> Détruit les serviteurs invoqués par cette carte et ajoute <strong class=\"kv\">3 </strong> âmes à vos ressources.",
-        "detailedEffect": "<em>Serviteur de la rune</em> À chacune de vos fins de tours, invoque aléatoirement et gratuitement <strong class=\"kv\">1 </strong> « Gobelin mort-vivant », <strong class=\"kv\">1 </strong> « Faucheur d'âmes » ou <strong class=\"kv\">1 </strong> « Serviteur de la Lame » de votre côté du terrain. Cette capacité ne peut invoquer qu'un unique exemplaire de chaque serviteur susmentionné, sauf si l'un d'eux est envoyé au cimetière. Alors, le « Mage des ténèbres » peut de nouveau invoquer <strong class=\"kv\">1 </strong> exemplaire de ce type de serviteur. <em>Vengeance</em> Détruit les serviteurs invoqués par cette carte et ajoute <strong class=\"kv\">3 </strong> âmes à vos ressources.",
+        "description": "[Serviteur de la rune] À la fin de chacun de vos tours, invoque aléatoirement et gratuitement 1 « Gobelin mort-vivant », 1 « Faucheur d'âmes » ou 1 « Serviteur de la Lame » de votre côté du terrain. [Vengeance] Détruit les serviteurs invoqués par cette carte et ajoute 1 à 3 Échos par serviteur détruit à vos ressources.",
+        "detailedEffect": "[Serviteur de la rune] À la fin de chacun de vos tours, invoque aléatoirement et gratuitement 1 « Gobelin mort-vivant », 1 « Faucheur d'âmes » ou 1 « Serviteur de la Lame » de votre côté du terrain. Cette capacité ne peut invoquer qu'un unique exemplaire de chaque serviteur susmentionné, sauf si l'un d'eux est envoyé au cimetière. Alors, le « Mage des ténèbres » peut de nouveau invoquer 1 exemplaire de ce type de serviteur.  [Vengeance] Détruit les serviteurs invoqués par cette carte et ajoute 1 à 3 Échos par serviteur détruit à vos ressources.",
         "lore": "",
         "supplyAbility": "",
         "keywords": [
           "Serviteur de la rune",
-          "Vengeance"
+          "Vengeance",
+          "Écho",
+          "Approvisionnement"
         ],
         "relatedCardIds": [
           "MV000020",
@@ -33805,11 +33813,12 @@
         },
         "sourceFound": true,
         "sourceOrigin": {
-          "sourceType": "collection-embedded",
-          "sourceFile": "code/collection.html",
-          "sourceSheet": null,
-          "sourceRow": null,
-          "fallbackUsed": true,
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 23.12.2026.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 155,
+          "sourceSha256": "6dce3bee43a090a6ff4c5c7529a4bb496a1c7b5aacb3bcf8e64f1bad71bd0c0f",
+          "fallbackUsed": false,
           "onlineSourceVerified": false,
           "richTextAvailable": false
         },
@@ -33824,8 +33833,8 @@
         }
       },
       "render": {
-        "text": "<strong class=\"card-keyword\" data-keyword=\"Serviteur de la rune\">Serviteur de la rune</strong> À chacune de vos fins de tours, invoque aléatoirement et gratuitement <strong class=\"kv\">1 </strong> «&nbsp;Gobelin mort-vivant&nbsp;», <strong class=\"kv\">1 </strong> «&nbsp;Faucheur d'âmes&nbsp;» ou <strong class=\"kv\">1 </strong> «&nbsp;Serviteur de la Lame&nbsp;» de votre côté du terrain. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Détruit les serviteurs invoqués par cette carte et ajoute <strong class=\"kv\">3 </strong> âmes à vos ressources.",
-        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Serviteur de la rune\">Serviteur de la rune</strong> À chacune de vos fins de tours, invoque aléatoirement et gratuitement <strong class=\"kv\">1 </strong> «&nbsp;Gobelin mort-vivant&nbsp;», <strong class=\"kv\">1 </strong> «&nbsp;Faucheur d'âmes&nbsp;» ou <strong class=\"kv\">1 </strong> «&nbsp;Serviteur de la Lame&nbsp;» de votre côté du terrain. Cette capacité ne peut invoquer qu'un unique exemplaire de chaque serviteur susmentionné, sauf si l'un d'eux est envoyé au cimetière. Alors, le «&nbsp;Mage des ténèbres&nbsp;» peut de nouveau invoquer <strong class=\"kv\">1 </strong> exemplaire de ce type de serviteur. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Détruit les serviteurs invoqués par cette carte et ajoute <strong class=\"kv\">3 </strong> âmes à vos ressources.",
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Serviteur de la rune\">Serviteur de la rune</strong> À la fin de chacun de vos tours, invoque aléatoirement et gratuitement <strong class=\"kv\">1</strong> « Gobelin mort-vivant », <strong class=\"kv\">1</strong> « Faucheur d'âmes » ou <strong class=\"kv\">1</strong> « Serviteur de la Lame » de votre côté du terrain. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Détruit les serviteurs invoqués par cette carte et ajoute <strong class=\"kv\">1</strong> à <strong class=\"kv\">3</strong> Échos par serviteur détruit à vos ressources.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Serviteur de la rune\">Serviteur de la rune</strong> À la fin de chacun de vos tours, invoque aléatoirement et gratuitement <strong class=\"kv\">1</strong> « Gobelin mort-vivant », <strong class=\"kv\">1</strong> « Faucheur d'âmes » ou <strong class=\"kv\">1</strong> « Serviteur de la Lame » de votre côté du terrain. Cette capacité ne peut invoquer qu'un unique exemplaire de chaque serviteur susmentionné, sauf si l'un d'eux est envoyé au cimetière. Alors, le « Mage des ténèbres » peut de nouveau invoquer <strong class=\"kv\">1</strong> exemplaire de ce type de serviteur. <strong class=\"card-keyword\" data-keyword=\"Vengeance\">Vengeance</strong> Détruit les serviteurs invoqués par cette carte et ajoute <strong class=\"kv\">1</strong> à <strong class=\"kv\">3</strong> Échos par serviteur détruit à vos ressources.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000RDM.png\" alt=\"\"><span>7</span></div>",
           "kind": "cost",
@@ -33847,7 +33856,7 @@
           "expectedProduction": false
         },
         "condition": "",
-        "infos": "<div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Serviteur de la rune</div><div class=\"modal-kw-def\">Ce serviteur revient dans votre main quand il devrait être envoyé au cimetière. Vous pouvez le rejouer sans tenir compte des prérequis.</div></div><div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Vengeance</div><div class=\"modal-kw-def\">Ce serviteur déclenche un effet lorsqu'il est envoyé au cimetière depuis le terrain.</div></div>"
+        "infos": "<div class=\"detail-info\"><h3>Serviteur de la rune</h3><p>Ce serviteur revient dans votre main quand il devrait être envoyé au cimetière. Vous pouvez le rejouer sans tenir compte des prérequis.</p></div><div class=\"detail-info\"><h3>Vengeance</h3><p>Ce serviteur déclenche un effet lorsqu'il est envoyé au cimetière depuis le terrain.</p></div>"
       }
     },
     {
@@ -39550,7 +39559,7 @@
       "img": "../assets/trolls/TRL000018.png",
       "fico": "../assets/icones/FCT00000TRO.png",
       "desc": "<em>Initiative</em> Placez jusqu'à <strong class=\"kv\">3 </strong>cartes de n'importe quel cimetière sous ce serviteur. Il gagne <strong class=\"kv\">+1</strong> ATK/<strong class=\"kv\">+1</strong> PDV par carte. À sa destruction, les cartes retournent dans les decks de leurs propriétaires.",
-      "detail": "<em>Initiative</em> Prenez jusqu'à <strong class=\"kv\">3 </strong>cartes aléatoires de l'un ou l'autre cimetière et placez-les sous cette carte (le cimetière du joueur adverse est privilégié, le vôtre n'étant utilisé que s'il n'y a pas suffisamment de cartes). Le « Mange-cimetière » gagne <strong class=\"kv\">+1</strong> ATK et <strong class=\"kv\">+1 </strong>point de vie maximal et actuel pour chaque carte. Quand il quitte le terrain, renvoyez chaque carte placée sous lui dans le deck de son propriétaire, puis mélangez les decks concernés.",
+      "detail": "<em>Initiative</em> Prenez jusqu'à <strong class=\"kv\">3 </strong>cartes aléatoires de l'un ou l'autre cimetière et placez-les sous cette carte (le cimetière du joueur adverse est privilégié, le vôtre n'étant utilisé que s'il n'y a pas suffisamment de cartes). L’« Amasseur de cadavres » gagne <strong class=\"kv\">+1</strong> ATK et <strong class=\"kv\">+1 </strong>point de vie maximal et actuel pour chaque carte. Quand il quitte le terrain, renvoyez chaque carte placée sous lui dans le deck de son propriétaire, puis mélangez les decks concernés.",
       "useDetail": true,
       "cond": "Au moins <strong class=\"kv\">1 </strong>cimetière doit contenir <strong class=\"kv\">1 </strong>carte.",
       "res": [
@@ -39572,7 +39581,7 @@
         "subtype": null,
         "artwork": "../assets/trolls/TRL000018.png",
         "description": "<em>Initiative</em> Placez jusqu'à <strong class=\"kv\">3 </strong>cartes de n'importe quel cimetière sous ce serviteur. Il gagne <strong class=\"kv\">+1</strong> ATK/<strong class=\"kv\">+1</strong> PDV par carte. À sa destruction, les cartes retournent dans les decks de leurs propriétaires.",
-        "detailedEffect": "<em>Initiative</em> Prenez jusqu'à <strong class=\"kv\">3 </strong>cartes aléatoires de l'un ou l'autre cimetière et placez-les sous cette carte (le cimetière du joueur adverse est privilégié, le vôtre n'étant utilisé que s'il n'y a pas suffisamment de cartes). Le « Mange-cimetière » gagne <strong class=\"kv\">+1</strong> ATK et <strong class=\"kv\">+1 </strong>point de vie maximal et actuel pour chaque carte. Quand il quitte le terrain, renvoyez chaque carte placée sous lui dans le deck de son propriétaire, puis mélangez les decks concernés.",
+        "detailedEffect": "<em>Initiative</em> Prenez jusqu'à <strong class=\"kv\">3 </strong>cartes aléatoires de l'un ou l'autre cimetière et placez-les sous cette carte (le cimetière du joueur adverse est privilégié, le vôtre n'étant utilisé que s'il n'y a pas suffisamment de cartes). L’« Amasseur de cadavres » gagne <strong class=\"kv\">+1</strong> ATK et <strong class=\"kv\">+1 </strong>point de vie maximal et actuel pour chaque carte. Quand il quitte le terrain, renvoyez chaque carte placée sous lui dans le deck de son propriétaire, puis mélangez les decks concernés.",
         "lore": "",
         "supplyAbility": "",
         "keywords": [
@@ -39638,7 +39647,7 @@
       },
       "render": {
         "text": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Placez jusqu'à <strong class=\"kv\">3 </strong>cartes de n'importe quel cimetière sous ce serviteur. Il gagne <strong class=\"kv\">+1</strong> ATK/<strong class=\"kv\">+1</strong> PDV par carte. À sa destruction, les cartes retournent dans les decks de leurs propriétaires.",
-        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Prenez jusqu'à <strong class=\"kv\">3 </strong>cartes aléatoires de l'un ou l'autre cimetière et placez-les sous cette carte (le cimetière du joueur adverse est privilégié, le vôtre n'étant utilisé que s'il n'y a pas suffisamment de cartes). Le «&nbsp;Mange-cimetière&nbsp;» gagne <strong class=\"kv\">+1</strong> ATK et <strong class=\"kv\">+1 </strong>point de vie maximal et actuel pour chaque carte. Quand il quitte le terrain, renvoyez chaque carte placée sous lui dans le deck de son propriétaire, puis mélangez les decks concernés.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Initiative\">Initiative</strong> Prenez jusqu'à <strong class=\"kv\">3 </strong>cartes aléatoires de l'un ou l'autre cimetière et placez-les sous cette carte (le cimetière du joueur adverse est privilégié, le vôtre n'étant utilisé que s'il n'y a pas suffisamment de cartes). Le «&nbsp;Amasseur de cadavres&nbsp;» gagne <strong class=\"kv\">+1</strong> ATK et <strong class=\"kv\">+1 </strong>point de vie maximal et actuel pour chaque carte. Quand il quitte le terrain, renvoyez chaque carte placée sous lui dans le deck de son propriétaire, puis mélangez les decks concernés.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"><span>4</span></div><span class=\"ccard-res-sep\">OU</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000AME.png\" alt=\"\"><span>4</span></div><span class=\"ccard-res-sep\">&ge;&nbsp;4</span>",
           "kind": "cost",
@@ -39661,6 +39670,10 @@
         },
         "condition": "Au moins <strong class=\"kv\">1 </strong>cimetière doit contenir <strong class=\"kv\">1 </strong>carte.",
         "infos": "<div class=\"modal-cond-box\" data-definition-key=\"Condition d’invocation\"><div class=\"modal-cond-title\">Condition d’invocation</div><div class=\"modal-cond-text\">Au moins <strong class=\"kv\">1 </strong>cimetière doit contenir <strong class=\"kv\">1 </strong>carte.</div></div><div class=\"modal-kw-box\"><div class=\"modal-kw-name\">Initiative</div><div class=\"modal-kw-def\">Lorsqu'elle est jouée depuis la main, cette carte produit directement un effet unique.</div></div>"
+      },
+      "editorialCorrection": {
+        "source": "Retours Daddy, 23 décembre 2026",
+        "change": "Ancien nom remplacé dans la description de capacité ; règle inchangée."
       }
     },
     {
@@ -42149,13 +42162,12 @@
       "kw": [
         "Aria",
         "Écho",
-        "Approvisionnement",
-        "RÉCOLTE D'ÉCHOS"
+        "Approvisionnement"
       ],
       "img": "../assets/morts-vivants/MV000026.png",
       "fico": "../assets/icones/FCT00000MVS.png",
-      "desc": "Génère 1 à 3 échos chaque fois qu'un serviteur est détruit alors que cette carte est sur le terrain. Production limitée à 5 échos maximum par « Adepte de Bélial » et par tour.",
-      "detail": "Génère 1 à 3 échos chaque fois qu'un serviteur est détruit alors que cette carte est sur le terrain. Le nombre d'échos produit dépend du coût imprimé du serviteur détruit. Production limitée à 5 échos maximum par « Adepte de Bélial » et par tour.",
+      "desc": "Génère <strong class=\"kv\">1</strong> à <strong class=\"kv\">3</strong> Échos chaque fois qu'un serviteur est détruit alors que cette carte est sur le terrain. Production limitée à <strong class=\"kv\">5</strong> Échos maximum par « Adepte de Bélial » et par tour.",
+      "detail": "Génère <strong class=\"kv\">1</strong> à <strong class=\"kv\">3</strong> Échos chaque fois qu'un serviteur est détruit alors que cette carte est sur le terrain. Le nombre d'Échos produit dépend du coût imprimé du serviteur détruit. Production limitée à <strong class=\"kv\">5</strong> Échos maximum par « Adepte de Bélial » et par tour.",
       "useDetail": true,
       "maxOwned": 3,
       "catalogKind": "CARD",
@@ -42168,11 +42180,15 @@
         "type": "Serviteur",
         "subtype": null,
         "artwork": "../assets/morts-vivants/MV000026.png",
-        "description": "Génère 1 à 3 échos chaque fois qu'un serviteur est détruit alors que cette carte est sur le terrain. Production limitée à 5 échos maximum par « Adepte de Bélial » et par tour.",
-        "detailedEffect": "Génère 1 à 3 échos chaque fois qu'un serviteur est détruit alors que cette carte est sur le terrain. Le nombre d'échos produit dépend du coût imprimé du serviteur détruit. Production limitée à 5 échos maximum par « Adepte de Bélial » et par tour.",
+        "description": "Génère 1 à 3 Échos chaque fois qu'un serviteur est détruit alors que cette carte est sur le terrain. Production limitée à 5 Échos maximum par « Adepte de Bélial » et par tour.",
+        "detailedEffect": "Génère 1 à 3 Échos chaque fois qu'un serviteur est détruit alors que cette carte est sur le terrain. Le nombre d'Échos produit dépend du coût imprimé du serviteur détruit. Production limitée à 5 Échos maximum par « Adepte de Bélial » et par tour. ",
         "lore": "",
         "supplyAbility": "",
-        "keywords": [],
+        "keywords": [
+          "Aria",
+          "Écho",
+          "Approvisionnement"
+        ],
         "relatedCardIds": [],
         "baseAttack": 1,
         "baseHealth": 4,
@@ -42203,11 +42219,12 @@
         },
         "sourceFound": true,
         "sourceOrigin": {
-          "sourceType": "collection-embedded",
-          "sourceFile": "code/collection.html",
-          "sourceSheet": null,
-          "sourceRow": null,
-          "fallbackUsed": true,
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 23.12.2026.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 197,
+          "sourceSha256": "6dce3bee43a090a6ff4c5c7529a4bb496a1c7b5aacb3bcf8e64f1bad71bd0c0f",
+          "fallbackUsed": false,
           "onlineSourceVerified": false,
           "richTextAvailable": false
         },
@@ -42222,8 +42239,8 @@
         }
       },
       "render": {
-        "text": "Génère <strong class=\"kv\">1</strong> à <strong class=\"kv\">3</strong> échos chaque fois qu'un serviteur est détruit alors que cette carte est sur le terrain. Production limitée à <strong class=\"kv\">5</strong> échos maximum par «&nbsp;Adepte de Bélial&nbsp;» et par tour.",
-        "detailed": "Génère <strong class=\"kv\">1</strong> à <strong class=\"kv\">3</strong> échos chaque fois qu'un serviteur est détruit alors que cette carte est sur le terrain. Le nombre d'échos produit dépend du coût imprimé du serviteur détruit. Production limitée à <strong class=\"kv\">5</strong> échos maximum par «&nbsp;Adepte de Bélial&nbsp;» et par tour.",
+        "text": "Génère <strong class=\"kv\">1</strong> à <strong class=\"kv\">3</strong> Échos chaque fois qu'un serviteur est détruit alors que cette carte est sur le terrain. Production limitée à <strong class=\"kv\">5</strong> Échos maximum par « Adepte de Bélial » et par tour.",
+        "detailed": "Génère <strong class=\"kv\">1</strong> à <strong class=\"kv\">3</strong> Échos chaque fois qu'un serviteur est détruit alors que cette carte est sur le terrain. Le nombre d'Échos produit dépend du coût imprimé du serviteur détruit. Production limitée à <strong class=\"kv\">5</strong> Échos maximum par « Adepte de Bélial » et par tour.",
         "resources": {
           "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"></div><span class=\"ccard-res-sep\">&ge;&nbsp;1</span>",
           "kind": "cost",
@@ -42245,7 +42262,7 @@
           "expectedProduction": false
         },
         "condition": "",
-        "infos": "<div class=\"modal-kw-box\"><div class=\"modal-kw-name\">RÉCOLTE D'ÉCHOS</div><div class=\"modal-kw-def\">Les serviteurs et sorts qui génèrent de l'Écho en détruisant/ capturant d'autres cartes récoltent plus ou moins de ressources en fonction du coût de base de leurs victimes (<strong class=\"kv\">1</strong> Écho pour un coût de <strong class=\"kv\">0</strong> à <strong class=\"kv\">4</strong>&nbsp;; <strong class=\"kv\">2</strong> Échos pour un coût entre <strong class=\"kv\">5</strong> et <strong class=\"kv\">8</strong>&nbsp;; <strong class=\"kv\">3</strong> Échos au-delà de <strong class=\"kv\">8</strong>). Cette règle peut connaître des exceptions, si une carte mentionne explicitement des chiffres différents.</div></div>"
+        "infos": ""
       }
     },
     {
@@ -47395,6 +47412,268 @@
         "automatedTests": [],
         "humanValidation": false
       }
+    },
+    {
+      "id": "EDB000017",
+      "name": "Ashawe",
+      "type": "Serviteur",
+      "faction": "Elfe des bois",
+      "atk": 2,
+      "pdv": 6,
+      "cost": 4,
+      "kw": [
+        "Bois",
+        "Nourriture",
+        "Camouflage",
+        "Vigilance"
+      ],
+      "img": "../assets/elfes-des-bois/EDB000017-P8E.png",
+      "fico": "../assets/icones/FCT00000EDB.png",
+      "desc": "<strong class=\"card-keyword\" data-keyword=\"Camouflage\">Camouflage</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> Ashawe inflige toujours le double de ses dégâts aux serviteurs de la faction des « Bêtes ». Tant qu'Ashawe est sur le terrain, vos autres serviteurs gagnent <strong class=\"kv\">+1</strong> <strong class=\"kv\">ATK</strong>.",
+      "detail": "<strong class=\"card-keyword\" data-keyword=\"Camouflage\">Camouflage</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> Ashawe inflige toujours le double de ses dégâts aux serviteurs de la faction des « Bêtes ». Tant qu'Ashawe est sur le terrain, vos autres serviteurs gagnent <strong class=\"kv\">+1</strong> <strong class=\"kv\">ATK</strong>.",
+      "useDetail": true,
+      "cond": "",
+      "maxOwned": 1,
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "EDB000017",
+        "publicName": "Ashawe",
+        "faction": "Elfe des bois",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/elfes-des-bois/EDB000017-P8E.png",
+        "description": "[Camouflage] [Vigilance] Ashawe inflige toujours le double de ses dégâts aux serviteurs de la faction des « Bêtes ». Tant qu'Ashawe est sur le terrain, vos autres serviteurs gagnent +1 ATK.",
+        "detailedEffect": "[Camouflage] [Vigilance] Ashawe inflige toujours le double de ses dégâts aux serviteurs de la faction des « Bêtes ». Tant qu'Ashawe est sur le terrain, vos autres serviteurs gagnent +1 ATK.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Bois",
+          "Nourriture",
+          "Camouflage",
+          "Vigilance"
+        ],
+        "relatedCardIds": [],
+        "baseAttack": 2,
+        "baseHealth": 6,
+        "baseCost": {
+          "total": 4,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "bois",
+                  "amount": 2,
+                  "explicit": true
+                }
+              ]
+            },
+            {
+              "op": "+",
+              "resources": [
+                {
+                  "key": "nourriture",
+                  "amount": 2,
+                  "explicit": true
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 4,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "edb-card",
+          "modalClass": "m-edb",
+          "factionColor": "#5a8a3a",
+          "borderColor": "#5a8a3a"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 23.12.2026.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 72,
+          "sourceSha256": "6dce3bee43a090a6ff4c5c7529a4bb496a1c7b5aacb3bcf8e64f1bad71bd0c0f",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "<strong class=\"card-keyword\" data-keyword=\"Camouflage\">Camouflage</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> Ashawe inflige toujours le double de ses dégâts aux serviteurs de la faction des « Bêtes ». Tant qu'Ashawe est sur le terrain, vos autres serviteurs gagnent <strong class=\"kv\">+1</strong> <strong class=\"kv\">ATK</strong>.",
+        "detailed": "<strong class=\"card-keyword\" data-keyword=\"Camouflage\">Camouflage</strong> <strong class=\"card-keyword\" data-keyword=\"Vigilance\">Vigilance</strong> Ashawe inflige toujours le double de ses dégâts aux serviteurs de la faction des « Bêtes ». Tant qu'Ashawe est sur le terrain, vos autres serviteurs gagnent <strong class=\"kv\">+1</strong> <strong class=\"kv\">ATK</strong>.",
+        "infos": "<div class=\"detail-info\"><h3>Camouflage</h3><p>Ce serviteur ne peut pas être ciblé par une attaque tant qu'une règle ne révèle pas sa position.</p></div><div class=\"detail-info\"><h3>Vigilance</h3><p>Aucun serviteur adverse ne peut utiliser Camouflage tant qu'un serviteur allié avec Vigilance est sur le terrain.</p></div>",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"><span>2</span></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"><span>2</span></div><span class=\"ccard-res-sep\">≥ 4</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000BOI.png\" alt=\"\"><span>2</span></div><span class=\"modal-res-sep\">+</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"><span>2</span></div><span class=\"modal-res-sep\">≥ 4</span>",
+          "kind": "cost",
+          "lineCount": 1,
+          "resourceCount": 2,
+          "connectorCount": 2,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": ""
+      },
+      "searchAliases": [
+        "Ashawe"
+      ],
+      "implementation": {
+        "data": "present",
+        "engine": "P8E-native-verified-human-validation-pending",
+        "humanValidation": false
+      },
+      "related": []
+    },
+    {
+      "id": "EN000016",
+      "name": "Invocateur du feu",
+      "type": "Serviteur",
+      "faction": "Elfe noir",
+      "atk": 6,
+      "pdv": 3,
+      "cost": 5,
+      "kw": [
+        "Aria",
+        "Nourriture",
+        "Fer"
+      ],
+      "img": "../assets/elfes-noirs/EN000016.png",
+      "fico": "../assets/icones/FCT00000EDN.png",
+      "desc": "À la fin de chacun de vos tours, invoque <strong class=\"kv\">1</strong> « Élémentaire du feu » de votre côté du terrain.",
+      "maxOwned": 4,
+      "detail": "À la fin de chacun de vos tours, invoque <strong class=\"kv\">1</strong> « Élémentaire du feu » de votre côté du terrain.",
+      "catalogKind": "CARD",
+      "obtainability": "OBTAINABLE",
+      "obtainabilityReason": "Carte canonique obtenable.",
+      "model": {
+        "id": "EN000016",
+        "publicName": "Invocateur du feu",
+        "faction": "Elfe noir",
+        "type": "Serviteur",
+        "subtype": null,
+        "artwork": "../assets/elfes-noirs/EN000016.png",
+        "description": "À la fin de chacun de vos tours, invoque 1 « Élémentaire du feu » de votre côté du terrain.",
+        "detailedEffect": "À la fin de chacun de vos tours, invoque 1 « Élémentaire du feu » de votre côté du terrain.",
+        "invocationConditionText": "",
+        "lore": "",
+        "supplyAbility": "",
+        "keywords": [
+          "Aria",
+          "Nourriture",
+          "Fer"
+        ],
+        "relatedCardIds": [
+          "DIV000006"
+        ],
+        "baseAttack": 6,
+        "baseHealth": 3,
+        "baseCost": {
+          "total": 5,
+          "groups": [
+            {
+              "op": null,
+              "resources": [
+                {
+                  "key": "aria",
+                  "amount": 3,
+                  "explicit": true
+                }
+              ]
+            },
+            {
+              "op": "+",
+              "resources": [
+                {
+                  "key": "nourriture",
+                  "amount": 1,
+                  "explicit": true
+                }
+              ]
+            },
+            {
+              "op": "+",
+              "resources": [
+                {
+                  "key": "fer",
+                  "amount": 1,
+                  "explicit": true
+                }
+              ]
+            }
+          ]
+        },
+        "baseProduction": {},
+        "minimumResourceThreshold": 5,
+        "formattingAnnotations": [],
+        "theme": {
+          "factionClass": "edn-card",
+          "modalClass": "m-edn",
+          "factionColor": "#d080e8",
+          "borderColor": "#d080e8"
+        },
+        "sourceFound": true,
+        "sourceOrigin": {
+          "sourceType": "xlsx-export",
+          "sourceFile": "Jeu de cartes fantasy « Mythes d'Eloron » - export 23.12.2026.xlsx",
+          "sourceSheet": "Cartes et description",
+          "sourceRow": 105,
+          "sourceSha256": "6dce3bee43a090a6ff4c5c7529a4bb496a1c7b5aacb3bcf8e64f1bad71bd0c0f",
+          "fallbackUsed": false,
+          "onlineSourceVerified": false,
+          "richTextAvailable": false
+        }
+      },
+      "render": {
+        "text": "À la fin de chacun de vos tours, invoque <strong class=\"kv\">1</strong> « Élémentaire du feu » de votre côté du terrain.",
+        "detailed": "À la fin de chacun de vos tours, invoque <strong class=\"kv\">1</strong> « Élémentaire du feu » de votre côté du terrain.",
+        "infos": "",
+        "resources": {
+          "html": "<div class=\"ccard-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"><span>3</span></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"><span>1</span></div><span class=\"ccard-res-sep\">+</span><div class=\"ccard-res\"><img src=\"../assets/icones/IC00000FER.png\" alt=\"\"><span>1</span></div><span class=\"ccard-res-sep\">≥ 5</span>",
+          "kind": "cost",
+          "lineCount": 2,
+          "resourceCount": 3,
+          "connectorCount": 3,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "modalResources": {
+          "html": "<div class=\"modal-res\"><img src=\"../assets/icones/IC00000ARI.png\" alt=\"\"><span>3</span></div><span class=\"modal-res-sep\">+</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000NRT.png\" alt=\"\"><span>1</span></div><span class=\"modal-res-sep\">+</span><div class=\"modal-res\"><img src=\"../assets/icones/IC00000FER.png\" alt=\"\"><span>1</span></div><span class=\"modal-res-sep\">≥ 5</span>",
+          "kind": "cost",
+          "lineCount": 2,
+          "resourceCount": 3,
+          "connectorCount": 3,
+          "expectedCost": true,
+          "expectedProduction": false
+        },
+        "condition": ""
+      },
+      "searchAliases": [
+        "Invocateur du feu"
+      ],
+      "implementation": {
+        "data": "present",
+        "engine": "P8E-native-verified-human-validation-pending",
+        "humanValidation": false
+      },
+      "related": [
+        "DIV000006"
+      ],
+      "cond": "",
+      "useDetail": true
     }
   ],
   "backs": [
@@ -47503,5 +47782,9 @@
     "file": "Jeu de cartes fantasy « Mythes d'Eloron » - export 18.12.2026.xlsx",
     "sheet": "Cartes et description",
     "sha256": "03f585b5de40a986b429eb8214a22513f0f113295ea14370d6304f4942b2d2c4"
+  },
+  "p8eSource": {
+    "file": "Jeu de cartes fantasy « Mythes d'Eloron » - export 23.12.2026.xlsx",
+    "sha256": "6dce3bee43a090a6ff4c5c7529a4bb496a1c7b5aacb3bcf8e64f1bad71bd0c0f"
   }
 }

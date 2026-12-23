@@ -1,0 +1,244 @@
+{
+  "scope": "P8E points 1-17 et retours Daddy 18-22 ; preuves locales, sans validation esthétique globale",
+  "proofDirectory": ".local/ALPHA-P8E-20261223-140340",
+  "baseHead": "140ce3360ea69f87c6b039189ce8408d83085c5a",
+  "tests": {
+    "baseline": 269,
+    "final": 327,
+    "passed": 327,
+    "failed": 0,
+    "skipped": 0
+  },
+  "native": {
+    "aiWitnesses": 10,
+    "sizeAndZoomChecks": 21,
+    "realSeededSoloWithoutStateInjection": [
+      "Ashawe",
+      "Invocateur du feu",
+      "Tueur à gages",
+      "Main d’argent"
+    ],
+    "artificialWitnessesExplicitlyLabelled": true,
+    "normalAnimationScale": 1
+  },
+  "reserve": "Firefox intermittent, cause indéterminée ; erreurs images, polices et autoplay conservées, aucune résolution générale revendiquée",
+  "finalDeliveryRecord": ".local/ALPHA-P8E-20261223-140340/LIVRAISON-FINALE.json",
+  "projectCheckRecord": ".local/ALPHA-P8E-20261223-140340/CONTROLES-FINAL-P8E.json",
+  "files": [
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/BASELINE.json",
+      "bytes": 2169,
+      "sha256": "12e30bf3d3ba7b77cd6bd27865cb0da1b00ff04528ed9a0942050834b418a67f"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/BASELINE.log",
+      "bytes": 28324,
+      "sha256": "8f06d77c2cee7192f14f1adcfa9c240aa94805e2482c63865e2eda06dc519799"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/TESTS-FINAL-327.log",
+      "bytes": 33784,
+      "sha256": "c8f6a6c2d9a0e56d73b09f6c5303f3ea454a49a03bb477496a3d4829ddcc02fb"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/SOURCE-23DEC.json",
+      "bytes": 32240,
+      "sha256": "2527c36966683e241ea76ad5a45c7d332a7514dfa86ffb8f064b92d1e56c065c"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/CLEANUP-BEFORE.json",
+      "bytes": 2280,
+      "sha256": "ae74b4076939ee48016e10057c13952d1c07db7ddeb3d420bc5b62e6a8dac0c9"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/CLEANUP-AFTER.json",
+      "bytes": 1333,
+      "sha256": "f58d195425750998a8917d0068947fdcfd1b03d2cacc4fd32450ddc8561ce9a4"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/MIRROR-NATIVE.json",
+      "bytes": 371,
+      "sha256": "efa5d829109b11fb3da3f9f6f2bdecd6409a182b2a3ce0e445f7c887529c8c46"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/MIRROR-NORMAL-SOLO.json",
+      "bytes": 128760,
+      "sha256": "185241a3a98d6dc81d648bde51038de8792b684b79e4545a2f9f01aa1861c5bc"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/AI-P8E-NATIVE.json",
+      "bytes": 613296,
+      "sha256": "6a2b63f1fc10c877de9df41ee828c5ee68a29107ebb780c689f2a376f73d517c"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/FROST-NATIVE.json",
+      "bytes": 1782,
+      "sha256": "ac3e571d630d8796a9f2f6c0819d835110966678be826fcb96a2357acb23403f"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/ADEPT-CAPS-NATIVE.json",
+      "bytes": 119387,
+      "sha256": "462b5b1d9c3dd4a7afb127a2befb6bbb05a7a1b831f665713443ba827eb66868"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/ADEPT-REAL-PAYMENT.json",
+      "bytes": 12770,
+      "sha256": "44ca4caa16adcb640000e74b8e907ed0fc41b54dc5e23f86f3fc373655b1e1e1"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/COLLECTION-TO-SOLO-NATIVE.json",
+      "bytes": 347627,
+      "sha256": "a35cdac110712d2d23daa0d6415a69e039d34974706fd1aceb34def55487cc2e"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/PROFILE-GRANT.json",
+      "bytes": 124554,
+      "sha256": "c3f6f7aaa72d0aa01655188ebe74200c876e3ec70d72ab544a569770de60d466"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/PROFILE-FINAL-COMPARE.json",
+      "bytes": 620,
+      "sha256": "656abd99e546ecf3c64df298ee7ea4bbe850e9530a3054d4c64cba9e9a685db0"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/REMAINING-NATIVE.json",
+      "bytes": 168829,
+      "sha256": "e91bc319d3640742b0c168a917da58485ea991a91a87fde1837863b1da962327"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/VISUALS-P8E-FINAL.json",
+      "bytes": 16786,
+      "sha256": "b66f4c50ef8b624bfadf3ce93d9814849dc852ff8f241161d936f871297f175f"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/BOARD-DRAG-NATIVE.json",
+      "bytes": 7838,
+      "sha256": "bb77956d69ce015077165514bb0da4e1d9767fc6b5e2c2fd293368b9ecdcf4f3"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/SIZES-ZOOM-P8E.json",
+      "bytes": 15210,
+      "sha256": "f5148cfdea7cbfbe8c66a32dae76665e486080f4f54cecb1a80263a1a953277b"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/DADDY-EXTRAS-NATIVE.json",
+      "bytes": 16379,
+      "sha256": "d95a3638df612ec974e1c808218da5ceb8163cfc7e85c92cd6922e6b4b28881b"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/BROWSER-RESERVES-SUMMARY.json",
+      "bytes": 314,
+      "sha256": "ff37e11ff5f00c3ebeddfda27da08013235aa6985be5373b87fc9f47a4dd428f"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/QUIET-HANDOFF.json",
+      "bytes": 1534,
+      "sha256": "22d1abc38c504e90577bd123f8a523046930022322fb0a13fdb16fcf696f813d"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/MENU-P8E-HOVER-FINAL-campaign.png",
+      "bytes": 3260913,
+      "sha256": "6af90021c3126ec61a58dd1850afffc9dad0bf24543b1fc0ac7b5fa24bd922fa"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/MENU-P8E-HOVER-FINAL-collection.png",
+      "bytes": 3260825,
+      "sha256": "e9fe74e14f2fc3d87325b8ce0189ff4a1c73f40b89ab862174eb5b00bd94bd82"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/MENU-P8E-HOVER-FINAL-settings.png",
+      "bytes": 3261196,
+      "sha256": "83d19b23bb6a36f475296a8ef244c4506931913253e5d28dda1e33f8e2434d2b"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/MENU-P8E-HOVER-FINAL-solo.png",
+      "bytes": 3261475,
+      "sha256": "d9c1f1893a7dcee16c1a93ea780b50f2ce6a5f6677b1219d2f130f8cb0925c6d"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/MENU-P8E-REPOS-FINAL.png",
+      "bytes": 3246973,
+      "sha256": "36e44f328b66de4f3c93071bfb67da201ed35c580c24b00a20799fe12781788b"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/DADDY-18-AMASSEUR.png",
+      "bytes": 3571801,
+      "sha256": "126167755e2d254d4f2a0ad21513c9d7035a19af60399eb694836c2fdbfa0cc1"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/DADDY-19-CATASTROPHE-PROMPT.png",
+      "bytes": 2128653,
+      "sha256": "2bf6f688495138c4cfef8a41b8c87e9eff41e71b05dd88a1451d8e060d20ad7e"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/DADDY-20-ASHAWE-CADRAGE.png",
+      "bytes": 3546739,
+      "sha256": "f13585c94275f1f931826955ba0c192df6ffde14131fe99787c3002657b13b31"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/DADDY-21-FAVEUR-HISTORIQUE.png",
+      "bytes": 2848510,
+      "sha256": "ebf5478d1ebc04159665c07fa56d2beca35b35446b2f77db3dea18d84758a92a"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/DADDY-22-HISTORIQUE-GAUCHE.png",
+      "bytes": 3511477,
+      "sha256": "7c2de22af82e33e629859a58346aaf6df99e082ec8f7c0899cf8ccf463494709"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/SETTINGS-P8E-AV000002.png",
+      "bytes": 425301,
+      "sha256": "011af629d0a709b0a49d88fcb244a268e3e47e4d070ded05c435847b04f6dbfd"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/SETTINGS-P8E-AV000003.png",
+      "bytes": 451409,
+      "sha256": "a0d49c7f692576dabd28f33d37142b07cc334ca8fd951bebc45cf7bbfd2d1387"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/SETTINGS-P8E-AV000008.png",
+      "bytes": 418325,
+      "sha256": "fc726d5cdfa152da9a84a0cf4add6f770a219a62aa8da63ef72abad3709ab261"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/SETTINGS-P8E-AV000009.png",
+      "bytes": 465040,
+      "sha256": "c629c72cf3a1f40716155c3f653e1f9eef133f9591fbd93049e6d9e34b42e343"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/SETTINGS-P8E-AV000013.png",
+      "bytes": 448292,
+      "sha256": "60ee7ce5876ca7f0aedf61a2aee34cd804488489881abf449fc6a4292748c9d7"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/WINTER-P8E-LENA.png",
+      "bytes": 1730493,
+      "sha256": "67206470f38ec42b7d58d571590415cf449970e8c29c3321f71c941f1b5a11b1"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/WINTER-P8E-COLLAPSED.png",
+      "bytes": 1843552,
+      "sha256": "a94cc4aa4571ea952ae65ce6cc8817b473acc550eb206a1dff8f75173b0df045"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/NECROPOLE-P8E-BOTH.png",
+      "bytes": 2345959,
+      "sha256": "a326ed8d79632a2c393eb300f9f6550c0a5a58ac5802bb395e8199f0bc3ba188"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/HITMAN-P8E-NATIVE-SOLO.png",
+      "bytes": 3470775,
+      "sha256": "6e82930922ea19e3e5ddd12758cce6b73db2d14c076707209f9277683a3e2c3a"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/NECRANE-P8E-VENGEANCE.png",
+      "bytes": 2354894,
+      "sha256": "6068661387267fc5b83900b052a99608afd4139261611e9626efa2f84665317f"
+    },
+    {
+      "file": ".local/ALPHA-P8E-20261223-140340/MIRROR-P8E-NORMAL-SOLO.png",
+      "bytes": 3433112,
+      "sha256": "58073aa0c004ae938eb6013d70234c7588ee255b7ce1a8e54e72926159e6444e"
+    }
+  ]
+}

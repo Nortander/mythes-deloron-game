@@ -16,7 +16,7 @@ export function prepareAiOpening({deck,context,favors,first,matchId,random}){
   let sequence=0;
   const cards=[...counts].flatMap(([id,n])=>Array.from({length:n},()=>({id,occurrenceId:matchId+':ai:'+String(++sequence)})));
   for(let i=cards.length-1;i>0;i--){const j=pick(i+1);[cards[i],cards[j]]=[cards[j],cards[i]];}
-  const types=new Map(deck.composition.map(c=>[c.id,c.type])),guarantee=conditionedSupplyOpening(cards,{isSupply:c=>types.get(c.id)==='Approvisionnement',random});cards.splice(0,cards.length,...guarantee.cards);
+  const types=new Map(deck.composition.map(c=>[c.id,c.type])),guarantee=conditionedSupplyOpening(cards,{isSupply:c=>types.get(c.id)==='Approvisionnement',handSize:first?5:6,random});cards.splice(0,cards.length,...guarantee.cards);
   const handSize=first?5:6,positions=()=>cards.map((c,i)=>({id:c.id,occurrenceId:c.occurrenceId,position:i+1}));
   const before=positions();
   if(rules){
