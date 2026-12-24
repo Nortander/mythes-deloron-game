@@ -464,7 +464,7 @@
       "channels": 1,
       "decodeFirefox": "decoded",
       "decodedSampleRate": 192000,
-      "effectiveRule": "Invocation directe hors main : un son par apparition successive avec attente native annulable ; résurrection depuis le cimetière silencieuse. Groupe réellement simultané explicite : un son commun.",
+      "effectiveRule": "P8F : un son à chaque arrivée spéciale, synchronisé avec apparition et pulsation ; cadence visuelle indépendante de ended. Deux lectures d’invocation au maximum, gain ×0,7, queues limitées à 900 ms avec fondu final de 80 ms. Résurrection depuis le cimetière silencieuse ; autres voix inchangées.",
       "fileName": "SOUNDS000015.wav"
     },
     {

@@ -22,7 +22,7 @@ export function createSoundRules({sounds,mixer,localOwner=()=>null,random=audioC
   async avatarAttack(e){e={...e,turn:e.turn??turn};await emit(avatarAttackSound(e.damage),{...e,valid:e.impactValid});return provocation(e);},
   combat:e=>emit(combatSound(e.attackerDead,e.targetDead),e),
   draw(e){const s=byCard.get(e.cardId);if(!s||s.event!=='automatic-favor')return;return e.automaticPublic||e.owner===localOwner()?play(s,e):undefined;},
-  summon(e){if(e.origin==='graveyard')return Promise.resolve();if(e.origin==='hand')return played({...e,accepted:true,type:'Serviteur'});if(e.simultaneousGroup){const key=session+':'+turn+':'+e.simultaneousGroup;if(!simultaneous.has(key))simultaneous.set(key,emit(soundId(15),{...e,key:'simultaneous:'+key}));return simultaneous.get(key);}return emit(soundId(15),e);},
+  summon(e){if(e.origin==='graveyard')return Promise.resolve();if(e.origin==='hand')return played({...e,accepted:true,type:'Serviteur'});if(e.simultaneousGroup){const key=session+':'+turn+':'+e.simultaneousGroup;if(!simultaneous.has(key))simultaneous.set(key,emit(soundId(15),{...e,invocation:true,key:'simultaneous:'+key}));return simultaneous.get(key);}return emit(soundId(15),{...e,invocation:true});},
   finish:e=>mixer.finish(soundId(e.winner===null?13:e.winner===localOwner()?12:11),e),
   get state(){return{session,turn,quotas:[...quotas],runes:[...runes],sequences:[...sequences]};}});
 }

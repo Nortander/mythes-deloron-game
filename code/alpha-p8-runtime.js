@@ -1,9 +1,11 @@
+import {installDruidDamageTrigger} from './alpha-p8f-druid.js';
+import {createInvocationPresentation} from './alpha-p8f-invocations.js';
 import './alpha-p7-runtime.js';
 import './ui-sounds.js';
 import {insertStoneKey,chooseDoor} from './door-key-rules.js';
 const {rules,mixer}=window.EloronSounds;
 window.AlphaP8GateRules=Object.freeze({insertStoneKey,chooseDoor});
-let sequence=0,scope=null,setupDepth=0,session=0;const healingEffects=new WeakMap();const aliases=new Map(),plays=new Set(),invocationWaits=new Set();
+let sequence=0,scope=null,setupDepth=0,session=0,invocationPresenter;const healingEffects=new WeakMap();const aliases=new Map(),plays=new Set(),invocationWaits=new Set();
 const nativeBusy=Object.getOwnPropertyDescriptor(AlphaP6Presentation,'busy');Object.defineProperty(AlphaP6Presentation,'busy',{configurable:true,get(){return nativeBusy.get.call(this)||invocationWaits.size>0;}});
 const identity=()=>({owner:scope?.owner||playerKey(currentPlayer),action:scope?.id||'native:'+ ++sequence,group:scope?.id||'native:'+sequence,turn:String(turnSequence)});
 function syncTurn(){rules.turn(String(turnSequence));}
@@ -18,17 +20,14 @@ function played(context,fc){if(setupDepth)return;syncTurn();const owner=playerKe
 }
 function presentBurnCounters(){if(!scope)return;for(const fc of scope.burnCounters||[]){if(fc.isConnected&&burnState(fc)){projectBurnState(fc);window.AlphaP8B?.record('burn-counter-presented',{target:fc.dataset.instance,group:scope.id,phase:'native-multistate-presentation'});}}scope.burnCounters?.clear();for(const group of scope.effects.values()){if(group.states.size&&!group.statesEmitted){group.statesEmitted=true;group.emittedStates=new Set(group.states);void rules.statuses({...group.fact,states:[...group.states],key:group.id+':states'});}}}
 window.AlphaP8Game={played,status:fact,displayBurnCounter(fc){if(scope?.cardId==='H000034'){scope.burnCounters||=new Set();scope.burnCounters.add(fc);}else projectBurnState(fc);},presentBurnCounters,pestilence(detail){if(setupDepth||gameOver)return;syncTurn();return rules.pestilence({...identity(),...detail});},localOwner:()=>bottomPlayer?.key||'player1',gate:e=>{if(!setupDepth){syncTurn();return rules.emit('SOUNDS000001',{...identity(),...e});}},
- async summoned(p,fc,context={}){if(setupDepth||gameOver)return;syncTurn();if(context.origin==='graveyard')return;const detail={...identity(),owner:playerKey(p),cardId:fc.dataset.id,occurrence:fc.dataset.instance,origin:'effect',key:'summon:'+fc.dataset.instance};
-  // This await is inside the native invocation, before Initiative and before the caller's next summon.
-  // It adds no standalone timer/AI authority. Inaudible/cancelled/failed audio settles immediately.
-  const token={};let pulsed=false;detail.onStart=()=>{pulsed=true;window.AlphaP8B?.summonPulse(fc,{audioPhase:'playing'});};invocationWaits.add(token);try{const result=await rules.summon(detail);if(!pulsed)window.AlphaP8B?.summonPulse(fc,{audioPhase:'inaudible'});return result;}finally{invocationWaits.delete(token);}
- },
+ beforeSummon(p,context={}){return invocationPresenter?.before(p,context)??true;},
+ async summoned(p,fc,context={}){return invocationPresenter?.summoned(p,fc,context);},
  avatarHit(p,detail){if(setupDepth||detail.hp<=0)return;syncTurn();const portrait=p?.portrait?.match(/^AVP(\d{6})\.png$/),avatarId=p?.avatarId||(portrait?'AV'+portrait[1]:null);const e={...identity(),...detail,owner:playerKey(p),avatarId};if(detail.attack)void rules.avatarAttack(e);else void rules.provocation(e);},
  combat(outcome){syncTurn();return rules.combat({...identity(),...outcome,key:'duel:'+outcome.attacker+':'+outcome.target+':'+(++sequence)});},
  finish(winner){return rules.finish({winner:winner?playerKey(winner):null,...identity()});}
 };
 const nativeBegin=beginTurnState;beginTurnState=function(...args){const result=nativeBegin(...args);syncTurn();return result;};
-const setup=setupInitialHands;setupInitialHands=function(...args){setupDepth++;try{const result=setup(...args);plays.clear();aliases.clear();invocationWaits.clear();rules.start(window.AlphaP7Solo?.session?.sessionId||'scenario:'+selectedScenarioId()+':'+ ++session);syncTurn();mixer.visibility(window.EloronSounds.background());return result;}finally{setupDepth--;}};
+const setup=setupInitialHands;setupInitialHands=function(...args){setupDepth++;try{const result=setup(...args);plays.clear();aliases.clear();invocationPresenter?.reset();invocationWaits.clear();rules.start(window.AlphaP7Solo?.session?.sessionId||'scenario:'+selectedScenarioId()+':'+ ++session);syncTurn();mixer.visibility(window.EloronSounds.background());return result;}finally{setupDepth--;}};
 const commit=commitCardPlay;commitCardPlay=async function(transaction,options){const occurrence=transaction.handOccurrenceId,rune=isBatch07RuneHandOccurrence(transaction.player,occurrence,transaction.cardId)||isBatch03RuneServant(transaction.cardId);return resolving(transaction.cardId,transaction.player,async()=>{const result=await commit(transaction,options);if(result?.success&&result.spellResolution?.success!==false)played({player:transaction.player,cardId:transaction.cardId,card:transaction.card,occurrenceId:transaction.removedHandOccurrenceId||occurrence,rune});return result;});};
 const sort=triggerSort;triggerSort=function(id,player,...args){return resolving(id,player,()=>sort(id,player,...args));};
 const initiative=triggerInitiative;triggerInitiative=function(id,player,...args){return resolving(id,player,()=>initiative(id,player,...args));};
@@ -63,4 +62,7 @@ await import('./alpha-p8b-runtime.js');
 await import('./alpha-p8d-scenarios.js');
 await import('./alpha-p8e-runtime.js');
 await import('./alpha-p8e-scenarios.js');
+await import('./alpha-p8f-scenarios.js');
+invocationPresenter=createInvocationPresentation({identity,setup:()=>setupDepth,busySet:invocationWaits});
+installDruidDamageTrigger();
 window.AlphaP8Resolve?.(true);

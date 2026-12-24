@@ -2117,7 +2117,7 @@ img[data-artwork-card-id="S000064"]{object-position:center 35%!important;transit
 .batch11a-necropole-footprint{position:relative}
 .batch11a-necropole-footprint::before,.batch11a-necropole-footprint::after{content:none!important}
 .p8e-necropole-lock{position:absolute;width:107.19%;height:97.96%;left:-3.18%;top:1.88%;object-fit:fill;pointer-events:none}
-img[data-artwork-card-id="EDB000017"],.fc[data-id="EDB000017"]>img.fi{object-position:center 95%!important}
+img[data-artwork-card-id="EDB000017"],.fc[data-id="EDB000017"]>img.fi{object-fit:contain!important;object-position:center!important;background:#132817}
 </style>
 </head>
 <body>
@@ -18574,8 +18574,7 @@ async function resolveBatch11aNecropoleRemoval(player, fc) {
     if (summonedFC) pulseBatch03Ability(summonedFC, 'necropole-esprit-summon', {move:true});
     recordCollectionBatch11aEvent('necropole-esprit-summoned', {playerId:p.key, cardId:'MV000025', index:summoned.length, instanceId:summon.instanceId || null, sourceConnected:!!fc?.isConnected, pulseColor:summonedFC?.dataset?.batch04PulseColor || ''});
     if (qs(playerZoneSelector(p, 'servants'))?.querySelector('.slot') && guard < 8) {
-      recordCollectionBatch11aEvent('necropole-esprit-delay-start', {playerId:p.key, afterIndex:summoned.length, delayMs:500});
-      await new Promise(resolve => setTimeout(resolve, 500));
+      recordCollectionBatch11aEvent('necropole-esprit-next-arrival', {playerId:p.key, afterIndex:summoned.length, visualCadenceMs:500});
     }
   }
   updateVoluntarySupplyDiscardAvailability(p);
@@ -20177,6 +20176,7 @@ async function resolveCombat(attacker, targetFC) {
 async function applyDamage(fc, amount, options={}) {
   if (!fc || !amount || amount <= 0) return false;
   if (fc.dataset.dead) return true;
+  let p8fDruidTrigger=null;
   try {
   amount = adjustBatch03IncomingDamage(fc, amount);
   const batch07DamageAdjustment = adjustBatch07IncomingDamage(fc, amount);
@@ -20208,6 +20208,7 @@ async function applyDamage(fc, amount, options={}) {
   fc.dataset.pdv    = displayPdv;
   updateRageState(fc);
   if(damageApplied>0&&typeof options.onDamageRendered==='function')options.onDamageRendered(fc,{before:curPdv,after:displayPdv,amount:damageApplied});
+  p8fDruidTrigger=window.AlphaP8FDruid?.capture(fc._killer,damageApplied)||null;
   const blessedSource=fc._killer;
   if (damageApplied>0 && newPdv>0 && blessedSource &&
       playerState(blessedSource.dataset.player)?.batch03BlessedSwordsTurn===turnSequence &&
@@ -20237,7 +20238,7 @@ async function applyDamage(fc, amount, options={}) {
     return true;
   }
   return false;
-  } finally {delete fc._killer;}
+  } finally {delete fc._killer;if(p8fDruidTrigger)await window.AlphaP8FDruid?.resolve(p8fDruidTrigger);}
 }
 
 async function tryBatch05RescueDestruction(fc, context={}) {
@@ -21429,17 +21430,11 @@ async function applyEndOfTurnEffects(player) {
       recordCollectionBatch06Event('necromancien-end-turn', {source:targetSummary(necro), summon});
   }
 
-  // Mage de glace : invoque 1 Élémentaire de glace
+  // Mage de glace: shared invocation chronology; no repeated user notification.
   for(const mage of zone.querySelectorAll('[data-id="EDG000005"]:not([data-dead])')) {
-    if (!canResolveServantAbility(mage, {triggerType:'end-turn'})) continue;
-    const slots = zone.querySelectorAll('.slot');
-    if (slots.length) {
-      const parent=slots[0].parentElement,index=[...parent.children].indexOf(slots[0]);
-      slots[0].outerHTML = buildFC('DIV000007', player);
-      await window.AlphaP8Game?.summoned(player,parent.children[index],{origin:'effect',sourceCardId:'EDG000005',sourceInstanceId:mage.dataset.instance});
-      pulseBatch03Ability(mage, 'end-turn');
-      showNotif('Le Mage de glace invoque un Élémentaire de glace\u00a0!', 1500);
-    }
+    if(!canResolveServantAbility(mage,{triggerType:'end-turn'})||!zone.querySelector('.slot'))continue;
+    const summon=await summonBatch03Servant(player,'DIV000007',{sourceCardId:'EDG000005',sourceInstanceId:mage.dataset.instance,triggerInitiativeEffect:false});
+    recordCollectionBatch05Event('mage-glace-end-turn',{source:targetSummary(mage),summon});
   }
 
   // Avatar de destruction
@@ -28446,7 +28441,7 @@ async function resolveBatch05Initiative(cardId, player, context={}) {
   if (sourceFC && !canResolveServantAbility(sourceFC, {triggerType:'initiative'})) return {handled:true, success:false, reason:'cold-locked', cardId};
   if (cardId === 'EDB000012') {
     if (qs(playerZoneSelector(p, 'servants'))?.querySelector('.slot')) await waitBatch05BeforeEffect(sourceFC, 'initiative', {cardId, effect:'fill-pixies'});
-    while (qs(playerZoneSelector(p, 'servants'))?.querySelector('.slot')) { result.operations.push(await summonBatch03Servant(p, 'EDB000012', {sourceCardId:cardId, sourceInstanceId:sourceFC?.dataset.instance, triggerInitiativeEffect:false, ready:true})); await batch05VisualDelay(520); }
+    while (!gameOver&&qs(playerZoneSelector(p, 'servants'))?.querySelector('.slot')) { const summon=await summonBatch03Servant(p, 'EDB000012', {sourceCardId:cardId, sourceInstanceId:sourceFC?.dataset.instance, triggerInitiativeEffect:false, ready:true});result.operations.push(summon);if(!summon?.success)break; }
   }
   if (cardId === 'EDB000014') {
     const others = batch05LivingServants(p).filter(fc => fc !== sourceFC);
@@ -28459,8 +28454,7 @@ async function resolveBatch05Initiative(cardId, player, context={}) {
       }
     } else {
       result.operations.push(await summonBatch03Servant(p, 'EDB000009', {sourceCardId:cardId, sourceInstanceId:sourceFC?.dataset.instance, triggerInitiativeEffect:false, ready:true}));
-      await batch05VisualDelay(520);
-      for (let i = 0; i < 4 && qs(playerZoneSelector(p, 'servants'))?.querySelector('.slot'); i++) { result.operations.push(await summonBatch03Servant(p, 'EDB000012', {sourceCardId:cardId, sourceInstanceId:sourceFC?.dataset.instance, triggerInitiativeEffect:false, ready:true})); await batch05VisualDelay(520); }
+      for (let i = 0; i < 4 && qs(playerZoneSelector(p, 'servants'))?.querySelector('.slot'); i++) { result.operations.push(await summonBatch03Servant(p, 'EDB000012', {sourceCardId:cardId, sourceInstanceId:sourceFC?.dataset.instance, triggerInitiativeEffect:false, ready:true})); }
     }
   }
   if (cardId === 'EDG000006') {
@@ -28480,7 +28474,7 @@ async function resolveBatch05Initiative(cardId, player, context={}) {
   }
   if (cardId === 'EDG000010') {
     if (qs(playerZoneSelector(p, 'servants'))?.querySelector('.slot')) await waitBatch05BeforeEffect(sourceFC, 'initiative', {cardId, effect:'summon-wolves'});
-    while (qs(playerZoneSelector(p, 'servants'))?.querySelector('.slot')) { result.operations.push(await summonBatch03Servant(p, 'EDG000011', {sourceCardId:cardId, sourceInstanceId:sourceFC?.dataset.instance, triggerInitiativeEffect:false, ready:true})); await batch05VisualDelay(520); }
+    while (qs(playerZoneSelector(p, 'servants'))?.querySelector('.slot')) { result.operations.push(await summonBatch03Servant(p, 'EDG000011', {sourceCardId:cardId, sourceInstanceId:sourceFC?.dataset.instance, triggerInitiativeEffect:false, ready:true})); }
   }
   syncBatch05Passives();
   recordCollectionBatch05Event('initiative', {cardId, playerId:p?.key, result});
@@ -28609,15 +28603,7 @@ async function resolveBatch05PostAttackEffects(attacker, targetFC, context={}) {
   if (id === 'EDG000003' && context.phase === 'counter' && Number(context.damageDealt || 0) > 0 && !targetFC.dataset.dead && gameRandom() < 0.25) { await beforePostEffect('garde-hivernale-cdg', {target:targetSummary(targetFC)}); batch05ApplyGel({sourcePlayer:p,targetFC,sourceCardId:id,turns:1,type:'cdg'}); results.push({type:'garde-hivernale-cdg', target:targetSummary(targetFC)}); }
   if (id === 'EDG000004' && context.phase === 'attack' && Number(context.damageDealt || 0) > 0 && !targetFC.dataset.dead) { await beforePostEffect('maitre-archere-cdg', {target:targetSummary(targetFC)}); batch05ApplyGel({sourcePlayer:p,targetFC,sourceCardId:id,turns:2,type:'cdg'}); results.push({type:'maitre-archere-cdg', target:targetSummary(targetFC)}); }
   if (id === 'EDG000013' && plan.behavior === 'archere-millenaire-double') results.push({type:'archere-millenaire-double', target:targetSummary(targetFC), phase:context.phase});
-  if (id === 'EDB000001' && Number(context.damageDealt || 0) > 0) {
-    const allies = batch05LivingServants(p).filter(card => card !== attacker && CARDS_DATA[card.dataset.id]?.fac !== 'mvs' && Number(card.dataset.pdv || 0) < Number(card.dataset.pdvMax || 0));
-    const healedTarget = batch03Pick(allies);
-    if (healedTarget) {
-      await beforePostEffect('druid-heal', {target:targetSummary(healedTarget)});
-      const heal = applyHeal(healedTarget, 1);
-      results.push({type:'druid-heal', target:targetSummary(healedTarget), heal});
-    }
-  }
+  // Druide is resolved once from actual attributed damage, including non-combat damage.
   if (results.length) recordCollectionBatch05Event('combat-post', {attacker:targetSummary(attacker), target:targetSummary(targetFC), results});
   delete attacker.dataset.batch05CombatPlan;
   return results;
@@ -30065,6 +30051,8 @@ async function summonBatch03Servant(player, cardId, {sourceCardId=null, sourceIn
   if (!p || !slot || !CARDS_DATA[cardId]) {
     return batch03EventResult('summon-refused', {success:false, reason:'no-servant-slot', playerId:playerKey(p), cardId, sourceCardId});
   }
+  const presentationReady=await window.AlphaP8Game?.beforeSummon(p,{origin:normalizeRuntimeZoneName(visualSourceZone),sourceCardId,sourceInstanceId});
+  if(presentationReady===false||gameOver||!slot.isConnected||!slot.classList.contains('slot'))return batch03EventResult('summon-refused',{success:false,reason:'invocation-cancelled',playerId:p.key,cardId,sourceCardId});
   const parent = slot.parentElement;
   const index = Array.from(parent.children).indexOf(slot);
   if (visualSourceZone) await batch15D2AnimateTransfer(p, cardId, visualSourceZone, slot, visualTransfer || `${visualSourceZone}-to-board`);
