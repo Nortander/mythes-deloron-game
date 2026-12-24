@@ -3,7 +3,7 @@
 #menu-loading,#menu-error{max-width:44rem;margin:3rem auto;padding:1rem;line-height:1.6}
 #menu-content{position:relative;height:100svh;overflow:clip;isolation:isolate}main,#menu-stage{position:absolute;inset:0}
 #menu-image,#menu-identity{position:absolute;width:100%;height:100%;object-fit:cover;pointer-events:none}
-/* Retain the exact source logo/architecture pixels; old baked pedestals begin below the mask. */
+/* Legacy identity layer is hidden below: P8F uses its own arch-free background. */
 #menu-identity{mask-image:linear-gradient(to bottom,#000 0%,#000 43%,transparent 47%)}
 #menu-row{position:absolute;left:10%;right:10%;top:51%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.15vw;align-items:center}
 .menu-mount{position:relative;display:block;aspect-ratio:1;--tint:#f5eefe;--halo:145 51 255}
@@ -21,7 +21,18 @@ footer{position:absolute;z-index:2;left:50%;bottom:12px;transform:translateX(-50
 @media(max-aspect-ratio:4/3){#menu-row{left:5%;right:5%;top:54%}#menu-image,#menu-identity{object-fit:contain;background:#151513}}
 
 .menu-zone{font-family:inherit}
-#solo-gem .crystal{width:105.466779%;height:105.466779%;left:-2.691337%;top:-2.691337%;object-fit:fill;clip-path:none}
-#campaign-gem .crystal{width:110.777385%;height:110.777385%;left:-5.388693%;top:-4.416961%;object-fit:fill;clip-path:none}
-#collection-gem .crystal{width:114.940422%;height:114.940422%;left:-7.516040%;top:-5.682860%;object-fit:fill;clip-path:none}
-#settings-gem .crystal{width:110.777385%;height:110.777385%;left:-5.388693%;top:-5.035336%;object-fit:fill;clip-path:none}
+/* P8F: uncut alpha contours fitted uniformly into the measured stone aperture. */
+#menu-identity{display:none}
+.menu-zone{left:13.4%;right:13.4%;top:14%;bottom:14%;inset-block:14%;font-family:inherit}
+.crystal-window{overflow:visible;clip-path:none}
+.crystal{clip-path:none;max-width:none}
+.menu-zone span{font-size:clamp(9px,.86vw,18px);line-height:1.22}
+#menu-solo span{font-size:clamp(8px,.66vw,16px)}
+#menu-settings span{font-size:clamp(9px,.76vw,17px)}
+.menu-zone:focus-visible{outline:none}
+.menu-zone:is(:hover,:focus-visible) .crystal-shell{filter:drop-shadow(0 0 3px rgb(var(--halo)/.95)) drop-shadow(0 0 8px rgb(var(--halo)/.75)) drop-shadow(0 0 13px rgb(var(--halo)/.5))}
+#campaign-gem{--halo:230 30 55}#collection-gem{--halo:30 205 100}#settings-gem{--halo:245 155 25}
+#collection-gem .crystal{width:112.972973%;height:114.855856%;left:-6.486486%;top:-5.596096%;object-fit:contain;clip-path:none}
+#solo-gem .crystal{width:112.769784%;height:114.649281%;left:-6.384892%;top:-5.541817%;object-fit:contain;clip-path:none}
+#campaign-gem .crystal{width:112.466368%;height:114.340807%;left:-6.278027%;top:-5.301196%;object-fit:contain;clip-path:none}
+#settings-gem .crystal{width:112.769784%;height:114.649281%;left:-6.384892%;top:-5.496103%;object-fit:contain;clip-path:none}

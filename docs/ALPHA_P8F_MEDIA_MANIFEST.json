@@ -1,0 +1,68 @@
+{
+  "revision": "alpha-p8f-1",
+  "method": "Built-in image_gen edits only; five distinct derivatives. Read-only alpha measurement, proportional CSS fit. No source file overwritten.",
+  "assets": [
+    {
+      "file": "assets/menu/menu-p8f-background.png",
+      "bytes": 3271230,
+      "sha256": "ca0beb5627958e4e2f9a9417ed49437aac5f9134a4ec6dc679767d8b837d49c4",
+      "size": [
+        1672,
+        941
+      ],
+      "generation": "exec-ca4d4402-1651-41a9-ace2-88ebebe50162.png"
+    },
+    {
+      "file": "assets/menu/menu-p8f-solo.png",
+      "bytes": 1579111,
+      "sha256": "b33faca1bb0b0f81805e9a2959f897ef8c32df7a465ace06caf0d3f19cbef804",
+      "size": [
+        1254,
+        1254
+      ],
+      "generation": "exec-8c74e0e2-9f36-43ec-b64d-dcaba3ff3ad2.png"
+    },
+    {
+      "file": "assets/menu/menu-p8f-campaign.png",
+      "bytes": 1553963,
+      "sha256": "1579f9642221d532d0333bccf758d0145449540324639b6cd9056f0ef572e4a7",
+      "size": [
+        1254,
+        1254
+      ],
+      "generation": "exec-157f51f5-0295-4a92-96ba-f075167ecc62.png"
+    },
+    {
+      "file": "assets/menu/menu-p8f-collection.png",
+      "bytes": 1578269,
+      "sha256": "99dbc460332a1e9b7b4a76d82121e5fecb76f6f262557840e131522780c8a44f",
+      "size": [
+        1254,
+        1254
+      ],
+      "generation": "exec-1388b5c3-7c8e-4533-8a24-d619880a64bf.png"
+    },
+    {
+      "file": "assets/menu/menu-p8f-settings.png",
+      "bytes": 1575457,
+      "sha256": "6e75ce7589dadf0bde9ead9db3997024dd7a371ce0383a1ecb6d56ed8bafe5f9",
+      "size": [
+        1254,
+        1254
+      ],
+      "generation": "exec-4aa274c9-18b9-49ea-82df-17fdf830cbb9.png"
+    }
+  ],
+  "originalsPreserved": [
+    "assets/menu/menu-p8e-background.png",
+    "assets/menu/menu-alpha-incomplete.png",
+    "assets/menu/menu-p8e-pedestal.png",
+    "assets/menu/menu-p8e-solo.png",
+    "assets/menu/menu-p8e-campaign.png",
+    "assets/menu/menu-p8e-collection.png",
+    "assets/menu/menu-p8e-settings.png",
+    "assets/elfes-des-bois/EDB000017-P8E.png"
+  ],
+  "audio": "All 225 sound files unchanged; S15 effectiveRule documentation updated only; MUSIC/SFX sources not rewritten.",
+  "geometry": "code/menu-p8f-geometry.v1.json"
+}

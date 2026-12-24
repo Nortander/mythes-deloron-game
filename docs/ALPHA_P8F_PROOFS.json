@@ -1,0 +1,537 @@
+{
+  "scope": "P8F 1–8, local corrections; Daddy visual/audio/gameplay validation pending",
+  "proofDirectory": ".local/ALPHA-P8F-20261224-141510",
+  "publishedP8E": {
+    "sha": "58a86844ad9f445ed5b373cbcfa6265bc07afb84",
+    "commits": 16,
+    "receipt": ".local/ALPHA-P8E-PUBLICATION-20261224-140912/PUBLICATION-VERIFIEE.json"
+  },
+  "tests": {
+    "existing": 327,
+    "added": 17,
+    "total": 344,
+    "passed": 344,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "native": {
+    "invocationCases": 15,
+    "druidCases": 11,
+    "resizeCloseCase": 1,
+    "normalSoloStart": true,
+    "initialSizeChecks": {
+      "passed": 16,
+      "total": 17,
+      "targetedRecheck": true
+    },
+    "actualZoom": 1.25,
+    "restoredZoom": 1
+  },
+  "reserve": "Firefox, images/fonts/autoplay unresolved; all first failures retained; no global aesthetic PASS",
+  "files": [
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/ADDITIONAL-LEGACY-GLOB-ABORTED.log",
+      "bytes": 2568,
+      "sha256": "f8c13677a43fc650e888898b76f5e92f29a55955db6b2997213bb19643cfde67"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/ASHAWE-P8F-COLLECTION.png",
+      "bytes": 534688,
+      "sha256": "68fe94a7151fecc5271d07494b68202fe72ca245a037ec8948e8becba5819016"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/ASHAWE-P8F-PARTIE.png",
+      "bytes": 3214931,
+      "sha256": "b7679703dbe65ca9049e1906706beb1bb20b10fb4d835006745e8b6cc6b9b918"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/BASELINE-DRUID.png",
+      "bytes": 3345441,
+      "sha256": "0660ba365b1910a095877d0264d1ee016e49a4d94760299fbc89ca97bad396d6"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/BASELINE-PIXIE-1X.webm",
+      "bytes": 2527537,
+      "sha256": "476a7b7080176301d0f4c1f6be6279e1527d7dc5536300fb424f58c61cf001b9"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/BASELINE-PIXIE.png",
+      "bytes": 3086178,
+      "sha256": "d9a26c41096d9fa9df2732f4d28d2500921b8186ce02defc2bf2a81ff60c425d"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/CONTROLES-FINAL-P8F.json",
+      "bytes": 5471,
+      "sha256": "934aba13274f62c547965a1658c1618c7958a734a173bf2dd0e216a6d3322992"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/CONTROLES-FINAL-RECHECK.log",
+      "bytes": 432,
+      "sha256": "0df07035a18b96a80de9c824c6b5455caa9b154a8eadca24e037d1847bb2f76d"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/CONTROLES-FIRST-EOL-FAILURE.log",
+      "bytes": 910,
+      "sha256": "f44ad677c14ba1d213053e5915aabd58fc366883d045105119dfec327b34413c"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/CONTROLES-P8F.log",
+      "bytes": 432,
+      "sha256": "0df07035a18b96a80de9c824c6b5455caa9b154a8eadca24e037d1847bb2f76d"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DIAGNOSTICS-FINAL.json",
+      "bytes": 301,
+      "sha256": "602bd25d4d5d5752623b1c77ec295b411611a33175ee0de8ff5683006b1747cc"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DIFF-FINAL-P8F.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DRUID-AFTER-druid-alone.png",
+      "bytes": 3127599,
+      "sha256": "f434c561f2a185349813e7c373b8b540c1df202a105ee74a671400dd90e50f63"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DRUID-AFTER-druid-chain.png",
+      "bytes": 3079687,
+      "sha256": "546c53e8090ff9aadd6b21fbfad32fd68292246ed0dcfac11ca9528030322ecd"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DRUID-AFTER-druid-counter.png",
+      "bytes": 2956505,
+      "sha256": "8a3ea4756896a20f4ec48d5a214918f6c2c27ef4600b50b5abb7b3fc7b220c7b"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DRUID-AFTER-druid-full.png",
+      "bytes": 3106323,
+      "sha256": "b7c05bca9b7212190014bcfac7f28e8ca2e64587ce3b8643be8190e253533f9e"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DRUID-AFTER-druid-lethal.png",
+      "bytes": 3089071,
+      "sha256": "d520bc3a4f865b24cd7762546e70db4710dc3f2b7236a9dc9a1dd15c0e030607"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DRUID-AFTER-druid-undead-ally.png",
+      "bytes": 3169647,
+      "sha256": "af36e07aa69547a04a121bc2b7a527745606f54954940b50ef8e94f4f86fb4b4"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DRUID-AFTER-druid-undead-target.png",
+      "bytes": 2957787,
+      "sha256": "75692206780e0146bdac76a8a4db515b045730a1876631c5982e8df7ed524143"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DRUID-AFTER-druid-zero.png",
+      "bytes": 3171926,
+      "sha256": "04dbf1eb03ab5bacb01180ac310d9da1ef79e3f0a2114ed0bdda1d8f616e44b8"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DRUID-AFTER-druid.png",
+      "bytes": 2951453,
+      "sha256": "98af94f0680cb65a9e008e49c683041ad7eb5322a577ef2987bddba630364776"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DRUID-FIRST-CHAIN-FAILURE.json",
+      "bytes": 91449,
+      "sha256": "34a284ecdaf89eeaf83b32c617422263b5e9138079664c1caba6404613c8453e"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DRUID-HEAL-1X.webm",
+      "bytes": 631440,
+      "sha256": "40431fc2c78cd254a0844d34a1ca42691d2e9fbe334b19c14170022d9727248a"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DRUID-NATIVE-AFTER.json",
+      "bytes": 102351,
+      "sha256": "1daee2c40e78cbdd806cd9aa0a7437b4bb2fe0c7cedb78db3f2c763a51223cc3"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/DRUID-VIDEO.json",
+      "bytes": 4975,
+      "sha256": "466d4ae7a393194cefb4b9d8221b371bf15dfb7c8690560577686074f3f12646"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/HELPER-error.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/HELPER.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/HOVER-FLOOR-PIXELS.json",
+      "bytes": 131,
+      "sha256": "f66271933add30a1e6ae085c452db1b0947bca54e0424d1a11b6eaa0181caedf"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/ICE-VIDEO-P8F.json",
+      "bytes": 3646,
+      "sha256": "48e7ea086f6e576b87c4929e322b8e413a69f0f36c5ca75e116e1df5587e572c"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/ICE-VIDEO-SECOND-P8F.json",
+      "bytes": 3644,
+      "sha256": "17552ca9519abbdc648c87a12e46eb60a31763b25a735ab0a7c2a94be81146ed"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INDEX-VIDEOS-FINAL.json",
+      "bytes": 971,
+      "sha256": "c80396fbd7df16cdd082eb875d12850d56bc3982a86b3246f9bce7ecce4d39fc"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INDEX-VIDEOS-P8F.json",
+      "bytes": 727,
+      "sha256": "92a5e02ee27e7db9140efbac4ee885b8649a62b5100d9124fe1ff5829aa2f7c4"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-background.png",
+      "bytes": 3079783,
+      "sha256": "bcf1b182124093863ad210707078e9b61dc5d4ceed2a026b47506d6c1cfdb0ea"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-full.png",
+      "bytes": 2919909,
+      "sha256": "72c16ea823d4a7bce9d7aaa207b92889894f43b39325e7a0110aa0c87f9ab9a7"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-golem.png",
+      "bytes": 2331739,
+      "sha256": "5d4e8b99ace88aa68a05c4732618cc96dd87110f13d09e113405f4f07fb85f86"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-ice-1X.webm",
+      "bytes": 620813,
+      "sha256": "f99219803d583020f740df37bf8c2be70a22992487fe804fbcae65380d5b89e4"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-ice-enemy.png",
+      "bytes": 3385852,
+      "sha256": "40e831786ea8a4788469d68711c52e197b3077c2a4ff74848fa440cf045617c6"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-ice.png",
+      "bytes": 3146298,
+      "sha256": "1a1d6462f95cb1c208bb985ae758f634d44bdc0c5a91876f9894d19fcffe778b"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-igor-1X.webm",
+      "bytes": 629036,
+      "sha256": "c1bcb07665da2f9a8891f19b5d85b2f7e4d4cac04c821f82ad855d820ff80fea"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-igor.png",
+      "bytes": 3132167,
+      "sha256": "60550e656ecf4c1bc9c3b3ae5028fa3d3f812cabce1803ccef049d8d7ff966fe"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-missing.png",
+      "bytes": 3651887,
+      "sha256": "537561b2edb77220cbb29d7a099dde15aabedac6acffad251c19123b2537ff0a"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-mute.png",
+      "bytes": 2343251,
+      "sha256": "fa471c2d36a3b358aeb8c7e41f65f38fec7ecdcb61f5cd172a2edae76e2ad6e4"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-necrane.png",
+      "bytes": 3181203,
+      "sha256": "f3c6e4eeab8018cc34e8ed5b8ba31f11e630653413017e2554db96c6615c1ca8"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-one-slot.png",
+      "bytes": 3134845,
+      "sha256": "5c780f8949592c56b98bf187051a4886e2ad3e4ec70ca23c108e23bb87515f6a"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-pixie-1X.webm",
+      "bytes": 673062,
+      "sha256": "1567d9e71786a7ed42bb60777d65459acb30446e61d0adcfd12ba6f3b4ed2f3d"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-pixie.png",
+      "bytes": 3133603,
+      "sha256": "2fe239c2901b044dd10ccef9bd75f1642d201c9ae8ab67ef431dee26b8c2291c"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-reject.png",
+      "bytes": 3103412,
+      "sha256": "ba283ec654e67bffdd3adf9dfbdcf043aa5e31143ebe36b23306461a1ec28bf0"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-source-left.png",
+      "bytes": 3177957,
+      "sha256": "43ccf8a54ca6fddc9746cc96fbd898008422eff4ac173a3313cc97076045771e"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-terminal.png",
+      "bytes": 1439391,
+      "sha256": "0ef6e61962500842a3f03643f7068304a64d57042c011d16337d42d3a7999dd0"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-AFTER-zero-volume.png",
+      "bytes": 3069755,
+      "sha256": "2069807c36db378ccd87911852f0d5575fd5eee13b84a108936a8b4c51c56365"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-FIRST-ICE-1X.webm",
+      "bytes": 858141,
+      "sha256": "c9762997ab60d3c6fe4dfdc6a0302b4d49f29e9733e01419c873fbe91c9c0ce2"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-RESULT-source-left.json",
+      "bytes": 12695,
+      "sha256": "90edc11f2599635171af704e5ffed03f75cb031fefe63839dd89edfaf563346e"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATION-SECOND-ICE-1X.webm",
+      "bytes": 685039,
+      "sha256": "89f7f7ae8c29b721ea2201e4b458c667e10725d3ab4bce3a0359bb989d3dbdd1"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATIONS-AFTER.json",
+      "bytes": 293254,
+      "sha256": "985868142279e3d8d9aa90781eaa7a88704d14174126c9d75e556aa8ed1cd5f7"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/INVOCATIONS-FIRST-SOURCE-LEFT-FAILURE.json",
+      "bytes": 283188,
+      "sha256": "06937d0953379de2db0c0aa5fbbc210eced20f5fe82a81fa60fbdafa54cb585a"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/MENU-GEOMETRY-P8F.json",
+      "bytes": 5249,
+      "sha256": "39ea89ab5a60426581fefa32ff5d5aab649b88d76afde9ae1e359e7dd8538321"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/MENU-P8F-CLAVIER.png",
+      "bytes": 3217581,
+      "sha256": "7c04d695e2084c557722a7edce3089a12f56c16102ac57131249bd6dacbc9c87"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/MENU-P8F-HOVER-campaign.png",
+      "bytes": 3216503,
+      "sha256": "06b2e52f64312879af246b8ae092c5209fcb872b87edc285b8ca589e3f91c5e3"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/MENU-P8F-HOVER-collection.png",
+      "bytes": 3217186,
+      "sha256": "32a4419cd2db3ca62b1e187bbebdab3ab8e24612f6ab5c76c6aa751d16ad94cd"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/MENU-P8F-HOVER-settings.png",
+      "bytes": 3217384,
+      "sha256": "2f0f5a6e5ab1a6c6da3bf20cff23190ccaded72f59161ac8c0cbe9552aade8f6"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/MENU-P8F-HOVER-solo.png",
+      "bytes": 3217581,
+      "sha256": "7c04d695e2084c557722a7edce3089a12f56c16102ac57131249bd6dacbc9c87"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/MENU-P8F-NATIVE-125-DETAIL.png",
+      "bytes": 2245350,
+      "sha256": "a88a36e338d43d8f65423f121b0a7fdfb25006ca0c996553a5b333c30e1760e7"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/MENU-P8F-REPOS.png",
+      "bytes": 3177881,
+      "sha256": "55e0602c67e0e05a540d63c429c45ff882fc9935c70ff8bc982e5ea28c48b4e6"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/MENU-SIZE-P8F-emulated-1366x768.png",
+      "bytes": 2052173,
+      "sha256": "074d2a1807e0ce6628f7ee4ad1e8850691676d34db0921f9917ff6f2a977f0d9"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/MENU-SIZE-P8F-emulated-1920x1080.png",
+      "bytes": 3622114,
+      "sha256": "7241fc3b5833cb1f2602b92fe4cc5c00a81fd77d63f63bc7ccbb2b24fa8aaf66"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/MENU-SIZE-P8F-emulated-1920x947.png",
+      "bytes": 3177857,
+      "sha256": "149192cb64c381d3234abc7829756f12be567832ef4f570dceac7c7bbb83898a"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/MENU-SIZES-MUSIC-P8F.json",
+      "bytes": 6917,
+      "sha256": "c114903f494970a482ed941c2ea5db003131c8c659779bb2cae3db103ed3deef"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/NATIVE-BEFORE.json",
+      "bytes": 21479,
+      "sha256": "5691968d45de057aadf70d1d188a8a241dece0706998054a3d44c32e73202378"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/NATIVE-EDGE-P8F.json",
+      "bytes": 4307,
+      "sha256": "b8d71a09dce88acbc8f85310e5091ea73ab622481fbf4ef9b6e9f06606ec74b0"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/P8F-FIRST-TESTS.log",
+      "bytes": 1621,
+      "sha256": "f1b91d97bdb32f21243e38fe4a24efedd1129e22bf0b19e9c6c1e0684d7fd09e"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/PARAMETRES-1920x1080-RECHECK.png",
+      "bytes": 534858,
+      "sha256": "d635a63a6e751f73687fa4475d1230ef01ec4d70b163e1b39b74108bd8aec34b"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/PROJECT-FINAL-P8F.log",
+      "bytes": 563,
+      "sha256": "375145219134fe9130d240ff39ef4c2891178438435c95b7b1cd84820c46651c"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/QUIET-TABS-P8F.json",
+      "bytes": 574,
+      "sha256": "fc4b11532a85c17b289e6b28708e466b826fd1f71d80a8c96ecb558c43a864dd"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/REFERENCE-PLUS-P8F.log",
+      "bytes": 35390,
+      "sha256": "2d2f3b2d6225730072a01a96c8fda400c29ee4ba3e49b4ec1511f6cd17d3a337"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-emulated-1366x768-menu-principal.png",
+      "bytes": 2052152,
+      "sha256": "c80306db8bb1744daa44f99431a5dc9123637c7f2f49c5b2785ba5c346f2ff95"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-emulated-1366x768-parametres.png",
+      "bytes": 132153,
+      "sha256": "3fc9152d90ae035273f9350ccf5349abf92d67ac438d28b3a2b2785d4adbfc47"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-emulated-1366x768-partie-test-1.png",
+      "bytes": 1874882,
+      "sha256": "075de3d1355b8854162ca6ae791134fc8f132c88aacacc044e15a4fd41e44aa5"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-emulated-1366x768-preparation-solo.png",
+      "bytes": 476779,
+      "sha256": "cb5bd77575f751eec443936021fe26fc09d41c9961905309e0a44e10cfb79b36"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-emulated-1920x1080-menu-principal.png",
+      "bytes": 3622114,
+      "sha256": "7241fc3b5833cb1f2602b92fe4cc5c00a81fd77d63f63bc7ccbb2b24fa8aaf66"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-emulated-1920x1080-partie-test-1.png",
+      "bytes": 3507105,
+      "sha256": "50f9dae4b6fc1509567b3fa6cd8918aa3ac67f429889952b5fdc1b2223142478"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-emulated-1920x1080-preparation-solo.png",
+      "bytes": 789906,
+      "sha256": "016ed5b7fb23a8631ffc1ef4f266f32464c3e079a41610d7e1b51eee5ad018db"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-emulated-1920x947-menu-principal.png",
+      "bytes": 3177857,
+      "sha256": "149192cb64c381d3234abc7829756f12be567832ef4f570dceac7c7bbb83898a"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-emulated-1920x947-parametres.png",
+      "bytes": 425160,
+      "sha256": "791afb74ad3d504caf13331e090391ea16928957f8224b17dabd33c741702ba2"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-emulated-1920x947-partie-test-1.png",
+      "bytes": 3340041,
+      "sha256": "f8ffb4fdec7b02c6d19e841a30329942e056f8552c059d613dd3ee3bf4cacd61"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-emulated-1920x947-preparation-solo.png",
+      "bytes": 640952,
+      "sha256": "a506b392a8ec0c51dd4a113f8b4a9fa795c657e911e6d93b2f86dcb312e9012a"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-native-125-menu-principal.png",
+      "bytes": 2245369,
+      "sha256": "7d12cae570af6420f8b023943cf04e52e838483cac80fe24db29aad39f05312c"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-native-125-parametres.png",
+      "bytes": 142745,
+      "sha256": "6432eac7c6c6f2404f3892d96618806f95b9bc84ccba53fd1da0484ffdf00f6a"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-native-125-partie-test-1.png",
+      "bytes": 2542572,
+      "sha256": "f24aed113267f05b9becc3f4c3ce3355d4672c6464d698d6b4b7df9c2935701a"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZE-P8F-native-125-preparation-solo.png",
+      "bytes": 466918,
+      "sha256": "8a99ff3193ade93657ac13411896c7995468ed76e01cca2ebd9501d37e11dbe5"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SIZES-ZOOM-P8F.json",
+      "bytes": 12524,
+      "sha256": "47af6369c005c2aef84ece6c49d60df5679d0182b7eaffb2b5f5d5a8ce09c94f"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SMOKE-FINAL-P8F.log",
+      "bytes": 194,
+      "sha256": "a2447ed99b7abe850c31a6b996dcde7ced593fe854a39e77e2d969093270a059"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SOLO-NORMAL-P8F.json",
+      "bytes": 412,
+      "sha256": "be99cea9af0f819f6a495900b0072239b570003bcf4c78d59400e756af3ddfca"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SOLO-P8F-NORMAL-NON-MONTE.png",
+      "bytes": 3299106,
+      "sha256": "ba3e663a6fa235884f9cca672c26a20519d38748102568d976ee4ee99b4a8cfa"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/SOUND-REFERENCE.log",
+      "bytes": 2805,
+      "sha256": "40ff617684e3f9dcac96d7f9e5e7c9cf61c12e44ee0c5113873fd80c49fbbb4f"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/TESTS-FINAL-344.log",
+      "bytes": 35347,
+      "sha256": "b4abba24b49390fc7903e67a551633a3674f5bfdc15f49e92139f2979fc8b7d2"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/VISUAL-P8F-ERROR-menu-contours-text-and-four-hovers.png",
+      "bytes": 3177863,
+      "sha256": "069ed81759ceb03a2ffafa04db78239a36803966897af8ac4d978c4720063efa"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/VISUALS-FIRST-TEXT-FAILURE.json",
+      "bytes": 9145,
+      "sha256": "002635d0e985340b5053113f1d3f493422a016be8008d97ac061e6f9ebf72d37"
+    },
+    {
+      "file": ".local/ALPHA-P8F-20261224-141510/VISUALS-P8F.json",
+      "bytes": 16475,
+      "sha256": "942d65be025ad75d5cc3970ef8c8c8b471f3d52352b29a987bf0dc0aa1407abe"
+    }
+  ],
+  "profilePreservation": {
+    "profiles": 2,
+    "decks": [
+      5,
+      3
+    ],
+    "identicalExceptRevision": true,
+    "revision": [
+      236,
+      238
+    ],
+    "testYriaDaddy": true
+  },
+  "finalMediaMetadata": "INDEX-VIDEOS-FINAL.json"
+}

@@ -1,0 +1,107 @@
+{
+  "frame": {
+    "file": "assets/menu/menu-p8e-pedestal.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "innerBounds": [
+      208,
+      212,
+      1046,
+      1038
+    ],
+    "cornerCut": 0.21
+  },
+  "targetRatio": 1.0166666666666666,
+  "gems": {
+    "collection": {
+      "file": "assets/menu/menu-p8f-collection.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        72,
+        71,
+        1182,
+        1143
+      ],
+      "visibleAspect": 1.0354477611940298,
+      "sha256": "99dbc460332a1e9b7b4a76d82121e5fecb76f6f262557840e131522780c8a44f",
+      "css": {
+        "width": 112.97297297297297,
+        "height": 114.85585585585585,
+        "left": -6.486486486486487,
+        "top": -5.5960960960960975
+      },
+      "generation": "exec-1388b5c3-7c8e-4533-8a24-d619880a64bf.png"
+    },
+    "solo": {
+      "file": "assets/menu/menu-p8f-solo.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        71,
+        70,
+        1183,
+        1145
+      ],
+      "visibleAspect": 1.0344186046511628,
+      "sha256": "b33faca1bb0b0f81805e9a2959f897ef8c32df7a465ace06caf0d3f19cbef804",
+      "css": {
+        "width": 112.76978417266189,
+        "height": 114.64928057553958,
+        "left": -6.384892086330936,
+        "top": -5.541816546762584
+      },
+      "generation": "exec-8c74e0e2-9f36-43ec-b64d-dcaba3ff3ad2.png"
+    },
+    "campaign": {
+      "file": "assets/menu/menu-p8f-campaign.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        70,
+        68,
+        1185,
+        1145
+      ],
+      "visibleAspect": 1.0352831940575673,
+      "sha256": "1579f9642221d532d0333bccf758d0145449540324639b6cd9056f0ef572e4a7",
+      "css": {
+        "width": 112.46636771300449,
+        "height": 114.34080717488789,
+        "left": -6.278026905829597,
+        "top": -5.301195814648727
+      },
+      "generation": "exec-157f51f5-0295-4a92-96ba-f075167ecc62.png"
+    },
+    "settings": {
+      "file": "assets/menu/menu-p8f-settings.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        71,
+        70,
+        1183,
+        1144
+      ],
+      "visibleAspect": 1.0353817504655494,
+      "sha256": "6e75ce7589dadf0bde9ead9db3997024dd7a371ce0383a1ecb6d56ed8bafe5f9",
+      "css": {
+        "width": 112.76978417266189,
+        "height": 114.64928057553958,
+        "left": -6.384892086330936,
+        "top": -5.4961031175059905
+      },
+      "generation": "exec-4aa274c9-18b9-49ea-82df-17fdf830cbb9.png"
+    }
+  }
+}
