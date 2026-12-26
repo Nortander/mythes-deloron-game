@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "source": {
+    "file": "data\\Jeu de cartes fantasy « Mythes d'Eloron » - export 24.12.2026.xlsx",
+    "bytes": 186712800,
+    "sha256": "3d0d69a788cf951774f4a3997867eb2876b0b4c7e526ac53bace47e2d77d39a7",
+    "sheets": [
+      "Règles du jeu",
+      "Termes et définitions",
+      "Avatars et description",
+      "Cartes et description",
+      "Collection de démarrage",
+      "Plateaux de jeu (arrière-plans)",
+      "Icônes",
+      "Échos - Fonctionnement",
+      "Visuels des effets spéciaux",
+      "Dos de cartes",
+      "Musiques",
+      "Sons"
+    ]
+  },
+  "sheet": "Dos de cartes",
+  "column": "D",
+  "entries": {
+    "DDC000001": {
+      "id": "DDC000001",
+      "condition": "Débloqué par défaut",
+      "sourceCell": "D2",
+      "kind": "default",
+      "target": 1
+    },
+    "DDC000002": {
+      "id": "DDC000002",
+      "condition": "Terminer la campagne \"La guerre de la Convocation\".",
+      "sourceCell": "D3",
+      "kind": "campaign",
+      "campaignId": "guerre-de-la-convocation",
+      "target": 1
+    },
+    "DDC000003": {
+      "id": "DDC000003",
+      "condition": "Remporter 50 victoires, hors campagne, en démarrant la partie avec l'avatar Yria de la Lumière.",
+      "sourceCell": "D4",
+      "kind": "wins",
+      "avatarId": "AV000005",
+      "target": 50
+    },
+    "DDC000004": {
+      "id": "DDC000004",
+      "condition": "Remporter 50 victoires, hors campagne, en démarrant la partie avec l'avatar Gor le Changeforme.",
+      "sourceCell": "D5",
+      "kind": "wins",
+      "avatarId": "AV000006",
+      "target": 50
+    },
+    "DDC000005": {
+      "id": "DDC000005",
+      "condition": "Remporter 50 victoires, hors campagne, en démarrant la partie avec l'avatar Undergast.",
+      "sourceCell": "D6",
+      "kind": "wins",
+      "avatarId": "AV000003",
+      "target": 50
+    },
+    "DDC000006": {
+      "id": "DDC000006",
+      "condition": "Remporter 50 victoires, hors campagne, en démarrant la partie avec l'avatar Zahaar le Serpent.",
+      "sourceCell": "D7",
+      "kind": "wins",
+      "avatarId": "AV000012",
+      "target": 50
+    },
+    "DDC000007": {
+      "id": "DDC000007",
+      "condition": "Remporter 50 victoires, hors campagne, en démarrant la partie avec l'avatar Main d'argent, maître des miroirs.",
+      "sourceCell": "D8",
+      "kind": "wins",
+      "avatarId": "AV000011",
+      "target": 50
+    },
+    "DDC000008": {
+      "id": "DDC000008",
+      "condition": "Terminer la campagne \"L'ombre du phénix\".",
+      "sourceCell": "D9",
+      "kind": "campaign",
+      "campaignId": "ombre-du-phenix",
+      "target": 1
+    },
+    "DDC000009": {
+      "id": "DDC000009",
+      "condition": "Remporter 50 victoires, hors campagne, en démarrant la partie avec l'avatar Hokhan Ashir.",
+      "sourceCell": "D10",
+      "kind": "wins",
+      "avatarId": "AV000008",
+      "target": 50
+    },
+    "DDC000010": {
+      "id": "DDC000010",
+      "condition": "Remporter 50 victoires, hors campagne, en démarrant la partie avec l'avatar Ianna la Chanteuse.",
+      "sourceCell": "D11",
+      "kind": "wins",
+      "avatarId": "AV000010",
+      "target": 50
+    },
+    "DDC000011": {
+      "id": "DDC000011",
+      "condition": "Remporter 50 victoires, hors campagne, en démarrant la partie avec l'avatar Isgrimm le Forgeron.",
+      "sourceCell": "D12",
+      "kind": "wins",
+      "avatarId": "AV000013",
+      "target": 50
+    },
+    "DDC000012": {
+      "id": "DDC000012",
+      "condition": "Rassembler au moins 250 cartes différentes dans votre Collection.",
+      "sourceCell": "D13",
+      "kind": "distinct-cards",
+      "target": 250
+    },
+    "DDC000013": {
+      "id": "DDC000013",
+      "condition": "Terminer la campagne \"Le souffle de l'Hiver\".",
+      "sourceCell": "D14",
+      "kind": "campaign",
+      "campaignId": "souffle-de-l-hiver",
+      "target": 1
+    },
+    "DDC000014": {
+      "id": "DDC000014",
+      "condition": "Remporter 50 victoires, hors campagne, en démarrant la partie avec l'avatar Raith le Noir.",
+      "sourceCell": "D15",
+      "kind": "wins",
+      "avatarId": "AV000009",
+      "target": 50
+    },
+    "DDC000015": {
+      "id": "DDC000015",
+      "condition": "Invoquer 2500 serviteurs humains lors de parties contre l'ordinateur ou en multijoueur.",
+      "sourceCell": "D16",
+      "kind": "human-invocations",
+      "target": 2500
+    },
+    "DDC000016": {
+      "id": "DDC000016",
+      "condition": "Remporter 50 victoires, hors campagne, en démarrant la partie avec l'avatar Shâr des Îles.",
+      "sourceCell": "D17",
+      "kind": "wins",
+      "avatarId": "AV000004",
+      "target": 50
+    },
+    "DDC000017": {
+      "id": "DDC000017",
+      "condition": "Remporter 50 victoires, hors campagne, en démarrant la partie avec l'avatar Le Joueur de flûte.",
+      "sourceCell": "D18",
+      "kind": "wins",
+      "avatarId": "AV000014",
+      "target": 50
+    },
+    "DDC000018": {
+      "id": "DDC000018",
+      "condition": "Remporter 50 victoires, hors campagne, en démarrant la partie avec l'avatar Rohen Tahir.",
+      "sourceCell": "D19",
+      "kind": "wins",
+      "avatarId": "AV000001",
+      "target": 50
+    },
+    "DDC000019": {
+      "id": "DDC000019",
+      "condition": "Remporter 50 victoires, hors campagne, en démarrant la partie avec l'avatar Uram le Rouge.",
+      "sourceCell": "D20",
+      "kind": "wins",
+      "avatarId": "AV000007",
+      "target": 50
+    }
+  }
+}

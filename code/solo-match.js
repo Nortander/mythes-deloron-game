@@ -1,3 +1,4 @@
+import {createMatchProgressTracker,isArtificialMatch} from './collection-progress-runtime.js';
 import {soloAvatarDefinition,installSoloAvatarPassives} from './solo-avatar.js';
 import {recordSoloLaunchFailure} from './solo-launch-errors.js';
 
@@ -24,13 +25,15 @@ if(new URLSearchParams(location.search).get('mode')==='solo'){
   stage='profile-validation';storage=await openProfileStorage();const state=await storage.load(),profile=activeProfile(state),session=revalidateSoloSession(candidate,{profile,catalogue,aiDecks:aiData.decks,availableDeckIds:coverage.launchableDeckIds||[]});
   sessionStorage.setItem(SOLO_SESSION_KEY,JSON.stringify({...session,status:'initializing'}));
   stage='avatar-configuration';const options=configureNativeSoloSession(session,catalogue);installSoloAvatarPassives();const service=createProfilesService(storage,initial);
+  const tracker=createMatchProgressTracker({storage,session,recipe:isArtificialMatch(session,location.search)});window.AlphaP8GProgress=tracker;
   const rt=installSoloNative(session,{...options,onStarted:async()=>{
    const fresh=await storage.load(),active=activeProfile(fresh);if(active?.profileId!==session.profileId)throw Error('SOLO_PROFILE_CHANGED_DURING_START');
    if(!active.decks?.some(d=>d.deckId===session.human.deck.deckId&&d.avatarId===session.human.deck.avatarId))throw Error('SOLO_DECK_CHANGED_DURING_START');
    revalidateSoloSession({...session,status:'prepared'},{profile:active,catalogue,aiDecks:aiData.decks,availableDeckIds:coverage.launchableDeckIds||[]});
    await service.recordStartedNonCampaignMatch({profileId:session.profileId,deckId:session.human.deck.deckId,avatarId:session.human.deck.avatarId,mode:'solo',started:true},fresh.revision);
+   await tracker.start();
    sessionStorage.setItem(SOLO_SESSION_KEY,JSON.stringify({...session,status:'started'}));
-  }});installSoloAI(rt,session);window.AlphaP7SoloSetupResolve(true);
+  },onFinished:outcome=>tracker.finish(outcome)});installSoloAI(rt,session);window.AlphaP7SoloSetupResolve(true);
   addEventListener('pagehide',()=>storage?.close(),{once:true});
  }catch(error){storage?.close();const panel=document.createElement('section');panel.style.cssText='position:fixed;inset:30% 20%;z-index:30000;background:#160e20;border:1px solid #c8a84b;padding:30px;color:#ead9ab;font:20px Georgia';const text=document.createElement('p');text.textContent=recordSoloLaunchFailure(error,stage).message;panel.dataset.soloLaunchError='true';const back=document.createElement('a');back.href='./preparation-solo.html';back.textContent='Retour à la préparation';back.style.color='#d9ecff';panel.append(text,back);document.body.append(panel);window.AlphaP7SoloSetupResolve(false);}
 }

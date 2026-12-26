@@ -18,13 +18,13 @@
       <p id="welcome-subtitle">Créez votre premier profil pour commencer à jouer.</p>
     </header>
     <main class="welcome-main">
-      <div id="avatar-pair" class="avatar-pair">
-        <figure>
+      <div id="avatar-pair" class="avatar-pair" role="radiogroup" aria-label="Votre avatar de départ">
+        <figure role="radio" aria-checked="true" tabindex="0" data-welcome-avatar="AV000001">
           <div class="avatar-frame"><img id="profile-portrait" class="avatar-rohen" src="../assets/avatars-profil/AV000001-PROFIL.png?v=5325cf21f4e7e9a3" alt="Rohen Tahir" width="1122" height="1402"></div>
           <figcaption class="avatar-caption">ROHEN TAHIR</figcaption>
         </figure>
-        <figure>
-          <div class="avatar-frame"><img id="sombre-portrait" src="../assets/avatars-collection/AV000002.png" alt="Le Sombre" width="1023" height="1537"></div>
+        <figure role="radio" aria-checked="false" tabindex="-1" data-welcome-avatar="AV000002">
+          <div class="avatar-frame"><img id="sombre-portrait" src="../assets/avatars-profil/AV000002-PROFIL.png?v=29f079df8ec35276" alt="Le Sombre" width="1023" height="1537"></div>
           <figcaption class="avatar-caption">LE SOMBRE</figcaption>
         </figure>
       </div>

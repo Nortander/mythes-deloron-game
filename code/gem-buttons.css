@@ -1,3 +1,4 @@
+@import url('./gem-halos.css');
 /* Solid supports follow each gem silhouette. Source PNGs keep their original pixels. */
 .gem-button{--gem-shape:polygon(16% 0,84% 0,100% 23%,100% 77%,84% 100%,16% 100%,0 77%,0 23%);position:relative;display:inline-block;isolation:isolate;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;line-height:0;vertical-align:middle;cursor:inherit;text-decoration:none;overflow:visible}
 .gem-button::before,.gem-button::after{content:'';position:absolute;pointer-events:none;clip-path:var(--gem-shape)}

@@ -29,6 +29,7 @@ export function createInvocationPresentation({identity,setup,busySet}){
   if(setup()||context.origin==='graveyard')return;const epoch=AlphaP6Presentation.epoch;if(!valid(epoch)||!fc?.isConnected)return;
   const token={};busySet.add(token);arrivals.add(fc);fc.dataset.p8fArrivalPulse='1';
   const detail={...identity(),owner:playerKey(p),cardId:fc.dataset.id,occurrence:fc.dataset.instance,origin:'effect',key:'summon:'+fc.dataset.instance};
+  detail.invocationSeries=[detail.action,playerKey(p),context.sourceInstanceId||context.sourceCardId||'effect'].join(':');
   try{
    record('invocation-arrival',{instance:fc.dataset.instance,cardId:fc.dataset.id,sourceCardId:context.sourceCardId,sourceInstanceId:context.sourceInstanceId,owner:playerKey(p)});
    // Request playback, reveal and pulse in one native task. Never await playing/ended.

@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "scope": "ALPHA-P8G, seven selected derivatives only",
+  "method": "Décor et logo issus des sources locales auditées ; émeraude de référence, variantes colorées de la même silhouette. Textes et halos restent HTML/CSS. Géométrie alpha mesurée en lecture seule.",
+  "resolutionLimit": "Source 4K recherchée et demandée, mais décor produit à 1672×941 ; aucune 4K revendiquée, aucun suréchantillonnage artificiel. Logo 2172×724 et pièces 1254×1254. Inspection native et validation Daddy requises.",
+  "unused": "Essais de logo non sélectionnés conservés hors Git ; aucune suppression ni substitution des originaux.",
+  "geometry": "code/menu-p8g-geometry.v1.json",
+  "assets": [
+    {
+      "file": "assets/menu/menu-p8g-background.png",
+      "usage": "Décor pierre, limite mur/sol droite, sans arche",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2290450,
+      "sha256": "76e452b2a1d12bda283a82dbcef0bcb59cd0bb0b2b27ea9aeb37022d35a6fbd6",
+      "generationOutput": "exec-87252e90-7c03-4b72-9d6b-8f2cc5aeb1aa.png",
+      "tool": "image_gen integrated image editing/generation",
+      "originalsPreserved": true
+    },
+    {
+      "file": "assets/menu/menu-p8g-logo.png",
+      "usage": "Titre et sigle identitaires sur transparence",
+      "width": 2172,
+      "height": 724,
+      "bytes": 542349,
+      "sha256": "405a81364854c4f551f58d7ab4d00967885d8e70a2791b846ee2a5ee8df2bf31",
+      "generationOutput": "exec-db5ed59b-834e-4433-9f16-172228c9d6a4.png",
+      "tool": "image_gen integrated image editing/generation",
+      "originalsPreserved": true
+    },
+    {
+      "file": "assets/menu/menu-p8g-setting.png",
+      "usage": "Sertissage octogonal fin, centre transparent",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 928191,
+      "sha256": "8a8b2c9a960675d162f076ca1d40c51051ba2e0b7c6a4ba31ae718949f182c0c",
+      "generationOutput": "exec-57b7cda5-8af0-4135-8d8a-ae7f73bcbcd6.png",
+      "tool": "image_gen integrated image editing/generation",
+      "originalsPreserved": true
+    },
+    {
+      "file": "assets/menu/menu-p8g-solo.png",
+      "usage": "Gemme améthyste sans texte",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1776430,
+      "sha256": "bfea17416227ed71f57978f747dc6c8a0b2dc4dd1e3c66d30763b39ba4b1b3dd",
+      "generationOutput": "exec-4fd200d4-c73a-4e77-b81b-91a2235941ae.png",
+      "tool": "image_gen integrated image editing/generation",
+      "originalsPreserved": true
+    },
+    {
+      "file": "assets/menu/menu-p8g-campaign.png",
+      "usage": "Gemme rubis sans texte",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1638300,
+      "sha256": "289a51c19d18077ff429021ee9f9a0be51dd91e1a2c43445e1e680bae3d25e24",
+      "generationOutput": "exec-8f608d1f-9e97-4945-965b-7a2123e82490.png",
+      "tool": "image_gen integrated image editing/generation",
+      "originalsPreserved": true
+    },
+    {
+      "file": "assets/menu/menu-p8g-collection.png",
+      "usage": "Gemme émeraude de référence, facettes organisées",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1782556,
+      "sha256": "2eb8a5c7fd996b70c9f5f904ba027443cc5a0ff534aeb3617905608323faba4d",
+      "generationOutput": "exec-7ec38306-4c72-4eb6-9207-ce2a115696ef.png",
+      "tool": "image_gen integrated image editing/generation",
+      "originalsPreserved": true
+    },
+    {
+      "file": "assets/menu/menu-p8g-settings.png",
+      "usage": "Gemme ambre sans texte",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1847307,
+      "sha256": "436f1648273a872f01a967c7ad91efb3ffaff53df0c3a4dffdbec05495493b28",
+      "generationOutput": "exec-30bb36cd-b126-4da0-b749-a359f628bd86.png",
+      "tool": "image_gen integrated image editing/generation",
+      "originalsPreserved": true
+    }
+  ]
+}

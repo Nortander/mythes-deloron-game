@@ -70,6 +70,7 @@ const publishableCampaignAssets = [
 const publishableP8DAssets = ["assets/icones/IC00000ORDI-P8D.png"];
 const publishableP8EAssets = ["assets/menu/menu-p8e-background.png", "assets/menu/menu-p8e-pedestal.png", "assets/menu/menu-p8e-solo.png", "assets/menu/menu-p8e-campaign.png", "assets/menu/menu-p8e-collection.png", "assets/menu/menu-p8e-settings.png", "assets/icones/ICONE_CADENAS.png", "assets/menu/CAMP_ARRIEREPLAN_2.png", "assets/elfes-des-bois/EDB000017-P8E.png", "assets/elfes-noirs/EN000016.png"];
 const publishableP8FAssets = ['assets/menu/menu-p8f-background.png','assets/menu/menu-p8f-solo.png','assets/menu/menu-p8f-campaign.png','assets/menu/menu-p8f-collection.png','assets/menu/menu-p8f-settings.png'];
+const publishableP8GAssets = ['assets/menu/menu-p8g-background.png','assets/menu/menu-p8g-logo.png','assets/menu/menu-p8g-setting.png','assets/menu/menu-p8g-solo.png','assets/menu/menu-p8g-campaign.png','assets/menu/menu-p8g-collection.png','assets/menu/menu-p8g-settings.png'];
 const EXPECTED_ORIGIN = "https://github.com/Nortander/mythes-deloron-game.git";
 
 const requiredFiles = [
@@ -389,7 +390,7 @@ function verifyGit() {
       .filter(Boolean);
     const trackedAssets = trackedLocalFiles.filter((line) => line.startsWith("assets/")).sort();
     const trackedDataFiles = trackedLocalFiles.filter((line) => line.startsWith("data/"));
-    const expectedAssets = [...toleratedTrackedLegacyAssets, ...publishableInterfaceAssets.filter(f=>!/^assets\/avatars-(profil|silhouettes)\//.test(f)), ...publishableP8AVisuals, ...publishableMenuMusicAssets, ...publishableSoundAssets, ...publishableCampaignAssets, ...publishableP8DAssets, ...publishableP8EAssets, ...publishableP8FAssets].sort();
+    const expectedAssets = [...toleratedTrackedLegacyAssets, ...publishableInterfaceAssets.filter(f=>!/^assets\/avatars-(profil|silhouettes)\//.test(f)), ...publishableP8AVisuals, ...publishableMenuMusicAssets, ...publishableSoundAssets, ...publishableCampaignAssets, ...publishableP8DAssets, ...publishableP8EAssets, ...publishableP8FAssets, ...publishableP8GAssets].sort();
 
     const trackedAssetsMatchAllowlist =
       trackedAssets.length === expectedAssets.length &&

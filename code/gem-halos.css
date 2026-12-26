@@ -1,0 +1,11 @@
+/* P8G: diffuse contour light, shared by existing colored controls. No geometry change. */
+.gem-button.gem-button:is(:hover,:focus-visible):not(:disabled):not([aria-disabled=true]){filter:drop-shadow(0 0 8px rgb(var(--gem-light)/.88)) drop-shadow(0 0 20px rgb(var(--gem-light)/.64)) drop-shadow(0 0 32px rgb(var(--gem-light)/.32))!important}
+.gem-button.gem-button:is(:hover,:focus-visible):not(:disabled):not([aria-disabled=true])>img{filter:brightness(1.13) saturate(1.04)!important}
+.gem-button.gem-button>.gem-glow{inset:-9px;filter:blur(16px);transition:opacity .2s ease-out}
+.chapter:not([data-state=locked]):is(:hover,:focus-visible){filter:drop-shadow(0 0 10px color-mix(in srgb,var(--color),transparent 10%)) drop-shadow(0 0 24px color-mix(in srgb,var(--color),transparent 38%))}
+.chapter:not([data-state=locked]):is(:hover,:focus-visible) img{filter:brightness(1.13)}
+.btn-end-turn:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible){transform:translateY(-50%)!important;filter:drop-shadow(0 0 9px #32b2ffd0) drop-shadow(0 0 24px #32b2ff8c) drop-shadow(0 0 34px #32b2ff40)!important}
+.image-close:not(:disabled):is(:hover,:focus-visible){filter:drop-shadow(0 0 10px #e6bd67b0) drop-shadow(0 0 20px #e6bd6760)}
+.deck-slot:not(:disabled):is(:hover,:focus-visible){filter:drop-shadow(0 0 13px #d2a94e90) drop-shadow(0 0 25px #d2a94e50)}
+.gallery-choice:not(.locked):is(:hover,:focus-visible) img{filter:drop-shadow(0 0 12px #dab455c0) drop-shadow(0 0 24px #dab45570)}
+@media(prefers-reduced-motion:reduce){.gem-button.gem-button>.gem-glow{transition:none}}

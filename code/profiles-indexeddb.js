@@ -1,3 +1,4 @@
+import {migrateCollectionProgress} from './collection-progress.js';
 import {emptyState, validateState, ProfileError} from './profiles-core.js';
 
 export const PROFILE_DATABASE = 'mythes-eloron-profiles';
@@ -23,7 +24,7 @@ export async function openProfileStorage() {
   const notify = () => { for (const listener of listeners) listener(); };
   if (channel) channel.onmessage = notify;
   db.onversionchange = () => { db.close(); notify(); };
-  return {
+  const storage = {
     load() {
       return new Promise((resolve,reject) => {
         try {
@@ -69,4 +70,7 @@ export async function openProfileStorage() {
     subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener); },
     close() { channel?.close(); db.close(); listeners.clear(); }
   };
+  const initial=await storage.load();
+  if(initial.profiles.some(p=>!p.collectionProgress))await storage.update(state=>migrateCollectionProgress(state));
+  return storage;
 }

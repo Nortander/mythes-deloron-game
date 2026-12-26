@@ -2117,8 +2117,11 @@ img[data-artwork-card-id="S000064"]{object-position:center 35%!important;transit
 .batch11a-necropole-footprint{position:relative}
 .batch11a-necropole-footprint::before,.batch11a-necropole-footprint::after{content:none!important}
 .p8e-necropole-lock{position:absolute;width:107.19%;height:97.96%;left:-3.18%;top:1.88%;object-fit:fill;pointer-events:none}
-img[data-artwork-card-id="EDB000017"],.fc[data-id="EDB000017"]>img.fi{object-fit:contain!important;object-position:center!important;background:#132817}
+img[data-artwork-card-id="EDB000017"],.fc[data-id="EDB000017"]>img.fi{object-fit:cover!important;object-position:center 68%!important}
+
+.canonical-card-preview[data-preview-card-id="EDB000017"] .fc-zoom{grid-template-rows:66% auto minmax(100px,1fr) auto}
 </style>
+<link rel="stylesheet" href="./gem-halos.css">
 </head>
 <body>
 <div id="card-preview-layer" aria-hidden="true"></div>
@@ -30767,7 +30770,7 @@ async function triggerBatch03NecraneVengeance(player, dyingFC) {
   if (echoes) addSoulToAppro(p, echoes);
   const result = {destination:'graveyard', destroyed:linked.map(targetSummary), echoes};
   recordCollectionBatch03Event('vengeance-necrane', result);
-  showNotif('Vengeance de Necrane : ses serviteurs de rune se dissipent.', 1600);
+  // P8G: retain Vengeance events and effects, without its blocking screen notice.
   return result;
 }
 

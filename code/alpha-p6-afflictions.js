@@ -15,7 +15,7 @@
  };
  const initiative=triggerInitiative;triggerInitiative=async function(id,player,context={}){
   if(!['DIV000020','EDB000016','EN000013'].includes(id))return initiative(id,player,context);const p=playerState(player),source=context.sourceInstanceId?document.querySelector('.fc[data-instance="'+CSS.escape(context.sourceInstanceId)+'"]'):findBoardCard(p,id);if(!canResolveServantAbility(source,{triggerType:'initiative'}))return{success:false,reason:'ability-locked'};if(!window.AlphaP6Presentation||id==='DIV000020')pulseBatch03Ability(source,'initiative');
-  if(id==='EN000013'){const q=window.AlphaP6Presentation,generated=[];if(q)await q.pulse(source,'edn',{event:'sun-priest-source'});for(let i=0;i<2;i++)generated.push(q?await q.create(p,'S000068','edn'):addCardToHand(p,'S000068'));emit('sun-priest-generated',{generated});if(q&&generated.some(Boolean))await q.message("LE PRÊTRE IMPÉRIAL EN APPELLE À LA FUREUR DE ZARRACH ET PRÉPARE DE TERRIBLES SORTILÈGES !");return{success:true,generated};}
+  if(id==='EN000013'){const q=window.AlphaP6Presentation,generated=[];if(q)await q.pulse(source,'edn',{event:'sun-priest-source'});for(let i=0;i<2;i++)generated.push(q?await q.create(p,'S000068','edn'):addCardToHand(p,'S000068'));emit('sun-priest-generated',{generated});return{success:true,generated};}
   if(id==='EDB000016'){
    const adversary=opponentOf(p),moved=[],q=window.AlphaP6Presentation;
    if(q)await q.pulse(source,'edb',{event:'winds-source'});

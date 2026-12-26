@@ -1,0 +1,9 @@
+// Explicit partial fixtures, memory only. They never write campaign or Collection counters.
+const copy=(from,to,label)=>{SCENARIOS[to]={...structuredClone(SCENARIOS[from]),label:'RECETTE P8G — '+label};};
+for(const key of['ashawe','pixie','ice','igor','necrane','druid','druid-counter','druid-chain'])copy('alpha-p8f-'+key,'alpha-p8g-'+key,key);
+const unit=id=>({id,prepared:true});
+for(const [key,n]of[['one-place',4],['two-places',3],['full',5]]){copy('alpha-p8f-pixie','alpha-p8g-'+key,'Pixie — '+key);SCENARIOS['alpha-p8g-'+key].testSetup.player1.servants=Array.from({length:n},()=>unit('H000018'));}
+for(const [key,hand]of[['priest',['EN000013']],['priest-full',['EN000013',...Array(11).fill('H000018')]]]){copy('alpha-p8f-ashawe','alpha-p8g-'+key,'Prêtre impérial — '+key);SCENARIOS['alpha-p8g-'+key].testSetup.player1.hand=hand;}
+copy('alpha-p8f-ice','alpha-p8g-two-mages','Deux Mages, activations indépendantes');SCENARIOS['alpha-p8g-two-mages'].testSetup.player1.hand=[];SCENARIOS['alpha-p8g-two-mages'].testSetup.player1.servants=[unit('EDG000005'),unit('EDG000005')];
+if(new URLSearchParams(location.search).get('scenario')?.startsWith('alpha-p8g-')){const note=document.createElement('p');note.className='interface-alpha-note';note.style.cssText='position:fixed;left:25%;right:25%;top:64px;z-index:30000;background:#14202c;color:#d9edf8;padding:8px 12px;font:14px/1.4 Georgia;pointer-events:none';note.textContent='RECETTE P8G — état artificiel en mémoire, deck partiel et ressources imposées. Vitesse normale. Recharger réinitialise ; aucune progression de profil.';document.body.append(note);}
+const select=document.getElementById('scenarioSelect');for(const id of Object.keys(SCENARIOS).filter(id=>id.startsWith('alpha-p8g-')))if(select&&!select.querySelector('option[value="'+id+'"]'))select.add(new Option(SCENARIOS[id].label,id));

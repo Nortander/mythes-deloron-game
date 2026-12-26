@@ -464,7 +464,7 @@
       "channels": 1,
       "decodeFirefox": "decoded",
       "decodedSampleRate": 192000,
-      "effectiveRule": "P8F : un son à chaque arrivée spéciale, synchronisé avec apparition et pulsation ; cadence visuelle indépendante de ended. Deux lectures d’invocation au maximum, gain ×0,7, queues limitées à 900 ms avec fondu final de 80 ms. Résurrection depuis le cimetière silencieuse ; autres voix inchangées.",
+      "effectiveRule": "P8G : arrivée spéciale et pulsation synchronisées, cadence visuelle 500 ms indépendante de ended. Chaque lecture reste intégrale tant qu’aucune arrivée suivante réelle de sa série ne la rend intermédiaire ; seules les intermédiaires sont limitées à 900 ms avec fondu 80 ms. Gain ×0,7, deux lectures par série, huit lectures spéciales simultanées maximum sans préemption des dernières de séries distinctes. Les limites globales de silence et de fin de partie restent prioritaires. Résurrection silencieuse, autres voix inchangées.",
       "fileName": "SOUNDS000015.wav"
     },
     {

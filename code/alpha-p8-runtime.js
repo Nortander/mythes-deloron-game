@@ -63,6 +63,7 @@ await import('./alpha-p8d-scenarios.js');
 await import('./alpha-p8e-runtime.js');
 await import('./alpha-p8e-scenarios.js');
 await import('./alpha-p8f-scenarios.js');
+await import('./alpha-p8g-scenarios.js');
 invocationPresenter=createInvocationPresentation({identity,setup:()=>setupDepth,busySet:invocationWaits});
 installDruidDamageTrigger();
 window.AlphaP8Resolve?.(true);

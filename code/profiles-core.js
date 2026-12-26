@@ -1,3 +1,4 @@
+import {validateCollectionProgress,newCollectionProgress} from './collection-progress.js';
 import {validateCampaignStorage} from './campaign-model.js';
 import {DEFAULT_SETTINGS, validStoredSettings} from './settings-model.js';
 import {validateDeckStorageShape} from './decks-model.js';
@@ -34,6 +35,7 @@ export function validateState(state) {
     validatePseudo(profile.pseudo); validateSettings(profile.settings);
     validateDeckStorageShape(profile);
     validateCampaignStorage(profile.campaignProgress);
+    validateCollectionProgress(profile.collectionProgress);
     if (Object.hasOwn(profile,'lastNonCampaignAvatarId') && typeof profile.lastNonCampaignAvatarId !== 'string') fail('INVALID_DATA');
     if (Object.hasOwn(profile,'lastNonCampaignDeckId') && typeof profile.lastNonCampaignDeckId !== 'string') fail('INVALID_DATA');
     if (!record(profile.cards) || !Object.entries(profile.cards).every(([id,n])=>/^[A-Z]{1,5}\d{6}$/.test(id) && Number.isSafeInteger(n) && n >= 0)) fail('INVALID_DATA');
@@ -57,7 +59,7 @@ export function validateInitialCollection(initial) {
 function appendProfile(state, pseudo, initial) {
   validatePseudo(pseudo, state.profiles);
   const profile = {
-    profileId:crypto.randomUUID(), pseudo, settings:{musicVolume:DEFAULT_MUSIC_VOLUME},
+    profileId:crypto.randomUUID(), pseudo, collectionProgress:newCollectionProgress({complete:true}), settings:{musicVolume:DEFAULT_MUSIC_VOLUME},
     cards:structuredClone(initial.cards), avatars:[...initial.avatars], backs:[...initial.backs],
     initialGrant:{version:initial.version, sourceSha256:initial.source.sha256}
   };
@@ -71,11 +73,13 @@ export function createProfilesService(storage, initial) {
     load: () => storage.load(),
     subscribe: listener => storage.subscribe(listener),
     close: () => storage.close(),
-    createFirstProfile(pseudo) {
+    createFirstProfile(pseudo, {avatarId='AV000001'}={}) {
       return storage.update(state => {
         // Recheck in the transaction, even if two welcome pages loaded an empty registry.
         if (state.profiles.length !== 0) fail('FIRST_PROFILE_EXISTS');
-        state.activeProfileId = appendProfile(state,pseudo,initial).profileId;
+        if(!['AV000001','AV000002'].includes(avatarId))fail('INVALID_MATCH_REFERENCE');
+        const created=appendProfile(state,pseudo,initial);created.welcomeAvatarId=avatarId;
+        state.activeProfileId = created.profileId;
         return state;
       });
     },

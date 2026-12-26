@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "frame": {
+    "file": "assets/menu/menu-p8g-setting.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "innerBounds": [
+      135,
+      142,
+      1119,
+      1110
+    ]
+  },
+  "gems": {
+    "solo": {
+      "file": "assets/menu/menu-p8g-solo.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        61,
+        58,
+        1193,
+        1197
+      ],
+      "css": {
+        "width": 84.98683055311676,
+        "height": 84.98683055311676,
+        "left": 7.506584723441616,
+        "top": 7.392953610780884
+      }
+    },
+    "campaign": {
+      "file": "assets/menu/menu-p8g-campaign.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        59,
+        57,
+        1195,
+        1199
+      ],
+      "css": {
+        "width": 84.76357267950964,
+        "height": 84.76357267950964,
+        "left": 7.618213660245182,
+        "top": 7.470874288092465
+      }
+    },
+    "collection": {
+      "file": "assets/menu/menu-p8g-collection.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        59,
+        58,
+        1195,
+        1198
+      ],
+      "css": {
+        "width": 84.91228070175438,
+        "height": 84.91228070175438,
+        "left": 7.543859649122808,
+        "top": 7.396401690030499
+      }
+    },
+    "settings": {
+      "file": "assets/menu/menu-p8g-settings.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        57,
+        55,
+        1198,
+        1202
+      ],
+      "css": {
+        "width": 84.39407149084566,
+        "height": 84.39407149084566,
+        "left": 7.769314305816856,
+        "top": 7.622269591709324
+      }
+    }
+  }
+}

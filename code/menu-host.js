@@ -2,7 +2,7 @@ import {createMatchMusic} from './match-music.js';
 import {openProfileStorage} from './profiles-indexeddb.js';
 import {activeProfile} from './profiles-core.js';
 import {settingsView,effectiveMusicVolume} from './settings-model.js';
-const MENU_PAGES=new Set(['menu-principal.html','bienvenue.html','parametres.html','collection.html','preparation-solo.html','alpha-p8-review.html','alpha-p8a-review.html','alpha-p8b-review.html','alpha-p8c-review.html','alpha-p8d-review.html','alpha-p8e-review.html','alpha-p8f-review.html','campagnes.html']);
+const MENU_PAGES=new Set(['menu-principal.html','bienvenue.html','parametres.html','collection.html','preparation-solo.html','alpha-p8-review.html','alpha-p8a-review.html','alpha-p8b-review.html','alpha-p8c-review.html','alpha-p8d-review.html','alpha-p8e-review.html','alpha-p8f-review.html','alpha-p8g-review.html','menu-p8f-comparison.html','campagnes.html']);
 const frame=document.getElementById('menu-view'),trace=[];
 let preferences=settingsView({}),preview=null,duck=false,menuActive=false,cycle=0,current=null,transferFocus=false,store,closed=false;
 const inactive=()=>document.hidden||!document.hasFocus();let lastForeground=!inactive();

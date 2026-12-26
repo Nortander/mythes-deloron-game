@@ -1,9 +1,15 @@
+import {frameProfileImage} from './avatar-framing.js';
+import {avatarAssetMedia} from './avatar-assets.v1.js';
 import {uiSuccess,uiRefusal,uiNavigation,simpleButtons} from './ui-sounds.js';
 import {createProfilesService, graphemeCount, ProfileError} from './profiles-core.js';
 import {openProfileStorage} from './profiles-indexeddb.js';
 import {leaveWelcome} from './profile-navigation.js';
 
 const el=id=>document.getElementById(id);
+let selectedAvatar='AV000001';
+const choices=[...document.querySelectorAll('[data-welcome-avatar]')];
+function selectAvatar(id){selectedAvatar=id;for(const n of choices){const active=n.dataset.welcomeAvatar===id;n.setAttribute('aria-checked',String(active));n.tabIndex=active?0:-1;}}
+for(const n of choices){const image=n.querySelector('img');image.src=avatarAssetMedia[n.dataset.welcomeAvatar].profile;frameProfileImage(image,n.dataset.welcomeAvatar);n.onclick=()=>selectAvatar(n.dataset.welcomeAvatar);n.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End',' ' ,'Enter'].includes(e.key)){e.preventDefault();const other=selectedAvatar==='AV000001'?'AV000002':'AV000001';selectAvatar(e.key==='Home'?'AV000001':e.key==='End'?'AV000002':e.key.startsWith('Arrow')?other:n.dataset.welcomeAvatar);choices.find(n=>n.dataset.welcomeAvatar===selectedAvatar).focus();}};}
 let service, busy=true, firstAlreadyExists=false, pendingRefresh=false;
 const messages={
   EMPTY_PSEUDO:'Veuillez renseigner un pseudo.', SPACE_PSEUDO:'Le pseudo ne peut pas être composé uniquement d’espaces.',
@@ -47,7 +53,7 @@ el('profile-form').addEventListener('submit',async event=>{
   if(busy||firstAlreadyExists||!service)return;
   busy=true;controls();el('error').hidden=true;el('loading').textContent='Enregistrement de votre profil…';el('loading').hidden=false;
   try{
-    await service.createFirstProfile(el('pseudo').value);uiNavigation();
+    await service.createFirstProfile(el('pseudo').value,{avatarId:selectedAvatar});uiNavigation();
     // Navigation only after the profile, grant and active reference have committed together.
     leaveWelcome();
   }catch(error){

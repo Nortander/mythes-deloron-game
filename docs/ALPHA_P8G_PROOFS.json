@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "directory": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253",
+  "storage": "Existing isolated Firefox preserved; first-profile/progression fixtures in separate disposable browser contexts.",
+  "artificialValues": "0/24/50 wins, 250 distinct IDs and 2531 invocations are explicit disposable fixtures. Normal Solo arrival test uses a legal initial-grant deck, seed 1; no victory forced.",
+  "captureMethod": "Native Firefox screenshots captured at real time, about 5–7 fps, native Audio mozCaptureStream; no synthesis, accelerated playback or added soundtrack.",
+  "files": [
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/SOURCE-AUDIT.json",
+      "bytes": 8125,
+      "sha256": "e62eab3de9f15000d451b0e0b5f3b8cbc70c00dd6271a8c5fe0ae71bd27ef9d8"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/BASELINE-344.log",
+      "bytes": 35271,
+      "sha256": "f8a5b35ff010fcd607f7f43a31e892054bc332f29c321d36162e1d101f90a966"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/TESTS-FINAL-P8G.log",
+      "bytes": 38107,
+      "sha256": "feb720044c3ddb65b06aa4012a90fd32d3ae37d37d963bb1e2c2e7dab9e9a558"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/WELCOME-NATIVE-P8G.json",
+      "bytes": 1622,
+      "sha256": "2d3029344a471cd6dd70b76badaab34404979aed1dd04bab0695437b1ea20c8c"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/WELCOME-BACKS-EXTRA-NATIVE.json",
+      "bytes": 8183,
+      "sha256": "81f648ecb920f1728bfa51f3ee8873fb90f0d313ec46627348e4be8dee5bef1c"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/BACKS-NATIVE-P8G.json",
+      "bytes": 12939,
+      "sha256": "079a243bc6b6f5112068f5cb00586ee110b359082d18c51cd99d3f2ab456adee"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/NORMAL-SOLO-PROGRESS-NATIVE.json",
+      "bytes": 143413,
+      "sha256": "95b4cbd95b19e3bf5a9ce9fd44aa1efca913ef127d7159438e1bd6dcd49f3ff8"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/NORMAL-SOLO-DOUBLE-COMMAND-NATIVE.json",
+      "bytes": 144079,
+      "sha256": "c8f409b7160f45ef98d9ff0f56ba1d54851152a17c0a1d7e42f9cf43b89e7401"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/EFFECTS-NATIVE-P8G.json",
+      "bytes": 47968,
+      "sha256": "09ffe9cf7bb14825f538a31b4017fa5db794edaebdf7c7ac5d297f3ea13e1858"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/PRIEST-AI-NATIVE-P8G.json",
+      "bytes": 17700,
+      "sha256": "5b85eff0af494b71f8001d7cc813da34c1ca50300664e2cc5477bac13cc226e9"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/PRIEST-DOUBLE-NATIVE-P8G.json",
+      "bytes": 19752,
+      "sha256": "a8252ff20315e51280e6fa8056a62b62271ea0b02c5fdf5a8c838890591e436b"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/S15-UNIQUE-NATIVE.json",
+      "bytes": 4009,
+      "sha256": "b87ceec6bba03de52e25cd40f4187c1dd707ea93e9e68103291ba98bbdc66481"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/S15-MATRIX-NATIVE.json",
+      "bytes": 28705,
+      "sha256": "79a7dd9bd73048154309713236e0479d086da72b3178d9a8b75e04023af75e02"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/INVOCATION-CONTROLS-P8G.json",
+      "bytes": 158838,
+      "sha256": "b079912709d9d293cf78206cbcf2ab320a227f8a28218a153e12a35d28121b5b"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/VISUALS-SIZES-P8G.json",
+      "bytes": 56162,
+      "sha256": "8b2002c98bcdb79264ae77ad76c0027a3a4ece0020bed1f8505bdcc539c19378"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/NAVIGATION-FLOOR-P8G.json",
+      "bytes": 3630,
+      "sha256": "43f80a299d0fefdd36f19c5aff985951f71a2530aeb1869b66c84679bf6735ec"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/WELCOME-P8G-native-100.png",
+      "bytes": 397815,
+      "sha256": "9cea45553ac47340393d11709e3154ba81b8bcb14b57ad7c9be2e223d48c24cc"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/WELCOME-P8G-native-125.png",
+      "bytes": 308995,
+      "sha256": "a04e9425430e9555a58d5314108dd52873d5478e6ed2a4344c2132c0382f92f1"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/ASHAWE-FINAL-COLLECTION-P8G.png",
+      "bytes": 684935,
+      "sha256": "d17c896a4772cce32e876649d0729750ad4ee3c98d640b02a3b5a6a581171e5c"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/ASHAWE-FINAL-HAND-PREVIEW-P8G.png",
+      "bytes": 2996690,
+      "sha256": "eb0841e001528f824d0a3fb0f6b5da708e2b50f7b78048adaaaf4604339b21cd"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/ASHAWE-FINAL-BOARD-P8G.png",
+      "bytes": 3093450,
+      "sha256": "50a3f8cb5e093169ed7fefa7565c6c61bd6e35ffafcc31094ec87cef03a9a551"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/ASHAWE-FINAL-BOARD-PREVIEW-P8G.png",
+      "bytes": 2805209,
+      "sha256": "ec2fe13322e8f65c85bbd4bd9e1387ca1df85dec19b9a86296ebf62cb47e7f42"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/MENU-FIRST-P8F.png",
+      "bytes": 3177857,
+      "sha256": "149192cb64c381d3234abc7829756f12be567832ef4f570dceac7c7bbb83898a"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/MENU-P8G-native-100-REST.png",
+      "bytes": 2523369,
+      "sha256": "525e76ce5fcaaa4dad0efca906dd9fe12f6f7c01e3659afd932ba4e053ee4653"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/MENU-P8G-native-125-REST.png",
+      "bytes": 1857177,
+      "sha256": "f8bbe71d2e5859354c0b10f3f10fd025d829fa7b1b56a71c059314fe0b2dee3a"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/BACK-P8G-MIGRATED-KEYBOARD.png",
+      "bytes": 731856,
+      "sha256": "7bed023cf6676794550045dbc6924f8c1c333804d3b7d4748792a672791f8e1c"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/BACK-P8G-LIVE-UPDATE-FABRICATED.png",
+      "bytes": 737959,
+      "sha256": "60e4cf1ebc2f59e74abc7e9a50a7442552d21de1e6abd0190e8166d39c6bfe70"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/S15-UNIQUE-P8G-1X.webm",
+      "bytes": 857636,
+      "sha256": "e307a874eccff966f5ee0eccaa149f66ab5b7d2f5346868599c5f2fe4ef81b6b"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/S15-PIXIE-P8G-1X.webm",
+      "bytes": 1139868,
+      "sha256": "f6fdff027fb8ff388ae567bd085dd99fe0087ff911a45ae4d9764134bf5f3058"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/S15-TWO-MAGES-P8G-1X.webm",
+      "bytes": 942753,
+      "sha256": "b419a0984d245ac107e6a33f24a95cb7d5cac9e805ed491991d5894e548a0f48"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/HALO-menu-solo-native-100-HOVER.png",
+      "bytes": 2569470,
+      "sha256": "35747b61a3dadaff90744bb6f56dfb56e7eb56de3b9e5fa0a0c3e5cae84cef9b"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/HALO-menu-campaign-native-100-HOVER.png",
+      "bytes": 2558577,
+      "sha256": "8e9a76c202313f3c7ce50278fe83de842615caedf8172af34eb5407562aa52f2"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/HALO-menu-collection-native-100-HOVER.png",
+      "bytes": 2559431,
+      "sha256": "db39a777fcc53dd6932f42c02197268a0c183670bbfd49fbd50af1a08248e973"
+    },
+    {
+      "file": "G:/Mythes-d-Eloron-Workspace/.local/ALPHA-P8G-20261224-211253/HALO-menu-settings-native-100-HOVER.png",
+      "bytes": 2555992,
+      "sha256": "ae07957384c04df41fb3cb5cf5603c7f90054d14f948a50da74bead3cfeeefbc"
+    }
+  ]
+}
