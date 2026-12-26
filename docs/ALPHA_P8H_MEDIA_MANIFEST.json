@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "publishedBase": "35b9bb16c6d1438a08599c86dfb695de7d6c1345",
+  "source": {
+    "file": "assets/menu/menu-p8g-background.png",
+    "width": 1672,
+    "height": 941,
+    "bytes": 2290450,
+    "sha256": "76e452b2a1d12bda283a82dbcef0bcb59cd0bb0b2b27ea9aeb37022d35a6fbd6"
+  },
+  "method": "Fallback permitted by P8H: proportional Windows GDI+ HighQualityBicubic resampling from the approved original. No native-detail restoration; no outpainting delivered. Full HD and 4K are both derived/interpolated, not native captures.",
+  "sourceRectangle": [
+    0,
+    0.25,
+    1672,
+    940.5
+  ],
+  "reason": "Built-in image edit requested 1920×1080 but actually returned 1672×941; its panel joints also changed, so the generated edit was not selected. No higher-resolution original found. No API key configured. Original identity takes priority over an unapproved redesign.",
+  "rejectedAttempt": {
+    "file": "C:/Users/Clément Wymiens/.codex/generated_images/01a13fd1-6245-7c13-866e-9d3c7c04e025/exec-e2994494-b39f-4099-8834-9e6db154bf16.png",
+    "tool": "image_gen integrated edit",
+    "requested": [
+      1920,
+      1080
+    ],
+    "actual": [
+      1672,
+      941
+    ]
+  },
+  "resolutionSelection": "Physical covered pixels = max(CSS width, CSS height × 16/9) × DPR; above 1920 selects 4K, otherwise Full HD. Only selected source is requested initially. On failure: 4K → Full HD → original. Hash-versioned URLs.",
+  "assets": [
+    {
+      "file": "assets/menu/menu-p8h-background-1920x1080.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2797021,
+      "sha256": "3505fa7af962b7ca621cefcbc5e8f7e31e9794fdf2843d9b108ba7acb99b6ec8",
+      "format": "PNG RGB lossless",
+      "nativeDetail": false,
+      "interpolated": true
+    },
+    {
+      "file": "assets/menu/menu-p8h-background-3840x2160.png",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 9600388,
+      "sha256": "752fdd12056e74e1d19c33b33e9281fa1517ecd30d45418b487d7873894d6a56",
+      "format": "PNG RGB lossless",
+      "nativeDetail": false,
+      "interpolated": true
+    }
+  ]
+}

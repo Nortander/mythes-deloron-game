@@ -1,3 +1,4 @@
+import {installMenuBackground} from './menu-background.js';
 import {uiSuccess,uiRefusal,uiNavigation,simpleButtons} from './ui-sounds.js';
 import {activeProfile, ProfileError} from './profiles-core.js';
 import {openProfileStorage} from './profiles-indexeddb.js';
@@ -52,6 +53,6 @@ try {
   storage = await openProfileStorage();
   storage.subscribe(()=>refresh());
   el('product-version').textContent = await productVersionLabel().catch(()=>'Alpha de développement — version indisponible');
-  await el('menu-image').decode();
+  if(document.body.dataset.menuVersion==='P8H'){window.AlphaP8HBackground=installMenuBackground(el('menu-image'));await window.AlphaP8HBackground.ready;}else await el('menu-image').decode();
   await refresh();
 } catch(error) { fail(error); }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head><script src="./menu-entry.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mythes d’Eloron — Sanctuaire P8G publié</title>
+  <link rel="stylesheet" href="./main-menu.css">
+  <link rel="stylesheet" href="./gem-buttons.css">
+  <script type="module" src="./main-menu.js"></script>
+</head>
+<body aria-busy="true" data-menu-version="P8G">
+  <p id="menu-loading" role="status">Chargement de vos profils…</p>
+  <p id="menu-error" role="alert" hidden></p>
+  <div id="menu-content" hidden>
+    <h1 class="sr-only">Mythes d’Eloron — Sanctuaire P8G publié</h1>
+    <p class="sr-only">Profil actif : <span id="active-pseudo"></span></p>
+    <main>
+      <nav id="menu-stage" aria-label="Menu principal">
+        <img id="menu-image" src="../assets/menu/menu-p8g-background.png" alt="">
+        <img id="menu-logo" src="../assets/menu/menu-p8g-logo.png" alt="Mythes d’Eloron">
+        <div id="menu-row">
+          <span class="menu-mount inactive"><img class="stone-mount" src="../assets/menu/menu-p8g-setting.png" alt=""><button id="menu-multi" class="menu-zone" disabled aria-label="Multijoueur — prochainement disponible"><span>MULTIJOUEUR</span><small>PROCHAINEMENT<br>DISPONIBLE</small></button></span>
+          <span id="solo-gem" class="menu-mount"><img class="stone-mount" src="../assets/menu/menu-p8g-setting.png" alt=""><a id="menu-solo" class="menu-zone" href="./preparation-solo.html"><i class="crystal-shell" aria-hidden="true"><i class="crystal-window"><img class="crystal" src="../assets/menu/menu-p8g-solo.png" alt=""></i></i><span>PARTIE CONTRE<br>L’ORDINATEUR</span></a></span>
+          <span id="campaign-gem" class="menu-mount"><img class="stone-mount" src="../assets/menu/menu-p8g-setting.png" alt=""><a id="menu-campaign" class="menu-zone" href="./campagnes.html"><i class="crystal-shell" aria-hidden="true"><i class="crystal-window"><img class="crystal" src="../assets/menu/menu-p8g-campaign.png" alt=""></i></i><span>CAMPAGNE</span></a></span>
+          <span id="collection-gem" class="menu-mount"><img class="stone-mount" src="../assets/menu/menu-p8g-setting.png" alt=""><a id="menu-collection" class="menu-zone" href="./collection.html?from=menu"><i class="crystal-shell" aria-hidden="true"><i class="crystal-window"><img class="crystal" src="../assets/menu/menu-p8g-collection.png" alt=""></i></i><span>COLLECTION</span></a></span>
+          <span class="menu-mount inactive"><img class="stone-mount" src="../assets/menu/menu-p8g-setting.png" alt=""><button id="menu-stats" class="menu-zone" disabled aria-label="Statistiques — prochainement disponible"><span>STATISTIQUES</span><small>PROCHAINEMENT<br>DISPONIBLE</small></button></span>
+          <span id="settings-gem" class="menu-mount"><img class="stone-mount" src="../assets/menu/menu-p8g-setting.png" alt=""><a id="menu-settings" class="menu-zone" href="./parametres.html"><i class="crystal-shell" aria-hidden="true"><i class="crystal-window"><img class="crystal" src="../assets/menu/menu-p8g-settings.png" alt=""></i></i><span>PARAMÈTRES</span></a></span>
+        </div>
+      </nav>
+    </main>
+    <footer>
+      <p id="solo-availability" class="interface-alpha-note">Alpha : lancement de partie à raccorder.</p>
+      <p id="product-version"></p>
+    </footer>
+  </div>
+</body>
+</html>

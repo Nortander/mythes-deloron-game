@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "directory": ".local/ALPHA-P8H-20261226-214652",
+  "notes": [
+    "Native Firefox rendering, viewport emulations and physical 1920×947 surface clearly distinguished in NATIVE-P8H.json",
+    "4K DPR1 is emulated, no physical 4K monitor proof",
+    "DPR2 uses separate disposable storage; original user profiles untouched",
+    "Both output assets are interpolated, not native-detail HD restoration"
+  ],
+  "files": [
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/NATIVE-P8H.json",
+      "bytes": 60324,
+      "sha256": "6a1a0cd0485ba2b12fae39828b55e5e2caa33dd9cf8d5f3deb3e2d9d58e9cfa4"
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/NATIVE-P8H-FIRST.json",
+      "bytes": 51272,
+      "sha256": "76fbd908d6a1f0300892631a52f6e39bb021340ea8b86d8bc62e917b2311d1c7"
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/DERIVATION-METHOD.json",
+      "bytes": 769,
+      "sha256": "1c3f5caa15f4f7dfc233a8f01459960867810a442fca5c94e59480d1f4abc024"
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/TESTS-FINAL-P8H.log",
+      "bytes": 39236,
+      "sha256": "ca3b5e6412fb1e72712c0e9ff3a0b31ae5395567cf800616c1c556b0dffd33b3"
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/MENU-P8H-NATIVE-100-FINAL.png",
+      "bytes": 2689650,
+      "sha256": "21eaba2db301afc6887740f715ecb1a3742a65086965fbe01954df842f3971de",
+      "captureWidth": 1920,
+      "captureHeight": 947
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/MENU-P8G-SAME-SIZE-P8H.png",
+      "bytes": 2523369,
+      "sha256": "525e76ce5fcaaa4dad0efca906dd9fe12f6f7c01e3659afd932ba4e053ee4653",
+      "captureWidth": 1920,
+      "captureHeight": 947
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/MENU-P8H-EMULATED-3840x2160.png",
+      "bytes": 9581459,
+      "sha256": "fd0724791a19bc78937591a6ae0aa6b24cbebb1de6557b7b4dcdea744b6ac35b",
+      "captureWidth": 3840,
+      "captureHeight": 2160
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/MENU-P8H-DPR2-EMULATED.png",
+      "bytes": 5711687,
+      "sha256": "575b5c00a40e6c62e9f5098edd08d8fc24716072e9f750c66b05dd8f951a981e",
+      "captureWidth": 2732,
+      "captureHeight": 1536
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/MENU-P8H-NATIVE-125.png",
+      "bytes": 1816189,
+      "sha256": "6979ad20a3ebfe70218efa5dacf4f5df45ada99c2b5562e1b7da2c5b137448dd",
+      "captureWidth": 1536,
+      "captureHeight": 758
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/CROPS-100-P8H.png",
+      "bytes": 764803,
+      "sha256": "4572ef73c51b77b7eb7842f5863b8e18be34fc334b658a5132cdeae6f52ee83c",
+      "captureWidth": 1550,
+      "captureHeight": 866
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/FALLBACK-HD-P8H.png",
+      "bytes": 8466595,
+      "sha256": "4f9809d833183166749af181ea493356a3ac290f25c0b6e9587bde26383e7408",
+      "captureWidth": 3840,
+      "captureHeight": 2160
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/FALLBACK-ORIGINAL-P8H.png",
+      "bytes": 8742609,
+      "sha256": "3c4561cfd4325f9984497f56d36d204c53f87d5b830ef716079d94f802a5e3e8",
+      "captureWidth": 3840,
+      "captureHeight": 2160
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/FOCUS-P8H.png",
+      "bytes": 2726124,
+      "sha256": "1e42bded78e4dc76e2d719480e918baae11fde82be1009feda92f75c7bf418c0",
+      "captureWidth": 1920,
+      "captureHeight": 947
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/HALO-P8H-solo.png",
+      "bytes": 2732670,
+      "sha256": "d729e88ca4e41661b1947d76c2a807a6aa0c7efcfe75aa73e88f3b9cbc494d28",
+      "captureWidth": 1920,
+      "captureHeight": 947
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/HALO-P8H-campaign.png",
+      "bytes": 2721738,
+      "sha256": "495d7392143f17aac97a84eab61a31324d498cf7fb0daa47196224fa65845f61",
+      "captureWidth": 1920,
+      "captureHeight": 947
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/HALO-P8H-collection.png",
+      "bytes": 2722537,
+      "sha256": "755ccc53c345e8c7509303dc6067b627f5cdf7512fef4e4f355b0fcc4903bead",
+      "captureWidth": 1920,
+      "captureHeight": 947
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/HALO-P8H-settings.png",
+      "bytes": 2719121,
+      "sha256": "b4bcf2074210e3d303f3cc8e82a382c4e1ff83e271f48a5747b7e0e1ac96b13f",
+      "captureWidth": 1920,
+      "captureHeight": 947
+    },
+    {
+      "file": ".local/ALPHA-P8H-20261226-214652/HASH-URL-P8H.json",
+      "bytes": 488,
+      "sha256": "9f8d9dbd0db9f57b5ffd2741686928c2730aa4f51975a5b7a94e7719ae1d85a9"
+    }
+  ]
+}
