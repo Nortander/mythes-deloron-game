@@ -14520,6 +14520,7 @@ async function resolveBatch14FBelialStartTurnDecision(player) {
   const payment = consumeSouls(p, amount, 'batch14f-belial-regen');
   const heal = amount * 5;
   setAvatarHitPoints(p, hpBefore + heal);
+  window.EloronStatistics?.resolved({type:'heal',actor:p.key,owner:p.key,amount:Math.max(0,Math.min(50,avatarHitPoints(p))-hpBefore)});
   const echoPilePulse = pulseBatch11EchoPile(p, 'batch14f-belial-regen');
   const avatarPulse = pulseBatch14FBelialAvatar(p);
   const result = {success:true, playerId:p.key, choice:'consume', amount, heal, payment, hpBefore, hpAfter:avatarHitPoints(p), echoesBefore:echoes, echoesAfter:Number(p.resourceState?.souls || 0), echoPilePulse, avatarPulse};
@@ -20209,6 +20210,8 @@ async function applyDamage(fc, amount, options={}) {
   pdvEl.textContent = displayPdv;
   pdvEl.className   = displayPdv < maxPdv ? 'fc-pdv-val red' : 'fc-pdv-val';
   fc.dataset.pdv    = displayPdv;
+  const statisticsActor=options.statisticsActor||fc._batch09DamageContext?.sourcePlayerKey||fc._killer?.dataset.player||window.EloronStatistics?.actor();
+  window.EloronStatistics?.resolved({type:'damage',actor:statisticsActor,owner:fc.dataset.player,amount:damageApplied});
   updateRageState(fc);
   if(damageApplied>0&&typeof options.onDamageRendered==='function')options.onDamageRendered(fc,{before:curPdv,after:displayPdv,amount:damageApplied});
   p8fDruidTrigger=window.AlphaP8FDruid?.capture(fc._killer,damageApplied)||null;
@@ -20237,7 +20240,7 @@ async function applyDamage(fc, amount, options={}) {
     fc.dataset.dead = '1';
     const cemeteryOptions = fc._batch11EchoCaptureContext ? {echoCapture:fc._batch11EchoCaptureContext} : {};
     if (fc._batch12aResolutionId || batch12aCurrentResolutionId()) cemeteryOptions.batch12aResolutionId = fc._batch12aResolutionId || batch12aCurrentResolutionId();
-    await sendToCemetery(fc, {...cemeteryOptions, ...(options.cemeteryOptions || {})});
+    await sendToCemetery(fc, {...cemeteryOptions, ...(options.cemeteryOptions || {}),statisticsActor});
     return true;
   }
   return false;
@@ -20510,6 +20513,7 @@ async function sendToCemetery(fc, options={}) {
             }
           : null;
         graveyardOwner.graveyard.push(maraborcEntry || cardId);
+        window.EloronStatistics?.resolved({type:'destroy',actor:options.statisticsActor||options.killer?.dataset.player||fc._batch09DamageContext?.sourcePlayerKey||fc._killer?.dataset.player||window.EloronStatistics.actor(),owner:player,cardId,faction:d.fac,sourceCardId:options.killer?.dataset.id||fc._killer?.dataset.id||window.EloronStatistics.sourceCardId()});
         if(fc.dataset.batch15eOriginalOwner) batch15EAssignZoneIdentity(graveyardOwner,'graveyard',graveyardOwner.graveyard.length-1,{cardId,occurrenceId:fc.dataset.instance,originalOwnerId:fc.dataset.batch15eOriginalOwner});
         fc.dataset.cemeteryRecorded = '1';
         window.AlphaP7?.onCemeteryTransfer?.(fc,graveyardOwner);
@@ -21007,7 +21011,7 @@ async function attackAvatar(attacker, adversePlayer) {
     return;
   }
   // Riposte avatar (ATK = 5), sauf effet explicite de Gitzo.
-  if (attacker.dataset.id !== 'GOB000020') await applyDamage(attacker, 5);
+  if (attacker.dataset.id !== 'GOB000020') await applyDamage(attacker, 5, {statisticsActor:playerKey(adversePlayer)});
 
   batch06ApplyAttackExhaustion(attacker);
   await batch15fDrainDraws();

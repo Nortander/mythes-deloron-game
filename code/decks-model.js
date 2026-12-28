@@ -1,5 +1,6 @@
 import {deckCompositionConditions} from './deck-composition-conditions.js';
 // Deck definitions reference possessions; no copy is reserved or consumed between decks.
+export const MAX_ACTIVE_DECKS=13;
 export const DECK_RULES_REVISION='alpha-p8e-1';
 export class DeckError extends Error{constructor(code,errors=[]){super(code);this.code=code;this.errors=errors;}}
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
@@ -60,7 +61,7 @@ export function createDecksService(storage,catalogue){
       if(!Number.isSafeInteger(revision))throw new DeckError('STALE_STATE');
       const copy=deckSnapshot(draft);
       return storage.update(state=>{const p=owner(state,copy.profileId),decks=p.decks||[],index=decks.findIndex(d=>d.deckId===copy.deckId);
-        if(isNew?(index!==-1||decks.length>=13):(index===-1))throw new DeckError(isNew&&decks.length>=13?'DECK_LIMIT':'STALE_STATE');
+        if(isNew?(index!==-1||decks.length>=MAX_ACTIVE_DECKS):(index===-1))throw new DeckError(isNew&&decks.length>=MAX_ACTIVE_DECKS?'DECK_LIMIT':'STALE_STATE');
         if(isNew){copy.creationNumber=nextDeckNumber(p);}else if(copy.creationNumber!==decks[index].creationNumber)throw new DeckError('STALE_STATE');
         copy.name=normalizeDeckName(copy.name,copy.creationNumber);const result=validateDeck(copy,p,catalogue.cards,catalogue.backs);if(!result.valid)throw new DeckError('INVALID_DECK',result.errors);
         copy.validationRevision=DECK_RULES_REVISION;

@@ -72,6 +72,7 @@ const publishableP8EAssets = ["assets/menu/menu-p8e-background.png", "assets/men
 const publishableP8FAssets = ['assets/menu/menu-p8f-background.png','assets/menu/menu-p8f-solo.png','assets/menu/menu-p8f-campaign.png','assets/menu/menu-p8f-collection.png','assets/menu/menu-p8f-settings.png'];
 const publishableP8GAssets = ['assets/menu/menu-p8g-background.png','assets/menu/menu-p8g-logo.png','assets/menu/menu-p8g-setting.png','assets/menu/menu-p8g-solo.png','assets/menu/menu-p8g-campaign.png','assets/menu/menu-p8g-collection.png','assets/menu/menu-p8g-settings.png'];
 const publishableP8HAssets = ['assets/menu/menu-p8h-background-1920x1080.png','assets/menu/menu-p8h-background-3840x2160.png'];
+const publishableStatisticsAssets=['assets/coloriages/COLORIAGE_000007.png'];
 const EXPECTED_ORIGIN = "https://github.com/Nortander/mythes-deloron-game.git";
 
 const requiredFiles = [
@@ -391,7 +392,7 @@ function verifyGit() {
       .filter(Boolean);
     const trackedAssets = trackedLocalFiles.filter((line) => line.startsWith("assets/")).sort();
     const trackedDataFiles = trackedLocalFiles.filter((line) => line.startsWith("data/"));
-    const expectedAssets = [...toleratedTrackedLegacyAssets, ...publishableInterfaceAssets.filter(f=>!/^assets\/avatars-(profil|silhouettes)\//.test(f)), ...publishableP8AVisuals, ...publishableMenuMusicAssets, ...publishableSoundAssets, ...publishableCampaignAssets, ...publishableP8DAssets, ...publishableP8EAssets, ...publishableP8FAssets, ...publishableP8GAssets, ...publishableP8HAssets].sort();
+    const expectedAssets = [...toleratedTrackedLegacyAssets, ...publishableInterfaceAssets.filter(f=>!/^assets\/avatars-(profil|silhouettes)\//.test(f)), ...publishableP8AVisuals, ...publishableMenuMusicAssets, ...publishableSoundAssets, ...publishableCampaignAssets, ...publishableP8DAssets, ...publishableP8EAssets, ...publishableP8FAssets, ...publishableP8GAssets, ...publishableP8HAssets, ...publishableStatisticsAssets].sort();
 
     const trackedAssetsMatchAllowlist =
       trackedAssets.length === expectedAssets.length &&

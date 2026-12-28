@@ -1,3 +1,4 @@
+import {newStatistics,validateStatistics} from './statistics-model.js';
 import {validateCollectionProgress,newCollectionProgress} from './collection-progress.js';
 import {validateCampaignStorage} from './campaign-model.js';
 import {DEFAULT_SETTINGS, validStoredSettings} from './settings-model.js';
@@ -36,6 +37,7 @@ export function validateState(state) {
     validateDeckStorageShape(profile);
     validateCampaignStorage(profile.campaignProgress);
     validateCollectionProgress(profile.collectionProgress);
+    validateStatistics(profile.statistics);
     if (Object.hasOwn(profile,'lastNonCampaignAvatarId') && typeof profile.lastNonCampaignAvatarId !== 'string') fail('INVALID_DATA');
     if (Object.hasOwn(profile,'lastNonCampaignDeckId') && typeof profile.lastNonCampaignDeckId !== 'string') fail('INVALID_DATA');
     if (!record(profile.cards) || !Object.entries(profile.cards).every(([id,n])=>/^[A-Z]{1,5}\d{6}$/.test(id) && Number.isSafeInteger(n) && n >= 0)) fail('INVALID_DATA');
@@ -59,7 +61,7 @@ export function validateInitialCollection(initial) {
 function appendProfile(state, pseudo, initial) {
   validatePseudo(pseudo, state.profiles);
   const profile = {
-    profileId:crypto.randomUUID(), pseudo, collectionProgress:newCollectionProgress({complete:true}), settings:{musicVolume:DEFAULT_MUSIC_VOLUME},
+    profileId:crypto.randomUUID(), statistics:newStatistics({complete:true}), pseudo, collectionProgress:newCollectionProgress({complete:true}), settings:{musicVolume:DEFAULT_MUSIC_VOLUME},
     cards:structuredClone(initial.cards), avatars:[...initial.avatars], backs:[...initial.backs],
     initialGrant:{version:initial.version, sourceSha256:initial.source.sha256}
   };

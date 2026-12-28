@@ -1,3 +1,6 @@
+import {migrateStatistics,statisticsNeedsMigration} from './statistics-model.js';
+import {evaluateAchievements} from './statistics-achievements.js';
+import {loadStatisticsReference} from './statistics-reference.js';
 import {migrateCollectionProgress} from './collection-progress.js';
 import {emptyState, validateState, ProfileError} from './profiles-core.js';
 
@@ -6,6 +9,7 @@ export const PROFILE_DATABASE_VERSION = 1;
 
 // The service only needs load/update/subscribe/close; a future native adapter can replace this one.
 export async function openProfileStorage() {
+  const {catalogue,definitions}=await loadStatisticsReference();
   if (!globalThis.indexedDB) throw new ProfileError('STORAGE_UNAVAILABLE');
   const db = await new Promise((resolve,reject) => {
     const request = indexedDB.open(PROFILE_DATABASE, PROFILE_DATABASE_VERSION);
@@ -51,6 +55,7 @@ export async function openProfileStorage() {
               const current = validateState(request.result);
               if (expectedRevision !== undefined && current.revision !== expectedRevision) throw new ProfileError('STALE_STATE');
               next = change(structuredClone(current));
+              for(const p of next.profiles)evaluateAchievements(p,catalogue,definitions);
               next.revision = current.revision + 1;
               validateState(next);
               store.put(current, 'previous');
@@ -70,7 +75,7 @@ export async function openProfileStorage() {
     subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener); },
     close() { channel?.close(); db.close(); listeners.clear(); }
   };
-  const initial=await storage.load();
-  if(initial.profiles.some(p=>!p.collectionProgress))await storage.update(state=>migrateCollectionProgress(state));
+  let initial=await storage.load();
+  while(initial.profiles.some(p=>!p.collectionProgress||statisticsNeedsMigration(p))){try{await storage.update(state=>migrateStatistics(migrateCollectionProgress(state)),initial.revision);}catch(error){if(error.code!=='STALE_STATE')throw error;}initial=await storage.load();}
   return storage;
 }

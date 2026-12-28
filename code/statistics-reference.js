@@ -1,0 +1,2 @@
+let pending;
+export function loadStatisticsReference(){return pending||=Promise.all(['collection-catalogue.json','statistics-achievements.v1.json'].map(async file=>{const r=await fetch(new URL(file,import.meta.url));if(!r.ok)throw Error('STATISTICS_REFERENCE_UNAVAILABLE');return r.json();})).then(([catalogue,registry])=>({catalogue,definitions:registry.achievements})).catch(e=>{pending=null;throw e;});}

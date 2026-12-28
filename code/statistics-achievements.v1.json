@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "achievements": [
+    {
+      "id": "HF000001",
+      "title": "LE CERCLE SE REFERME",
+      "description": "Terminer la campagne « La guerre de la Convocation ».",
+      "secret": false
+    },
+    {
+      "id": "HF000002",
+      "title": "DRAGON AU DODO !",
+      "description": "Terminer la campagne « Le souffle de l’Hiver ».",
+      "secret": false
+    },
+    {
+      "id": "HF000003",
+      "title": "LE FEU, ÇA BRÛLE",
+      "description": "Terminer la campagne « L’ombre du Phénix ».",
+      "secret": false
+    },
+    {
+      "id": "HF000004",
+      "title": "VUE DE DOS",
+      "description": "Posséder au moins 10 dos de cartes différents.",
+      "secret": false
+    },
+    {
+      "id": "HF000005",
+      "title": "PERSONNAGE PRINCIPAL",
+      "description": "Posséder au moins 5 avatars différents.",
+      "secret": false
+    },
+    {
+      "id": "HF000006",
+      "title": "LES TREIZE… PLUS UN.",
+      "description": "Posséder les 14 avatars de base.",
+      "secret": false
+    },
+    {
+      "id": "HF000007",
+      "title": "CERCLE ÉLARGI",
+      "description": "Débloquer un total de 20 avatars différents.",
+      "secret": false
+    },
+    {
+      "id": "HF000008",
+      "title": "LES SANS-REPOS",
+      "description": "Jouer 5 fois un même Serviteur possédant le mot-clef [Serviteur de la rune] au cours d’une même partie.",
+      "secret": false
+    },
+    {
+      "id": "HF000009",
+      "title": "ARMÉES RUNIQUES",
+      "description": "Invoquer un total de 1 000 Serviteurs.",
+      "secret": false
+    },
+    {
+      "id": "HF000010",
+      "title": "ARCHIMAGE",
+      "description": "Jouer un total de 500 Sorts.",
+      "secret": false
+    },
+    {
+      "id": "HF000011",
+      "title": "CHASSEUR-CUEILLEUR",
+      "description": "Jouer un total de 150 Approvisionnements.",
+      "secret": false
+    },
+    {
+      "id": "HF000012",
+      "title": "LES BELLES AU BOIS DORMANT",
+      "description": "Posséder au moins 1 exemplaire de chaque Serviteur de la faction des « Elfes des bois ».",
+      "secret": false
+    },
+    {
+      "id": "HF000013",
+      "title": "BEAUTÉS FROIDES",
+      "description": "Posséder au moins 1 exemplaire de chaque Serviteur de la faction des « Elfes de glace ».",
+      "secret": false
+    },
+    {
+      "id": "HF000014",
+      "title": "AU NOM DE L’HUMANITÉ",
+      "description": "Posséder au moins 1 exemplaire de chaque Serviteur de la faction des « Humains ».",
+      "secret": false
+    },
+    {
+      "id": "HF000015",
+      "title": "TÊTES DE PIOCHES !",
+      "description": "Posséder au moins 1 exemplaire de chaque Serviteur de la faction des « Nains ».",
+      "secret": false
+    },
+    {
+      "id": "HF000016",
+      "title": "AMIS DES BÊTES",
+      "description": "Posséder au moins 1 exemplaire de chaque Serviteur de la faction des « Bêtes ».",
+      "secret": false
+    },
+    {
+      "id": "HF000017",
+      "title": "ÇA SENT L’ORC RENFERMÉ",
+      "description": "Posséder au moins 1 exemplaire de chaque Serviteur de la faction des « Orcs ».",
+      "secret": false
+    },
+    {
+      "id": "HF000018",
+      "title": "MUGWA, GRAND !",
+      "description": "Posséder au moins 1 exemplaire de chaque Serviteur de la faction des « Trolls ».",
+      "secret": false
+    },
+    {
+      "id": "HF000019",
+      "title": "LES ENFANTS DE NOR",
+      "description": "Posséder au moins 1 exemplaire de chaque Serviteur de la faction des « Elfes noirs ».",
+      "secret": false
+    },
+    {
+      "id": "HF000020",
+      "title": "NEUTRES JUSQU’À PREUVE DU CONTRAIRE",
+      "description": "Posséder au moins 1 exemplaire de chaque Serviteur de la faction des « Non-affiliés ».",
+      "secret": false
+    },
+    {
+      "id": "HF000021",
+      "title": "COMPLÉTIONNISTE",
+      "description": "Posséder au moins 1 exemplaire de chaque carte obtenable du jeu.",
+      "secret": false
+    },
+    {
+      "id": "HF000022",
+      "title": "RAVAGEUR",
+      "description": "En partie contre l’ordinateur ou en multijoueur, détruire 1 000 Serviteurs adverses.",
+      "secret": false
+    },
+    {
+      "id": "HF000023",
+      "title": "C’EST PAS PASSÉ LOIN !",
+      "description": "Remporter une partie contre l’ordinateur ou multijoueur avec votre avatar à 1 point de vie.",
+      "secret": false
+    },
+    {
+      "id": "HF000024",
+      "title": "EX-AEQUO",
+      "description": "En partie contre l’ordinateur ou en multijoueur, aboutir à un match nul.",
+      "secret": false
+    },
+    {
+      "id": "HF000025",
+      "title": "DÉDOUBLEMENT DE PERSONNALITÉ",
+      "description": "Changer d’avatar en cours de partie.",
+      "secret": false
+    },
+    {
+      "id": "HF000026",
+      "title": "GRLU-WMWMIUN !",
+      "description": "Posséder au moins 1 exemplaire de chaque Serviteur de la faction des « Gobelins ».",
+      "secret": false
+    },
+    {
+      "id": "HF000027",
+      "title": "LA NUIT DES MORTS-VIVANTS",
+      "description": "Posséder au moins 1 exemplaire de chaque Serviteur de la faction des « Morts-vivants ».",
+      "secret": false
+    },
+    {
+      "id": "HF000028",
+      "title": "BIENVENUE, ÉTRANGER !",
+      "description": "En difficulté « Novice », remporter 10 parties contre l’ordinateur.",
+      "secret": false
+    },
+    {
+      "id": "HF000029",
+      "title": "UN BON DÉBUT",
+      "description": "En difficulté « Adepte », remporter 10 parties contre l’ordinateur.",
+      "secret": false
+    },
+    {
+      "id": "HF000030",
+      "title": "UN COUP DE MAÎTRE",
+      "description": "En difficulté « Maître », remporter 10 parties contre l’ordinateur.",
+      "secret": false
+    },
+    {
+      "id": "HF000031",
+      "title": "PRÉTENDANT AU CERCLE",
+      "description": "En difficulté « Mage du Cercle », remporter 10 parties contre l’ordinateur.",
+      "secret": false
+    },
+    {
+      "id": "HF000032",
+      "title": "TREIZE À ZÉRO",
+      "description": "En difficulté « Mage du Cercle », remporter la partie contre chacun des 13 avatars de base (hors Rohen Tahir).",
+      "secret": false
+    },
+    {
+      "id": "HF000033",
+      "title": "INVAINCU",
+      "description": "En difficulté « Mage du Cercle » ou en multijoueur, remporter 10 parties d’affilée.",
+      "secret": false
+    },
+    {
+      "id": "HF000034",
+      "title": "MULTICLONAGE",
+      "description": "Au cours d’une même partie, invoquer au moins 10 fois le même Serviteur.",
+      "secret": false
+    },
+    {
+      "id": "HF000035",
+      "title": "OÙ SONT MES CLEFS ?",
+      "description": "En partie contre l’ordinateur ou en multijoueur, jouer le Sort « Porte infranchissable ».",
+      "secret": false
+    },
+    {
+      "id": "HF000036",
+      "title": "TERRES SACRÉES",
+      "description": "Détruire 100 Serviteurs de la faction des « Morts-vivants » avec le « Druide ».",
+      "secret": true
+    },
+    {
+      "id": "HF000037",
+      "title": "SACRIFICES PAYANTS",
+      "description": "Au cours d’une même partie, générer 15 de Lenya grâce à la carte « Autel sanglant ».",
+      "secret": true
+    },
+    {
+      "id": "HF000038",
+      "title": "CHERCHER L’AUBE À QUATORZE HEURES",
+      "description": "Au cours d’une même partie, invoquer tous les Serviteurs de l’ordre de l’Aube.",
+      "secret": true
+    },
+    {
+      "id": "HF000039",
+      "title": "PERMAGEL",
+      "description": "Au cours d’une même partie, infliger [Gel] ou [Coup de glace] à des Serviteurs pendant 50 tours cumulés.",
+      "secret": true
+    },
+    {
+      "id": "HF000040",
+      "title": "ÉCHO, ÉCHO, ÉCHO…",
+      "description": "Au cours d’une même partie, générer et consommer 100 Échos.",
+      "secret": true
+    },
+    {
+      "id": "HF000041",
+      "title": "BESOIN D’UN DOCTEUR ?",
+      "description": "Au cours d’une même partie, rendre 100 points de vie cumulés à vos Serviteurs ou à votre avatar.",
+      "secret": true
+    },
+    {
+      "id": "HF000042",
+      "title": "C’EST PAS DU JEU !",
+      "description": "Utiliser le Sort « Ultime trahison » 10 fois.",
+      "secret": true
+    },
+    {
+      "id": "HF000043",
+      "title": "PETIT MAIS COSTAUD !",
+      "description": "Améliorer 50 Serviteurs grâce à la capacité spéciale du « Troll-nain ».",
+      "secret": true
+    },
+    {
+      "id": "HF000044",
+      "title": "SURABONDANCE",
+      "description": "Piocher un total de 5 000 cartes.",
+      "secret": true
+    },
+    {
+      "id": "HF000045",
+      "title": "AU SECOURS DE L’APPRENTI",
+      "description": "Jouer « Gabar, l’apprenti magicien maladroit » et le faire évoluer au maximum au cours d’une même partie.",
+      "secret": true
+    },
+    {
+      "id": "HF000046",
+      "title": "AU SUIVANT !",
+      "description": "Remporter un total de 250 parties (contre l’ordinateur ou en multijoueur).",
+      "secret": true
+    },
+    {
+      "id": "HF000047",
+      "title": "À QUI LE TOUR ?",
+      "description": "Remporter un total de 500 parties (contre l’ordinateur ou en multijoueur).",
+      "secret": true
+    },
+    {
+      "id": "HF000048",
+      "title": "LA FAUTE À PAS DE CHANCE",
+      "description": "Perdre 5 parties d’affilée en mode « Partie contre l’ordinateur ».",
+      "secret": true
+    },
+    {
+      "id": "HF000049",
+      "title": "LA FIN DE L’HIVER",
+      "description": "En mode « Partie contre l’ordinateur », détruire « Le Tisseur de Givre ».",
+      "secret": true
+    },
+    {
+      "id": "HF000050",
+      "title": "QU’EST-CE QU’ON S’AMUSE !",
+      "description": "Débloquer votre premier coloriage à télécharger.",
+      "secret": true
+    }
+  ]
+}

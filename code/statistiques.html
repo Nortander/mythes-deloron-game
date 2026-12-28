@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mythes d’Eloron — Statistiques</title><link rel="stylesheet" href="./statistiques.css"><script src="./menu-entry.js"></script></head><body aria-busy="true">
+<div class="app">
+<header class="header">
+ <div class="brand"><h1>STATISTIQUES</h1><p>MYTHES D’ELORON</p></div>
+ <div class="header-right"><a class="main-menu" id="main-menu" href="./menu-principal.html" data-ui-sound="menu" aria-label="Retour au menu principal"><img src="../assets/icones/IC00000MENU.png" alt="Menu principal"></a></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <nav class="nav-panel" aria-label="Rubriques statistiques">
+ <h2 class="nav-heading">Votre registre</h2>
+ <div class="nav-list" id="nav"></div>
+ </nav>
+ <div class="aside-panel">
+  <h3>Périmètre des statistiques</h3>
+  <p class="scope-note" id="sidebar-scope">Les préférences de jeu et l’historique peuvent être filtrés par période. La collection représente votre état actuel ; les hauts-faits et Divers sont cumulatifs.</p>
+  <p class="small-note" id="tracking-since"></p>
+ </div>
+</aside>
+<main class="workspace">
+ <div class="workspace-top">
+  <h2 id="page-title">Style de jeu</h2>
+  <div class="filters" id="filters">
+   <div class="filter"><label for="period">Période</label><select id="period"><option value="today">Aujourd’hui</option><option value="week">Cette semaine</option><option value="month">Ce mois-ci</option><option value="year">Cette année</option><option value="all" selected>Depuis le début</option></select></div>
+   <div class="filter"><label for="mode">Mode de jeu</label><select id="mode"><option value="all">Tous types de parties (hors campagne)</option><option value="ai">Contre l’ordinateur</option><option value="multi">Multijoueur</option></select></div>
+   <span id="scope-label" hidden>Progression globale · depuis le début</span>
+  </div>
+ </div>
+ <div id="content" class="scroll" tabindex="0" aria-label="Contenu des statistiques"></div>
+</main>
+</div>
+<footer class="foot"><span id="product-version"></span></footer>
+</div>
+<script type="module" src="./statistiques.js"></script></body></html>
