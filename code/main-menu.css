@@ -26,3 +26,7 @@ footer{position:absolute;z-index:2;left:50%;bottom:12px;transform:translateX(-50
 #campaign-gem .crystal{width:84.76357268%;height:84.76357268%;left:7.61821366%;top:7.47087429%}
 #collection-gem .crystal{width:84.91228070%;height:84.91228070%;left:7.54385965%;top:7.39640169%}
 #settings-gem .crystal{width:84.39407149%;height:84.39407149%;left:7.76931431%;top:7.62226959%}
+
+/* Silver follows the existing IC00000STATS convention, with the Sanctuaire silhouette. */
+#stats-gem{--tint:#f0f7ff;--halo:174 206 244}
+#stats-gem .crystal{width:84.68941382%;height:84.68941382%;left:7.58775767%;top:7.54178056%}

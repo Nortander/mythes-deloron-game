@@ -72,7 +72,7 @@ const publishableP8EAssets = ["assets/menu/menu-p8e-background.png", "assets/men
 const publishableP8FAssets = ['assets/menu/menu-p8f-background.png','assets/menu/menu-p8f-solo.png','assets/menu/menu-p8f-campaign.png','assets/menu/menu-p8f-collection.png','assets/menu/menu-p8f-settings.png'];
 const publishableP8GAssets = ['assets/menu/menu-p8g-background.png','assets/menu/menu-p8g-logo.png','assets/menu/menu-p8g-setting.png','assets/menu/menu-p8g-solo.png','assets/menu/menu-p8g-campaign.png','assets/menu/menu-p8g-collection.png','assets/menu/menu-p8g-settings.png'];
 const publishableP8HAssets = ['assets/menu/menu-p8h-background-1920x1080.png','assets/menu/menu-p8h-background-3840x2160.png'];
-const publishableStatisticsAssets=['assets/coloriages/COLORIAGE_000007.png'];
+const publishableStatisticsAssets=['assets/coloriages/COLORIAGE_000007.png','assets/menu/menu-statistiques-silver.png'];
 const EXPECTED_ORIGIN = "https://github.com/Nortander/mythes-deloron-game.git";
 
 const requiredFiles = [
